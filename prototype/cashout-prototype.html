@@ -171,7 +171,6 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
 .device { position: relative; width: 417px; height: 876px; border-radius: 64px; background: #0c0d10; padding: 12px; box-sizing: border-box;
   box-shadow: 0 0 0 2px #2a2c31, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(11,221,102,.08); transform-origin: top left; }
 .screen { position: relative; width: 393px; height: 852px; border-radius: 52px; overflow: hidden; background: #eef2f7; isolation: isolate; font-family: var(--font); color: var(--ink); }
-.island { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 50; }
 .statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 45; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; box-sizing: border-box; color: #fff; font: 600 17px/22px -apple-system, "SF Pro Text", var(--font); pointer-events: none; transition: color .3s; }
 .statusbar.dark { color: #000; }
 .statusbar svg { display: block; }
@@ -363,7 +362,6 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
   <div class="device-wrap" id="deviceWrap">
     <div class="device" id="device">
       <div class="screen" id="screen">
-        <div class="island" aria-hidden="true"></div>
         <div class="statusbar" id="statusbar" aria-hidden="true">
           <span>9:41</span>
           <svg width="76" height="13" viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M33 2.6c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 33 .9c-2.9 0-5.5 1.1-7.4 3l1.2 1.2A8.7 8.7 0 0 1 33 2.6Zm0 3.4c1.5 0 2.8.6 3.8 1.5L38 6.3a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Zm0 3.4c.6 0 1.1.2 1.5.6L33 11.5 31.5 10c.4-.4.9-.6 1.5-.6Z"/><rect x="48.5" y="1" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.5" y="3" width="19" height="7" rx="2"/><rect x="73" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg>
@@ -449,9 +447,10 @@ var KIT = (function () {
 
   /* ---------- phone mode ----------
      The website's phone version opens a prototype as <file>?play=auto or ?play=manual. That shows only the screen,
-     as large as the window allows (see K.fit): no scenario panel, no Play/Pause/Reset, no bezel, square corners. Auto starts
-     by itself once the page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes
-     over from Auto either way. */
+     as large as the window allows (see K.fit): no scenario panel, no Play/Pause/Reset, no bezel, square corners. It also
+     leaves out the iPhone's own status bar (time, signal, battery) and home bar: the phone in the hand has its own, and the
+     website puts its Back button over that top-left corner. Auto starts by itself once the page has loaded (see K.wire);
+     Manual waits for taps. Touching the screen, or pressing a key, takes over from Auto either way. */
   var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
   K.phone = pm ? pm[1] : null;
   if (K.phone) {
@@ -459,7 +458,7 @@ var KIT = (function () {
     var ps = document.createElement("style");
     ps.textContent =
       "html.kit-phone, html.kit-phone body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
-      "html.kit-phone .panel { display: none !important; }" +
+      "html.kit-phone .panel, html.kit-phone .statusbar, html.kit-phone .home-indicator { display: none !important; }" +
       "html.kit-phone .page { height: 100%; min-height: 0; padding: 0; gap: 0; align-items: center; justify-content: center; }" +
       "html.kit-phone .device { width: 393px; height: 852px; padding: 0; border-radius: 0; background: none; box-shadow: none; }" +
       "html.kit-phone .screen { border-radius: 0; box-shadow: 0 18px 50px rgba(1,30,22,.35); }";

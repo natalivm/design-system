@@ -1,8 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>BestPlay Design System</title>
 <meta name="description" content="Every screen of the BestPlay iPhone app by flow, with working prototypes: cash out, onboarding, 2x coins, the quick survey and referrals. Kept in sync with Figma.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075c46'/%3E%3Cpath d='M11 20.5c0 1.9 2.2 3.2 5 3.2s5-1.3 5-3.4c0-2.2-1.8-3-4.6-3.6-2.4-.5-3.6-1-3.6-2.3 0-1.4 1.5-2.3 3.4-2.3 2 0 3.4.9 3.7 2.4m-4.2-4.6v-2m0 16v-2' stroke='%238df06f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- The phone version installs as an app (manifest.webmanifest, sw.js, icons/): Chrome's menu, "Install app". The theme colour is
+     the canvas colour, so a phone's address bar or status bar matches the page. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#075c46">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BestPlay">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -1126,14 +1134,28 @@ main { padding-top: 28px; }
 .m-btn.is-auto { background: var(--site-fg); border-color: var(--site-fg); color: var(--site-canvas-deep); }
 .m-btn:active { opacity: .7; }
 
-/* the open prototype: a slim bar with the way back, and the phone filling the rest */
-.m-player { position: fixed; inset: 0; z-index: 100; flex-direction: column; background: var(--site-canvas); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+/* the open prototype: the phone fills the whole screen, with no bar above it. The way back is a small see-through button
+   over its top-left corner, where an app's own back arrow would be. It sits in the 54px the iPhone's status bar uses,
+   which the prototypes leave empty of controls (and which phone mode hides, see tools/src/kit.js).
+   The stage is the prototype's own shape (393 x 852) as large as the window allows, centred, so the button sits on the
+   prototype's corner even when the window is a different shape and leaves a strip beside or above it. Where container
+   units are missing (before 2022) the stage fills the window instead and the button sits in the window's corner. */
+.m-player { position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; background: var(--site-canvas); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .m-player[hidden] { display: none; }
-.m-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 var(--gutter-r) 0 6px; touch-action: none; }
-.m-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: var(--site-fg); font: 500 15px/1 var(--f-mono); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.m-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.m-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/1 var(--f-mono); color: var(--site-muted); }
-.m-stage { position: relative; flex: 1; min-height: 0; }
+/* a 44px touch target with a 30px disc drawn in its top-left, tucked into the corner so it stays clear of the art's first
+   letters; dark enough for the white arrow to read on a white screen (3.4:1), light enough to see the art through. The
+   padding moves the arrow's centre to the disc's centre. */
+.m-back { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.m-back::before { content: ""; position: absolute; top: 5px; left: 5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.m-back:active::before { background: rgba(0, 0, 0, .62); }
+.m-back:focus-visible { outline: none; }
+.m-back:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+.m-back svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.m-stage { position: relative; align-self: stretch; flex: 1; min-height: 0; }
+@supports (width: 1cqw) {
+  .m-player { container-type: size; }
+  .m-stage { align-self: auto; flex: none; width: min(100cqw, 100cqh * 393 / 852); aspect-ratio: 393 / 852; }
+}
 .m-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .25s; }
 .m-stage iframe.is-ready { opacity: 1; }
 .m-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 13px/1 var(--f-mono); color: var(--site-muted); }
@@ -1154,7 +1176,10 @@ main { padding-top: 28px; }
 @keyframes m-turn { 0%, 15% { transform: rotate(-90deg); } 45%, 80% { transform: rotate(0deg); } 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { .m-stage iframe { transition: none; } .m-rotate svg { animation: none; } }
 </style>
-
+</head>
+<body>
+<!-- The head stays open from line 1 to here. It used to end on line 1, which left the title, description, favicon, theme
+     colour and manifest link in the body, where a browser does not look for a web app manifest (so it could not be installed). -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
@@ -1687,7 +1712,7 @@ main { padding-top: 28px; }
      .proto-sec sections of the Prototypes page: their heading, their description (or data-phone-desc, where the phone
      covers less than the page does) and the src of their frame.
      Auto and Manual are links to #<page>/auto and #<page>/manual; that opens the prototype full screen as
-     prototype/<file>?play=auto|manual, which tools/src/kit.js reads. Back is the browser's back, or the bar's. -->
+     prototype/<file>?play=auto|manual, which tools/src/kit.js reads. Back is the browser's back, or the button over the prototype's top-left corner. -->
 <div class="m-app" id="m-app" role="main" aria-labelledby="m-h">
   <header class="m-head">
     <p class="eyebrow">BestPlay Design System</p>
@@ -1697,11 +1722,10 @@ main { padding-top: 28px; }
   <ul class="m-items" id="m-items"></ul>
 </div>
 <div class="m-player" id="m-player" role="dialog" aria-modal="true" aria-label="Prototype" hidden>
-  <div class="m-bar">
-    <button type="button" class="m-back" id="m-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
-    <span class="m-title" id="m-title"></span>
+  <div class="m-stage" id="m-stage">
+    <button type="button" class="m-back" id="m-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="m-loading" id="m-loading" role="status">Loading&hellip;</p>
   </div>
-  <div class="m-stage" id="m-stage"><p class="m-loading" id="m-loading" role="status">Loading&hellip;</p></div>
 </div>
 <!-- Shown (by CSS only) in place of the list and the player when a touch phone is held sideways: portrait only. -->
 <div class="m-rotate" id="m-rotate">
@@ -1716,7 +1740,7 @@ main { padding-top: 28px; }
   var ROUTE = /^#([a-z0-9-]+)\/(auto|manual)$/;
   var root = document.documentElement, app = document.getElementById("m-app"), items = document.getElementById("m-items");
   var player = document.getElementById("m-player"), stage = document.getElementById("m-stage"), loading = document.getElementById("m-loading");
-  var back = document.getElementById("m-back"), title = document.getElementById("m-title");
+  var back = document.getElementById("m-back");
   var PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>';
   // no prototype chain, so a hash like #constructor/auto cannot find "constructor" on Object
   var byId = Object.create(null), frame = null, shown = "";
@@ -1748,7 +1772,6 @@ main { padding-top: 28px; }
     if (shown === key) return;
     clear();
     shown = key;
-    title.textContent = p.name;
     player.setAttribute("aria-label", p.name + " prototype, " + mode);
     loading.hidden = false;
     var f = frame = document.createElement("iframe");
@@ -1812,6 +1835,22 @@ main { padding-top: 28px; }
   if (PHONE.addEventListener) PHONE.addEventListener("change", resized); else if (PHONE.addListener) PHONE.addListener(resized);
   desktopHash();
   route(false);
+
+  // The installable app (manifest.webmanifest). Its service worker (sw.js) keeps the phone version working with no network. It is
+  // registered on touch devices only, so a desktop visit is never touched by it, and only where browsers allow one: https, or
+  // localhost. A prototype is kept when it is first opened; once the app is installed (opened from the home screen, which is the
+  // standalone display mode) the worker is also asked to keep the other prototypes, a few seconds after the page has loaded.
+  var TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)"), INSTALLED = window.matchMedia("(display-mode: standalone)");
+  if ("serviceWorker" in navigator && (TOUCH.matches || INSTALLED.matches)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").then(function () {
+        if (!INSTALLED.matches) return;
+        return navigator.serviceWorker.ready.then(function (reg) {
+          setTimeout(function () { if (reg.active) reg.active.postMessage("warm"); }, 4000);
+        });
+      }).catch(function () {});   // a worker that cannot register (a file:// page, a blocked setting) only loses offline use
+    });
+  }
 })();
 </script>
 

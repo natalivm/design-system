@@ -1,0 +1,17 @@
+{
+  "name": "BestPlay Prototypes",
+  "short_name": "BestPlay",
+  "description": "The BestPlay prototypes on your phone: Auto plays each one by itself, Manual lets you tap through it.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#075c46",
+  "theme_color": "#075c46",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
