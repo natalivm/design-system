@@ -1,6 +1,7 @@
 /* Onboarding components for the Cashout design system: MissionRow, MissionCard, CoachMark, RewardCard, Popup, and the 2x coins set (FlipTimer, TimePill, AdTag, BoostTag, BoostButton, EventBanner, BoostPopup).
    Built by tools/build.py. Adds to window.Cashout. */
 (function () {
+  if (!window.React) return; // the React scripts did not load: define nothing, so a page's other scripts keep running
   var React = window.React, h = React.createElement;
   var A = { coin: "__COIN__", fox: "__FOX__", hand: "__HAND__", pile: "__PILE__", clock: "__CLOCK__", logo: "__LOGO__", topcoins: "__TOPCOINS__" };
   var nf = new Intl.NumberFormat("en-US");

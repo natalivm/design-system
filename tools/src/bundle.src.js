@@ -1,5 +1,6 @@
 /* @ds-bundle: {"format":4,"namespace":"Cashout","components":[{"name":"Button"},{"name":"AmountHero"},{"name":"Pill"},{"name":"InfoRow"},{"name":"Countdown"},{"name":"HistoryList"},{"name":"StatTile"},{"name":"InlineMessage"},{"name":"TabBar"},{"name":"CashoutSheet"}]} */
 (function () {
+  if (!window.React) return; // the React scripts did not load: define nothing, so a page's other scripts keep running
   var React = window.React, h = React.createElement;
   var ASSET = { history: "__HISTORY__", star: "__STAR__", tip: "__TIP__" };
   function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
