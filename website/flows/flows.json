@@ -506,16 +506,23 @@
      "h": 1704
     },
     {
+     "name": "Friend Pass, in progress",
+     "note": "Nothing to claim yet: the bar shows how far to the next target.",
+     "img": "flows/referral-friends/04-friend-pass-in-progress.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
      "name": "A streak breaks",
      "note": "The streak targets start again from day 1.",
-     "img": "flows/referral-friends/04-a-streak-breaks.webp",
+     "img": "flows/referral-friends/05-a-streak-breaks.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "How it works",
      "note": "One code per player, only money earned after joining counts, streaks.",
-     "img": "flows/referral-friends/05-how-it-works.webp",
+     "img": "flows/referral-friends/06-how-it-works.webp",
      "w": 786,
      "h": 1704
     }
@@ -557,44 +564,95 @@
      "h": 1704
     },
     {
+     "name": "Account too old",
+     "note": "Not eligible: the rule is still to be set, so \"too old\" stands in.",
+     "img": "flows/referral-welcome/05-account-too-old.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
+     "name": "No connection",
+     "note": "The code stays in the box so it can be tried again.",
+     "img": "flows/referral-welcome/06-no-connection.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
      "name": "Code accepted",
      "note": "200K coins land on a clean screen and fly to the balance.",
-     "img": "flows/referral-welcome/05-code-accepted.webp",
+     "img": "flows/referral-welcome/07-code-accepted.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "Your rewards",
      "note": "The redeem box is replaced by a 2/7 card.",
-     "img": "flows/referral-welcome/06-your-rewards.webp",
+     "img": "flows/referral-welcome/08-your-rewards.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
+     "name": "Another invite link",
+     "note": "Only one code per player, so a second link says why it cannot be used.",
+     "img": "flows/referral-welcome/09-another-invite-link.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "Welcome bonus",
      "note": "Seven coin gifts, 2,000,000 in all, and what you earned since joining.",
-     "img": "flows/referral-welcome/07-welcome-bonus.webp",
+     "img": "flows/referral-welcome/10-welcome-bonus.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "A gift is ready",
      "note": "Reaching a target lights the row with a Claim button.",
-     "img": "flows/referral-welcome/08-a-gift-is-ready.webp",
+     "img": "flows/referral-welcome/11-a-gift-is-ready.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "Gift claimed",
      "note": "Coins fly to the balance, up in the header.",
-     "img": "flows/referral-welcome/09-gift-claimed.webp",
+     "img": "flows/referral-welcome/12-gift-claimed.webp",
      "w": 786,
      "h": 1704
     },
     {
      "name": "Home, welcome bonus",
      "note": "The banner shows how many gifts are claimed.",
-     "img": "flows/referral-welcome/10-home-welcome-bonus.webp",
+     "img": "flows/referral-welcome/13-home-welcome-bonus.webp",
+     "w": 786,
+     "h": 1704
+    }
+   ]
+  },
+  {
+   "id": "referral-welcome-done",
+   "feature": "Referral",
+   "title": "Referral · all 7 gifts claimed",
+   "blurb": "The end of the welcome bonus: every gift claimed, and Home goes back to the invite banner.",
+   "prototype": "referral",
+   "screens": [
+    {
+     "name": "Gifts ready",
+     "note": "Five weeks in, every dollar target and streak is reached.",
+     "img": "flows/referral-welcome-done/01-gifts-ready.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
+     "name": "All 7 claimed",
+     "note": "The card says so; 2,000,000 coins are in the balance.",
+     "img": "flows/referral-welcome-done/02-all-7-claimed.webp",
+     "w": 786,
+     "h": 1704
+    },
+    {
+     "name": "Home, invite banner again",
+     "note": "With nothing left to claim, the banner invites friends again.",
+     "img": "flows/referral-welcome-done/03-home-invite-banner-again.webp",
      "w": 786,
      "h": 1704
     }
