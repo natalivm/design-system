@@ -537,7 +537,7 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   </aside>
 </div>
 
-<script>/* Shared by the three prototypes: autoplay, the tap marker, coin flights, counting, overlays and fitting the
+<script>/* Shared by the five prototypes: autoplay, the tap marker, coin flights, counting, overlays and fitting the
    phone to the window. Source: tools/src/kit.js, copied into each prototype by tools/build.py. */
 var KIT = (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -545,6 +545,25 @@ var KIT = (function () {
   // Inside the website's frame, the prototype has no background of its own, so the page reads as one colour.
   if (window.self !== window.top) document.documentElement.style.setProperty("--page", "transparent");
   K.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* ---------- phone mode ----------
+     The website's phone version opens a prototype as <file>?play=auto or ?play=manual. That shows only the screen,
+     as large as the window allows (see K.fit): no scenario panel, no Play/Pause/Reset, no bezel, square corners. Auto starts
+     by itself once the page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes
+     over from Auto either way. */
+  var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
+  K.phone = pm ? pm[1] : null;
+  if (K.phone) {
+    document.documentElement.classList.add("kit-phone");
+    var ps = document.createElement("style");
+    ps.textContent =
+      "html.kit-phone, html.kit-phone body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
+      "html.kit-phone .panel { display: none !important; }" +
+      "html.kit-phone .page { height: 100%; min-height: 0; padding: 0; gap: 0; align-items: center; justify-content: center; }" +
+      "html.kit-phone .device { width: 393px; height: 852px; padding: 0; border-radius: 0; background: none; box-shadow: none; }" +
+      "html.kit-phone .screen { border-radius: 0; box-shadow: 0 18px 50px rgba(1,30,22,.35); }";
+    document.head.appendChild(ps);
+  }
   K.sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   K.scale = function () { var s = $("screen"); return s.getBoundingClientRect().width / s.offsetWidth; };
   K.local = function (el) {
@@ -604,15 +623,29 @@ var KIT = (function () {
     $("playBtn").onclick = function () { if (!K.playing) start(); };
     $("pauseBtn").onclick = function () { if (K.playing) K.stopPlay(); };
     $("reset").onclick = reset;
-    $("screen").addEventListener("pointerdown", function (e) { if (e.isTrusted) K.stopPlay(); }, true);
+    // A touch on the screen (in phone mode also a key press) takes over from Auto. K.touched makes it count even when it
+    // comes before Auto has started (see below), so Auto never starts under someone who is already using the screen.
+    $("screen").addEventListener("pointerdown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
+    if (K.phone) document.addEventListener("keydown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
+    // Phone mode, Auto: let the first screen be seen for a moment, then start. Each prototype's setup runs after
+    // this call and may stop playback, so it waits for the page to finish loading before pressing Play.
+    if (K.phone === "auto") {
+      var go = function () { setTimeout(function () { if (!K.playing && !K.touched) start(); }, 700); };
+      if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+    }
   };
 
   /* ---------- fit the phone to the window (also inside the site's iframe) ---------- */
+  // 417 x 876 is the phone with its bezel; in phone mode the bezel is gone and the screen alone (393 x 852) fills the window.
+  // Its corners are square there on purpose. Rounded, Chrome painted black into them: a rounded overflow clip fails inside some
+  // raster tiles, at the window's bottom edge, and at 3x pixel density (most phones) even with a margin. Nothing is clipped
+  // to a curve now, so there is nothing to fail.
   K.fit = function () {
-    var availH = window.innerHeight - 48, availW = Math.min(window.innerWidth - 32, 417);
-    var s = Math.max(0.25, Math.min(1, availW / 417, availH / 876));
+    var w = K.phone ? 393 : 417, h = K.phone ? 852 : 876;
+    var availH = K.phone ? window.innerHeight : window.innerHeight - 48, availW = K.phone ? window.innerWidth : Math.min(window.innerWidth - 32, 417);
+    var s = Math.max(0.25, Math.min(K.phone ? 1.3 : 1, availW / w, availH / h));
     $("device").style.transform = "scale(" + s + ")";
-    $("deviceWrap").style.width = (417 * s) + "px"; $("deviceWrap").style.height = (876 * s) + "px";
+    $("deviceWrap").style.width = (w * s) + "px"; $("deviceWrap").style.height = (h * s) + "px";
   };
   window.addEventListener("resize", K.fit);
 

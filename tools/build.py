@@ -13,6 +13,7 @@ tools/src/proto.html                 ->   prototype/cashout-prototype.html
 tools/src/onboarding.html            ->   prototype/onboarding-prototype.html
 tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
+tools/src/referral.html              ->   prototype/referral-prototype.html
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
 design-system/DesignTokens.swift     ->   SwiftTokens and Typography previews
 all of the above                     ->   the marked blocks in website/index.html
@@ -375,7 +376,7 @@ def home_page():
 
 
 def site():
-    """dist/: the home page at the root and the three prototypes under prototype/, as GitHub Pages serves them."""
+    """dist/: the home page at the root, the Flows screens under flows/ and the five prototypes under prototype/, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))

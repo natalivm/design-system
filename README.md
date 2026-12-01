@@ -12,7 +12,7 @@ Design system and clickable prototype for the cash-out flow, rebuilt from the Fi
 | `design-system/` | Tokens (`tokens.json`, `tokens.css`), the rules (`README.md`), component previews and guidelines (`components/`), and `DesignTokens.swift` for the app. |
 | `figma/variables-ledger.json` | IDs of the Cashout variable collections, modes and variables created in the Figma file. |
 | `tools/` | Sources (`tools/src/`), art (`tools/assets/`) and the build (`tools/build.py`) that generates the files above. |
-| `website/index.html` | The website's home page: the green BestPlay Design System page, with Overview, Flows, Prototypes, Motion and Writing pages. Flows draws one row per flow from `website/flows/flows.json`, with each screen's image next to it. The Components and Foundations pages are still in the file, parked: they are not in the `TAB` list in the page's script, so they have no tab and never show. Add them back to `TAB` to bring them back. The prototypes run inside their Prototypes page. |
+| `website/index.html` | The website's home page: the green BestPlay Design System page, with Overview, Flows, Prototypes, Motion and Writing pages. Flows draws one row per flow from `website/flows/flows.json`, with each screen's image next to it. The Components and Foundations pages are still in the file, parked: they are not in the `TAB` list in the page's script, so they have no tab and never show. Add them back to `TAB` to bring them back. The prototypes run inside their Prototypes page. On a phone this page is replaced by a much simpler one: see [On a phone](#on-a-phone). |
 | `website/flows/` | The Flows page's screens: one folder per flow of `<NN>-<name>.webp` images (393 × 852 pt at 2x, transparent corners) and `flows.json`. Written by `tools/capture_flows.js`. |
 | `tools/capture_flows.js` | Drives the five prototypes to each screen and saves it to `website/flows/`. The list of flows is at the top of the file. |
 
@@ -34,6 +34,19 @@ python3 -m http.server 4177 --directory dist
 ```
 
 Then open http://localhost:4177/.
+
+## On a phone
+
+On a phone (a touch device up to 640 px wide) the site is one list of the prototypes. Each has **Auto**, which plays it by itself, and **Manual**, which you tap through. It opens full screen with a **Back** bar (Escape works too). The pages, navigation, theme switch and Figma link are hidden. Tablets and desktops get the full site, and so does any mouse-driven window however narrow or zoomed in, so zooming loses nothing. To try the phone version on a desktop, turn on touch emulation in the browser's device toolbar.
+
+It is portrait only. The prototypes are portrait iPhone screens, so there is no landscape layout: held sideways, a touch phone shows a "Turn your phone upright" screen instead of the list or the prototype.
+
+- The list is drawn from the five `.proto-sec` sections of the Prototypes page (heading, description, frame `src`), so a new prototype added there shows up on the phone too. Nothing to add by hand. A section can give the phone a shorter sentence in `data-phone-desc` where the phone reaches less than the page does: Referral does, because only its invite flow is reachable without the desktop side panel.
+- Auto and Manual are links to `#<page>/auto` and `#<page>/manual` (for example `/#boost/auto`), so the browser's Back works and a link opens straight onto one. On a bigger screen the same link goes to that prototype's own page (`/#boost`). The prototype loads only when picked, in any browser that lazy-loads frames (all current ones; iOS before 16.4 still fetches the five hidden desktop frames). The phone script handles these hashes itself and stops the page's own router from also reacting to them: that router scrolls to the top on every hash change, which would drag the list up behind the player.
+- The prototype is opened as `prototype/<file>?play=auto` or `?play=manual`. `tools/src/kit.js` reads it and shows only the phone screen, without the scenario panel, Play/Pause/Reset or the bezel. Auto starts itself after the page loads; touching the screen or pressing a key stops it (even in the first moments, before it has started), so you can take over.
+- Auto plays each prototype's first scenario (what Play does from a fresh load on desktop). The other scenarios, "Make it happen" and "Try a code" controls are desktop-only.
+- The screen has square corners and fills the window edge to edge. Rounded, Chrome painted black into the corners: its rounded clip fails inside some raster tiles, at the window's bottom edge and, even with a margin, at 3x pixel density (most phones).
+- The condition (a touch screen up to 640 px wide, or one held sideways) is written twice, as a media query in the styles and as `PHONE` in the script after the page; change both together. A touch phone held sideways matches it too, so it never gets the desktop site; the turn-upright screen is CSS only.
 
 ## Flows
 
@@ -93,7 +106,7 @@ python3 tools/build.py
 | `tools/src/onboarding-components.src.js` and `tools/src/components.css` | `design-system/components/onboarding.js` and `.css` |
 | `tools/src/proto.html`, `onboarding.html`, `boost.html`, `survey.html`, `referral.html` and `tools/assets/` | `prototype/*.html` |
 | `tools/src/popup.css` | copied into the onboarding, 2x coins and referral prototypes and into `onboarding.css` |
-| `tools/src/kit.js` | copied into all five prototypes: autoplay, the tap marker, coin flights, overlays, fitting the phone to the window |
+| `tools/src/kit.js` | copied into all five prototypes: autoplay, the tap marker, coin flights, overlays, fitting the phone to the window, and the phone mode (`?play=auto` or `?play=manual`) |
 | `design-system/DesignTokens.swift` | the SwiftTokens and Typography previews |
 | all of the above | the blocks between `/* @gen … */` and `/* @end … */` in `website/index.html` |
 
