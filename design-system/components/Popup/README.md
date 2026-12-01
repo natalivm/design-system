@@ -17,9 +17,9 @@ Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.
 | Title | 22/28 bold; 37/44 in the hero size |
 | Eyebrow | 15/20 semibold |
 | Body text | 19/25 medium |
-| Big number | 54/58 extra bold, tabular figures |
+| Big number | 54/60 extra bold, tabular figures |
 | Smallest text | 12pt |
-| Main button | 66pt tall, 22/28 bold label, full width of the body, pill shape, one per pop-up |
+| Main button | 62pt tall, 22/28 bold label, full width of the body, pill shape, one per pop-up |
 | Dismiss | One text link, 22pt, 44pt tall, centered 52pt above the bottom of the screen ("Skip", "Close", "Not now"). No X in the corner. Leave it out when the main button is the only sensible answer |
 
 ## Free per feature
@@ -36,19 +36,19 @@ Pick the tone that fits the action and stands out from the card.
 
 | Tone | Use for | Looks like |
 |---|---|---|
-| `claim` | Collecting or confirming something earned | Flat green-400 (#49CC3D), white text |
+| `claim` | Collecting or confirming something earned | Flat `claim-fill` (#77C926), `claim-ink` label (#0B2A00) |
 | `boost` | Starting a multiplier, on light cards | Flat violet-400, white text |
 | `offer` | An optional extra, on dark cards | Flat orange-500, white text |
 
-Buttons are flat: one solid colour, no gradient, no drop shadow, and the label is always white. A button that plays an ad leads with the ad icon: a 22pt rounded square holding a play triangle, 10pt before the label, with the label and icon centred together. The icon carries "Watch ad" as its accessibility label, so the button still announces the ad with nothing written on it.
+Buttons are flat: one solid colour, no gradient, no drop shadow. The label is white, except on `claim`, where it is `claim-ink`: `claim-fill` is too light to carry white (2.07:1). A button that plays an ad ends with the ad icon: a 32 × 22pt rounded rectangle (`chip-dark`, 7pt corners) holding a play triangle, 10pt after the label, with the label and icon centred together. The icon carries "Watch ad" as its accessibility label, so the button still announces the ad with nothing written on it.
 
 ## Sizes
 
 | Size | Contains | Use for |
 |---|---|---|
 | `compact` | Title, one or two lines, button | Confirmations |
-| `standard` | Header art, text, button | Offers (2x coins "Start ahead") |
-| `hero` | Big art and a big number | Rewards, congrats, time over |
+| `standard` | Header art, text, button | The 2x coins pop-up in all four moments: offer ("Start ahead"), active, progress and time over. Its `.bpop` rules give it the same 544pt card as `hero` |
+| `hero` | Big art and a big number | Rewards and congrats |
 
 ## Where it is used
 
