@@ -11,7 +11,9 @@ Design system and clickable prototype for the cash-out flow, rebuilt from the Fi
 | `design-system/` | Tokens (`tokens.json`, `tokens.css`), the rules (`README.md`), component previews and guidelines (`components/`), and `DesignTokens.swift` for the app. |
 | `figma/variables-ledger.json` | IDs of the Cashout variable collections, modes and variables created in the Figma file. |
 | `tools/` | Sources (`tools/src/`), art (`tools/assets/`) and the build (`tools/build.py`) that generates the files above. |
-| `website/index.html` | The website's home page: the green BestPlay Design System page, with Overview, Foundations, Components, Prototype, Motion and Writing pages. Components is built from the `COMPONENTS` array in the page's script: each entry names its feature (Cash out, Onboarding, 2x coins, Core), which puts it under that feature in the list on the left and in the search, and lists the variants to draw. Screens used to be a separate page showing the same variants inside a phone frame; it was folded into Components. The prototype runs inside its Prototype page. |
+| `website/index.html` | The website's home page: the green BestPlay Design System page, with Overview, Flows, Prototypes, Motion and Writing pages. Flows draws one row per flow from `website/flows/flows.json`, with each screen's image next to it. The Components and Foundations pages are still in the file, parked: they are not in the `TAB` list in the page's script, so they have no tab and never show. Add them back to `TAB` to bring them back. The prototypes run inside their Prototypes page. |
+| `website/flows/` | The Flows page's screens: one folder per flow of `<NN>-<name>.webp` images (393 × 852 pt at 2x, transparent corners) and `flows.json`. Written by `tools/capture_flows.js`. |
+| `tools/capture_flows.js` | Drives the four prototypes to each screen and saves it to `website/flows/`. The list of flows is at the top of the file. |
 
 ## Website (GitHub Pages)
 
@@ -31,6 +33,26 @@ python3 -m http.server 4177 --directory dist
 ```
 
 Then open http://localhost:4177/.
+
+## Flows
+
+The Flows page shows every screen of the prototypes, one row per flow, in order, like the flow pages in Figma. Each screen has a **Copy** button (a PNG on the clipboard: paste it into Figma), a **PNG** button, and each flow has **Download PNGs**, a zip named `01 Home.png`, `02 Cash-out sheet.png`, … so the layers arrive named and in order. The PNGs are made in the browser from the small WebP files, so the repo does not carry them.
+
+To add a feature's flow, or change a screen, edit the `FLOWS` list at the top of `tools/capture_flows.js`: each flow is a prototype, a title, and its screens, where each screen is the actions that get the prototype there. Then:
+
+```bash
+npm i playwright   # once, in any folder; also needs Python with Pillow
+```
+
+```bash
+node tools/capture_flows.js
+```
+
+```bash
+python3 tools/build.py
+```
+
+Pass flow ids to capture only those (`node tools/capture_flows.js boost`). The page itself needs no change: it draws whatever is in `flows.json`.
 
 ## Live pages
 

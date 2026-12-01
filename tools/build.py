@@ -364,6 +364,9 @@ def home_page():
     page = inline(page, 'onboarding.js', read(P('design-system', 'components', 'onboarding.js')))
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
+    # the Flows page: the screens and their notes, written by tools/capture_flows.js (empty until it has run)
+    fl = P('website', 'flows', 'flows.json')
+    page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
     write(P('website', 'index.html'), page)
 
 
@@ -373,6 +376,8 @@ def site():
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
+    if os.path.isdir(P('website', 'flows')):
+        shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
     for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
                       ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html')):
         body = read(P('prototype', src))
