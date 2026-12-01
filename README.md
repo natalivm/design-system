@@ -16,6 +16,8 @@ The BestPlay design system, five clickable iPhone prototypes built on it (cash o
 | `website/index.html` | The website's home page: the green BestPlay Design System page, with Overview, Flows, Prototypes, Motion and Writing pages. Flows draws one row per flow from `website/flows/flows.json`, with each screen's image next to it. The Components and Foundations pages are still in the file, parked: they are not in the `TAB` list in the page's script, so they have no tab and never show. Add them back to `TAB` to bring them back. The prototypes run inside their Prototypes page. On a phone this page is replaced by a much simpler one: see [On a phone](#on-a-phone). |
 | `website/flows/` | The Flows page's screens: one folder per flow of `<NN>-<name>.webp` images (393 × 852 pt at 2x, transparent corners) and `flows.json`. Written by `tools/capture_flows.js`. |
 | `tools/capture_flows.js` | Drives the five prototypes to each screen and saves it to `website/flows/`. The list of flows is at the top of the file. |
+| `website/manifest.webmanifest`, `website/sw.js` and `website/icons/` | The phone version as an installable app: the manifest, the service worker that keeps it working with no network, and the icons. See [Install it as an app](#install-it-as-an-app). `tools/build.py --site` copies them into `dist/` and fills in the worker's file list. |
+| `tools/make_icons.js` | Draws the app icons in `website/icons/` from the favicon in `website/index.html`. |
 
 ## Website (GitHub Pages)
 
@@ -48,6 +50,18 @@ It is portrait only. The prototypes are portrait iPhone screens, so there is no 
 - Auto plays each prototype's first scenario (what Play does from a fresh load on desktop). The other scenarios, "Make it happen" and "Try a code" controls are desktop-only.
 - The screen is as large as the window allows, in its own proportions (393 x 852): edge to edge on a tall phone, with a strip of the page's colour beside or above it on a window of another shape (a browser whose address bar is showing, say). The Back button sits on the screen's corner either way. Its corners are square. Rounded, Chrome painted black into the corners: its rounded clip fails inside some raster tiles, at the window's bottom edge and, even with a margin, at 3x pixel density (most phones).
 - The condition (a touch screen up to 640 px wide, or one held sideways) is written twice, as a media query in the styles and as `PHONE` in the script after the page; change both together. A touch phone held sideways matches it too, so it never gets the desktop site; the turn-upright screen is CSS only.
+
+### Install it as an app
+
+The phone version installs on a phone's home screen and then opens full screen, in portrait, with no browser bar. It is a web app (a PWA), so there is nothing to build or send to a store: it is installed from the live site, https://natalivm.github.io/design-system/.
+
+- **Android, Chrome:** open the site, then the ⋮ menu and **Install app** (or **Add to Home screen**).
+- **iPhone, Safari:** Share, then **Add to Home Screen**.
+- **With no network** it still opens. A prototype is kept the first time it is opened; in the installed app the other prototypes are kept a few seconds after it opens, so all five work offline. The Flows page and the rest of the full site are not part of the app.
+- **Updates need nothing from you.** Each time the app opens it asks the site for its pages and keeps the answer, so a deploy shows the next time it opens. With no network, or none within four seconds, it uses the copy it kept.
+- **The pieces.** `website/manifest.webmanifest` (name, colours, portrait, standalone), `website/icons/` (drawn from the favicon by `node tools/make_icons.js`; run it again if the favicon changes) and `website/sw.js` (the service worker). `tools/build.py --site` copies them into `dist/` and fills in two lines of `sw.js`: the prototype pages, and a hash of every file the app is made of, so a deploy that changes any of them changes the worker file and phones install the new one. The page registers the worker on touch devices only (a desktop browser is never touched by it), and a browser only allows one over https or on localhost.
+- **Why the head matters.** A browser looks for the manifest link in `<head>`. `website/index.html` used to close its head on its first line, which left the title, description, favicon and theme colour in the body, so the manifest would have been ignored (and the favicon was). The head now stays open down to the skip link.
+- **Checking it.** Chrome's own verdict is `Page.getInstallabilityErrors` over the DevTools protocol, which needs the full Chromium (Playwright's `channel: 'chromium'`) and a normal, non-incognito profile (`launchPersistentContext`); the default headless shell returns an empty answer whatever the page says.
 
 ## Flows
 

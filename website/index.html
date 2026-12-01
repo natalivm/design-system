@@ -1,8 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>BestPlay Design System</title>
 <meta name="description" content="Every screen of the BestPlay iPhone app by flow, with working prototypes: cash out, onboarding, 2x coins, the quick survey and referrals. Kept in sync with Figma.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075c46'/%3E%3Cpath d='M11 20.5c0 1.9 2.2 3.2 5 3.2s5-1.3 5-3.4c0-2.2-1.8-3-4.6-3.6-2.4-.5-3.6-1-3.6-2.3 0-1.4 1.5-2.3 3.4-2.3 2 0 3.4.9 3.7 2.4m-4.2-4.6v-2m0 16v-2' stroke='%238df06f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- The phone version installs as an app (manifest.webmanifest, sw.js, icons/): Chrome's menu, "Install app". The theme colour is
+     the canvas colour, so a phone's address bar or status bar matches the page. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#075c46">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BestPlay">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -1168,7 +1176,10 @@ main { padding-top: 28px; }
 @keyframes m-turn { 0%, 15% { transform: rotate(-90deg); } 45%, 80% { transform: rotate(0deg); } 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { .m-stage iframe { transition: none; } .m-rotate svg { animation: none; } }
 </style>
-
+</head>
+<body>
+<!-- The head stays open from line 1 to here. It used to end on line 1, which left the title, description, favicon, theme
+     colour and manifest link in the body, where a browser does not look for a web app manifest (so it could not be installed). -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
@@ -1824,6 +1835,22 @@ main { padding-top: 28px; }
   if (PHONE.addEventListener) PHONE.addEventListener("change", resized); else if (PHONE.addListener) PHONE.addListener(resized);
   desktopHash();
   route(false);
+
+  // The installable app (manifest.webmanifest). Its service worker (sw.js) keeps the phone version working with no network. It is
+  // registered on touch devices only, so a desktop visit is never touched by it, and only where browsers allow one: https, or
+  // localhost. A prototype is kept when it is first opened; once the app is installed (opened from the home screen, which is the
+  // standalone display mode) the worker is also asked to keep the other prototypes, a few seconds after the page has loaded.
+  var TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)"), INSTALLED = window.matchMedia("(display-mode: standalone)");
+  if ("serviceWorker" in navigator && (TOUCH.matches || INSTALLED.matches)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").then(function () {
+        if (!INSTALLED.matches) return;
+        return navigator.serviceWorker.ready.then(function (reg) {
+          setTimeout(function () { if (reg.active) reg.active.postMessage("warm"); }, 4000);
+        });
+      }).catch(function () {});   // a worker that cannot register (a file:// page, a blocked setting) only loses offline use
+    });
+  }
 })();
 </script>
 

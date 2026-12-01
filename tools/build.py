@@ -463,7 +463,8 @@ def home_page():
 
 
 def site():
-    """dist/: the home page at the root, the Flows screens under flows/ and the five prototypes under prototype/, as GitHub Pages serves them."""
+    """dist/: the home page at the root, the Flows screens under flows/, the five prototypes under prototype/ and the installable
+    app's manifest, icons and service worker, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
@@ -473,6 +474,34 @@ def site():
     for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
                       ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html'), ('referral-prototype.html', 'referral.html')):
         shutil.copyfile(P('prototype', src), os.path.join(out, 'prototype', name))   # already a complete page: see html_document()
+    app(out)
+
+
+def app(out):
+    """The phone version as an installable app: website/manifest.webmanifest and website/icons/ as they are, and website/sw.js with
+    its two "stamped" lines filled in: the prototype pages (the worker keeps them for offline use) and a hash of every file the app is
+    made of, so a deploy that changes any of them changes sw.js and the phone installs the new worker."""
+    with open(P('website', 'manifest.webmanifest'), encoding='utf-8') as f:
+        manifest = json.load(f)
+    for icon in manifest.get('icons', []):   # a wrong path would quietly make the app not installable
+        if not os.path.isfile(P('website', icon['src'])):
+            sys.exit('website/manifest.webmanifest lists %s, which is not in website/. Run `node tools/make_icons.js`.' % icon['src'])
+    shutil.copyfile(P('website', 'manifest.webmanifest'), os.path.join(out, 'manifest.webmanifest'))
+    shutil.copytree(P('website', 'icons'), os.path.join(out, 'icons'))
+    protos = ['prototype/' + n for n in sorted(os.listdir(os.path.join(out, 'prototype')))]
+    files = ['index.html', 'manifest.webmanifest'] + ['icons/' + n for n in sorted(os.listdir(os.path.join(out, 'icons')))] + protos
+    h = hashlib.sha256()
+    for rel in files:
+        with open(os.path.join(out, rel), 'rb') as f:
+            h.update(rel.encode() + b'\0' + f.read() + b'\0')
+    with open(P('website', 'sw.js'), encoding='utf-8') as f:
+        sw = f.read()
+    sw, n1 = re.subn(r'^var VERSION = .*$', lambda m: 'var VERSION = %s;                    // stamped' % json.dumps(h.hexdigest()[:12]), sw, flags=re.M)
+    sw, n2 = re.subn(r'^var PROTOTYPES = .*$', lambda m: 'var PROTOTYPES = %s;   // stamped: the prototype pages, as paths from this file' % json.dumps(protos), sw, flags=re.M)
+    if (n1, n2) != (1, 1):
+        sys.exit('website/sw.js has lost its `var VERSION = ...` or `var PROTOTYPES = ...` line: tools/build.py fills them in.')
+    with open(os.path.join(out, 'sw.js'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(sw)
 
 
 def build_all(with_site=False):
