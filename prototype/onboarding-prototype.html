@@ -1,3 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}</style>
+</head>
+<body>
 <title>Onboarding Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,8 +210,9 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
 .mc-toggle { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .mc-toggle i { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 17px solid #fff; transition: transform .3s var(--smooth); }
 .mc.collapsed .mc-toggle i { transform: rotate(180deg); }
-.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth); max-height: 240px; }
-.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth), visibility 0s; max-height: 240px; }
+/* visibility flips only once the collapse has finished (the .45s delay on its transition), so the rows still animate closed, and the hidden buttons leave the tab order */
+.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, .45s; }
 .mc-done { display: none; position: absolute; left: 132px; right: 12px; top: 72px; justify-content: center; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 700; }
 .mc-done img { width: 22px; }
 .mc.finished .mc-dots { display: none; } .mc.finished .mc-done { display: flex; }
@@ -284,13 +293,13 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
 /* the pinned button plus the 20 above and below it, so it follows the control height */
 .pp[data-size="hero"] .pp-body, .bpop[data-mode="intro"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
 .pp[data-size="hero"] .pp-btn, .bpop[data-mode="intro"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
-.pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 66px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 62px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pp-btn:active { transform: scale(.97); }
 .pp-btn, .pp-btn[data-tone="claim"] { background: var(--claim-fill, #77c926); color: var(--claim-ink, #ffffff); }
 .pp-btn[data-tone="boost"] { background: var(--violet-400, #9b51e0); color: var(--on-accent, #fff); }
 .pp-btn[data-tone="offer"] { background: var(--orange-500, #ff7a1a); color: var(--on-accent, #fff); }
 .pp-btn:focus-visible { outline: 3px solid var(--blue-500, #1464ff); outline-offset: 2px; }
-/* A button that plays an ad leads with this icon. It carries its own label for screen
+/* A button that plays an ad ends with this icon, after the label. It carries its own label for screen
    readers, so the button still announces "Watch ad" with nothing written on it. */
 .pp-adtag { flex: none; display: inline-block; width: 32px; height: 22px; border-radius: 7px; vertical-align: -5px; background: var(--chip-dark, rgba(0,0,0,.55)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M4.4 2.11 10.44 5.6a.46.46 0 0 1 0 .8L4.4 9.89A.46.46 0 0 1 3.7 9.49V2.51a.46.46 0 0 1 .7-.4Z'/%3E%3C/svg%3E") center/12px no-repeat; }
 .pp-dismiss { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); min-width: 120px; padding: 0 12px; background: none; border: 0; color: #fff; font-family: inherit; font-size: var(--text-button-large-size); line-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
@@ -611,6 +620,7 @@ var KIT = (function () {
   // next() returns the control to tap now, null to wait, or "done" to stop.
   K.autoplay = function (next) {
     var id = ++K.runId, idle = 0; K.setPlaying(true);
+    $("tap").classList.remove("show", "down"); $("ring").classList.remove("show");   // a press cut short by a scenario switch must not stay on screen
     (function step() {
       if (id !== K.runId) return;
       var t = next();
@@ -677,7 +687,7 @@ var KIT = (function () {
         { transform: "translate(" + mx + "px," + my + "px) scale(1) rotate(300deg)", opacity: 1, offset: .62, easing: "cubic-bezier(.5,0,.8,.6)" },
         { transform: "translate(" + (tx - sx) + "px," + (ty - sy) + "px) scale(.55) rotate(540deg)", opacity: 1 }
       ], { duration: K.reduce ? 1 : 900 + Math.random() * 250, delay: K.reduce ? 0 : i * 45, fill: "both" });
-      an.onfinish = function () { c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
+      an.onfinish = function () { if (!c.isConnected) return; c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
     })(i);
     return K.sleep(K.reduce ? 300 : 1000 + n * 45 + 450);
   };
@@ -693,10 +703,14 @@ var KIT = (function () {
       function sync() {
         var open = el.classList.contains("on");
         el.inert = !open;
-        if (el.getAttribute("role") === "dialog") { if (open) el.setAttribute("aria-modal", "true"); else el.removeAttribute("aria-modal"); }
+        // The dialog is the element itself, or the card inside a scrim that wraps it.
+        var dlg = el.getAttribute("role") === "dialog" ? el : el.querySelector('[role="dialog"]');
+        if (dlg) { if (open) dlg.setAttribute("aria-modal", "true"); else dlg.removeAttribute("aria-modal"); }
         if (open && noFocus.indexOf(id) < 0 && document.hasFocus()) setTimeout(function () {
           if (!el.classList.contains("on") || el.contains(document.activeElement)) return;
-          var f = el.querySelector("button:not([disabled]):not([hidden])"); if (f) f.focus({ preventScroll: true });
+          // The first button that is on screen: a mode can hide the first one in the markup, and display:none cannot take focus.
+          var f = [].filter.call(el.querySelectorAll("button:not([disabled]):not([hidden])"), function (b) { return b.getClientRects().length; })[0];
+          if (f) f.focus({ preventScroll: true });
         }, 80);
       }
       // Tapping the scrim is the same gesture as the overlay's own way out, so an overlay
@@ -709,6 +723,14 @@ var KIT = (function () {
       });
       new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class"] });
       sync();
+    });
+    // Escape is the keyboard's way out: for an open overlay that names a data-dismiss target it does what tapping the scrim does.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      for (var i = ids.length - 1; i >= 0; i--) {
+        var o = $(ids[i]), name = o && o.classList.contains("on") && o.getAttribute("data-dismiss"), b = name && $(name);
+        if (b && !b.hidden && !b.disabled) { e.preventDefault(); b.click(); return; }
+      }
     });
   };
   return K;
@@ -776,7 +798,7 @@ var KIT = (function () {
   /* ---------- flying coins ---------- */
   function flyCoins(fromEl, n, add) {
     var sc = S, from = S.coins; S.coins += add;
-    setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
+    if (!KIT.reduce) setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
     return KIT.flyCoins(fromEl, $("coinTarget"), n, COIN);
   }
 
@@ -793,14 +815,14 @@ var KIT = (function () {
   function focusSecond() {
     coach("Now start your<br>second task!", $("row1"), $("btn1"), false);
     // The overlay fades by itself; the hand keeps pointing until the player taps Go.
-    var seq = S.coachSeq;
-    setTimeout(function () { if (S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
+    var seq = S.coachSeq, sc = S;
+    setTimeout(function () { if (S !== sc || S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
   }
   function showReward() {
     uncoach(); $("homeInd").classList.add("light");
     $("reward").classList.add("on"); glowReward.start();
     var el = $("rewardAmount"), t0 = null;
-    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.min(1, ((ts || t0) - t0) / 800); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
+    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.max(0, Math.min(1, ((ts || t0) - t0) / 800)); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
   }
   function claimRow(i, fromEl) {
     S.busy = true; var sc = S;
@@ -882,7 +904,9 @@ var KIT = (function () {
   };
   $("congratsOk").onclick = function () { finish(2); };
   $("congratsClose").onclick = function () { finish(1); };
-  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); };
+  // The hand is placed once, in screen coordinates; collapsing the card or scrolling the home moves what it points at, so it goes.
+  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); $("hand").classList.remove("on"); };
+  $("home").addEventListener("scroll", function () { $("hand").classList.remove("on"); });
 
   /* ---------- reward glow: god rays under the coins (WebGL shader), light motes above them (canvas) ---------- */
   /* glow:start */
@@ -914,6 +938,7 @@ var KIT = (function () {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), SIZE = 460;
     var rays = document.createElement("canvas"), motes = document.createElement("canvas");
     rays.className = "rays"; motes.className = "motes"; rays.width = rays.height = motes.width = motes.height = SIZE * dpr;
+    rays.setAttribute("aria-hidden", "true"); motes.setAttribute("aria-hidden", "true");   // decoration: keep both out of the accessibility tree
     pile.insertBefore(rays, pile.firstChild); pile.appendChild(motes);
     var gl = null, uTime = null;
     try {
@@ -982,14 +1007,21 @@ var KIT = (function () {
       mg.viewport(0, 0, motes.width, motes.height); mg.clearColor(0, 0, 0, 0); mg.clear(mg.COLOR_BUFFER_BIT);
       mg.uniform1f(mTime, t); mg.drawArrays(mg.POINTS, 0, COUNT);
     }
-    var raf = 0, last = 0, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var raf = 0, last = 0, dead = false, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = now / 1000;
       if (gl) { gl.viewport(0, 0, rays.width, rays.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uTime, still ? 3.0 : t); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       drawMotes(dt, still ? 3.0 : t);
       raf = (!still && isActive()) ? requestAnimationFrame(frame) : 0;   // stops when no longer shown
     }
-    return { start: function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } } };
+    // destroy(), for a host that mounts and unmounts a glow (the RewardCard component): stop the loop, take both canvases out of the pile
+    // and give their WebGL contexts back now. Waiting for garbage collection is not enough: Chrome keeps about 16 contexts alive and,
+    // past that, drops the oldest, which can be another component's.
+    return { start: function () { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+             destroy: function () {
+               dead = true; cancelAnimationFrame(raf); raf = 0; rays.remove(); motes.remove();
+               [gl, mg].forEach(function (c) { var x = c && c.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); });
+             } };
   }
   /* glow:end */
   var shown = function (id) { return function () { return $(id).classList.contains("on"); }; };
@@ -1016,6 +1048,7 @@ var KIT = (function () {
   function startScenario(s, noPlay) {
     Array.prototype.forEach.call($("scenarios").children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === s ? "true" : "false"); });
     ["reward", "congrats", "boost", "ad", "terms", "trust", "push"].forEach(function (id) { $(id).classList.remove("on"); }); uncoach(); clearInterval(boostT);
+    clearTimeout(toastT); $("toast").classList.remove("on");
     KIT.clearCoins();
     S = fresh(s); S.entering = true; $("mc").classList.remove("collapsed", "finished", "boosted"); $("boostClock").textContent = "15:00"; renderRows(); $("home").scrollTop = 0;
     var sc = S;
@@ -1031,3 +1064,6 @@ var KIT = (function () {
   startScenario("first", true);   // starts paused on the first screen; Play runs it
 })();
 </script>
+
+</body>
+</html>

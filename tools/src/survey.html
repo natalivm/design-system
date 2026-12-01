@@ -11,7 +11,7 @@
   --page: #075c46; --panel: rgba(255,255,255,.055); --text: #ffffff; --muted: rgba(255,255,255,.78); --line: rgba(255,255,255,.2);
   /* survey palette, measured from the Figma frames; these are not design tokens yet */
   --sv-ink: #11478d;            /* question, labels and the footer's first line */
-  --sv-sub: #5c80b1;            /* the footer's small print */
+  --sv-sub: #4f74a6;            /* the footer's small print: 14px on white, so 4.5:1 or more (this is 4.8:1) */
   --sv-answer: #d0e1f4;         /* an answer waiting to be picked */
   --sv-track: #022c7f;          /* the unfilled part of the progress bar */
   --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
@@ -95,7 +95,7 @@ button { font-family: var(--font); }
 .sv-x svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; }
 .sv-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .sv-prog { flex: none; display: flex; align-items: center; gap: 6px; margin: 14px 16px 0; }
-.sv-back { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -9px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.sv-back { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -5px -5px -5px -14px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 .sv-back svg { width: 17px; height: 17px; stroke: var(--sv-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .sv-back[hidden] { display: none; }
 .sv-back:focus-visible { outline: 2px solid var(--sv-ink); outline-offset: 1px; }
@@ -103,6 +103,7 @@ button { font-family: var(--font); }
 .sv-bar { flex: 1; height: 9px; border-radius: 999px; background: var(--sv-track); overflow: hidden; }
 .sv-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1265ff, #24aaff); transition: width .45s var(--snappy); }
 .sv-q { flex: none; margin: 26px 16px 0; font-size: 24px; line-height: 29px; font-weight: 700; color: var(--sv-ink); text-align: center; text-wrap: balance; }
+.sv-q:focus { outline: none; }   /* focus moves here when the question changes, so it is announced; it is not a control */
 .sv-answers { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 15px; margin: 22px 16px 0; padding-bottom: 2px; }
 .sv-answers::-webkit-scrollbar { display: none; }
 /* when the list runs past the card, the last row fades so it reads as "more below" */
@@ -110,8 +111,12 @@ button { font-family: var(--font); }
 .sv-a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 59px; padding: 8px 16px; border: 0; border-radius: 18px; background: var(--sv-answer); color: var(--sv-ink); font-size: 19px; line-height: 24px; font-weight: 600; text-align: center; cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth), transform .2s var(--bouncy); }
 .sv-a:hover { transform: translateY(-1px); }
 .sv-a[aria-pressed="true"] { background: var(--blue-500); color: #fff; }
-.sv-a:focus-visible { outline: 3px solid var(--sv-ink); outline-offset: 2px; }
-/* the multiple-answer variation keeps a check in front of every row */
+/* inside the row: the list scrolls, so a ring drawn outside it is clipped at the sides. On a picked row it is white
+   (ink is 1.9:1 on the blue) and floats 3px in, so it reads as a ring and not as a smaller row on the white card. */
+.sv-a:focus-visible { outline: 3px solid var(--sv-ink); outline-offset: -3px; }
+.sv-a[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: -6px; }
+/* the multiple-answer variation keeps a check in front of every row; 11px between rows so five of them still fit beside Collect without scrolling */
+.sv-answers[data-multi] { gap: 11px; }
 .sv-answers[data-multi] .sv-a { justify-content: flex-start; min-height: 55px; font-size: 17px; line-height: 22px; text-align: left; }
 .sv-ck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: none; box-shadow: inset 0 0 0 2px var(--sv-ink); transition: background .2s, box-shadow .2s; }
 .sv-ck svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0; transition: opacity .18s; }
@@ -150,7 +155,7 @@ button { font-family: var(--font); }
             <div class="strip">
               <div class="s-coins"><b><span id="coins">236,378</span><img id="coinTarget" src="{{coin}}" alt=""></b><small>Game coins</small></div>
               <div class="s-conv"><b>3h 45m</b><small>Converts</small></div>
-              <div class="s-cash"><b>$99,99</b><small>Cash out</small></div>
+              <div class="s-cash"><b>$99.99</b><small>Cash out</small></div>
             </div>
           </div>
           <img class="art" src="{{home_body}}" alt="Daily bonus, games, the Quick Survey card and a rewarded video">
@@ -168,7 +173,7 @@ button { font-family: var(--font); }
             <div class="sv-prog">
               <button class="sv-back" id="back" aria-label="Back to the previous question" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
               <b id="progLabel">1 of 2</b><div class="sv-bar"><i id="barFill" style="width:50%"></i></div></div>
-            <h2 class="sv-q" id="question">What is your age group?</h2>
+            <h2 class="sv-q" id="question" tabindex="-1">What is your age group?</h2>
             <div class="sv-answers" id="answers"></div>
             <button class="sv-go" id="go" hidden>Next</button>
             <p class="sv-foot"><b id="footMain">Finish the survey to get 1,500 <img src="{{coin}}" alt="coins"></b><span>Data collected is used to improve our app.</span></p>
@@ -259,33 +264,41 @@ button { font-family: var(--font); }
     $("footMain").querySelector("img").hidden = S.collected;
     $("coins").textContent = nf.format(S.coins);
     $("scrim").classList.toggle("on", S.open);
-    requestAnimationFrame(function () { box.classList.toggle("is-over", box.scrollHeight > box.clientHeight + 1); });
+    // the fade says "more below", so it goes once the list is scrolled to its end
+    function fade() { box.classList.toggle("is-over", box.scrollTop + box.clientHeight < box.scrollHeight - 1); }
+    requestAnimationFrame(fade); box.onscroll = fade;
   }
+  // render() rebuilds the rows (and Back hides at Q1), which drops focus. When it was on the control just used (not
+  // when autoplay clicks it, so nothing steals focus inside the site's frame), give it back: to the row, or to the
+  // new question (tabindex -1: it is announced, and Tab goes on to its answers).
   function pick(i) {
     if (S.busy) return;
-    var q = here(), picks = S.picked[S.step];
+    var q = here(), picks = S.picked[S.step], had = document.activeElement === $("a" + i);
     if (q.multi) { var at = picks.indexOf(i); if (at > -1) picks.splice(at, 1); else picks.push(i); }
     else S.picked[S.step] = [i];
     render();
+    if (had && !advances(q)) $("a" + i).focus({ preventScroll: true });
     if (advances(q)) {
       S.busy = true; var sc = S;
       sleep(KIT.reduce ? 60 : 300).then(function () {
         if (S !== sc) return;
         S.busy = false; S.step++; render();
+        if (had && document.activeElement === document.body) $("question").focus({ preventScroll: true });
       });
     }
   }
-  function back() { if (S.busy || S.step === 0) return; S.step--; render(); }
+  function back() { if (S.busy || S.step === 0) return; var had = document.activeElement === $("back"); S.step--; render(); if (had) $("question").focus({ preventScroll: true }); }
 
   /* ---------- flow ---------- */
-  function openSheet() { if (S.open) return; S.open = true; render(); }
+  // A collected survey stays collected: the card only says so, it does not open the questions again.
+  function openSheet() { if (S.open) return; if (S.collected) { toast("A fresh question is waiting next cycle."); return; } S.open = true; render(); }
   function closeSheet() { S.open = false; render(); }
   function toast(text) {
     var t = $("toast"); t.textContent = text; t.classList.add("on");
     clearTimeout(tickT); tickT = setTimeout(function () { t.classList.remove("on"); }, 2400);
   }
   function onGo() {
-    if (S.busy || S.picked[S.step].length === 0) return;
+    if (S.busy || S.collected || S.picked[S.step].length === 0) return;
     if (S.step === 0) { S.step = 1; render(); return; }
     collect();
   }

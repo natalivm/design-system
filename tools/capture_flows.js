@@ -7,7 +7,9 @@
    the prototype in prototype/*.html to that state, saves website/flows/<flow>/<NN>-<slug>.webp (393 x 852
    pt at 2x, transparent rounded corners), and writes website/flows/flows.json, which tools/build.py
    inlines into website/index.html. The page turns the images into PNGs for Figma in the browser
-   (copy, download, or a zip per flow), so only the small WebP is kept in the repo.
+   (copy, download, or a zip per flow), so only the small WebP is kept in the repo. A flow is replaced only when
+   all its screens were captured: if a step fails, the flow keeps its previous images and entry and the script
+   exits 1; an unknown flow id lists the known ones and exits 2.
 
    ADD A FEATURE: add one object to FLOWS (a flow is one row on the page), run this script, then
    `python3 tools/build.py`. Nothing in website/index.html needs editing.
@@ -200,45 +202,65 @@ const TO_WEBP = 'import sys,io;from PIL import Image;im=Image.open(io.BytesIO(sy
   'im.save(sys.argv[1],"WEBP",quality=92,method=6);print(im.width,im.height)';
 
 async function run(only) {
+  const unknown = only.filter(id => !FLOWS.some(f => f.id === id));
+  if (unknown.length) {   // a typo must not look like a run that worked and captured nothing
+    console.error('Unknown flow: ' + unknown.join(', ') + '\nKnown flows: ' + FLOWS.map(f => f.id).join(', '));
+    process.exit(2);
+  }
   const browser = await chromium.launch();
   const out = fs.existsSync(path.join(OUT, 'flows.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'flows.json'), 'utf8')) : { flows: [] };
+  const failed = [];
   for (const flow of FLOWS) {
     if (only.length && !only.includes(flow.id)) continue;
-    const dir = path.join(OUT, flow.id);
-    fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-    const page = await browser.newPage({ viewport: { width: 1300, height: 960 }, deviceScaleFactor: 2 });
-    // The prototypes ship as fragments; wrap them the way tools/build.py does for the published site.
-    const body = fs.readFileSync(path.join(ROOT, 'prototype', flow.prototype), 'utf8');
-    await page.setContent('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<style>html,body{margin:0}</style></head><body>' + body + '</body></html>', { waitUntil: 'load' });
-    await page.addStyleTag({ content: 'html,body,.page{background:transparent!important} .tap,.ring,.toast{display:none!important} .device-wrap{position:fixed!important;left:0!important;top:0!important;margin:0!important}' });
-    await page.waitForTimeout(800);
-    const screens = [];
-    let n = 0;
-    for (const s of flow.screens) {
-      if (s.scenario) { await page.click(`#scenarios .chip[data-s="${s.scenario}"]`); await page.waitForTimeout(600); }
-      for (const [op, a] of s.do || []) {
-        if (op === 'click') await page.evaluate(sel => document.querySelector(sel).click(), a);
-        else if (op === 'wait') await page.waitForTimeout(a);
-        else if (op === 'js') await page.evaluate(a);
-        else if (op === 'until') await page.waitForFunction(a, null, { timeout: 15000 });   // a JS expression that turns true
+    // Capture into a scratch folder and put it in place only when every screen of the flow has worked: a step that times
+    // out must not leave this flow's images deleted while flows.json still lists them. A flow that fails keeps its old ones.
+    const dir = path.join(OUT, flow.id), tmp = path.join(OUT, '.' + flow.id + '.new');
+    fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+    let page, step = 'loading the prototype';
+    try {
+      page = await browser.newPage({ viewport: { width: 1300, height: 960 }, deviceScaleFactor: 2 });
+      // prototype/*.html are complete pages (tools/build.py wraps them), so they load as they are.
+      await page.setContent(fs.readFileSync(path.join(ROOT, 'prototype', flow.prototype), 'utf8'), { waitUntil: 'load' });
+      // The phone's bezel and its shadows sit behind the screen's rounded corners: left on, they fill the corners with a dark ring.
+      await page.addStyleTag({ content: 'html,body,.page{background:transparent!important} .tap,.ring,.toast{display:none!important} .device-wrap{position:fixed!important;left:0!important;top:0!important;margin:0!important} .device{background:transparent!important;box-shadow:none!important}' });
+      await page.waitForTimeout(800);
+      const screens = [];
+      let n = 0;
+      for (const s of flow.screens) {
+        step = `"${s.name}"`;
+        if (s.scenario) { await page.click(`#scenarios .chip[data-s="${s.scenario}"]`); await page.waitForTimeout(600); }
+        for (const [op, a] of s.do || []) {
+          step = `"${s.name}", ${op} ${String(a).slice(0, 70)}`;
+          if (op === 'click') await page.evaluate(sel => document.querySelector(sel).click(), a);
+          else if (op === 'wait') await page.waitForTimeout(a);
+          else if (op === 'js') await page.evaluate(a);
+          else if (op === 'until') await page.waitForFunction(a, null, { timeout: 15000 });   // a JS expression that turns true
+        }
+        n++;
+        const slug = s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const file = `${String(n).padStart(2, '0')}-${slug}.webp`;
+        step = `"${s.name}", screenshot`;
+        const png = await (await page.$('#screen')).screenshot({ omitBackground: true });
+        const [w, h] = execFileSync('python3', ['-I', '-c', TO_WEBP, path.join(tmp, file)], { input: png }).toString().trim().split(' ').map(Number);
+        screens.push({ name: s.name, note: s.note || '', img: `flows/${flow.id}/${file}`, w, h });
       }
-      n++;
-      const slug = s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const file = `${String(n).padStart(2, '0')}-${slug}.webp`;
-      const png = await (await page.$('#screen')).screenshot({ omitBackground: true });
-      const [w, h] = execFileSync('python3', ['-I', '-c', TO_WEBP, path.join(dir, file)], { input: png }).toString().trim().split(' ').map(Number);
-      screens.push({ name: s.name, note: s.note || '', img: `flows/${flow.id}/${file}`, w, h });
+      fs.rmSync(dir, { recursive: true, force: true }); fs.renameSync(tmp, dir);
+      const entry = { id: flow.id, feature: flow.feature, title: flow.title, blurb: flow.blurb, prototype: PROTO_PAGE[flow.prototype], screens };
+      const at = out.flows.findIndex(f => f.id === flow.id);
+      if (at < 0) out.flows.push(entry); else out.flows[at] = entry;
+      console.log(flow.id + ': ' + screens.length + ' screens');
+    } catch (e) {
+      failed.push(flow.id);
+      console.error(flow.id + ': FAILED at ' + step + ': ' + String(e.message).split('\n')[0] + '\n  kept its previous images and flows.json entry');
+    } finally {
+      if (page) await page.close();
+      fs.rmSync(tmp, { recursive: true, force: true });
     }
-    await page.close();
-    const entry = { id: flow.id, feature: flow.feature, title: flow.title, blurb: flow.blurb, prototype: PROTO_PAGE[flow.prototype], screens };
-    const at = out.flows.findIndex(f => f.id === flow.id);
-    if (at < 0) out.flows.push(entry); else out.flows[at] = entry;
-    console.log(flow.id + ': ' + screens.length + ' screens');
   }
   // keep the order of FLOWS, and drop flows that were removed from it
   out.flows = FLOWS.map(f => out.flows.find(o => o.id === f.id)).filter(Boolean);
   fs.writeFileSync(path.join(OUT, 'flows.json'), JSON.stringify(out, null, 1) + '\n');
   await browser.close();
+  if (failed.length) { console.error('Failed: ' + failed.join(', ')); process.exitCode = 1; }
 }
 run(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1); });

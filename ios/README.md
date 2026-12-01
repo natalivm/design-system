@@ -7,7 +7,7 @@ Standalone for now, built so each screen can move into the game later without a 
 
 ```
 ios/Cashout/
-  Assets.xcassets/          generated: 37 colorsets, 31 imagesets
+  Assets.xcassets/          generated: a colorset per colour token, an imageset per distinct art file
   Info.plist                font registration, portrait only
   Sources/
     DesignTokens.swift      generated from design-system/tokens.json
@@ -22,6 +22,9 @@ ios/Cashout/
 Edit `design-system/tokens.json` or the art in `tools/assets`, run the build, and they follow.
 `tools/build.py --check` fails if someone changes a token without rebuilding.
 The hand-written part of the Swift file lives in `tools/src/DesignTokens.swift`.
+The build also stops if a Swift file names an image the catalog does not have, because `Image("x")`
+draws nothing, with no error, when there is no such imageset. A file name that exists in two folders of
+`tools/assets` is prefixed with its folder, so the art called `fox` is `onboarding-fox` and `survey-fox`.
 
 ## Before it builds
 
@@ -61,8 +64,10 @@ is one sheet with five states rather than five screens, because that is what it 
 where you stand, the info row says what happens next, and the actions never move between states.
 `MissionRow` has three states and `RewardCard` three tones, for the same reason.
 
-Nothing sets a font size or a control height by hand. They come from the ramp and the tokens, so
-62 became 62 everywhere by changing one number.
+Control heights come from the tokens: every primary button is `Size.controlHeight`, so one number
+moves them all. Type and spacing only partly do. Most text uses the ramp (`.font(.ds(...))`), but
+18 labels set a size by hand with `.font(.system(size:...))`, and nothing uses `Space.*` yet: paddings
+and gaps are literal numbers.
 
 ## Not done yet
 

@@ -93,7 +93,7 @@ export interface CashoutSheetProps {
   locale?: string;
   /** Seconds left on the pending countdown. */
   seconds?: number;
-  /** Seconds until conversion, for InfoRow. */
+  /** Seconds until conversion, for InfoRow. Ignored in `pending`, which shows only the countdown. */
   secondsLeft?: number;
   live?: boolean;
   loading?: boolean;

@@ -66,7 +66,7 @@ struct Gallery: View {
             switch self {
             case .boostOffer, .boostActive, .boostProgress, .boostTimeOver, .bannerActive: "body"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark: "below"
-            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory: "home-body"
+            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory: "prototype-home-body"
             case .bannerOffer, .terms, .trustedBy, .cashSuccess: nil
             }
         }

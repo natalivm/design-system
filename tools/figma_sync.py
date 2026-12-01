@@ -7,12 +7,15 @@
 
 The snapshot comes from tools/figma_snapshot.js run in the Figma file. Figma is the source of truth for
 colours (Cashout/Color, both modes), spacing, radii and sizes (Cashout/Layout) and text styles (Cashout/*).
-A colour change is written to tokens.json, tokens.css, DesignTokens.swift and the site, and its old hex is
-replaced in the prototype and component sources, unless another token still uses that hex (then it is
-reported for a person to place). Layout and text changes update the tokens and Swift; places in the
-prototypes that hard-code those sizes are not changed and are listed instead.
+A change is written to tokens.json, and a colour's old hex is replaced in the prototype and component
+sources, unless another token still uses that hex (then it is reported for a person to place). Then
+tools/build.py regenerates everything else from those: tokens.css, ios/Cashout/Sources/DesignTokens.swift,
+the asset catalog, the components, the prototypes and the site. Places in the prototypes that hard-code
+a changed size are not changed and are listed instead.
+--apply works out every change before it writes anything. If the writing or the rebuild then fails, it
+puts every file back, so a failed sync leaves the repo as it was.
 """
-import glob, importlib.util, json, os, re, sys
+import glob, importlib.util, json, os, re, shutil, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -20,20 +23,19 @@ TOKENS = P('design-system', 'tokens.json')
 _spec = importlib.util.spec_from_file_location('build', P('tools', 'build.py'))
 build = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(build)
 WEB = re.compile(r'var\(--([\w-]+)\)')
-SWIFT = P('design-system', 'DesignTokens.swift')
 WEIGHT = {'Regular': 400, 'Medium': 500, 'SemiBold': 600, 'Bold': 700, 'ExtraBold': 800}
-SWIFT_WEIGHT = {400: '.regular', 500: '.medium', 600: '.semibold', 700: '.bold', 800: '.heavy'}
-TEXT_NAME = {'Amount': 'amount', 'Large Title': 'large-title', 'Title 1': 'title1', 'Title 2': 'title2', 'Title 3': 'title3',
-             'Headline': 'headline', 'Body': 'body', 'Callout': 'callout', 'Subheadline': 'subheadline',
-             'Footnote': 'footnote', 'Caption': 'caption', 'Tab Label': 'tab-label'}
+# Figma text style (the last part of its name) -> token name. A style with no entry here is not synced.
+TEXT_NAME = {'Amount': 'amount', 'Large Title': 'large-title', 'Popup Title': 'popup-title', 'Title 1': 'title1',
+             'Title 2': 'title2', 'Title 3': 'title3', 'Headline': 'headline', 'Body': 'body', 'Callout': 'callout',
+             'Subheadline': 'subheadline', 'Footnote': 'footnote', 'Caption': 'caption', 'Tab Label': 'tab-label',
+             'Button Large': 'button-large', 'Popup Body': 'popup-body'}
 # Sources that hard-code token hex values. Generated files are rebuilt from these.
-SOURCES = ['tools/src/*.html', 'tools/src/*.css', 'tools/src/*.js', 'tools/build_onboarding_components.py',
+SOURCES = ['tools/src/*.html', 'tools/src/*.css', 'tools/src/*.js',
            'design-system/components/bundle.css', 'design-system/components/*/preview.html']
 
 
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
-def camel(n): return re.sub(r'-(\w)', lambda m: m.group(1).upper(), n)
 
 
 def rgba(v):
@@ -104,6 +106,9 @@ def report(d):
 
 
 def apply(d, tok):
+    """Work out every file the sync changes, and write none of them: returns ({path: new text}, notes).
+    Everything that reads or can fail happens here, before the first write, so a crash cannot leave a
+    half-applied repo."""
     notes = []
     colors = {c['name']: c for c in tok['color']['tokens']}
     for c in d['color']:
@@ -121,27 +126,10 @@ def apply(d, tok):
         for k, (_, v) in c['changes'].items():
             if v is None: styles[c['name']].pop(k, None)
             else: styles[c['name']][k] = v
-    write(TOKENS, json.dumps(tok, indent=2, ensure_ascii=False) + '\n')
-
-    # Swift
-    sw = read(SWIFT)
-    for c in d['new_color']:
-        lines = re.findall(r'^    static let \w+\s*= Color\("[^"]+"\)\n', sw, re.M)
-        sw = sw.replace(lines[-1], lines[-1] + '    static let %-14s = Color("%s")\n' % (camel(c['name']), c['name']), 1)
-    for c in d['text']:
-        s = styles[c['name']]; case = camel(c['name'])
-        sw = re.sub(r'(case \.%s:\s*\()\s*[\d.]+,\s*\.\w+' % case, lambda m: '%s%g, %s' % (m.group(1), float(s['fontSize'][:-2]), SWIFT_WEIGHT[s['fontWeight']]), sw)
-    if d['layout']:
-        num = lambda v: '%g' % float(v[:-2])
-        sp = ', '.join('s%s: CGFloat = %s' % (t['name'].split('-')[1], num(t['value'])) for t in tok['spacing']['tokens'])
-        ra = ', '.join('%s: CGFloat = %s' % (t['name'].split('-', 1)[1], num(t['value'])) for t in tok['radius']['tokens'] if t['name'] != 'radius-pill')
-        si = ', '.join('%s: CGFloat = %s' % (camel(t['name']), num(t['value'])) for t in tok['size']['tokens'])
-        sw = re.sub(r'enum Space \{[^}]*\}', 'enum Space { static let %s }' % sp, sw)
-        sw = re.sub(r'enum Radius \{[^}]*\}', 'enum Radius { static let %s }' % ra, sw)
-        sw = re.sub(r'enum Size \{[^}]*\}', 'enum Size { static let %s }' % si, sw)
-        notes.append('Layout values changed: the prototypes hard-code some sizes, so check them by eye.')
+    changes = {TOKENS: json.dumps(tok, indent=2, ensure_ascii=False) + '\n'}
+    # The Swift tokens, the asset catalog, tokens.css and the rest are regenerated from tokens.json by the build.
+    if d['layout']: notes.append('Layout values changed: the prototypes hard-code some sizes, so check them by eye.')
     if d['text']: notes.append('Text styles changed: the prototypes hard-code some font sizes, so check them by eye.')
-    write(SWIFT, sw)
 
     # Old hex -> new hex in sources, only where the old hex belongs to the changed token alone.
     still = {}
@@ -158,9 +146,39 @@ def apply(d, tok):
             continue
         pat = re.compile(re.escape(css_value(old)) + r'(?![0-9a-f])', re.I)
         for f in files:
-            s = read(f); s2 = pat.sub(css_value(new), s)
-            if s2 != s: write(f, s2)
-    return notes
+            s = changes[f] if f in changes else read(f)   # a file that an earlier colour already changed
+            s2 = pat.sub(css_value(new), s)
+            if s2 != s: changes[f] = s2
+    return changes, notes
+
+
+def put_back(saved, paths):
+    """Undo a failed sync: each path goes back to the copy in `saved`, or is removed if it did not exist before."""
+    for p in paths:
+        if os.path.isdir(p): shutil.rmtree(p)
+        elif os.path.exists(p): os.remove(p)
+        if p in saved: (shutil.copytree if os.path.isdir(saved[p]) else shutil.copy2)(saved[p], p)
+
+
+def commit(changes, with_site):
+    """Write the changed files, then rebuild. If either step fails, every file the sync or the build may have
+    touched (the changed files and everything the build generates; dist/ is only output) is put back."""
+    paths = sorted(set(changes) | {P(g) for g in build.GENERATED})
+    store, saved = tempfile.mkdtemp(prefix='figma_sync_'), {}
+    try:
+        for i, p in enumerate(paths):
+            if os.path.exists(p):
+                saved[p] = os.path.join(store, str(i))
+                (shutil.copytree if os.path.isdir(p) else shutil.copy2)(p, saved[p])
+        try:
+            for p, s in changes.items(): write(p, s)
+            build.build_all(with_site)
+        except BaseException:
+            put_back(saved, paths)
+            print('The sync failed, so every file is back as it was.', file=sys.stderr)
+            raise
+    finally:
+        shutil.rmtree(store, ignore_errors=True)
 
 
 if __name__ == '__main__':
@@ -171,6 +189,7 @@ if __name__ == '__main__':
     d = diff(snap, tok)
     print(report(d))
     if '--apply' in flags and any(d[k] for k in ('color', 'new_color', 'layout', 'text')):
-        for n in apply(d, tok): print('note: ' + n)
-        build.build_all('--site' in flags)
+        changes, notes = apply(d, tok)
+        for n in notes: print('note: ' + n)
+        commit(changes, '--site' in flags)
         print('rebuilt everything from the new tokens')

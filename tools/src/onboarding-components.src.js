@@ -1,6 +1,7 @@
 /* Onboarding components for the Cashout design system: MissionRow, MissionCard, CoachMark, RewardCard, Popup, and the 2x coins set (FlipTimer, TimePill, AdTag, BoostTag, BoostButton, EventBanner, BoostPopup).
    Built by tools/build.py. Adds to window.Cashout. */
 (function () {
+  if (!window.React) return; // the React scripts did not load: define nothing, so a page's other scripts keep running
   var React = window.React, h = React.createElement;
   var A = { coin: "__COIN__", fox: "__FOX__", hand: "__HAND__", pile: "__PILE__", clock: "__CLOCK__", logo: "__LOGO__", topcoins: "__TOPCOINS__" };
   var nf = new Intl.NumberFormat("en-US");
@@ -28,7 +29,7 @@
         h("div", { className: "mc-title" }, props.finished ? "" : (props.title || "Fast track to max earnings!")),
         h("div", { className: "mc-dots" }, [0, 1, 2].map(function (i) { return h("span", { key: i, className: "mc-dot" + (i < done ? " done" : "") }, check()); })),
         h("div", { className: "mc-done" }, h("img", { src: A.coin, alt: "" }), "Missions complete"),
-        h("button", { type: "button", className: "mc-toggle", "aria-label": "Show or hide missions", onClick: function () { set(!collapsed); } }, h("i"))),
+        h("button", { type: "button", className: "mc-toggle", "aria-label": "Show or hide missions", "aria-expanded": String(!collapsed), onClick: function () { set(!collapsed); } }, h("i"))),
       h("div", { className: "mc-rows" }, props.children));
   }
 
@@ -48,7 +49,7 @@ __GLOW__
       var fx = makeGlow(el, function () { return seen; }, tone === "boost" ? [1.0, 0.62, 0.22] : tone === "congrats" ? [1.0, 0.78, 0.30] : [1.0, 0.82, 0.18]);
       var io = new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) fx.start(); });
       io.observe(el);
-      return function () { seen = false; io.disconnect(); };
+      return function () { seen = false; io.disconnect(); fx.destroy(); };
     }, [tone]);
     var welcome = tone === "welcome", boost = tone === "boost";
     var amount = props.amount || (welcome ? "+1,000" : boost ? "2x coins · 15 min" : "1,500");
@@ -95,13 +96,16 @@ __GLOW__
     else v = (String(raw).replace(/\D/g, "") + "000000").slice(0, 6);
     var kids = [];
     for (var k = 0; k < 6; k++) { if (k === 2 || k === 4) kids.push(h("em", { key: "c" + k }, ":")); kids.push(h("i", { key: k }, v.charAt(k))); }
-    return h("span", { className: "bx-flip" + (props.size === "small" ? " small" : ""), role: "timer", "aria-label": +v.slice(0, 2) + " hours " + +v.slice(2, 4) + " minutes " + +v.slice(4) + " seconds left" }, kids);
+    // spoken as "1 hour, 14 minutes left", not "1 hours 14 minutes 0 seconds left": singular units, no empty parts
+    var hh = +v.slice(0, 2), mm = +v.slice(2, 4), ss = +v.slice(4), unit = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+    var spoken = [hh && unit(hh, "hour"), mm && unit(mm, "minute"), (ss || !(hh || mm)) && unit(ss, "second")].filter(Boolean).join(", ") + " left";
+    return h("span", { className: "bx-flip" + (props.size === "small" ? " small" : ""), role: "timer", "aria-label": spoken }, kids);
   }
   // A running clock, so it carries the format and the role Countdown uses.
   function TimePill(props) { return h("span", { className: "bx-pill", role: "timer", "aria-label": props.spoken }, props.children || "23:59:59"); }
   function AdTag() { return h("span", { className: "pp-adtag", role: "img", "aria-label": "Watch ad", title: "Watch ad" }); }
   function BoostTag() { return h("span", { className: "bx-tag" }, "2x"); }
-  // size: "popup" (50pt, fills the body) | "banner" (44pt, hugs its label)
+  // size: "popup" (62pt, fills the body) | "banner" (44pt, hugs its label)
   function BoostButton(props) {
     var label = props.children || "Start now";
     if (props.size === "banner") return h("button", { type: "button", className: "bx-ev-start bx-reset", onClick: props.onAction }, label, h(AdTag));
@@ -110,11 +114,13 @@ __GLOW__
   // state: "offer" (Start now plays the ad: onAction) | "active" (tapping opens progress: onOpen)
   function EventBanner(props) {
     var active = props.state === "active";
-    return h("div", { className: "bx" }, h("div", { className: "bx-ev", role: "group", "aria-label": "2x coins, limited event", onClick: active ? props.onOpen : undefined, style: active && props.onOpen ? { cursor: "pointer" } : undefined },
+    return h("div", { className: "bx" }, h("div", { className: "bx-ev", role: "group", "aria-label": "2x coins, limited event" },
       h("span", { className: "bx-ev-left" },
         active ? h(FlipTimer, { size: "small", value: props.value == null ? "235842" : props.value }) : h(BoostButton, { size: "banner", onAction: props.onAction }, props.label || "Start now"),
         active ? null : h("span", { className: "bx-ev-offer bx-ev-ends", role: "timer" }, "Ends in ", props.endsIn || "23:14:00")),
-      h("span", { className: "bx-ev-right" }, h("span", null, "Limited event"), h("img", { src: A.logo, alt: "2x coins" }))));
+      h("span", { className: "bx-ev-right" }, h("span", null, "Limited event"), h("img", { src: A.logo, alt: "2x coins" })),
+      /* A real button laid over the whole banner (last, so it paints on top), so keyboard and screen readers can open progress too. */
+      active && props.onOpen ? h("button", { type: "button", className: "bx-reset bx-ev-open", "aria-label": "Show 2x coins progress", onClick: props.onOpen }) : null));
   }
   // state: "offer" | "active" | "progress" | "over" · onAction starts the boost, onDismiss closes
   function BoostPopup(props) {

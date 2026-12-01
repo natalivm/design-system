@@ -99,8 +99,10 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
 .view.back { transform: translateX(-30%); opacity: 0; pointer-events: none; }
 .view.next { transform: translateX(100%); pointer-events: none; }
 .spacer { flex: 1; min-height: 4px; }
+/* A sheet's content is never squeezed to fit: it scrolls (the History pill, the payout rows). Only the spacer gives way. */
+.view > :not(.spacer) { flex-shrink: 0; }
 
-.hero { border-radius: 24px; padding: 30px 20px; color: var(--on-accent); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(196deg, var(--green-400) 0%, var(--green-500) 55%); }
+.hero { border-radius: 24px; padding: 30px 20px; color: var(--on-accent); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
 .hero.navy { background: var(--navy-900); }
 .hero .eyebrow { font-size: 16px; line-height: 21px; font-weight: 500; }
 .hero .amount { font-size: 54px; line-height: 60px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
@@ -255,7 +257,7 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
             </div>
           </div>
           <img class="art" src="{{home_body}}" alt="Double your coins, invite friends, shortcut to big money and the mission board">
-          <button class="hot" style="left:7px;top:182px;width:379px;height:72px" data-toast="Double your coins isn't wired up" aria-label="Double your coins"></button>
+          <button class="hot" style="left:7px;top:182px;width:379px;height:168px" data-toast="Double your coins isn't wired up" aria-label="Double your coins"></button>
           <div style="height:84px"></div>
         </div>
         <div class="tabbar"><img src="{{tabbar}}" alt="Tabs: Home, Tasks, Safe, Events, Leaderboard"><button class="hot" style="left:80px;top:4px;width:313px;height:50px" data-toast="Only Home is live in this prototype" aria-label="Other tabs"></button></div>
@@ -332,10 +334,18 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
 
   /* ---------- helpers ---------- */
   var toastT;
+  // Focus moves only while this document has the focus: Auto running in a frame next to a control of the host page the
+  // person is using must not pull focus out of it (the same rule as KIT.overlays).
+  function focusTo(el) { if (el && document.hasFocus()) el.focus({ preventScroll: true }); }
   function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); }, 1800); }
   function short(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h + "h " + m + "m"; }
   function clock(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
-  function spoken(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h + " hours, " + m + " minutes"; }
+  function spoken(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), p = [];
+    if (h) p.push(h + (h === 1 ? " hour" : " hours"));
+    if (m) p.push(m + (m === 1 ? " minute" : " minutes"));
+    return p.join(", ") || "less than a minute";
+  }
   function setStep(step) {
     S.step = step;
   }
@@ -393,6 +403,7 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
     var txt = clock(S.waitLeft), prev = el.getAttribute("data-t") || "";
     el.innerHTML = txt.split("").map(function (ch, i) { var changed = roll && prev[i] !== ch; return '<span class="' + (changed ? "roll" : "") + '">' + ch + "</span>"; }).join("");
     el.setAttribute("data-t", txt);
+    el.parentNode.setAttribute("aria-label", "Next reward in " + spoken(S.waitLeft));
     var bar = $("waitBar"); if (bar) bar.style.width = Math.round((1 - S.waitLeft / S.waitTotal) * 100) + "%";
   }
   function renderHistory() {
@@ -410,25 +421,28 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
   /* ---------- navigation ---------- */
   function openSheet() {
     S.open = true; S.view = "main"; $("sheet").classList.remove("in-history");
-    $("vMain").className = "view"; $("vHistory").className = "view next";
+    $("vMain").className = "view"; $("vHistory").className = "view next"; $("vMain").inert = false; $("vHistory").inert = true;
     renderMain(); renderHistory();
+    $("vMain").scrollTop = 0; $("vHistory").scrollTop = 0;   // the views are reused: a reopened sheet starts at the top, not where it was left
     $("scrim").classList.add("on"); $("sheet").classList.add("on");
     $("sheet").style.transform = "";
     setStep(sheetMode() === "waiting" ? "waiting" : "sheet");
     var sc = S;
-    setTimeout(function () { if (S !== sc || !S.open) return; var f = $("vMain").querySelector("button"); if (f) f.focus({ preventScroll: true }); }, 450);
+    setTimeout(function () { if (S !== sc || !S.open) return; focusTo($("vMain").querySelector("button")); }, 450);
   }
   function closeSheet() {
     S.open = false; $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); $("sheet").style.transform = "";
-    setStep("home"); $("stripCash").focus({ preventScroll: true });
+    setStep("home"); focusTo($("stripCash"));
   }
   function openHistory() {
     renderHistory(); S.view = "history";
-    $("sheet").classList.add("in-history"); $("vMain").className = "view back"; $("vHistory").className = "view"; $("vHistory").scrollTop = 0; setStep("history");
+    $("sheet").classList.add("in-history"); $("vMain").className = "view back"; $("vHistory").className = "view"; $("vMain").inert = true; $("vHistory").inert = false; $("vHistory").scrollTop = 0; setStep("history");
+    focusTo($("histBack"));
   }
   function closeHistory() {
-    S.view = "main"; $("sheet").classList.remove("in-history"); $("vMain").className = "view"; $("vHistory").className = "view next";
+    S.view = "main"; $("sheet").classList.remove("in-history"); $("vMain").className = "view"; $("vHistory").className = "view next"; $("vMain").inert = false; $("vHistory").inert = true;
     setStep(sheetMode() === "waiting" ? "waiting" : "sheet");
+    focusTo($("openHistory"));
   }
   function cashOut() {
     if (S.cashing || !S.balance) return;
@@ -444,13 +458,14 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
       $("success").classList.add("on"); $("statusbar").classList.remove("dark"); $("homeInd").classList.add("light");
       setStep("success");
       KIT.countTo($("stripAmount"), paid, 0, 600, fmt, function () { return S === sc; }); $("stripCash").classList.add("zero");
-      setTimeout(function () { if (S === sc && $("success").classList.contains("on")) $("successDone").focus({ preventScroll: true }); }, 500);
+      setTimeout(function () { if (S === sc && $("success").classList.contains("on")) focusTo($("successDone")); }, 500);
     }, 1200);
   }
   $("successDone").onclick = function () {
     if (!$("success").classList.contains("on")) return;
     $("success").classList.remove("on"); $("homeInd").classList.remove("light");
     renderStrip(); setStep("home"); toast("Balance cashed out. Tap Cash out to see the timer");
+    focusTo($("stripCash"));
   };
   $("stripCash").onclick = openSheet;
   $("scrim").onclick = closeSheet;
@@ -497,6 +512,7 @@ body { background: var(--page); color: var(--text); font-family: var(--font); -w
   function startScenario(s, noPlay) {
     Array.prototype.forEach.call($("scenarios").children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === s ? "true" : "false"); });
     $("success").classList.remove("on"); $("homeInd").classList.remove("light");
+    clearTimeout(toastT); $("toast").classList.remove("on");
     if (S.open) { $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); }
     $("sheet").classList.remove("in-history");
     S = fresh(s); renderStrip(); setStep("home"); $("home").scrollTop = 0;

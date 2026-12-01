@@ -15,10 +15,14 @@ tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
-design-system/DesignTokens.swift     ->   SwiftTokens and Typography previews
+tools/src/DesignTokens.swift,
+design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
+design-system/tokens.json            ->   the Typography preview
+design-system/tokens.json,
+tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
 """
-import base64, hashlib, json, os, re, shutil, subprocess, sys
+import base64, difflib, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
@@ -102,7 +106,7 @@ def pt(v):
 def design_tokens_swift():
     t = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     src = read(P('tools', 'src', 'DesignTokens.swift'))
-    W = 'design-system/DesignTokens.swift'
+    W = 'tools/src/DesignTokens.swift'   # where the /* @gen */ markers live, for the error messages
 
     pad = max(len(camel(c['name'])) for c in t['color']['tokens'])
     colors = ['    static let %-*s = Color("%s")' % (pad, camel(c['name']), c['name']) for c in t['color']['tokens']]
@@ -185,7 +189,8 @@ def _colorset(value, themes):
 
 
 def ios_assets():
-    """design-system/tokens.json + tools/assets -> ios/Cashout/Assets.xcassets"""
+    """design-system/tokens.json + tools/assets -> ios/Cashout/Assets.xcassets.
+    Returns the imageset names, and the names an art file could have had under other folders but does not have."""
     t = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     themes = [x['id'] for x in t['color']['themes']]
     root = P('ios', 'Cashout', 'Assets.xcassets')
@@ -201,7 +206,7 @@ def ios_assets():
         write(os.path.join(d, 'Contents.json'), json.dumps(_colorset(c['value'], themes), indent=2) + '\n')
 
     # one imageset per distinct file; identical bytes in two prototype folders share a name
-    files, by_digest = [], {}
+    files, by_digest, could_have_been = [], {}, set()
     for folder in sorted(os.listdir(P('tools', 'assets'))):
         fdir = P('tools', 'assets', folder)
         if not os.path.isdir(fdir):
@@ -209,6 +214,7 @@ def ios_assets():
         for f in sorted(os.listdir(fdir)):
             if os.path.splitext(f)[1].lower() not in ('.png', '.jpg', '.svg'):
                 continue
+            could_have_been.update((os.path.splitext(f)[0], folder + '-' + os.path.splitext(f)[0]))
             full = os.path.join(fdir, f)
             digest = hashlib.sha256(open(full, 'rb').read()).hexdigest()
             if digest in by_digest:
@@ -233,7 +239,69 @@ def ios_assets():
                                {'idiom': 'universal', 'scale': '3x'}], 'info': XCINFO}
         write(os.path.join(d, 'Contents.json'), json.dumps(body, indent=2) + '\n')
         images.append(name)
-    return images
+    return images, could_have_been - set(images)
+
+
+# Image("name") draws nothing, and says nothing, when the catalog has no imageset by that name. The names are
+# not always the file names: a file name that exists in two folders is prefixed with its folder (fox became
+# onboarding-fox and survey-fox), so a name that was right goes stale when art is added or removed.
+SWIFT_PIECE = re.compile(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)    # a string literal, or a comment
+IMAGE_ARG = re.compile(r'\b(?:Image|UIImage|NSImage)\s*\(\s*(?:decorative:\s*|named:\s*)?$')   # what precedes a name
+
+
+def _interpolated(text):
+    """A Swift string with \\( ... ) holes as a regex over image names: the text must match, a hole matches anything."""
+    out, i = [], 0
+    while i < len(text):
+        if text.startswith('\\(', i):
+            depth, i = 1, i + 2
+            while i < len(text) and depth:
+                depth += (text[i] == '(') - (text[i] == ')')
+                i += 1
+            out.append('.+')
+        else:
+            out.append(re.escape(text[i]))
+            i += 1
+    return ''.join(out)
+
+
+def check_swift_images(images, stale):
+    """Stop the build if a .swift file names an image the asset catalog does not have. It checks
+    - the name in Image("..."), Image(decorative: "...") and UIImage(named: "..."); an interpolated one
+      ("fox-\\(n)") must match some imageset;
+    - any other string that is a name an art file could have had but the catalog lacks, which is how the
+      name behind a computed Image(name) goes stale.
+    A computed name cannot be read from the source, so a typo in one that matches no art file is not caught."""
+    names, have, problems = sorted(images), set(images), []
+
+    def hint(name):
+        near = ([n for n in names if n.endswith('-' + name)] or [n for n in names if name.endswith('-' + n)]
+                or difflib.get_close_matches(name, names, n=3, cutoff=0.75))
+        return ' Did you mean %s?' % ' or '.join(near) if near else ''
+
+    for root, dirs, files in os.walk(P('ios')):
+        dirs[:] = [d for d in dirs if d != 'Assets.xcassets']
+        for f in sorted(files):
+            if not f.endswith('.swift'):
+                continue
+            path = os.path.join(root, f)
+            src = read(path)
+            for m in SWIFT_PIECE.finditer(src):
+                if m.group(0)[0] != '"':
+                    continue            # a comment
+                text, where = m.group(0)[1:-1], '%s:%d' % (os.path.relpath(path, ROOT), src.count('\n', 0, m.start()) + 1)
+                if IMAGE_ARG.search(src[max(0, m.start() - 200):m.start()]):
+                    if '\\(' in text:
+                        if not any(re.fullmatch(_interpolated(text), n) for n in names):
+                            problems.append('%s: no imageset matches the interpolated name "%s".' % (where, text))
+                    elif text not in have:
+                        problems.append('%s: Image("%s") draws nothing, there is no imageset by that name.%s' % (where, text, hint(text)))
+                elif text in stale:
+                    problems.append('%s: "%s" is the name an art file in tools/assets would have had, but there is no imageset by that name.%s'
+                                    % (where, text, hint(text)))
+    if problems:
+        sys.exit('Swift names images that ios/Cashout/Assets.xcassets does not have:\n  ' + '\n  '.join(problems)
+                 + '\nThe catalog names are the file names in tools/assets, prefixed with the folder when two folders have the same file name.')
 
 
 # ---------- components ----------
@@ -245,8 +313,20 @@ def bundle_js():
     write(P('design-system', 'components', 'bundle.js'), js)
 
 
+def onboarding_block(pattern, start, end):
+    """re.search in tools/src/onboarding.html for the text between two marker comments; if one was edited away, name it."""
+    text = read(P('tools', 'src', 'onboarding.html'))
+    m = re.search(pattern, text, re.S)
+    if m is None:
+        gone = [k for k in (start, end) if k not in text]
+        raise ValueError('tools/src/onboarding.html: marker %s not found (tools/build.py copies the block from %s to %s into design-system/components/)'
+                         % (' and '.join(gone) if gone else '%s after %s' % (end, start), start, end))
+    return m
+
+
 def mission_css():
-    return re.search(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)', read(P('tools', 'src', 'onboarding.html')), re.S).group(0)
+    return onboarding_block(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)',
+                            '/* ---------- MissionCard ---------- */', '/* ---------- CoachMark ---------- */').group(0)
 
 
 def boost_css():
@@ -255,7 +335,7 @@ def boost_css():
 
 
 def glow_js():
-    return re.search(r'/\* glow:start \*/(.*?)/\* glow:end \*/', read(P('tools', 'src', 'onboarding.html')), re.S).group(1)
+    return onboarding_block(r'/\* glow:start \*/(.*?)/\* glow:end \*/', '/* glow:start */', '/* glow:end */').group(1)
 
 
 def components():
@@ -284,11 +364,18 @@ def tokens_vars():
     return '\n}\n'.join(b.split('*/\n', 1)[-1] if b.startswith('/*') else b for b in keep[:2]) + '\n}\n'
 
 
+def html_document(fragment):
+    """A prototype's source is a fragment (title, styles, markup, script). Wrap it as a complete page: opened from disk
+    without a doctype and a charset, a browser uses quirks mode and guesses the encoding (garbled text, 8 px of extra height)."""
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<style>html,body{margin:0}</style>\n</head>\n<body>\n' + fragment + '\n</body>\n</html>\n')
+
+
 def prototype(src, out, assets, extra=None):
     h = read(P('tools', 'src', src)).replace('{{tokens_css}}', tokens_vars()).replace('{{popup_css}}', read(P('tools', 'src', 'popup.css'))).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
     files = {k: P('tools', 'assets', assets, f) for k, f in assets_map(assets).items()}
     files.update(extra or {})
-    write(P('prototype', out), fill(h, files))
+    write(P('prototype', out), html_document(fill(h, files)))
 
 
 def assets_map(folder):
@@ -385,15 +472,12 @@ def site():
         shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
     for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
                       ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html'), ('referral-prototype.html', 'referral.html')):
-        body = read(P('prototype', src))
-        if not body.lstrip().lower().startswith('<!doctype'):
-            body = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                    '<style>html,body{margin:0}</style>\n</head>\n<body>\n' + body + '\n</body>\n</html>\n')
-        write(os.path.join(out, 'prototype', name), body)
+        shutil.copyfile(P('prototype', src), os.path.join(out, 'prototype', name))   # already a complete page: see html_document()
 
 
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page()
+    tokens_css(); design_tokens_swift(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page()
+    check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 
 
@@ -402,6 +486,8 @@ if __name__ == '__main__':
     build_all('--site' in args)
     if '--check' in args:
         r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:   # git could not say (no .git, "dubious ownership", ...): an empty answer would read as "up to date"
+            sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
     print('built: tokens.css, components, 5 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))

@@ -116,7 +116,7 @@ button, input { font-family: var(--font); }
 .strip-cash span { font-size: 13px; line-height: 16px; font-weight: 600; }
 .bump { animation: bump .28s var(--bouncy); }
 @keyframes bump { 50% { transform: scale(1.2); } }
-.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tab-bar-height, 84px); z-index: 20; background: #fff; }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; z-index: 20; background: #fff; }
 .tabbar img { display: block; width: 393px; height: 84px; }
 
 /* the invite banner, in the slot of the Invite Friends card (the art under it is covered) */
@@ -135,6 +135,7 @@ button, input { font-family: var(--font); }
 .bn.ready { color: var(--on-accent); background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); box-shadow: none; }
 .bn.gift { color: var(--on-accent); background: linear-gradient(180deg, var(--violet-500) 10%, var(--indigo-800) 100%); box-shadow: none; }
 .bn .dot { position: absolute; left: 10px; top: 8px; z-index: 2; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: var(--pink-ink); color: var(--on-accent); font: 800 13px/22px var(--font); text-align: center; }
+.bn h4 .dot { position: static; display: inline-block; margin-right: 8px; vertical-align: 3px; }
 .bn.swap { animation: bnin .45s var(--bouncy) both; }
 @keyframes bnin { from { transform: scale(.94); opacity: .2; } to { transform: none; opacity: 1; } }
 
@@ -144,7 +145,7 @@ button, input { font-family: var(--font); }
 .rf-head.compact { height: 172px; }
 .rf-back, .rf-info, .rf-bal { position: absolute; top: 54px; z-index: 3; }
 .rf-back, .rf-info { display: grid; place-items: center; width: var(--hit-target); height: var(--hit-target); border: 0; border-radius: 50%; background: none; cursor: pointer; }
-.rf-back { left: 8px; } .rf-info { right: 8px; }
+.rf-back { left: 8px; } .rf-info { right: 8px; background: rgba(0,0,0,.28); }
 .rf-back svg, .rf-info svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .rf-back:focus-visible, .rf-info:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .rf-head .tx { position: absolute; left: 24px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
@@ -348,6 +349,7 @@ button, input { font-family: var(--font); }
 .next small { display: block; font: var(--f-caption); opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
 .next span { display: block; font: var(--f-sub); font-weight: 700; }
 .next b { font: var(--f-headline); font-weight: 800; color: var(--gold-400); white-space: nowrap; }
+.next[hidden] { display: none; }
 .ob-pop .pp-body { padding-top: 22px; }
 .ob-pop .pp-btn[disabled] { opacity: .5; }
 /* How it works is the light card with the default violet head */
@@ -370,7 +372,7 @@ button, input { font-family: var(--font); }
 .cfplus.on { opacity: 1; transform: none; }
 
 .fly { position: absolute; width: 30px; height: 30px; z-index: 80; pointer-events: none; object-fit: contain; }
-.toast { position: absolute; left: 50%; bottom: 112px; z-index: 97; transform: translate(-50%, 10px); max-width: 320px; padding: 11px 16px; border-radius: 14px; background: rgba(10,14,30,.9); color: #fff; font: var(--f-sub); font-weight: 600; text-align: center; opacity: 0; transition: opacity .25s, transform .25s var(--snappy); pointer-events: none; }
+.toast { position: absolute; left: 50%; bottom: 112px; z-index: 97; transform: translate(-50%, 10px); width: max-content; max-width: 320px; padding: 11px 16px; border-radius: 14px; background: rgba(10,14,30,.9); color: #fff; font: var(--f-sub); font-weight: 600; text-align: center; opacity: 0; transition: opacity .25s, transform .25s var(--snappy); pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 /* the push notification is the onboarding one */
 .push { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 96; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 24px; text-align: left; cursor: pointer; font-family: var(--font);
@@ -494,7 +496,7 @@ button, input { font-family: var(--font); }
           </div></div>
         </div>
 
-        <button class="push" id="push" aria-label="Notification"><span class="push-icon"><img src="{{fox}}" alt=""></span><span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p id="pushB"></p></span></button>
+        <div role="alert"><button class="push" id="push"><span class="push-icon"><img src="{{fox}}" alt=""></span><span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p id="pushB"></p></span></button></div>
         <div class="toast" id="toast" role="status"></div>
         <div class="ring" id="ring" aria-hidden="true"></div>
         <div class="tap" id="tap" aria-hidden="true"></div>
@@ -604,16 +606,16 @@ button, input { font-family: var(--font); }
   function fresh(scn) {
     var s = { scn: scn, route: "home", stack: ["home"], coins: 236378, cash: 99.99, redeemed: false, me: null, friends: [], field: "", err: "", checking: false,
               linked: false, did: {}, busy: false, nextN: 1 };
-    var ready = function () { return person({ n: 1, joined: "3 days ago", earned: 2.10, days: 3, played: true }); };
+    var ready = function () { return person({ n: 1, age: 3, earned: 2.10, days: 3, played: true }); };
     if (scn === "redeem" || scn === "link") { s.route = "hub"; s.stack = ["home", "hub"]; }
     if (scn === "link") { s.field = FRIEND_CODE; s.linked = true; }
     if (scn === "reward" || scn === "push") s.friends = [ready()];
     if (scn === "many") s.friends = [
       ready(),
-      person({ n: 2, joined: "today", earned: 0, days: 0, played: false }),
-      person({ n: 3, joined: "5 days ago", earned: 1.2, days: 5, played: true }),
-      person({ n: 4, joined: "6 weeks ago", earned: 15.4, days: 31, played: true, done: [true, true, true, true, true, true, true] }),
-      person({ n: 5, joined: "3 weeks ago", earned: .6, days: 0, played: true, inactive: 14 })
+      person({ n: 2, age: 0, earned: 0, days: 0, played: false }),
+      person({ n: 3, age: 5, earned: 1.2, days: 5, played: true }),
+      person({ n: 4, age: 42, earned: 15.4, days: 31, played: true, done: [true, true, true, true, true, true, true] }),
+      person({ n: 5, age: 21, earned: .6, days: 0, played: true, inactive: 14 })
     ];
     if (scn === "many") { s.cash += 20; s.coins += 325000; }
     if (scn === "reward" || scn === "push") s.coins += 75000;
@@ -633,7 +635,8 @@ button, input { font-family: var(--font); }
   function earnedCash() { return S.friends.reduce(function (a, f) { return a + FR.reduce(function (b, m, i) { return b + (m.cash && f.done[i] ? m.cash : 0); }, 0); }, 0); }
   function earnedCoins() { return S.friends.reduce(function (a, f) { return a + (f.done[0] ? 25000 : 0) + (f.done[1] ? 50000 : 0); }, 0); }
   function segs(p, list) { var h = ""; for (var i = 0; i < 7; i++) { var st = stateOf(p, i, list); h += '<i class="' + (st === "done" ? "on" : st === "ready" ? "rd" : "") + '"></i>'; } return '<div class="seg" aria-hidden="true">' + h + "</div>"; }
-  function frStatus(f) { return f.inactive ? "Inactive for " + f.inactive + " days" : "Joined " + f.joined; }
+  function ago(d) { return d === 0 ? "today" : d === 1 ? "yesterday" : d < 14 ? d + " days ago" : Math.floor(d / 7) + " weeks ago"; }
+  function frStatus(f) { return f.inactive ? "Inactive for " + f.inactive + " days" : "Joined " + ago(f.age); }
   function frRank(f) { return readyOf(f, FR).length ? 0 : f.inactive ? 3 : nDone(f) === 7 ? 2 : 1; }
 
   /* ---------- the Home banner, in the slot of the invite card ---------- */
@@ -644,7 +647,7 @@ button, input { font-family: var(--font); }
     if (rc > 0) kind = "ready"; else if (S.redeemed && !allMine) kind = "gift"; else if (S.friends.length) kind = "friends"; else kind = "hero";
     if (kind === "ready") {
       var n = S.friends.reduce(function (a, f) { return a + readyOf(f, FR).length; }, 0);
-      html = '<span class="dot" aria-hidden="true">' + n + '</span><div class="tx"><h4>Claim ' + money(rc) + '!</h4><p>' + (n > 1 ? "Your friends hit " + n + " milestones." : "A friend hit a milestone.") + " Earn up to $20 per friend!</p></div>";
+      html = '<div class="tx"><h4><span class="dot" aria-hidden="true">' + n + '</span>Claim ' + money(rc) + '!</h4><p>' + (n > 1 ? "Your friends hit " + n + " milestones." : "A friend hit a milestone.") + " Earn up to $20 per friend!</p></div>";
       b.className = "bn ready"; b.setAttribute("aria-label", "Claim " + money(rc) + ". A friend hit a milestone");
     } else if (kind === "gift") {
       var d = nDone(S.me);
@@ -676,16 +679,23 @@ button, input { font-family: var(--font); }
       '<button class="rf-tab" role="tab" id="tabRefs" data-a="tab" data-t="friends" aria-selected="' + (sel === "friends") + '">My referrals' + pip + '</button></div>';
   }
 
+  // Draw a page again without throwing the player back to the top: it keeps its scroll position while it is on screen (or under the
+  // top page) and shows the same thing (`key`: the tab, the friend). A page, tab or friend that was not showing starts at the top.
+  function draw(id, scrollId, key, h) {
+    var pg = $(id), old = $(scrollId), keep = old && old.getAttribute("data-k") === key && (pg.classList.contains("on") || pg.classList.contains("under")) ? old.scrollTop : 0;
+    pg.innerHTML = h; var sc = $(scrollId); sc.setAttribute("data-k", key); sc.scrollTop = keep;
+  }
+
   /* ---------- invite hub ---------- */
   function renderHub() {
-    var pg = $("hub"), inv = S.hubTab !== "friends", h = head("hub") + '<div class="rf-scroll" id="hubScroll">' + tabs(inv ? "hub" : "friends");
+    var inv = S.hubTab !== "friends", h = head("hub") + '<div class="rf-scroll" id="hubScroll">' + tabs(inv ? "hub" : "friends");
     if (inv) {
       h += '<div class="hub">' +
         '<span class="k">Earn up to</span><span class="amt">$20</span><p class="s">per friend through 7 milestones</p>' +
         '<span class="gets">Your friend gets up to <b>2,000,000</b><img src="' + A.coin + '" alt="coins"></span>' +
         '<button class="ticket" id="ticket" data-a="copy" aria-label="Your invite code ' + MY_CODE + '. Tap to copy"><span><small>Your invite code</small><b>' + MY_CODE + '</b></span><span class="cp">' + ICON.copy + '</span></button></div>';
       if (!S.redeemed) {
-        h += '<div class="card redeem' + (S.err ? " bad" : "") + '" id="redeemBox"><p>Got an invite code?</p><div class="f"><input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Enter code" aria-label="Invite code" aria-describedby="codeNote" value="' + S.field + '"><button class="go" id="redeemBtn" data-a="redeem"' + (S.field.length < 9 || S.checking ? " disabled" : "") + '>Redeem</button></div>' +
+        h += '<div class="card redeem' + (S.err ? " bad" : "") + '" id="redeemBox"><p>Got an invite code?</p><div class="f"><input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" aria-label="Invite code" aria-describedby="codeNote" value="' + S.field + '"><button class="go" id="redeemBtn" data-a="redeem"' + (S.field.length < 9 || S.checking ? " disabled" : "") + '>Redeem</button></div>' +
           '<div class="err" id="codeErr" role="alert"' + (S.err ? "" : " hidden") + '>' + ICON.warn + '<span id="codeErrT">' + S.err + '</span></div>' +
           '<div class="note" id="codeNote"' + (S.linked && !S.err ? "" : " hidden") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Code filled in from your friend\'s invite link. Tap Redeem to use it.</span></div></div>';
       } else {
@@ -699,13 +709,17 @@ button, input { font-family: var(--font); }
     }
     h += "</div>";
     h += '<div class="rf-fade"></div><button class="rf-cta" id="cta" data-a="' + (inv ? "share" : "tab") + '" data-t="hub">' + (inv ? "Share your code" : "Invite Friends") + "</button>";
-    pg.innerHTML = h;
+    draw("hub", "hubScroll", inv ? "hub" : "friends", h);
     var inp = $("code");
     if (inp) {
       inp.addEventListener("input", function () {
-        var v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0, 4) + "-" + v.slice(4);
+        // No maxlength: it would cut a pasted "  R4XB-82TN" or "code: R4XB-82TN" before this runs. A pasted message gives up the code in it.
+        var raw = inp.value.toUpperCase(), hit = raw.match(/[A-Z0-9]{4}-[A-Z0-9]{4}/) || raw.match(/\b[A-Z0-9]{8}\b/);
+        var v = (hit ? hit[0] : raw).replace(/[^A-Z0-9]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0, 4) + "-" + v.slice(4);
         inp.value = v; S.field = v; S.err = ""; setBox();
       });
+      // What maxlength did for typing stays: a full code takes no more typed characters (a paste is cut down by the code above instead).
+      inp.addEventListener("beforeinput", function (e) { if (e.inputType === "insertText" && inp.value.length > 8 && inp.selectionStart === inp.selectionEnd) e.preventDefault(); });
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") redeem(); });
     }
   }
@@ -740,7 +754,7 @@ button, input { font-family: var(--font); }
       var st = stateOf(p, i, list), chips = "";
       if (i >= 2) {
         chips = '<span class="' + (p.earned >= m.at ? "ok" : "") + '">' + money(p.earned) + " / $" + m.at + "</span>";
-        if (m.days) chips += '<span class="' + (p.days >= m.days ? "ok" : p.streakBroke ? "warn" : "") + '">' + ICON.flame + Math.min(p.days, m.days) + "/" + m.days + " days</span>";
+        if (m.days) chips += '<span class="' + (st === "done" || p.days >= m.days ? "ok" : p.streakBroke ? "warn" : "") + '">' + ICON.flame + (st === "done" ? m.days : Math.min(p.days, m.days)) + "/" + m.days + " days</span>";
       }
       var label = st === "done" ? (who === "friend" ? "You got: " : "Collected: ") : "You get: ";
       var val = m.cash ? "<em>+" + money(m.cash) + "</em>" : '<em class="coins">+' + kfmt(m.coins) + ' <img src="' + A.coin + '" alt="coins"></em>';
@@ -750,13 +764,13 @@ button, input { font-family: var(--font); }
     return '<div class="ms">' + h + "</div>";
   }
   function streakNote(p) {
-    if (p.streakBroke) return '<p class="foot" style="color:var(--ink-warn)">Streak reset: ' + (p === S.me ? "you" : "your friend") + " missed a day. The streak targets start again from day 1.</p>";
+    if (p.streakBroke && !(p.done[4] && p.done[5] && p.done[6])) return '<p class="foot" style="color:var(--ink-warn)">Streak reset: ' + (p === S.me ? "you" : "your friend") + " missed a day. The streak targets start again from day 1.</p>";
     return "";
   }
   function renderPass() {
     var f = S.friends.filter(function (x) { return x.n === S.passN; })[0]; if (!f) return;
     var i = nextTarget(f, FR), all = nDone(f) === 7, h = head("pass") + '<div class="rf-scroll" id="passScroll">';
-    h += '<div class="card" style="margin-top:14px"><div class="who"><span class="av">' + f.n + '</span><div class="nm"><b>Friend #' + f.n + '</b><small>' + (f.inactive ? "Inactive for " + f.inactive + " days" : "Joined with your code " + f.joined) + '</small></div><div class="upto">Earn up to<b>$20</b></div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="who"><span class="av">' + f.n + '</span><div class="nm"><b>Friend #' + f.n + '</b><small>' + (f.inactive ? "Inactive for " + f.inactive + " days" : "Joined with your code " + ago(f.age)) + '</small></div><div class="upto">Earn up to<b>$20</b></div></div>';
     if (all) {
       h += '<div class="info"><span class="tile"><img src="' + A.coin + '" alt=""></span><div><b>All 7 milestones done.</b> $20 earned from Friend #' + f.n + '.</div></div>';
     } else {
@@ -765,7 +779,7 @@ button, input { font-family: var(--font); }
       h += '<div class="prog"><small>Your friend earned since joining</small><b class="v">' + money(f.earned) + '</b><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><p>' + sub + '</p><em>Only money earned after joining counts</em></div>';
     }
     h += '</div><h3 class="h2">Your rewards</h3>' + rows(f, FR, "friend") + streakNote(f) + '<p class="foot">Cash rewards go straight to your Money Balance.</p></div>';
-    $("pass").innerHTML = h;
+    draw("pass", "passScroll", "f" + f.n, h);
   }
 
   /* ---------- Welcome bonus (invited friend) ---------- */
@@ -781,7 +795,7 @@ button, input { font-family: var(--font); }
     }
     h += '</div><h3 class="h2">Your rewards</h3>' + rows(p, ME, "me") + streakNote(p) + '<p class="foot">Every reward you collect also pays the friend who invited you.</p></div>';
     h += '<div class="rf-fade"></div><button class="rf-cta" id="playNow" data-a="play">Play now</button>';
-    $("welcome").innerHTML = h;
+    draw("welcome", "welScroll", "w", h);
   }
 
   /* ---------- routing: pages slide in from the right ---------- */
@@ -814,6 +828,12 @@ button, input { font-family: var(--font); }
     S.notice = false;
     var gone = S.stack.pop(); render();
     setTimeout(function () { if (S.stack.indexOf(gone) < 0) $(gone).innerHTML = ""; }, 450);
+  }
+  // Leaving the stack any other way than Back clears the pages that drop out the same way (after they slide out), so their
+  // ids and Claim buttons do not linger beside the live page's.
+  function setStack(next) {
+    var gone = S.stack.filter(function (r) { return next.indexOf(r) < 0; }); S.stack = next;
+    setTimeout(function () { gone.forEach(function (g) { if (S.stack.indexOf(g) < 0) $(g).innerHTML = ""; }); }, 450);
   }
   function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); }, 2400); }
   function overlay(id, on) { $(id).classList.toggle("on", on); }
@@ -906,20 +926,23 @@ button, input { font-family: var(--font); }
       S.cash = Math.round((S.cash + amt) * 100) / 100;
       KIT.countTo($("cfVal"), from, S.cash, 700, function (v) { return money(v); }, function () { return S === sc; });
       $("cfPlus").classList.add("on"); renderHome(); S.busy = false;
+      if (document.hasFocus()) $("cf").focus({ preventScroll: true });   // so Enter or Space can close it (not when the page is playing on its own inside a frame)
     });
   }
   function cfDone() { if (S.busy || !isOn("cf")) return; overlay("cf", false); }
   function claimMine(i) {
     if (S.busy || !S.me || S.me.done[i] || stateOf(S.me, i, ME) !== "ready") return; S.busy = true; var m = ME[i], p = S.me, sc = S, from = S.coins;
     p.done[i] = true; S.did.mine = true;
-    var btn = $("claim" + i); var src = btn || $("row" + i);
-    KIT.flyCoins(src, $("welBal"), 12, COIN).then(function () {
+    var btn = $("claim" + i); var src = btn || $("row" + i), bal = $("welBal");
+    // The coins fly to this pill, bump it as they land, and the count-up runs inside it, so drawing the page again keeps this same element.
+    var redraw = function () { renderWelcome(); $("welBal").replaceWith(bal); };
+    KIT.flyCoins(src, bal, 12, COIN).then(function () {
       if (S !== sc) return;
       S.coins += m.coins; KIT.countTo($("welCoins"), from, S.coins, 700, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; });
-      renderWelcome(); renderHub(); renderHome(); paint(); S.busy = false;
+      redraw(); renderHub(); renderHome(); paint(); S.busy = false;
       if (nDone(p) === 7) toast("All 7 rewards claimed. 2,000,000 coins!");
     });
-    renderWelcome(); paint();
+    redraw(); paint();
   }
 
   /* ---------- push ---------- */
@@ -931,7 +954,7 @@ button, input { font-family: var(--font); }
   function hidePush() { $("push").classList.remove("on"); }
   function pushReady(f, i) {
     showPush("Your friend reached milestone " + (i + 1), "Claim " + money(FR[i].cash) + " now.", function () {
-      S.stack = ["home"]; go("hub", { tab: "friends" }); go("pass", { n: f.n });
+      setStack(["home"]); go("hub", { tab: "friends" }); go("pass", { n: f.n });
     });
   }
 
@@ -940,13 +963,13 @@ button, input { font-family: var(--font); }
     if (S.busy) return;
     if (a === "link2") {
       // Another friend's invite link opens the hub. With no code used yet it fills the box in; after one, it says why not.
-      S.stack = ["home", "hub"]; S.hubTab = "hub"; S.err = "";
+      setStack(["home", "hub"]); S.hubTab = "hub"; S.err = "";
       if (S.redeemed) { S.notice = true; toast("You've already used an invite code"); }
       else { S.field = FRIEND_CODE; S.linked = true; }
       render(); return;
     }
     if (a === "join") {
-      var f = person({ n: S.nextN++, joined: "today", earned: 0, days: 0, played: false });
+      var f = person({ n: S.nextN++, age: 0, earned: 0, days: 0, played: false });
       S.friends.push(f); S.coins += 25000; toast("Friend #" + f.n + " joined with your code. +25K coins");
       render(); return;
     }
@@ -957,14 +980,14 @@ button, input { font-family: var(--font); }
       toast(any ? "Streaks reset to 0 days" : "No streaks to break yet"); render(); return;
     }
     S.friends.forEach(function (f) {
-      if (f.inactive) return;
+      f.age += dd; if (f.inactive) { f.inactive += dd; return; }
       f.streakBroke = false; f.earned = Math.round((f.earned + mm) * 100) / 100; f.days += dd;
       if (!f.played) { f.played = true; f.done[1] = true; S.coins += 50000; }
     });
     if (S.me) { S.me.streakBroke = false; S.me.earned = Math.round((S.me.earned + mm) * 100) / 100; S.me.days += dd; }
     S.friends.forEach(function (f) {
-      var now = readyOf(f, FR), was = hadReady[f.n];
-      if (!pushed && now.length && now.join() !== was) { pushed = true; pushReady(f, now[0]); }
+      var now = readyOf(f, FR), was = (hadReady[f.n] || "").split(","), fresh = now.filter(function (i) { return was.indexOf(String(i)) < 0; });
+      if (!pushed && fresh.length) { pushed = true; pushReady(f, fresh[0]); }
     });
     toast(a === "week" ? "A week passes" : "A day passes");
     render();
@@ -1001,12 +1024,12 @@ button, input { font-family: var(--font); }
     var a = b.getAttribute("data-a");
     if (a === "back") back();
     else if (a === "info") overlay("info", true);
-    else if (a === "tab") { S.notice = false; S.hubTab = b.getAttribute("data-t"); S.stack = S.stack.filter(function (r) { return r === "home"; }).concat("hub"); render(); }
+    else if (a === "tab") { S.notice = false; S.hubTab = b.getAttribute("data-t"); setStack(S.stack.filter(function (r) { return r === "home"; }).concat("hub")); render(); }
     else if (a === "copy") copyCode();
     else if (a === "share") { buildShare(); overlay("share", true); }
     else if (a === "redeem") redeem();
     else if (a === "welcome") go("welcome");
-    else if (a === "play") { S.stack = ["home"]; render(); }
+    else if (a === "play") { setStack(["home"]); render(); }
     else if (a === "pass") go("pass", { n: +b.getAttribute("data-n") });
     else if (a === "claim") { var i = +b.getAttribute("data-i"); if (S.route === "pass") claimFriend(S.friends.filter(function (f) { return f.n === S.passN; })[0], i); else claimMine(i); }
   });
@@ -1022,6 +1045,7 @@ button, input { font-family: var(--font); }
   $("wonGo").onclick = wonDone;
   $("recapGo").onclick = recapGo;
   $("cf").onclick = cfDone;
+  $("cf").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cfDone(); } };
   $("homeScroll").addEventListener("scroll", paint);
 
   // Autoplay taps through what the current scenario left on screen, one goal per scenario.
