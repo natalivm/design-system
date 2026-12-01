@@ -831,8 +831,22 @@ var KIT = (function () {
     var s = Math.max(0.25, Math.min(K.phone ? 1.3 : 1, availW / w, availH / h));
     $("device").style.transform = "scale(" + s + ")";
     $("deviceWrap").style.width = (w * s) + "px"; $("deviceWrap").style.height = (h * s) + "px";
+    // The controls panel beside the phone. Referral's is 882px tall (the others 443px), more than most windows: when the panel is
+    // taller than the window and there is room beside the phone for a second column (the phone gets narrower as the window gets
+    // shorter, so this is measured, not a fixed width), it takes two columns instead of making the page scroll.
+    var pn = K.phone ? null : document.querySelector(".panel");
+    if (pn) {
+      pn.classList.remove("cols");
+      if (pn.offsetHeight > window.innerHeight - 48 && window.innerWidth >= w * s + 32 + 2 * pn.offsetWidth + 32) pn.classList.add("cols");
+    }
   };
+  if (!K.phone) {
+    var colStyle = document.createElement("style");
+    colStyle.textContent = ".panel.cols { width: 640px; display: block; columns: 2; column-gap: 0; column-rule: 1px solid var(--line, rgba(255,255,255,.2)); } .panel.cols > * { break-inside: avoid; }";
+    document.head.appendChild(colStyle);
+  }
   window.addEventListener("resize", K.fit);
+  window.addEventListener("load", K.fit);   // fonts arrive late and change how tall the panel is
 
   /* ---------- numbers and coins ---------- */
   // Animate a number into el. Stops as soon as alive() is false, so a reset can't be overwritten.
