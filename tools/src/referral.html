@@ -1,0 +1,1044 @@
+<title>Referral Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>{{tokens_css}}</style>
+<style>{{popup_css}}</style>
+<style>
+/* Layout: a phone running the referral program, with a scenario panel beside it.
+   Built from the Figma page "Referral Program v2" (Bestplay v1 · A the invited friend, B the inviter) and the
+   Referral Milestones prototype: $20 per friend through 7 milestones for the inviter, a coins-only welcome bonus
+   (2,000,000 coins over 7 steps) for the invited friend, no usernames.
+   Styled from the design system: colours, radii, type and the Popup frame come from tokens.css and popup.css; the
+   few values below are measured from the Home art and are not tokens yet. */
+:root {
+  --page: #075c46; --panel: rgba(255,255,255,.055); --text: #ffffff; --muted: rgba(255,255,255,.78); --line: rgba(255,255,255,.2);
+  /* the Invite Friends card in the Home art, left to right; the banner that covers it uses the same ramp */
+  --rf-art-a: #59a4f7; --rf-art-b: #63c5f2; --rf-art-c: #6cf0e9;
+  /* tints worked out from tokens, so a token change carries through */
+  --tint-success: color-mix(in srgb, var(--success) 14%, #fff);
+  --tint-warn: color-mix(in srgb, var(--orange-500) 16%, #fff);
+  --tint-violet: color-mix(in srgb, var(--violet-500) 12%, #fff);
+  --ink-warn: color-mix(in srgb, var(--orange-500) 55%, #3a1500);
+  --strip: #f2f2f2; --strip-ink: #171b20;
+  --font: var(--font-sans); --display: var(--font-display);
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --snappy: var(--easing-snappy); --smooth: var(--easing-smooth); --bouncy: var(--easing-bouncy);
+  /* the app's text styles, as one value each */
+  --f-amount: var(--text-amount-weight) var(--text-amount-size)/var(--text-amount-line) var(--font-sans);
+  --f-title1: var(--text-title1-weight) var(--text-title1-size)/var(--text-title1-line) var(--font-display);
+  --f-title2: var(--text-title2-weight) var(--text-title2-size)/var(--text-title2-line) var(--font-display);
+  --f-title3: var(--text-title3-weight) var(--text-title3-size)/var(--text-title3-line) var(--font-display);
+  --f-headline: var(--text-headline-weight) var(--text-headline-size)/var(--text-headline-line) var(--font-sans);
+  --f-body: var(--text-body-weight) var(--text-body-size)/var(--text-body-line) var(--font-sans);
+  --f-callout: var(--text-callout-weight) var(--text-callout-size)/var(--text-callout-line) var(--font-sans);
+  --f-sub: var(--text-subheadline-weight) var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans);
+  --f-foot: var(--text-footnote-weight) var(--text-footnote-size)/var(--text-footnote-line) var(--font-sans);
+  --f-caption: var(--text-caption-weight) var(--text-caption-size)/var(--text-caption-line) var(--font-sans);
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button, input { font-family: var(--font); }
+.page { min-height: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: flex-start;
+  padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- panel ---------- */
+.panel { width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
+.panel .group { display: flex; flex-direction: column; }
+.panel .group:first-child { padding: 22px 22px 20px; }
+.panel h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.2px; }
+.panel h1::before { content: "Prototype"; display: block; margin-bottom: 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.panel .label { padding: 0 22px 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.chips { counter-reset: sc; border-top: 1px solid var(--line); }
+.chip { counter-increment: sc; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 0 22px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); font: 500 15px/20px var(--font); text-align: left; cursor: pointer; transition: color .15s, background .15s; }
+.chip::before { content: counter(sc, decimal-leading-zero); font: 500 11px/14px var(--mono); letter-spacing: .08em; color: var(--muted); }
+.chip::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--mint-400); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.chip:hover { color: var(--text); background: rgba(255,255,255,.03); }
+.chip[aria-pressed="true"] { background: rgba(255,255,255,.05); color: #fff; font-weight: 600; }
+.chip[aria-pressed="true"]::before { color: #fff; }
+.chip[aria-pressed="true"]::after { opacity: 1; transform: none; }
+.chip:focus-visible, .playbtn:focus-visible, .reset:focus-visible, .sim:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* the buttons that move the story along: time passing, a friend joining, a code to try */
+.sims { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 18px; }
+.sim { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 600 13px/18px var(--font); cursor: pointer; transition: background .15s; }
+.sim:hover { background: rgba(255,255,255,.08); }
+.sim:active { background: rgba(255,255,255,.14); }
+.panel .group.tight .label { padding-top: 16px; border-top: 1px solid var(--line); }
+.transport { margin: 20px 22px 0; padding: 4px; gap: 4px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid var(--line); }
+.playbtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 16px/20px var(--font); cursor: pointer; transition: background .18s, color .18s; }
+.playbtn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.playbtn:hover { color: var(--text); }
+.playbtn[aria-pressed="true"] { background: #fff; color: #05493a; }
+.reset { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 8px 22px 14px; border: 0; background: none; cursor: pointer; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+.reset::before { content: "\21BA"; font: 400 15px/1 var(--font); }
+.reset:hover { color: #fff; }
+
+/* ---------- device ---------- */
+.device-wrap { flex: none; }
+.device { position: relative; width: 417px; height: 876px; border-radius: 64px; background: #0c0d10; padding: 12px; box-sizing: border-box; box-shadow: 0 0 0 2px #2a2c31, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(20,100,255,.14); transform-origin: top left; }
+.screen { position: relative; width: 393px; height: 852px; border-radius: 52px; overflow: hidden; background: var(--surface-grouped); isolation: isolate; color: var(--ink); }
+.island { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 90; }
+.home-indicator { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; z-index: 95; pointer-events: none; }
+.statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 85; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; box-sizing: border-box; font: 600 16px/20px var(--font); color: #fff; pointer-events: none; transition: color .2s; }
+.statusbar.dark { color: #000; }
+.statusbar svg { display: block; }
+
+/* ---------- Home: the real art either side of a live strip, with a live banner where the invite card sits ---------- */
+.pg { position: absolute; inset: 0; z-index: 2; background: var(--surface-grouped); transform: translateX(100%); transition: transform .38s var(--smooth), filter .38s var(--smooth), visibility 0s .38s; visibility: hidden; }
+.pg.on { transform: none; visibility: visible; transition-delay: 0s; }
+.pg.under { transform: translateX(-26%); filter: brightness(.82); visibility: visible; transition-delay: 0s; }
+.pg#home { z-index: 1; isolation: isolate; transform: none; background: #f9f8f4; visibility: visible; }
+.pg#home.under { transform: translateX(-26%); }
+.home { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 96px; }
+.home::-webkit-scrollbar { display: none; }
+.home img.art { display: block; width: 393px; height: auto; user-select: none; -webkit-user-drag: none; }
+.home-top, .home-body { position: relative; }
+.hot { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius-md); }
+.hot:focus-visible { outline: 3px solid var(--blue-500); }
+.strip { position: absolute; left: 7px; right: 7px; top: 119px; height: 62px; border-radius: 16px; background: var(--strip); display: flex; align-items: center; padding: 3px; box-sizing: border-box; gap: 4px; }
+.strip-coins { flex: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--strip-ink); min-width: 0; }
+.strip-coins b { font-size: 20px; line-height: 24px; font-weight: 700; display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.strip-coins b img { width: 22px; height: 22px; }
+.strip-coins span { font-size: 13px; line-height: 16px; font-weight: 600; }
+.strip-conv { flex: none; width: 76px; height: 52px; border-radius: 26px; background: #e5e5e5; box-shadow: inset 0 1px 6px rgba(0,0,0,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--strip-ink); }
+.strip-conv b { font-size: 15px; line-height: 18px; font-weight: 800; color: var(--green-700); font-variant-numeric: tabular-nums; }
+.strip-conv span { font-size: 12px; line-height: 14px; letter-spacing: -.01em; font-weight: 700; }
+.strip-cash { flex: none; width: 140px; height: 56px; border-radius: 16px; background: var(--mint-400); color: var(--claim-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.strip-cash b { font-size: 20px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.strip-cash span { font-size: 13px; line-height: 16px; font-weight: 600; }
+.bump { animation: bump .28s var(--bouncy); }
+@keyframes bump { 50% { transform: scale(1.2); } }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tab-bar-height, 84px); z-index: 20; background: #fff; }
+.tabbar img { display: block; width: 393px; height: 84px; }
+
+/* the invite banner, in the slot of the Invite Friends card (the art under it is covered) */
+.bn { position: absolute; left: 6px; top: 209px; width: 381px; height: 120px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start; padding: 0 0 0 20px; border: 0; border-radius: 18px; overflow: hidden; text-align: left; cursor: pointer; color: var(--ink); background: linear-gradient(100deg, var(--rf-art-a) 0%, var(--rf-art-b) 55%, var(--rf-art-c) 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+.bn:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.bn .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 218px; position: relative; z-index: 1; }
+.bn .k { font: var(--f-sub); font-weight: 700; }
+.bn .big { display: flex; align-items: center; gap: 8px; }
+.bn .amt { font: var(--f-amount); font-size: 46px; line-height: 50px; letter-spacing: -.5px; color: var(--ink); text-shadow: 0 2px 0 rgba(255,255,255,.7); }
+.bn .pf { font: var(--f-caption); font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 15px; text-transform: uppercase; }
+.bn .s { display: flex; align-items: center; gap: 5px; font: var(--f-foot); font-weight: 600; }
+.bn .s img { width: 20px; height: auto; }
+.bn > img { position: absolute; right: -4px; bottom: -2px; width: 142px; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.bn h4 { margin: 0; font: var(--f-title2); text-wrap: balance; }
+.bn p { margin: 0; max-width: 190px; font: var(--f-sub); font-weight: 600; }
+.bn.ready { color: var(--on-accent); background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); box-shadow: none; }
+.bn.gift { color: var(--on-accent); background: linear-gradient(180deg, var(--violet-500) 10%, var(--indigo-800) 100%); box-shadow: none; }
+.bn .dot { position: absolute; left: 10px; top: 8px; z-index: 2; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: var(--pink-ink); color: var(--on-accent); font: 800 13px/22px var(--font); text-align: center; }
+.bn.swap { animation: bnin .45s var(--bouncy) both; }
+@keyframes bnin { from { transform: scale(.94); opacity: .2; } to { transform: none; opacity: 1; } }
+
+/* ---------- referral pages ---------- */
+/* the header is the Quick Survey sheet's: blue-500 with the white pattern, art poking out */
+.rf-head { position: relative; flex: none; height: 168px; box-sizing: border-box; padding: 58px 20px 0; background: var(--blue-500) url({{head}}) center/cover; color: var(--on-accent); overflow: hidden; }
+.rf-head.compact { height: 172px; }
+.rf-back, .rf-info, .rf-bal { position: absolute; top: 54px; z-index: 3; }
+.rf-back, .rf-info { display: grid; place-items: center; width: var(--hit-target); height: var(--hit-target); border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.rf-back { left: 8px; } .rf-info { right: 8px; }
+.rf-back svg, .rf-info svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.rf-back:focus-visible, .rf-info:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.rf-head .tx { position: absolute; left: 24px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
+.rf-head .k { font: var(--f-sub); font-weight: 700; }
+.rf-head .big { display: flex; align-items: center; gap: 8px; }
+.rf-head .amt { font: var(--f-title1); font-size: 40px; line-height: 44px; color: var(--gold-400); text-shadow: 0 2px 0 rgba(0,20,90,.45); }
+.rf-head .pf { font: var(--f-caption); font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 15px; text-transform: uppercase; }
+.rf-head h1 { margin: 0; font: var(--f-title1); font-size: 30px; line-height: 32px; }
+.rf-head > img { position: absolute; right: -6px; bottom: -4px; width: 176px; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.rf-bal { color: var(--on-accent); right: 14px; top: 62px; display: flex; align-items: center; gap: 5px; height: var(--pill-height); padding: 0 10px 0 12px; border-radius: 999px; background: rgba(0,0,0,.28); font: var(--f-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rf-bal img { position: static; width: 18px; height: 18px; }
+.rf-scroll { position: absolute; left: 0; right: 0; top: 168px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 0 var(--space-4) 130px; }
+.rf-head.compact + .rf-scroll { top: 172px; }
+.rf-scroll::-webkit-scrollbar { display: none; }
+.rf-tabs { display: flex; gap: 4px; margin: 14px 0; padding: 4px; border-radius: 999px; background: var(--separator); }
+.rf-tab { position: relative; flex: 1; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink-secondary); font: var(--f-callout); font-weight: 600; cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth); }
+.rf-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
+.rf-tab:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 1px; }
+.rf-tab .pip { position: absolute; top: 6px; right: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink-ink); box-shadow: 0 0 0 2px var(--separator); }
+.rf-tab[aria-selected="true"] .pip { box-shadow: 0 0 0 2px var(--surface); }
+/* the app's primary button: a 62pt blue capsule, as on the cash-out sheet */
+.rf-cta { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 34px; z-index: 6; height: var(--control-height); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: var(--f-headline); cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.rf-cta:active { transform: scale(.98); opacity: .7; }
+.rf-cta:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.rf-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; z-index: 5; pointer-events: none; background: linear-gradient(to top, var(--surface-grouped) 55%, transparent); }
+
+/* the hub card is the AmountHero: money is green */
+.hub { position: relative; overflow: hidden; border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5) var(--space-5); text-align: center; color: var(--on-accent); background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
+.hub .k { display: block; font: var(--f-callout); }
+.hub .amt { display: block; margin: 2px 0 0; font: var(--f-amount); letter-spacing: var(--text-amount-track); }
+.hub .s { margin: 0; font: var(--f-callout); opacity: .9; }
+.hub .gets { display: inline-flex; align-items: center; gap: 6px; height: var(--pill-height); margin: var(--space-3) 0 0; padding: 0 var(--space-4); border-radius: 999px; background: rgba(255,255,255,.2); font: var(--f-caption); font-size: 13px; }
+.hub .gets b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.hub .gets img { width: 16px; height: 16px; }
+.ticket { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); box-sizing: border-box; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.ticket:active { transform: scale(.98); opacity: .85; }
+.ticket:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+.ticket small { display: block; font: var(--f-caption); color: var(--ink-secondary); }
+.ticket b { display: block; font: var(--f-title2); font-family: var(--font-sans); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ticket .cp { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); }
+.ticket .cp svg { width: 22px; height: 22px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.card { margin-top: 14px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.redeem p { margin: 0 0 10px; font: var(--f-headline); color: var(--ink); }
+.redeem .f { display: flex; gap: 8px; }
+.redeem input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; box-sizing: border-box; border: 1.5px solid var(--separator); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); font: var(--f-headline); font-size: 19px; letter-spacing: .08em; font-variant-numeric: tabular-nums; text-transform: uppercase; outline: none; transition: border-color .15s, background .15s; }
+.redeem input::placeholder { color: var(--ink-secondary); opacity: .7; font: var(--f-body); letter-spacing: 0; text-transform: none; }
+.redeem input:focus { border-color: var(--blue-500); background: var(--surface); }
+.redeem.bad input { border-color: var(--danger); background: var(--danger-surface); }
+.redeem button.go { flex: none; min-width: 96px; height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: var(--f-headline); cursor: pointer; transition: opacity .2s, transform .15s var(--snappy); }
+.redeem button.go:disabled { opacity: .4; cursor: default; }
+.redeem button.go:not(:disabled):active { transform: scale(.97); opacity: .7; }
+.redeem button.go:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.redeem .err { display: flex; gap: 7px; align-items: flex-start; margin: 10px 2px 0; font: var(--f-sub); font-weight: 600; color: var(--danger); }
+.redeem .err svg { flex: none; width: 18px; height: 18px; margin-top: 1px; stroke: var(--danger); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.redeem .err[hidden] { display: none; }
+.redeem .note { display: flex; gap: 7px; align-items: center; margin: 10px 2px 0; font: var(--f-foot); color: var(--ink-secondary); }
+.redeem .note[hidden] { display: none; }
+.redeem .note svg { flex: none; width: 16px; height: 16px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the 7 segments that show how far a person is */
+.seg { display: flex; gap: 4px; }
+.seg i { flex: 1; height: 8px; border-radius: 4px; background: var(--separator); transition: background .3s var(--smooth); }
+.seg i.on { background: var(--green-400); }
+.seg i.rd { background: var(--orange-500); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.mine { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 14px 14px 16px; border: 0; background: var(--surface); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.mine:focus-visible { outline: 3px solid var(--blue-500); outline-offset: -3px; }
+.mine .ic { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--tint-violet); }
+.mine .ic svg { width: 26px; height: 26px; }
+.mine .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mine .row { display: flex; align-items: baseline; justify-content: space-between; }
+.mine b { font: var(--f-headline); color: var(--ink); }
+.mine .n { font: var(--f-foot); font-weight: 700; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.mine .chev, .fr .chev { flex: none; width: 20px; height: 20px; stroke: var(--ink-secondary); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.card.tight { padding: 0; overflow: hidden; }
+.mine.fresh { animation: rise .5s var(--bouncy) both; }
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* My referrals */
+.earn { margin-top: 0; display: flex; flex-direction: column; gap: 10px; }
+.earn small { font: var(--f-caption); letter-spacing: .02em; color: var(--ink-secondary); }
+.earn .two { display: flex; align-items: center; }
+.earn .c { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.earn .c b { display: flex; align-items: center; gap: 6px; font: var(--f-title1); font-family: var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.earn .c b img { width: 24px; height: 24px; }
+.earn .c span { font: var(--f-foot); color: var(--ink-secondary); }
+.earn .sep { width: 1px; height: 46px; margin: 0 14px; background: var(--separator); }
+.h2 { margin: 22px 2px 10px; font: var(--f-title3); color: var(--ink); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.fr { display: block; width: 100%; padding: 14px; border: 0; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); text-align: left; cursor: pointer; font: inherit; color: inherit; transition: transform .15s var(--snappy), opacity .15s; }
+.fr:active { transform: scale(.99); opacity: .85; }
+.fr:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.fr .t { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.av { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); color: var(--blue-500); font: var(--f-headline); font-weight: 800; }
+.fr.done .av { background: var(--tint-success); color: var(--success); }
+.fr.idle .av { background: var(--surface-grouped); color: var(--ink-secondary); }
+.fr .nm { flex: 1; min-width: 0; }
+.fr .nm b { display: block; font: var(--f-headline); color: var(--ink); }
+.fr .nm small { display: block; font: var(--f-foot); color: var(--ink-secondary); }
+.pill { flex: none; display: inline-flex; align-items: center; height: var(--pill-height); padding: 0 14px; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-sub); font-weight: 700; }
+.pill.soft { background: var(--tint-success); color: var(--success); }
+.pill.mute { background: var(--surface-grouped); color: var(--ink-secondary); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 18px 0; text-align: center; }
+.empty img { width: 150px; height: auto; margin-bottom: 6px; }
+.empty h3 { margin: 0; font: var(--f-title2); color: var(--ink); }
+.empty p { margin: 0; max-width: 290px; font: var(--f-sub); color: var(--ink-secondary); }
+
+/* Friend Pass and the welcome bonus: the same list of 7 rewards */
+.who { display: flex; align-items: center; gap: 12px; }
+.who .nm { flex: 1; min-width: 0; }
+.who .nm b { display: block; font: var(--f-headline); color: var(--ink); }
+.who .nm small { display: block; font: var(--f-foot); color: var(--ink-secondary); }
+.who .upto { flex: none; text-align: right; font: var(--f-caption); color: var(--ink-secondary); }
+.who .upto b { display: block; font: var(--f-title2); color: var(--success); }
+.prog { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.prog small { font: var(--f-foot); font-weight: 600; color: var(--ink-secondary); }
+.prog .v { font: var(--f-title1); font-family: var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 5px; background: var(--separator); overflow: hidden; margin: 4px 0 6px; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--green-400), var(--lime-400)); transition: width .6s var(--snappy); }
+.prog p { margin: 0; font: var(--f-sub); font-weight: 700; color: var(--ink); }
+.prog em { display: block; margin-top: 2px; font: var(--f-foot); font-style: normal; color: var(--ink-secondary); }
+.wb { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.wb .ic { display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--tint-violet); }
+.wb .ic svg { width: 24px; height: 24px; }
+.wb b { flex: 1; font: var(--f-headline); font-weight: 800; color: var(--ink); }
+.wb .n { font: var(--f-foot); font-weight: 700; color: var(--success); }
+.ms { display: flex; flex-direction: column; gap: 8px; }
+.row7 { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow .3s; }
+.row7 .no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-grouped); color: var(--ink-secondary); font: var(--f-sub); font-weight: 800; transition: background .3s, color .3s; }
+.row7.done .no { background: var(--green-400); color: var(--on-accent); }
+.row7.done .no svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.row7.ready { box-shadow: 0 0 0 2px var(--orange-500), var(--shadow-card); }
+.row7.ready .no { background: var(--orange-500); color: var(--on-accent); }
+.row7.locked { opacity: .82; }
+.row7 .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.row7 .tx b { font: var(--f-sub); font-weight: 700; color: var(--ink); text-wrap: balance; }
+.row7 .chips2 { display: flex; flex-wrap: wrap; gap: 5px; }
+.row7 .chips2 span { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: var(--surface-grouped); font: var(--f-caption); color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.row7 .chips2 span.ok { background: var(--tint-success); color: var(--success); }
+.row7 .chips2 span.warn { background: var(--tint-warn); color: var(--ink-warn); }
+.row7 .chips2 svg { width: 12px; height: 14px; }
+.row7 .rw { display: flex; align-items: center; gap: 5px; font: var(--f-foot); color: var(--ink-secondary); }
+.row7 .rw em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 800; color: var(--success); font-variant-numeric: tabular-nums; }
+.row7 .rw em.coins { color: var(--ink); }
+.row7 .rw em img { width: 15px; height: 15px; }
+.row7 .claim { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-sub); font-weight: 700; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.row7 .claim:active { transform: scale(.97); opacity: .7; }
+.row7 .claim:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.row7.final { background: linear-gradient(120deg, var(--surface) 0%, color-mix(in srgb, var(--gold-400) 22%, #fff) 100%); }
+.foot { margin: 14px 8px 0; text-align: center; font: var(--f-foot); color: var(--ink-secondary); }
+.info { display: flex; align-items: center; gap: var(--space-3); margin-top: 14px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-info); color: var(--ink); font: var(--f-sub); }
+.info b { font-weight: 700; }
+.info .tile { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--green-700); }
+.info .tile img { width: 28px; height: 28px; object-fit: contain; }
+.info[hidden] { display: none; }
+
+/* ---------- overlays ---------- */
+.ov { position: absolute; inset: 0; z-index: 60; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s linear; }
+.ov.on { opacity: 1; pointer-events: auto; }
+.ov.bottom { display: flex; align-items: flex-end; }
+/* the share sheet follows the cash-out sheet: surface, 32pt corners, a grabber */
+.sheet { width: 100%; box-sizing: border-box; padding: 10px var(--space-4) 36px; border-radius: 32px 32px 0 0; background: var(--surface); transform: translateY(105%); transition: transform .42s var(--smooth); }
+.ov.on .sheet { transform: none; }
+.grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: var(--grabber); }
+.sheet h2 { margin: 0 0 12px; font: var(--f-title2); color: var(--ink); text-align: center; }
+.sharecard { padding: 14px var(--space-4); border-radius: var(--radius-lg); background: var(--surface-grouped); }
+.sharecard b { display: block; font: var(--f-sub); font-weight: 700; color: var(--ink); }
+.sharecard p { margin: 4px 0 0; font: var(--f-sub); color: var(--ink); word-break: break-word; }
+.sharecard p u { color: var(--link); text-decoration: none; }
+.apps { display: flex; justify-content: space-between; gap: 6px; margin: 18px 0 14px; padding: 0 2px; overflow-x: auto; scrollbar-width: none; }
+.apps::-webkit-scrollbar { display: none; }
+.app { flex: none; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font: var(--f-caption); font-weight: 500; color: var(--ink); }
+.app i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 15px; transition: transform .15s var(--snappy); }
+.app:active i { transform: scale(.94); }
+.app:focus-visible i { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.app svg { width: 30px; height: 30px; stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.acts2 { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-grouped); }
+.act { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--hit-target); padding: 0 var(--space-4); border: 0; background: none; color: var(--ink); font: var(--f-headline); cursor: pointer; text-align: left; }
+.act + .act { border-top: 1px solid var(--separator); }
+.act svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the reward pop-ups are the design system's Popup, in the hero size and the dark card, like Welcome reward */
+.ob-pop { --pp-bg: linear-gradient(180deg, var(--violet-500) 10%, var(--indigo-800) 100%); }
+.ob-pop .pp-card { box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12); }
+.ob-pop .pp-body > :not(.pile):not(.pp-btn) { position: relative; z-index: 3; }
+.ob-pop .pp-title { color: var(--gold-400); text-shadow: 0 3px 0 rgba(60,20,0,.5); }
+.ob-pop .pp-text { margin-top: 2px; font-weight: 600; }
+.pile { position: relative; width: 100%; height: 150px; display: grid; place-items: center; }
+.pile::after { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(255,221,32,.14), transparent 68%); }
+.pile img { position: relative; z-index: 1; width: 230px; filter: drop-shadow(0 10px 18px rgba(60,10,0,.45)); }
+.pp-scrim.on .pile img { animation: pop .6s var(--bouncy) both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.ob-pop .pp-amount { color: var(--on-accent); }
+.next { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(255,255,255,.12); text-align: left; }
+.next small { display: block; font: var(--f-caption); opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
+.next span { display: block; font: var(--f-sub); font-weight: 700; }
+.next b { font: var(--f-headline); font-weight: 800; color: var(--gold-400); white-space: nowrap; }
+.ob-pop .pp-body { padding-top: 22px; }
+.ob-pop .pp-btn[disabled] { opacity: .5; }
+/* How it works is the light card with the default violet head */
+.how .pp-head { min-height: 96px; padding-top: 22px; }
+.how .pp-title { margin-top: 2px; }
+.ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; text-align: left; width: 100%; }
+.ul li { display: flex; align-items: center; gap: 12px; font: var(--f-sub); color: var(--ink); }
+.ul li .ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-info); }
+.ul li .ic svg { width: 18px; height: 18px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ul li .ic img { width: 18px; height: 18px; }
+.ul li b { font-weight: 700; }
+.how .pp-card { min-height: 0; }
+.how .pp-body { padding: 20px 20px 20px; }
+.how .pp-btn { position: static; margin-top: 20px; }
+.cfmsg { position: absolute; left: 0; right: 0; top: 290px; text-align: center; color: var(--on-accent); }
+.cfmsg b { display: block; font: var(--f-title1); }
+.cfmsg small { display: block; margin-top: 8px; font: var(--f-sub); opacity: .8; }
+.ov.cf { cursor: pointer; background: var(--scrim-strong); }
+.cfplus { position: absolute; right: 24px; top: 188px; z-index: 3; font: var(--f-headline); font-weight: 800; color: var(--mint-400); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .4s var(--snappy); }
+.cfplus.on { opacity: 1; transform: none; }
+
+.fly { position: absolute; width: 30px; height: 30px; z-index: 80; pointer-events: none; object-fit: contain; }
+.toast { position: absolute; left: 50%; bottom: 112px; z-index: 97; transform: translate(-50%, 10px); max-width: 320px; padding: 11px 16px; border-radius: 14px; background: rgba(10,14,30,.9); color: #fff; font: var(--f-sub); font-weight: 600; text-align: center; opacity: 0; transition: opacity .25s, transform .25s var(--snappy); pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* the push notification is the onboarding one */
+.push { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 96; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 24px; text-align: left; cursor: pointer; font-family: var(--font);
+  background: rgba(245,246,250,.92); color: #0b1220; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,.3); transform: translateY(-160%); transition: transform .5s var(--bouncy); }
+.push.on { transform: none; }
+.push-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--violet-500), var(--indigo-800)); overflow: hidden; }
+.push-icon img { width: 52px; margin: -2px 0 0 -6px; }
+.push-main { flex: 1; min-width: 0; }
+.push-top { display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 600; } .push-top span { color: var(--ink-secondary); font-weight: 500; }
+.push-main p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
+.push:focus-visible { outline: 3px solid var(--blue-500); }
+.tap { position: absolute; z-index: 99; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 0 2px rgba(255,255,255,.85) inset, 0 0 0 1px rgba(0,0,0,.25); opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s; pointer-events: none; }
+.tap.show { opacity: 1; transform: none; }
+.tap.down { transform: scale(.72); background: rgba(255,255,255,.8); }
+.ring { position: absolute; z-index: 98; border: 2px solid rgba(255,255,255,.9); border-radius: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; box-shadow: 0 0 0 4px rgba(20,100,255,.5); }
+.ring.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+</style>
+
+<div class="page">
+  <div class="device-wrap" id="deviceWrap">
+    <div class="device" id="device">
+      <div class="screen" id="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="statusbar" id="statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <svg width="76" height="13" viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M33 2.6c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 33 .9c-2.9 0-5.5 1.1-7.4 3l1.2 1.2A8.7 8.7 0 0 1 33 2.6Zm0 3.4c1.5 0 2.8.6 3.8 1.5L38 6.3a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Zm0 3.4c.6 0 1.1.2 1.5.6L33 11.5 31.5 10c.4-.4.9-.6 1.5-.6Z"/><rect x="48.5" y="1" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.5" y="3" width="19" height="7" rx="2"/><rect x="73" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg>
+        </div>
+
+        <!-- HOME -->
+        <section class="pg on" id="home" aria-label="Home">
+          <div class="home" id="homeScroll">
+            <div class="home-top">
+              <img class="art" src="{{home_top}}" alt="The $4,000 Treasure Trove event">
+              <button class="hot" style="left:330px;top:20px;width:42px;height:30px" data-toast="Menu isn't part of this prototype" aria-label="Menu"></button>
+              <div class="strip" aria-label="Your balances">
+                <div class="strip-coins"><b><span id="coins">236,378</span><img id="coinTarget" src="{{coin}}" alt=""></b><span>Game coins</span></div>
+                <div class="strip-conv"><b>3h 45m</b><span>Converts</span></div>
+                <div class="strip-cash" id="stripCash"><b id="cash">$99.99</b><span>Cash out</span></div>
+              </div>
+            </div>
+            <div class="home-body">
+              <img class="art" src="{{home_body}}" alt="Double your coins, shortcut to big money and the mission board">
+              <button class="bn" id="bn" aria-label="Invite a friend"></button>
+            </div>
+          </div>
+          <div class="tabbar"><img src="{{tabbar}}" alt="Tabs: Home, Tasks, Safe, Events, Leaderboard"><button class="hot" style="left:80px;top:4px;width:313px;height:50px" data-toast="Only Home is live in this prototype" aria-label="Other tabs"></button></div>
+        </section>
+
+        <!-- INVITE HUB / MY REFERRALS -->
+        <section class="pg" id="hub" aria-label="Referral program"></section>
+        <!-- FRIEND PASS -->
+        <section class="pg" id="pass" aria-label="Friend Pass"></section>
+        <!-- WELCOME BONUS -->
+        <section class="pg" id="welcome" aria-label="Welcome bonus"></section>
+
+        <!-- share sheet -->
+        <div class="ov bottom" id="share" data-dismiss="shareClose">
+          <div class="sheet" role="dialog" aria-label="Share your code">
+            <span class="grab" aria-hidden="true"></span>
+            <h2>Share your code</h2>
+            <div class="sharecard"><b>BestPlay invite</b><p id="shareText"></p></div>
+            <div class="apps" id="apps"></div>
+            <div class="acts2">
+              <button class="act" id="shareCopy">Copy message<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button>
+              <button class="act" id="shareClose">Cancel<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- code accepted: the welcome coins land on a clean screen -->
+        <div class="pp-scrim" id="won" role="dialog" aria-label="Code accepted">
+          <div class="rf-bal" id="wonBal"><span id="wonCoins">236,378</span><img id="wonCoin" src="{{coin}}" alt="coins"></div>
+          <div class="pp ob-pop" data-size="hero" data-card="dark"><div class="pp-over"><img class="bx-coins" src="{{topcoins}}" alt=""></div><div class="pp-card"><div class="pp-body">
+            <h2 class="pp-title">Code accepted!</h2>
+            <div class="pile"><img id="wonPile" src="{{pile}}" alt=""></div>
+            <div class="pp-amount" id="wonAmt">+0</div>
+            <p class="pp-text">Keep playing to open 7 gifts, 2,000,000 coins in all.</p>
+            <button class="pp-btn" data-tone="claim" id="wonGo" disabled>See my rewards</button>
+          </div></div></div>
+        </div>
+
+        <!-- a milestone is claimed: the recap -->
+        <div class="pp-scrim" id="recap" role="dialog" aria-label="Reward claimed">
+          <div class="pp ob-pop" data-size="hero" data-card="dark"><div class="pp-over"><img class="bx-coins" src="{{topcoins}}" alt=""></div><div class="pp-card"><div class="pp-body">
+            <h2 class="pp-title" id="recapK">Milestone 3 reached!</h2>
+            <div class="pile"><img src="{{pile}}" alt=""></div>
+            <div class="pp-amount" id="recapAmt">+$0.50</div>
+            <p class="pp-text" id="recapBody"></p>
+            <div class="next" id="recapNext"><div><small>Next reward</small><span id="recapNextT"></span></div><b id="recapNextV"></b></div>
+            <button class="pp-btn" data-tone="claim" id="recapGo">Awesome!</button>
+          </div></div></div>
+        </div>
+
+        <!-- cash lands in the balance -->
+        <div class="ov cf" id="cf" role="button" tabindex="-1" aria-label="Continue">
+          <div class="strip" aria-hidden="true">
+            <div class="strip-coins"><b><span id="cfCoins">236,378</span><img src="{{coin}}" alt=""></b><span>Game coins</span></div>
+            <div class="strip-conv"><b>3h 45m</b><span>Converts</span></div>
+            <div class="strip-cash" id="cfCash"><b id="cfVal">$99.99</b><span>Cash out</span></div>
+          </div>
+          <span class="cfplus" id="cfPlus">+$0.50</span>
+          <div class="cfmsg"><b id="cfMsg">+$0.50 added to your cash balance</b><small>Tap anywhere to continue</small></div>
+        </div>
+
+        <!-- how it works -->
+        <div class="pp-scrim" id="info" role="dialog" aria-label="How it works" data-dismiss="infoClose">
+          <div class="pp how" data-size="standard"><div class="pp-card">
+            <div class="pp-head" data-curve><div class="pp-eyebrow">Referral program</div></div>
+            <div class="pp-body">
+              <h2 class="pp-title">How it works</h2>
+              <ul class="ul" style="margin-top:16px">
+                <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.8-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></span><span><b>One code per player.</b> Share yours; you can use one friend's code too.</span></li>
+                <li><span class="ic"><img src="{{coin}}" alt=""></span><span><b>Only money earned after joining counts</b> toward your friend's targets.</span></li>
+                <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4M7 5h11l-2 4 2 4H7"/></svg></span><span><b>7 milestones</b> pay up to $20. The last three also need a 7, 14 and 30-day streak.</span></li>
+                <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.4 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.4-3.6-8.5s1-6.1 3.6-8.5Z"/></svg></span><span>Targets are shown in your <b>local currency</b>.</span></li>
+                <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Cash goes to your <b>Money Balance</b> the moment you claim it.</span></li>
+              </ul>
+              <button class="pp-btn" data-tone="claim" id="infoClose">Got it</button>
+            </div>
+          </div></div>
+        </div>
+
+        <button class="push" id="push" aria-label="Notification"><span class="push-icon"><img src="{{fox}}" alt=""></span><span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p id="pushB"></p></span></button>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="ring" id="ring" aria-hidden="true"></div>
+        <div class="tap" id="tap" aria-hidden="true"></div>
+        <div class="home-indicator" id="homeInd"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="group">
+      <h1>Referral program</h1>
+    </div>
+    <div class="group">
+      <span class="label">Start from</span>
+      <div class="chips" id="scenarios">
+        <button class="chip" data-s="invite" aria-pressed="true">Invite a friend</button>
+        <button class="chip" data-s="redeem" aria-pressed="false">Got an invite code</button>
+        <button class="chip" data-s="link" aria-pressed="false">Opened an invite link</button>
+        <button class="chip" data-s="reward" aria-pressed="false">Reward ready to claim</button>
+        <button class="chip" data-s="push" aria-pressed="false">Push notification</button>
+        <button class="chip" data-s="many" aria-pressed="false">Many friends</button>
+        <button class="chip" data-s="welcome" aria-pressed="false">Welcome bonus</button>
+      </div>
+    </div>
+    <div class="group tight">
+      <span class="label">Make it happen</span>
+      <div class="sims" id="sims">
+        <button class="sim" data-a="join">A friend joins</button>
+        <button class="sim" data-a="day">A day passes</button>
+        <button class="sim" data-a="week">A week passes</button>
+        <button class="sim" data-a="break">A streak breaks</button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="label">Try a code</span>
+      <div class="sims" id="codes">
+        <button class="sim" data-c="R4XB-82TN">Valid</button>
+        <button class="sim" data-c="7K2Q-X9PM">Your own</button>
+        <button class="sim" data-c="ZZZZ-0000">Unknown</button>
+        <button class="sim" data-c="OLD1-0000">Too old</button>
+        <button class="sim" data-c="NET0-0000">No connection</button>
+      </div>
+    </div>
+    <div class="transport">
+      <button class="playbtn" id="playBtn" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>Play</button>
+      <button class="playbtn" id="pauseBtn" aria-label="Pause" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg>Pause</button>
+    </div>
+    <button class="reset" id="reset">Reset</button>
+  </aside>
+</div>
+
+<script>{{kit_js}}</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sleep = KIT.sleep, nf = new Intl.NumberFormat("en-US");
+  var money = function (n) { return "$" + n.toFixed(2); };
+  var kfmt = function (n) { return n >= 1e6 ? (n / 1e6) + "M" : n >= 1e3 ? (n / 1e3) + "K" : String(n); };
+  var A = { coin: "{{coin}}", duo: "{{fox_duo}}", phone: "{{fox_phone}}", cash: "{{cash}}" };
+  var COIN = A.coin, CASH = A.cash, MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
+  var LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
+  var SHARE = "Join me on BestPlay with my code " + MY_CODE + " and get 200K coins to start!";
+
+  /* ---------- the 7 milestones ----------
+     Inviter: 25K and 50K coins arrive by themselves, then 5 cash rewards that add up to $20.
+     Invited friend: 7 coin gifts that add up to 2,000,000. Money counts only from the day the code was used.
+     Rewards 5 to 7 also need a streak of 7, 14 and 30 days. */
+  var FR = [
+    { t: "New friend joins with your code", auto: 0, coins: 25000 },
+    { t: "New friend plays a first game", auto: 1, coins: 50000 },
+    { t: "New friend earns $2", at: 2, cash: .5 },
+    { t: "New friend earns $3", at: 3, cash: 1.5 },
+    { t: "New friend earns $5 + 7-day streak", at: 5, days: 7, cash: 3 },
+    { t: "New friend earns $10 + 14-day streak", at: 10, days: 14, cash: 5 },
+    { t: "New friend earns $15 + 30-day streak", at: 15, days: 30, cash: 10 }
+  ];
+  var ME = [
+    { t: "Join with an invite code", auto: 0, coins: 200000 },
+    { t: "Play your first game", auto: 1, coins: 50000 },
+    { t: "Earn $2", at: 2, coins: 100000 },
+    { t: "Earn $3", at: 3, coins: 150000 },
+    { t: "Earn $5 + 7-day streak", at: 5, days: 7, coins: 250000 },
+    { t: "Earn $10 + 14-day streak", at: 10, days: 14, coins: 250000 },
+    { t: "Earn $15 + 30-day streak", at: 15, days: 30, coins: 1000000 }
+  ];
+  var ICON = {
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="2.2" style="fill:var(--violet-500)"/><rect x="2.5" y="6.5" width="19" height="4" rx="1.6" style="fill:var(--violet-400)"/><path d="M12 6.5V20" style="stroke:var(--gold-400)" stroke-width="2.4"/><path d="M12 6.5c-1-3.2-5.2-3.4-5.2-1s3.6 2.2 5.2 1Zm0 0c1-3.2 5.2-3.4 5.2-1s-3.6 2.2-5.2 1Z" fill="none" style="stroke:var(--gold-400)" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>',
+    spin: '<svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+    flame: '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0c.6 2.6 3.6 3.6 3.6 7A3.6 3.6 0 0 1 2.4 7C2.4 5.6 3 4.7 3.7 4c.2 1 .7 1.6 1.4 1.8C4.9 3.8 5.2 1.8 6 0Z" style="fill:var(--orange-500)"/></svg>'
+  };
+
+  /* ---------- state ---------- */
+  var S, toastT, pushT, wiring = 0;
+  function person(o) {
+    var p = { earned: 0, days: 0, played: false, done: [true, false, false, false, false, false, false], inactive: 0 };
+    for (var k in o) p[k] = o[k];
+    if (p.played) p.done[1] = true;
+    return p;
+  }
+  function fresh(scn) {
+    var s = { scn: scn, route: "home", stack: ["home"], coins: 236378, cash: 99.99, redeemed: false, me: null, friends: [], field: "", err: "", checking: false,
+              linked: false, did: {}, busy: false, nextN: 1 };
+    var ready = function () { return person({ n: 1, joined: "3 days ago", earned: 2.10, days: 3, played: true }); };
+    if (scn === "redeem" || scn === "link") { s.route = "hub"; s.stack = ["home", "hub"]; }
+    if (scn === "link") { s.field = FRIEND_CODE; s.linked = true; }
+    if (scn === "reward" || scn === "push") s.friends = [ready()];
+    if (scn === "many") s.friends = [
+      ready(),
+      person({ n: 2, joined: "today", earned: 0, days: 0, played: false }),
+      person({ n: 3, joined: "5 days ago", earned: 1.2, days: 5, played: true }),
+      person({ n: 4, joined: "6 weeks ago", earned: 15.4, days: 31, played: true, done: [true, true, true, true, true, true, true] }),
+      person({ n: 5, joined: "3 weeks ago", earned: .6, days: 0, played: true, inactive: 14 })
+    ];
+    if (scn === "many") { s.cash += 20; s.coins += 325000; }
+    if (scn === "reward" || scn === "push") s.coins += 75000;
+    if (scn === "welcome") { s.redeemed = true; s.me = person({ earned: 2.10, days: 2, played: true }); s.coins += 250000; }
+    s.nextN = s.friends.length + 1;
+    return s;
+  }
+  var mine = function () { return S.me; };
+
+  /* a person's progress: what each of the 7 steps is doing right now */
+  function reached(p, i, list) { var m = list[i]; return m.auto != null ? !!p.done[i] : p.earned >= m.at && (!m.days || p.days >= m.days); }
+  function stateOf(p, i, list) { if (p.done[i]) return "done"; return i >= 2 && reached(p, i, list) ? "ready" : "locked"; }
+  function nDone(p) { return p.done.filter(Boolean).length; }
+  function readyOf(p, list) { var r = []; for (var i = 2; i < 7; i++) if (stateOf(p, i, list) === "ready") r.push(i); return r; }
+  function nextTarget(p, list) { for (var i = 2; i < 7; i++) if (!p.done[i]) return i; return -1; }
+  function readyCash() { return S.friends.reduce(function (a, f) { return a + readyOf(f, FR).reduce(function (b, i) { return b + FR[i].cash; }, 0); }, 0); }
+  function earnedCash() { return S.friends.reduce(function (a, f) { return a + FR.reduce(function (b, m, i) { return b + (m.cash && f.done[i] ? m.cash : 0); }, 0); }, 0); }
+  function earnedCoins() { return S.friends.reduce(function (a, f) { return a + (f.done[0] ? 25000 : 0) + (f.done[1] ? 50000 : 0); }, 0); }
+  function segs(p, list) { var h = ""; for (var i = 0; i < 7; i++) { var st = stateOf(p, i, list); h += '<i class="' + (st === "done" ? "on" : st === "ready" ? "rd" : "") + '"></i>'; } return '<div class="seg" aria-hidden="true">' + h + "</div>"; }
+  function frStatus(f) { return f.inactive ? "Inactive for " + f.inactive + " days" : "Joined " + f.joined; }
+  function frRank(f) { return readyOf(f, FR).length ? 0 : f.inactive ? 3 : nDone(f) === 7 ? 2 : 1; }
+
+  /* ---------- the Home banner, in the slot of the invite card ---------- */
+  var bnKind = "";
+  function renderHome() {
+    var b = $("bn"), kind, html;
+    var rc = readyCash(), allMine = S.me && nDone(S.me) === 7;
+    if (rc > 0) kind = "ready"; else if (S.redeemed && !allMine) kind = "gift"; else if (S.friends.length) kind = "friends"; else kind = "hero";
+    if (kind === "ready") {
+      var n = S.friends.reduce(function (a, f) { return a + readyOf(f, FR).length; }, 0);
+      html = '<span class="dot" aria-hidden="true">' + n + '</span><div class="tx"><h4>Claim ' + money(rc) + '!</h4><p>' + (n > 1 ? "Your friends hit " + n + " milestones." : "A friend hit a milestone.") + " Earn up to $20 per friend!</p></div>";
+      b.className = "bn ready"; b.setAttribute("aria-label", "Claim " + money(rc) + ". A friend hit a milestone");
+    } else if (kind === "gift") {
+      var d = nDone(S.me);
+      html = '<div class="tx"><h4>Welcome bonus</h4><p>' + d + '/7 rewards claimed. Keep playing!</p></div>';
+      b.className = "bn gift"; b.setAttribute("aria-label", "Welcome bonus. " + d + " of 7 rewards claimed");
+    } else if (kind === "friends") {
+      var c = earnedCash(), k = S.friends.length;
+      html = '<div class="tx"><h4>' + (k === 1 ? "1 friend is playing" : k + " friends are playing") + '</h4><p>' + money(c) + " earned so far. Up to $20 per friend!</p></div>";
+      b.className = "bn"; b.setAttribute("aria-label", k + " friends are playing. " + money(c) + " earned so far");
+    } else {
+      html = '<div class="tx"><span class="k">Invite a friend, get</span><span class="big"><span class="amt">$20</span><span class="pf">per<br>friend</span></span><span class="s"><img src="' + A.cash + '" alt="">Paid in cash as they play</span></div>';
+      b.className = "bn"; b.setAttribute("aria-label", "Invite a friend, get $20 per friend. Paid in cash as they play");
+    }
+    b.innerHTML = html + '<img src="' + A.duo + '" alt="">';
+    if (kind !== bnKind) { b.classList.add("swap"); bnKind = kind; }
+    $("coins").textContent = nf.format(S.coins);
+    $("cash").textContent = money(S.cash);
+  }
+
+  /* ---------- the page head shared by the referral pages ---------- */
+  function head(kind) {
+    var tx = kind === "hub" ? '<h1>Referral<br>program</h1>' : '<span class="k">Invite a friend, get</span><span class="big"><span class="amt">$20</span><span class="pf">per<br>friend</span></span>';
+    return '<header class="rf-head' + (kind === "hub" ? "" : " compact") + '"><button class="rf-back" data-a="back" aria-label="Back">' + ICON.back + '</button>' +
+      '<button class="rf-info" data-a="info" aria-label="How it works">' + ICON.info + '</button><div class="tx">' + tx + '</div><img src="' + A.duo + '" alt=""></header>';
+  }
+  function tabs(sel) {
+    var pip = S.friends.some(function (f) { return readyOf(f, FR).length; }) ? '<span class="pip" aria-label="Reward ready"></span>' : "";
+    return '<div class="rf-tabs" role="tablist" aria-label="Referral program"><button class="rf-tab" role="tab" id="tabInvite" data-a="tab" data-t="hub" aria-selected="' + (sel === "hub") + '">Invite Friends</button>' +
+      '<button class="rf-tab" role="tab" id="tabRefs" data-a="tab" data-t="friends" aria-selected="' + (sel === "friends") + '">My referrals' + pip + '</button></div>';
+  }
+
+  /* ---------- invite hub ---------- */
+  function renderHub() {
+    var pg = $("hub"), inv = S.hubTab !== "friends", h = head("hub") + '<div class="rf-scroll" id="hubScroll">' + tabs(inv ? "hub" : "friends");
+    if (inv) {
+      h += '<div class="hub">' +
+        '<span class="k">Earn up to</span><span class="amt">$20</span><p class="s">per friend through 7 milestones</p>' +
+        '<span class="gets">Your friend gets up to <b>2,000,000</b><img src="' + A.coin + '" alt="coins"></span>' +
+        '<button class="ticket" id="ticket" data-a="copy" aria-label="Your invite code ' + MY_CODE + '. Tap to copy"><span><small>Your invite code</small><b>' + MY_CODE + '</b></span><span class="cp">' + ICON.copy + '</span></button></div>';
+      if (!S.redeemed) {
+        h += '<div class="card redeem' + (S.err ? " bad" : "") + '" id="redeemBox"><p>Got an invite code?</p><div class="f"><input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Enter code" aria-label="Invite code" aria-describedby="codeNote" value="' + S.field + '"><button class="go" id="redeemBtn" data-a="redeem"' + (S.field.length < 9 || S.checking ? " disabled" : "") + '>Redeem</button></div>' +
+          '<div class="err" id="codeErr" role="alert"' + (S.err ? "" : " hidden") + '>' + ICON.warn + '<span id="codeErrT">' + S.err + '</span></div>' +
+          '<div class="note" id="codeNote"' + (S.linked && !S.err ? "" : " hidden") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Code filled in from your friend\'s invite link. Tap Redeem to use it.</span></div></div>';
+      } else {
+        var d = nDone(S.me);
+        h += '<div class="card tight"><button class="mine' + (S.did.fresh ? " fresh" : "") + '" id="myRewards" data-a="welcome"><span class="ic">' + ICON.gift + '</span><span class="mid"><span class="row"><b>Your rewards</b><span class="n">' + (d === 7 ? "All 7 claimed" : d + "/7") + '</span></span>' + segs(S.me, ME) + '</span>' + ICON.chev + '</button></div>';
+        S.did.fresh = false;
+      }
+    } else {
+      h += refsBody();
+    }
+    h += "</div>";
+    h += '<div class="rf-fade"></div><button class="rf-cta" id="cta" data-a="' + (inv ? "share" : "tab") + '" data-t="hub">' + (inv ? "Share your code" : "Invite Friends") + "</button>";
+    pg.innerHTML = h;
+    var inp = $("code");
+    if (inp) {
+      inp.addEventListener("input", function () {
+        var v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0, 4) + "-" + v.slice(4);
+        inp.value = v; S.field = v; S.err = ""; setBox();
+      });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") redeem(); });
+    }
+  }
+  function setBox() {
+    var box = $("redeemBox"); if (!box) return;
+    box.classList.toggle("bad", !!S.err);
+    $("codeErr").hidden = !S.err; $("codeErrT").textContent = S.err;
+    if (S.err) $("codeNote").hidden = true;
+    $("redeemBtn").disabled = S.field.length < 9 || S.checking;
+    $("redeemBtn").textContent = S.checking ? "Checking" : "Redeem";
+  }
+
+  /* ---------- my referrals ---------- */
+  function refsBody() {
+    var h = '<div class="card earn"><small>My referral earnings</small><div class="two"><div class="c"><b>' + money(earnedCash()) + '</b><span>Cash</span></div><i class="sep"></i><div class="c"><b>' + kfmt(earnedCoins()) + '<img src="' + A.coin + '" alt=""></b><span>Coins</span></div></div></div>';
+    if (!S.friends.length) {
+      return h + '<div class="empty" style="margin-top:34px"><img src="' + A.phone + '" alt=""><h3>No friends yet</h3><p>Share your code. When a friend joins and plays, they show up here and you earn up to $20 each.</p></div>';
+    }
+    h += '<h3 class="h2">Friends (' + S.friends.length + ')</h3><div class="list">';
+    S.friends.slice().sort(function (a, b) { return frRank(a) - frRank(b) || a.n - b.n; }).forEach(function (f) {
+      var rd = readyOf(f, FR), n = nDone(f), cash = rd.reduce(function (a, i) { return a + FR[i].cash; }, 0);
+      var right = rd.length ? '<span class="pill">Claim ' + money(cash) + '</span>' : n === 7 ? '<span class="pill soft">$20 earned</span>' : f.inactive ? '<span class="pill mute">Inactive</span>' : ICON.chev;
+      h += '<button class="fr' + (n === 7 ? " done" : f.inactive ? " idle" : "") + '" id="friend' + f.n + '" data-a="pass" data-n="' + f.n + '"><div class="t"><span class="av">' + f.n + '</span><div class="nm"><b>Friend #' + f.n + '</b><small>' + frStatus(f) + " · " + n + '/7</small></div>' + right + "</div>" + segs(f, FR) + "</button>";
+    });
+    return h + "</div>";
+  }
+
+  /* ---------- Friend Pass (inviter) ---------- */
+  function rows(p, list, who) {
+    var h = "";
+    list.forEach(function (m, i) {
+      var st = stateOf(p, i, list), chips = "";
+      if (i >= 2) {
+        chips = '<span class="' + (p.earned >= m.at ? "ok" : "") + '">' + money(p.earned) + " / $" + m.at + "</span>";
+        if (m.days) chips += '<span class="' + (p.days >= m.days ? "ok" : p.streakBroke ? "warn" : "") + '">' + ICON.flame + Math.min(p.days, m.days) + "/" + m.days + " days</span>";
+      }
+      var label = st === "done" ? (who === "friend" ? "You got: " : "Collected: ") : "You get: ";
+      var val = m.cash ? "<em>+" + money(m.cash) + "</em>" : '<em class="coins">+' + kfmt(m.coins) + ' <img src="' + A.coin + '" alt="coins"></em>';
+      var right = st === "ready" ? '<button class="claim" id="claim' + i + '" data-a="claim" data-i="' + i + '" aria-label="Claim ' + (m.cash ? money(m.cash) : kfmt(m.coins) + " coins") + '">Claim</button>' : "";
+      h += '<div class="row7 ' + st + (i === 6 ? " final" : "") + '" id="row' + i + '"><span class="no">' + (st === "done" ? ICON.check : i + 1) + '</span><div class="tx"><b>' + m.t + "</b>" + (chips ? '<div class="chips2">' + chips + "</div>" : "") + '<div class="rw">' + label + val + "</div></div>" + right + "</div>";
+    });
+    return '<div class="ms">' + h + "</div>";
+  }
+  function streakNote(p) {
+    if (p.streakBroke) return '<p class="foot" style="color:var(--ink-warn)">Streak reset: ' + (p === S.me ? "you" : "your friend") + " missed a day. The streak targets start again from day 1.</p>";
+    return "";
+  }
+  function renderPass() {
+    var f = S.friends.filter(function (x) { return x.n === S.passN; })[0]; if (!f) return;
+    var i = nextTarget(f, FR), all = nDone(f) === 7, h = head("pass") + '<div class="rf-scroll" id="passScroll">';
+    h += '<div class="card" style="margin-top:14px"><div class="who"><span class="av">' + f.n + '</span><div class="nm"><b>Friend #' + f.n + '</b><small>' + (f.inactive ? "Inactive for " + f.inactive + " days" : "Joined with your code " + f.joined) + '</small></div><div class="upto">Earn up to<b>$20</b></div></div>';
+    if (all) {
+      h += '<div class="info"><span class="tile"><img src="' + A.coin + '" alt=""></span><div><b>All 7 milestones done.</b> $20 earned from Friend #' + f.n + '.</div></div>';
+    } else {
+      var to = i < 0 ? 15 : FR[i].at, from = i > 2 ? FR[i - 1].at : 0, pct = Math.max(0, Math.min(100, f.earned / to * 100));
+      var sub = readyOf(f, FR).length ? "A reward is ready. Claim it below!" : f.earned < to ? money(to - f.earned) + " to go until $" + to : "Dollar target reached. Keep the streak going.";
+      h += '<div class="prog"><small>Your friend earned since joining</small><b class="v">' + money(f.earned) + '</b><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><p>' + sub + '</p><em>Only money earned after joining counts</em></div>';
+    }
+    h += '</div><h3 class="h2">Your rewards</h3>' + rows(f, FR, "friend") + streakNote(f) + '<p class="foot">Cash rewards go straight to your Money Balance.</p></div>';
+    $("pass").innerHTML = h;
+  }
+
+  /* ---------- Welcome bonus (invited friend) ---------- */
+  function renderWelcome() {
+    var p = S.me, i = nextTarget(p, ME), all = nDone(p) === 7;
+    var h = head("pass").replace('</header>', '<div class="rf-bal" id="welBal" style="left:56px;right:auto;top:62px"><span id="welCoins">' + nf.format(S.coins) + '</span><img src="' + A.coin + '" alt="coins"></div></header>').replace('<button class="rf-info"', '<button class="rf-info" style="display:none"') + '<div class="rf-scroll" id="welScroll">';
+    h += '<div class="card" style="margin-top:14px"><div class="wb"><span class="ic">' + ICON.gift + '</span><b>Your welcome bonus</b><span class="n">' + nDone(p) + '/7 claimed</span></div>';
+    if (all) {
+      h += '<div class="info"><span class="tile"><img src="' + A.coin + '" alt=""></span><div><b>All 7 rewards claimed.</b> 2,000,000 coins are in your balance.</div></div>';
+    } else {
+      var to = FR.length && ME[i].at, pct = Math.max(0, Math.min(100, p.earned / to * 100));
+      h += '<div class="prog"><small>Earned since you joined</small><b class="v">' + money(p.earned) + '</b><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><p>' + (readyOf(p, ME).length ? "A reward is ready. Claim it below!" : p.earned < to ? money(to - p.earned) + " to go until $" + to : "Dollar target reached. Keep the streak going.") + '</p><em>Only money earned after you used the code counts</em></div>';
+    }
+    h += '</div><h3 class="h2">Your rewards</h3>' + rows(p, ME, "me") + streakNote(p) + '<p class="foot">Every reward you collect also pays the friend who invited you.</p></div>';
+    h += '<div class="rf-fade"></div><button class="rf-cta" id="playNow" data-a="play">Play now</button>';
+    $("welcome").innerHTML = h;
+  }
+
+  /* ---------- routing: pages slide in from the right ---------- */
+  function paint() {
+    var top = S.stack.length - 1;
+    ["home", "hub", "pass", "welcome"].forEach(function (id) {
+      var at = S.stack.lastIndexOf(id), el = $(id);
+      el.classList.toggle("on", at === top);
+      el.classList.toggle("under", at > -1 && at === top - 1);
+    });
+    S.route = S.stack[top];
+    $("statusbar").classList.toggle("dark", S.route === "home" && $("homeScroll").scrollTop > 140);
+  }
+  function render() {
+    renderHome();
+    if (S.stack.indexOf("hub") > -1) renderHub();
+    if (S.stack.indexOf("pass") > -1) renderPass();
+    if (S.stack.indexOf("welcome") > -1) renderWelcome();
+    paint();
+  }
+  function go(route, opts) {
+    if (opts && opts.tab) S.hubTab = opts.tab;
+    if (route === "pass") S.passN = opts.n;
+    if (S.stack[S.stack.length - 1] === route) { render(); return; }
+    S.stack.push(route); render();
+  }
+  function back() {
+    if (S.stack.length < 2 || S.busy) return;
+    var gone = S.stack.pop(); render();
+    setTimeout(function () { if (S.stack.indexOf(gone) < 0) $(gone).innerHTML = ""; }, 450);
+  }
+  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); }, 2400); }
+  function overlay(id, on) { $(id).classList.toggle("on", on); }
+  function isOn(id) { return $(id).classList.contains("on"); }
+
+  /* ---------- sharing and copying ---------- */
+  function copyCode() {
+    S.did.copy = true;
+    try { if (navigator.clipboard) navigator.clipboard.writeText(MY_CODE).catch(function () {}); } catch (e) {}
+    toast("Code copied: " + MY_CODE);
+  }
+  var G = {
+    msg: '<path d="M20 11.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.4L5 19.5l1.2-3.3C4.9 15 4 13.4 4 11.5 4 7.9 7.6 5 12 5s8 2.9 8 6.5Z"/>',
+    tel: '<path d="M6.5 4h3L11 8l-2 1.2a11 11 0 0 0 5.8 5.8L16 13l4 1.5v3A2.5 2.5 0 0 1 17.5 20 13.5 13.5 0 0 1 4 6.5 2.5 2.5 0 0 1 6.5 4Z"/>',
+    mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/>',
+    note: '<path d="M5 7h14M5 12h14M5 17h8"/>',
+    more: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
+  };
+  // the system's own app colours: this is the iOS share sheet, not a BestPlay screen
+  var APPS = [["Messages", "#34c759", "msg"], ["WhatsApp", "#25d366", "tel"], ["Mail", "#0a84ff", "mail"], ["Notes", "#ffcc00", "note"], ["More", "#8e8e93", "more"]];
+  function buildShare() {
+    $("shareText").innerHTML = SHARE + "<br><u>" + LINK + "</u>";
+    $("apps").innerHTML = APPS.map(function (a, i) { return '<button class="app" id="app' + i + '" data-app="' + a[0] + '"><i style="background:' + a[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + G[a[2]] + "</svg></i>" + a[0] + "</button>"; }).join("");
+    Array.prototype.forEach.call($("apps").children, function (b) { b.onclick = function () { sendTo(b.getAttribute("data-app")); }; });
+  }
+  function sendTo(app) { S.did.share = true; overlay("share", false); toast(app === "More" ? "Shared" : "Sent with " + app); }
+
+  /* ---------- redeeming a friend's code ---------- */
+  function checkCode(c) {
+    if (c === "NET0-0000") return "offline";
+    if (c === MY_CODE) return "own";
+    if (S.redeemed) return "used";
+    if (c === "OLD1-0000") return "old";
+    return c === FRIEND_CODE ? "ok" : "bad";
+  }
+  var MSG = { bad: "That code doesn't exist. Check it and try again.", own: "That's your own code. Share it with a friend instead.", used: "You've already used an invite code. Only one code per player.",
+              old: "This code is for new players, and your account is too old for it.", offline: "No connection. Check your internet and try again." };
+  function redeem() {
+    if (S.busy || S.checking || S.redeemed || S.field.length < 9) return;
+    S.checking = true; S.err = ""; setBox(); var sc = S;
+    sleep(KIT.reduce ? 80 : 700).then(function () {
+      if (S !== sc) return; S.checking = false;
+      var r = checkCode(S.field);
+      if (r !== "ok") { S.err = MSG[r]; setBox(); var i = $("code"); if (i) i.focus({ preventScroll: true }); return; }
+      accepted();
+    });
+  }
+  // The +200K coins land on a clean screen and fly to the balance; then the "Your rewards" card appears.
+  function accepted() {
+    var sc = S; S.busy = true; S.redeemed = true; S.me = person({ earned: .22, days: 1, played: true }); S.did.redeem = true;
+    var from = S.coins; $("wonCoins").textContent = nf.format(from); $("wonAmt").textContent = "+0"; $("wonGo").disabled = true;
+    overlay("won", true);
+    KIT.countTo($("wonAmt"), 0, 200000, 900, function (v) { return "+" + nf.format(Math.round(v)); }, function () { return S === sc; });
+    sleep(KIT.reduce ? 200 : 1300).then(function () {
+      if (S !== sc) return;
+      return KIT.flyCoins($("wonPile"), $("wonBal"), 14, COIN);
+    }).then(function () {
+      if (S !== sc) return;
+      S.coins += 200000; KIT.countTo($("wonCoins"), from, S.coins, 600, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; });
+      renderHome(); S.busy = false; return sleep(KIT.reduce ? 100 : 700);
+    }).then(function () { if (S === sc) $("wonGo").disabled = false; });
+  }
+  function wonDone() {
+    if ($("wonGo").disabled) return; overlay("won", false); S.did.fresh = true; render();
+  }
+
+  /* ---------- claiming ---------- */
+  function claimFriend(f, i) {
+    if (S.busy || !f || f.done[i] || stateOf(f, i, FR) !== "ready") return; S.busy = true;
+    var m = FR[i], sc = S; f.done[i] = true;
+    $("recapK").textContent = "Milestone " + (i + 1) + " reached!"; $("recapAmt").textContent = "+" + money(m.cash);
+    $("recapBody").innerHTML = "<b>Your friend earned $" + m.at + ".</b><br>Your reward went straight to your Money Balance.";
+    var nx = nextTarget(f, FR);
+    $("recapNext").hidden = nx < 0;
+    if (nx > -1) { $("recapNextT").textContent = FR[nx].t.replace("New friend", "New friend"); $("recapNextV").textContent = "+" + money(FR[nx].cash); }
+    renderPass(); renderHub(); renderHome(); S.claim = { amount: m.cash }; S.did.claim = true;
+    sleep(KIT.reduce ? 60 : 250).then(function () { if (S !== sc) return; S.busy = false; overlay("recap", true); });
+  }
+  function recapGo() {
+    if (S.busy || !isOn("recap")) return; S.busy = true; var sc = S, amt = S.claim.amount, from = S.cash;
+    overlay("recap", false);
+    $("cfCoins").textContent = nf.format(S.coins); $("cfVal").textContent = money(from); $("cfMsg").textContent = "+" + money(amt) + " added to your cash balance";
+    $("cfPlus").textContent = "+" + money(amt); $("cfPlus").classList.remove("on");
+    sleep(KIT.reduce ? 40 : 300).then(function () {
+      if (S !== sc) return; overlay("cf", true); return sleep(KIT.reduce ? 80 : 420);
+    }).then(function () {
+      if (S !== sc) return; return KIT.flyCoins($("recapGo"), $("cfCash"), 8, CASH);
+    }).then(function () {
+      if (S !== sc) return;
+      S.cash = Math.round((S.cash + amt) * 100) / 100;
+      KIT.countTo($("cfVal"), from, S.cash, 700, function (v) { return money(v); }, function () { return S === sc; });
+      $("cfPlus").classList.add("on"); renderHome(); S.busy = false;
+    });
+  }
+  function cfDone() { if (S.busy || !isOn("cf")) return; overlay("cf", false); }
+  function claimMine(i) {
+    if (S.busy || !S.me || S.me.done[i] || stateOf(S.me, i, ME) !== "ready") return; S.busy = true; var m = ME[i], p = S.me, sc = S, from = S.coins;
+    p.done[i] = true; S.did.mine = true;
+    var btn = $("claim" + i); var src = btn || $("row" + i);
+    KIT.flyCoins(src, $("welBal"), 12, COIN).then(function () {
+      if (S !== sc) return;
+      S.coins += m.coins; KIT.countTo($("welCoins"), from, S.coins, 700, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; });
+      renderWelcome(); renderHub(); renderHome(); paint(); S.busy = false;
+      if (nDone(p) === 7) toast("All 7 rewards claimed. 2,000,000 coins!");
+    });
+    renderWelcome(); paint();
+  }
+
+  /* ---------- push ---------- */
+  function showPush(title, body, onTap) {
+    $("pushB").textContent = title + ". " + body;
+    var p = $("push"); p.classList.add("on"); p.onclick = function () { hidePush(); if (onTap) onTap(); };
+    clearTimeout(pushT); pushT = setTimeout(hidePush, 6000);
+  }
+  function hidePush() { $("push").classList.remove("on"); }
+  function pushReady(f, i) {
+    showPush("Your friend reached milestone " + (i + 1), "Claim " + money(FR[i].cash) + " now.", function () {
+      S.stack = ["home"]; go("hub", { tab: "friends" }); go("pass", { n: f.n });
+    });
+  }
+
+  /* ---------- the buttons beside the phone: time passes, friends join ---------- */
+  function sim(a) {
+    if (S.busy) return;
+    if (a === "join") {
+      var f = person({ n: S.nextN++, joined: "today", earned: 0, days: 0, played: false });
+      S.friends.push(f); S.coins += 25000; toast("Friend #" + f.n + " joined with your code. +25K coins");
+      render(); return;
+    }
+    var hadReady = {}; S.friends.forEach(function (f) { hadReady[f.n] = readyOf(f, FR).join(); });
+    var dd = a === "week" ? 7 : 1, mm = a === "week" ? 4.2 : .9, pushed = false;
+    if (a === "break") {
+      var any = false; S.friends.concat(S.me ? [S.me] : []).forEach(function (p) { if (p.days > 0) { p.days = 0; p.streakBroke = true; any = true; } });
+      toast(any ? "Streaks reset to 0 days" : "No streaks to break yet"); render(); return;
+    }
+    S.friends.forEach(function (f) {
+      if (f.inactive) return;
+      f.streakBroke = false; f.earned = Math.round((f.earned + mm) * 100) / 100; f.days += dd;
+      if (!f.played) { f.played = true; f.done[1] = true; S.coins += 50000; }
+    });
+    if (S.me) { S.me.streakBroke = false; S.me.earned = Math.round((S.me.earned + mm) * 100) / 100; S.me.days += dd; }
+    S.friends.forEach(function (f) {
+      var now = readyOf(f, FR), was = hadReady[f.n];
+      if (!pushed && now.length && now.join() !== was) { pushed = true; pushReady(f, now[0]); }
+    });
+    toast(a === "week" ? "A week passes" : "A day passes");
+    render();
+  }
+
+  /* ---------- scenarios, autoplay, reset ---------- */
+  function start(scn) {
+    KIT.stopPlay(); KIT.clearCoins(); clearTimeout(toastT); hidePush();
+    ["share", "won", "recap", "cf", "info"].forEach(function (id) { overlay(id, false); });
+    $("toast").classList.remove("on");
+    ["hub", "pass", "welcome"].forEach(function (id) { $(id).innerHTML = ""; $(id).classList.remove("on", "under"); });
+    S = fresh(scn); S.hubTab = "hub"; bnKind = ""; render(); $("homeScroll").scrollTop = 0;
+    if (scn === "push") { var sc = S; sleep(900).then(function () { if (S === sc) pushReady(S.friends[0], 2); }); }
+  }
+  function current() { return $("scenarios").querySelector('[aria-pressed="true"]').getAttribute("data-s"); }
+  Array.prototype.forEach.call($("scenarios").querySelectorAll(".chip"), function (c) {
+    c.onclick = function () {
+      Array.prototype.forEach.call($("scenarios").querySelectorAll(".chip"), function (o) { o.setAttribute("aria-pressed", String(o === c)); });
+      start(c.getAttribute("data-s"));
+    };
+  });
+  Array.prototype.forEach.call($("sims").children, function (b) { b.onclick = function () { sim(b.getAttribute("data-a")); }; });
+  Array.prototype.forEach.call($("codes").children, function (b) {
+    b.onclick = function () {
+      var inp = $("code"); if (!inp) { toast(S.redeemed ? "A code is already used. Start from \"Got an invite code\"" : "Open the invite hub's code box first"); return; }
+      S.field = b.getAttribute("data-c"); S.err = ""; inp.value = S.field; setBox(); inp.focus({ preventScroll: true });
+    };
+  });
+
+  /* one handler for everything inside the phone */
+  $("screen").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-toast]"); if (t) { toast(t.getAttribute("data-toast")); return; }
+    var b = e.target.closest("[data-a]"); if (!b || S.busy && b.getAttribute("data-a") !== "back") return;
+    var a = b.getAttribute("data-a");
+    if (a === "back") back();
+    else if (a === "info") overlay("info", true);
+    else if (a === "tab") { S.hubTab = b.getAttribute("data-t"); S.stack = S.stack.filter(function (r) { return r === "home"; }).concat("hub"); render(); }
+    else if (a === "copy") copyCode();
+    else if (a === "share") { buildShare(); overlay("share", true); }
+    else if (a === "redeem") redeem();
+    else if (a === "welcome") go("welcome");
+    else if (a === "play") { S.stack = ["home"]; render(); }
+    else if (a === "pass") go("pass", { n: +b.getAttribute("data-n") });
+    else if (a === "claim") { var i = +b.getAttribute("data-i"); if (S.route === "pass") claimFriend(S.friends.filter(function (f) { return f.n === S.passN; })[0], i); else claimMine(i); }
+  });
+  $("bn").onclick = function () {
+    if (readyCash() > 0) { S.hubTab = "friends"; go("hub"); }
+    else if (S.redeemed && !(S.me && nDone(S.me) === 7)) { S.hubTab = "hub"; go("hub"); }
+    else if (S.friends.length) { S.hubTab = "friends"; go("hub"); }
+    else { S.hubTab = "hub"; go("hub"); }
+  };
+  $("shareClose").onclick = function () { overlay("share", false); };
+  $("shareCopy").onclick = function () { overlay("share", false); try { if (navigator.clipboard) navigator.clipboard.writeText(SHARE + " " + LINK).catch(function () {}); } catch (e) {} toast("Message copied"); };
+  $("infoClose").onclick = function () { overlay("info", false); };
+  $("wonGo").onclick = wonDone;
+  $("recapGo").onclick = recapGo;
+  $("cf").onclick = cfDone;
+  $("homeScroll").addEventListener("scroll", paint);
+
+  // Autoplay taps through what the current scenario left on screen, one goal per scenario.
+  function target() {
+    if (S.busy) return null;
+    if (isOn("info")) return $("infoClose");
+    if (isOn("won")) return $("wonGo").disabled ? null : $("wonGo");
+    if (isOn("recap")) return $("recapGo");
+    if (isOn("cf")) return $("cf");
+    if (isOn("share")) return $("app0");
+    var sc = S.scn, r = S.route;
+    if (sc === "invite") {
+      if (S.did.share) return "done";
+      if (r === "home") return $("bn");
+      return $("cta");
+    }
+    if (sc === "redeem" || sc === "link") {
+      if (S.did.redeem && r === "welcome") return "done";
+      if (r === "welcome") return "done";
+      if (!S.redeemed) { if (S.field !== FRIEND_CODE) { S.field = FRIEND_CODE; var i = $("code"); if (i) i.value = FRIEND_CODE; setBox(); return null; } return $("redeemBtn"); }
+      return $("myRewards");
+    }
+    if (sc === "reward" || sc === "push" || sc === "many") {
+      if (S.did.claim) return "done";
+      if (r === "home") return $("bn");
+      if (r === "hub") return $("friend1") || null;
+      if (r === "pass") { var rd = readyOf(S.friends.filter(function (f) { return f.n === S.passN; })[0], FR); return rd.length ? $("claim" + rd[0]) : "done"; }
+    }
+    if (sc === "welcome") {
+      if (S.did.mine) return "done";
+      if (r === "home") return $("bn");
+      if (r === "hub") return $("myRewards");
+      if (r === "welcome") { var m = readyOf(S.me, ME); return m.length ? $("claim" + m[0]) : "done"; }
+    }
+    return "done";
+  }
+  function autoplay() { start(current()); KIT.autoplay(target); }
+  KIT.wire(autoplay, function () { start(current()); });
+  KIT.overlays(["share", "won", "recap", "cf", "info"], { noFocus: ["won", "recap", "cf"] });
+  KIT.fit();
+  start("invite");
+})();
+</script>

@@ -25,7 +25,12 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'website', 'flows');
 
 // where each prototype lives on the published site (tools/build.py site())
-const PROTO_PAGE = { 'cashout-prototype.html': 'prototype', 'onboarding-prototype.html': 'onboarding', 'boost-prototype.html': 'boost', 'survey-prototype.html': 'survey' };
+const PROTO_PAGE = { 'cashout-prototype.html': 'prototype', 'onboarding-prototype.html': 'onboarding', 'boost-prototype.html': 'boost', 'survey-prototype.html': 'survey', 'referral-prototype.html': 'referral' };
+
+
+// typing into the redeem box, the way a player does
+const TYPE = c => ['js', `(function(){var i=document.querySelector('#code');i.value='${c}';i.dispatchEvent(new Event('input'));})()`];
+const SIM = a => ['click', `.sim[data-a="${a}"]`];
 
 const FLOWS = [
   {
@@ -121,6 +126,58 @@ const FLOWS = [
     screens: [
       { name: 'Check all that apply', note: 'Several answers allowed; they show a check.', scenario: 'multi', do: [['wait', 1400], ['click', '#answers button:nth-child(1)'], ['wait', 300], ['click', '#answers button:nth-child(3)'], ['wait', 700]] },
       { name: 'Already collected', note: 'The card is done for today.', scenario: 'done', do: [['wait', 1400]] }
+    ]
+  },
+  {
+    id: 'referral', feature: 'Referral', title: 'Referral · invite a friend', prototype: 'referral-prototype.html',
+    blurb: 'The $20 banner on Home, the invite hub with your code, the share sheet, and a friend joining.',
+    screens: [
+      { name: 'Home', note: 'The banner states the reward: $20 per friend, paid in cash as they play.', scenario: 'invite', do: [['wait', 1400]] },
+      { name: 'Invite hub', note: 'Your code, tap to copy; friends get up to 2,000,000 coins.', do: [['click', '#bn'], ['wait', 1000]] },
+      { name: 'Share sheet', note: 'A ready-made message with a deep link.', do: [['click', '#cta'], ['wait', 900]] },
+      { name: 'My referrals, empty', note: 'No friend yet: a nudge to share.', do: [['click', '#shareClose'], ['wait', 500], ['click', '#tabRefs'], ['wait', 800]] },
+      { name: 'A friend joins', note: 'Friends are numbered, no usernames. 25K coins arrive at once.', do: [SIM('join'), ['wait', 900]] },
+      { name: 'Home, friends playing', note: 'Once friends play, the banner reports what they earned.', do: [['click', '[data-a="back"]'], ['wait', 1000]] }
+    ]
+  },
+  {
+    id: 'referral-claim', feature: 'Referral', title: 'Referral · claim a reward', prototype: 'referral-prototype.html',
+    blurb: 'A friend reaches a milestone: the banner, the Friend Pass, the recap, and the cash landing in the balance.',
+    screens: [
+      { name: 'Home, reward ready', note: 'The banner turns green: Claim $0.50, with a red badge.', scenario: 'reward', do: [['wait', 1400]] },
+      { name: 'My referrals', note: 'Cash and coins earned; the friend shows a Claim pill and a 7-step bar.', do: [['click', '#bn'], ['wait', 1000]] },
+      { name: 'Friend Pass', note: 'What the friend earned since joining, and the 7 rewards.', do: [['click', '#friend1'], ['wait', 1000]] },
+      { name: 'Milestone reached', note: 'A recap, with the next reward.', do: [['click', '#claim2'], ['wait', 1300]] },
+      { name: 'Cash lands', note: 'Banknotes fly into the cash balance: $99.99 to $100.49.', do: [['click', '#recapGo'], ['wait', 4200]] },
+      { name: 'Friend Pass, claimed', note: 'The row is checked; the next target is in view.', do: [['click', '#cf'], ['wait', 900]] },
+      { name: 'Push notification', note: 'A later milestone arrives as a push, which opens the Friend Pass.', do: [SIM('week'), ['wait', 1200]] }
+    ]
+  },
+  {
+    id: 'referral-friends', feature: 'Referral', title: 'Referral · many friends', prototype: 'referral-prototype.html',
+    blurb: 'Five friends in different states, and a Friend Pass for the done and the inactive ones.',
+    screens: [
+      { name: 'My referrals, many', note: 'Ready to claim first, then in progress, done, and inactive last.', scenario: 'many', do: [['click', '#bn'], ['wait', 1200]] },
+      { name: 'Friend Pass, all 7 done', note: 'The pass becomes a summary: $20 earned.', do: [['click', '#friend4'], ['wait', 1000]] },
+      { name: 'Friend Pass, inactive', note: 'An inactive friend keeps their progress; nothing to claim.', do: [['click', '[data-a="back"]'], ['wait', 600], ['click', '#friend5'], ['wait', 1000]] },
+      { name: 'A streak breaks', note: 'The streak targets start again from day 1.', do: [SIM('break'), ['wait', 900]] },
+      { name: 'How it works', note: 'One code per player, only money earned after joining counts, streaks.', do: [['click', '[data-a="info"]'], ['wait', 900]] }
+    ]
+  },
+  {
+    id: 'referral-welcome', feature: 'Referral', title: 'Referral · the invited friend', prototype: 'referral-prototype.html',
+    blurb: 'A friend shared a code: redeem it, get 200K coins, then open 7 coin gifts as you play.',
+    screens: [
+      { name: 'Got an invite code?', note: 'The redeem box sits under your own code.', scenario: 'redeem', do: [['wait', 1500]] },
+      { name: 'Opened from a link', note: 'From an invite link the code is already filled in; the player still taps Redeem.', scenario: 'link', do: [['wait', 1500]] },
+      { name: 'Wrong code', note: 'One inline error per case: unknown, your own, too old, no connection.', scenario: 'redeem', do: [['wait', 800], TYPE('ZZZZ-0000'), ['click', '#redeemBtn'], ['wait', 1600]] },
+      { name: 'Your own code', note: 'It is not allowed to use your own code.', do: [TYPE('7K2Q-X9PM'), ['click', '#redeemBtn'], ['wait', 1600]] },
+      { name: 'Code accepted', note: '200K coins land on a clean screen and fly to the balance.', do: [TYPE('R4XB-82TN'), ['click', '#redeemBtn'], ['until', "!document.querySelector('#wonGo').disabled"], ['wait', 600]] },
+      { name: 'Your rewards', note: 'The redeem box is replaced by a 2/7 card.', do: [['click', '#wonGo'], ['wait', 1000]] },
+      { name: 'Welcome bonus', note: 'Seven coin gifts, 2,000,000 in all, and what you earned since joining.', do: [['click', '#myRewards'], ['wait', 1000]] },
+      { name: 'A gift is ready', note: 'Reaching a target lights the row with a Claim button.', do: [SIM('week'), ['wait', 900]] },
+      { name: 'Gift claimed', note: 'Coins fly to the balance, up in the header.', do: [['click', '#claim2'], ['wait', 3200]] },
+      { name: 'Home, welcome bonus', note: 'The banner shows how many gifts are claimed.', do: [['click', '#playNow'], ['wait', 1400]] }
     ]
   }
 ];
