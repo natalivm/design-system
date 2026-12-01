@@ -9,3 +9,4 @@ __pycache__/
 
 # impeccable downloads its engine binary here on first run
 .claude/skills/impeccable/scripts/bin/
+node_modules/
