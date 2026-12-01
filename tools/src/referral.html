@@ -603,7 +603,7 @@ button, input { font-family: var(--font); }
   }
   function fresh(scn) {
     var s = { scn: scn, route: "home", stack: ["home"], coins: 236378, cash: 99.99, redeemed: false, me: null, friends: [], field: "", err: "", checking: false,
-              linked: false, did: {}, busy: false, nextN: 1 };
+              linked: false, did: {}, busy: false, nextN: 1, ch: START[scn] || 0 };   // ch: the chapter of the story this scenario starts in
     var ready = function () { return person({ n: 1, age: 3, earned: 2.10, days: 3, played: true }); };
     if (scn === "redeem" || scn === "link") { s.route = "hub"; s.stack = ["home", "hub"]; }
     if (scn === "link") { s.field = FRIEND_CODE; s.linked = true; }
@@ -812,7 +812,7 @@ button, input { font-family: var(--font); }
     if (S.stack.indexOf("hub") > -1) renderHub();
     if (S.stack.indexOf("pass") > -1) renderPass();
     if (S.stack.indexOf("welcome") > -1) renderWelcome();
-    paint();
+    paint(); suggest();
   }
   function go(route, opts) {
     S.notice = false;
@@ -895,7 +895,7 @@ button, input { font-family: var(--font); }
     }).then(function () { if (S === sc) $("wonGo").disabled = false; });
   }
   function wonDone() {
-    if ($("wonGo").disabled) return; overlay("won", false); S.did.fresh = true; render();
+    if ($("wonGo").disabled) return; overlay("won", false); S.did.fresh = true; S.did.redeemed = true; render();
   }
 
   /* ---------- claiming ---------- */
@@ -937,7 +937,7 @@ button, input { font-family: var(--font); }
     KIT.flyCoins(src, bal, 12, COIN).then(function () {
       if (S !== sc) return;
       S.coins += m.coins; KIT.countTo($("welCoins"), from, S.coins, 700, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; });
-      redraw(); renderHub(); renderHome(); paint(); S.busy = false;
+      redraw(); renderHub(); renderHome(); paint(); S.busy = false; suggest();
       if (nDone(p) === 7) toast("All 7 rewards claimed. 2,000,000 coins!");
     });
     redraw(); paint();
@@ -975,7 +975,15 @@ button, input { font-family: var(--font); }
     var dd = a === "week" ? 7 : 1, mm = a === "week" ? 4.2 : .9, pushed = false;
     if (a === "break") {
       var any = false; S.friends.concat(S.me ? [S.me] : []).forEach(function (p) { if (p.days > 0) { p.days = 0; p.streakBroke = true; any = true; } });
+      if (any) S.did.broke = true;
       toast(any ? "Streaks reset to 0 days" : "No streaks to break yet"); render(); return;
+    }
+    // Nobody has joined yet: the time that passes is the time since a friend joined with the shared code, so the first friend
+    // joins at the start of it and is part-way by the end (this is the empty state's "A week passes").
+    var spawned = 0;
+    if (!S.friends.length && !S.me) {
+      var f0 = person({ n: S.nextN++, age: 0, earned: 0, days: 0, played: false });
+      S.friends.push(f0); S.coins += 25000; spawned = f0.n;
     }
     S.friends.forEach(function (f) {
       f.age += dd; if (f.inactive) { f.inactive += dd; return; }
@@ -987,8 +995,54 @@ button, input { font-family: var(--font); }
       var now = readyOf(f, FR), was = (hadReady[f.n] || "").split(","), fresh = now.filter(function (i) { return was.indexOf(String(i)) < 0; });
       if (!pushed && fresh.length) { pushed = true; pushReady(f, fresh[0]); }
     });
-    toast(a === "week" ? "A week passes" : "A day passes");
+    toast((spawned ? "Friend #" + spawned + " joined. " : "") + (a === "week" ? "A week passes" : "A day passes"));
     render();
+  }
+
+  /* ---------- the story: the scenarios as one flow ----------
+     The scenarios in the panel are seven places in one player's story, so Auto plays them as one: it starts in the chapter the
+     chosen scenario belongs to and goes on to the end. A chapter is over when its done() says so. That looks at what has
+     happened, not at how, so someone going their own way in Manual is still placed right.
+     The prompt shows the chapter's line and the buttons that make time pass and friends join, with the one the story wants next
+     lit. On a phone there is no panel with those buttons, so without it half of the flow could not be reached. */
+  var CH = [
+    { hint: "Start by sharing your code", done: function () { return !!S.did.share; } },
+    { hint: "Nobody has joined yet", pick: "join", done: function () { return S.friends.length > 0; } },
+    { hint: "A friend is in. Let time pass", pick: "week", done: function () { return readyCash() > 0 || !!S.did.claim; } },
+    { hint: "A reward is ready. Claim it", done: function () { return readyCash() === 0 && !!S.did.claim; } },
+    { hint: "More friends, more rewards", pick: "join", done: function () { return S.friends.length >= 3; } },
+    { hint: "What if a friend misses a day?", pick: "break", done: function () { return !!S.did.broke && S.did.seen > 4; } },
+    { hint: "Now the other side: a friend's link", pick: "link2", done: function () { return !!S.did.redeemed; } },
+    { hint: "Let time pass to earn your bonus", pick: "week", done: function () { return !!S.did.mine; } }
+  ];
+  // where each scenario sits in the story
+  var START = { invite: 0, redeem: 6, link: 6, reward: 3, push: 3, many: 3, welcome: 7 };
+  function chapter() { while (S.ch < CH.length && CH[S.ch].done()) S.ch++; return S.ch; }
+
+  function anyStreak() { return S.friends.concat(S.me ? [S.me] : []).some(function (p) { return p.days > 0; }); }
+  function chipOk(id) { return id === "join" ? S.friends.length < 5 : id === "break" ? anyStreak() : id === "link2" ? !S.redeemed : true; }
+  function somethingReady() { return readyCash() > 0 || !!(S.me && readyOf(S.me, ME).length); }
+  function emptyList() { return S.route === "hub" && S.hubTab === "friends" && !S.friends.length; }
+  // what the story wants next, or, on the empty list of friends, what that screen is waiting for
+  function hintNow() {
+    if (emptyList()) return "Nobody has joined yet";
+    if (somethingReady()) return "A reward is ready. Claim it";
+    var st = CH[chapter()]; return st ? st.hint : "That's the whole flow";
+  }
+  // the thing to make happen for it, when the next step is something that happens rather than something to tap
+  function pickNow() {
+    if (emptyList()) return "join";
+    if (somethingReady()) return null;
+    var pick = (CH[chapter()] || {}).pick; return pick && chipOk(pick) ? pick : null;
+  }
+  var LABEL = { join: "A friend joins", week: "A week passes", "break": "A streak breaks", link2: "Open an invite link" };
+  // The menu behind the "i" on a phone opens with the next step on top (and a dot on the "i" says there is one); the same button is
+  // lit in "Make it happen".
+  function suggest() {
+    if (!S) return;   // the first start() closes the overlays before there is any state
+    var pick = pickNow();
+    Array.prototype.forEach.call($("sims").children, function (b) { b.classList.toggle("pick", b.getAttribute("data-a") === pick); });
+    KIT.suggest(hintNow(), pick ? LABEL[pick] : "", pick ? function () { sim(pick); } : null);
   }
 
   /* ---------- scenarios, autoplay, reset ---------- */
@@ -1046,39 +1100,64 @@ button, input { font-family: var(--font); }
   $("cf").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cfDone(); } };
   $("homeScroll").addEventListener("scroll", paint);
 
-  // Autoplay taps through what the current scenario left on screen, one goal per scenario.
+  // Autoplay taps through the story (above), one goal per chapter, using the same buttons as someone playing by hand.
+  // An event of the story that Auto makes happen itself, after a pause so the screen before it can be seen: nobody taps "a week
+  // passes". The toast says what happened.
+  function fire(id) {
+    var now = Date.now();
+    if (S.did.atCh !== S.ch) { S.did.atCh = S.ch; S.did.at = now; }
+    if (now - S.did.at < 1800) return null;
+    S.did.at = now; sim(id); return null;
+  }
+  function onFriends() { return S.route === "hub" && S.hubTab === "friends"; }
+  // get to the list of friends: back out of a friend, open the tab, or open the hub
+  function toFriends() { var r = S.route; return r === "pass" || r === "welcome" ? $(r).querySelector(".rf-back") : r === "hub" ? $("tabRefs") : $("bn"); }
   function target() {
+    suggest();
     if (S.busy) return null;
     if (isOn("info")) return $("infoClose");
     if (isOn("won")) return $("wonGo").disabled ? null : $("wonGo");
     if (isOn("recap")) return $("recapGo");
     if (isOn("cf")) return $("cf");
     if (isOn("share")) return $("app0");
-    var sc = S.scn, r = S.route;
-    if (sc === "invite") {
-      if (S.did.share) return "done";
-      if (r === "home") return $("bn");
-      return $("cta");
+    var c = chapter(), r = S.route;
+    if (c >= CH.length) return "done";
+    if (c === 0) return r === "home" ? $("bn") : $("cta");                             // share the code
+    if (c === 1 || c === 4) return onFriends() ? fire("join") : toFriends();            // a friend joins
+    if (c === 2) return onFriends() ? fire("week") : toFriends();                       // time passes: a reward is ready
+    if (c === 3) {                                                                      // claim what is ready, from the push or the list
+      if ($("push").classList.contains("on")) return $("push");
+      if (r === "pass" || r === "welcome") {
+        var pf = S.friends.filter(function (f) { return f.n === S.passN; })[0], rd = r === "pass" && pf ? readyOf(pf, FR) : [];
+        return rd.length ? $("claim" + rd[0]) : $(r).querySelector(".rf-back");
+      }
+      if (onFriends()) { var hf = S.friends.filter(function (f) { return readyOf(f, FR).length; })[0]; return hf ? $("friend" + hf.n) : null; }
+      return toFriends();
     }
-    if (sc === "redeem" || sc === "link") {
-      if (S.did.redeem && r === "welcome") return "done";
-      if (r === "welcome") return "done";
-      if (!S.redeemed) { if (S.field !== FRIEND_CODE) { S.field = FRIEND_CODE; var i = $("code"); if (i) i.value = FRIEND_CODE; setBox(); return null; } return $("redeemBtn"); }
-      return $("myRewards");
+    if (c === 5) {                                                                      // a streak breaks, and what a friend's page says about it
+      if (!S.did.broke) {
+        if (!anyStreak()) { S.did.broke = true; S.did.seen = 9; return null; }          // nothing to break: skip it
+        return onFriends() ? fire("break") : toFriends();
+      }
+      if (r === "pass") {
+        if (!S.did.seen) $("passScroll").scrollTo({ top: 330, behavior: KIT.reduce ? "auto" : "smooth" });
+        S.did.seen = (S.did.seen || 0) + 1; return null;                                // let it be read
+      }
+      return onFriends() ? $("friend" + S.friends[0].n) : toFriends();
     }
-    if (sc === "reward" || sc === "push" || sc === "many") {
-      if (S.did.claim) return "done";
-      if (r === "home") return $("bn");
-      if (r === "hub") return $("friend1") || null;
-      if (r === "pass") { var rd = readyOf(S.friends.filter(function (f) { return f.n === S.passN; })[0], FR); return rd.length ? $("claim" + rd[0]) : "done"; }
+    if (c === 6) {                                                                      // the other side: a code from a friend
+      if (S.redeemed) return null;
+      if (S.field !== FRIEND_CODE) {
+        if (S.scn === "redeem") { S.field = FRIEND_CODE; var i = $("code"); if (i) i.value = FRIEND_CODE; setBox(); return null; }   // typed, as in the scenario
+        return fire("link2");                                                           // or opened from the friend's link, which fills it in
+      }
+      return $("redeemBtn");
     }
-    if (sc === "welcome") {
-      if (S.did.mine) return "done";
-      if (r === "home") return $("bn");
-      if (r === "hub") return $("myRewards");
-      if (r === "welcome") { var m = readyOf(S.me, ME); return m.length ? $("claim" + m[0]) : "done"; }
-    }
-    return "done";
+    // c === 7: the welcome bonus, which needs time to pass before there is something to claim
+    if (r === "home") return $("bn");
+    if (r === "hub") return S.hubTab === "friends" ? $("tabInvite") : $("myRewards");
+    if (r === "welcome") { var m = readyOf(S.me, ME); return m.length ? $("claim" + m[0]) : fire("week"); }
+    return $(r).querySelector(".rf-back");
   }
   function autoplay() { start(current()); KIT.autoplay(target); }
   KIT.wire(autoplay, function () { start(current()); });
