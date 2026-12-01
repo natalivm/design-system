@@ -1085,9 +1085,12 @@ main { padding-top: 28px; }
    On a phone the site is one list of the prototypes. Each has Auto (it plays itself) and Manual (you tap through it),
    and opens full screen. Every other page, the navigation and the switches are hidden. The list is drawn by the
    script after the page (from the .proto-sec sections above), so a new prototype shows up here too.
+   Touch devices only: a touch screen up to 640px wide, or held sideways (the turn-upright screen below). A mouse-driven
+   window, however narrow or zoomed in, keeps the full site: replacing it would take Flows, Motion and the rest away from
+   anyone who zooms (WCAG 1.4.10). To try this on a desktop, turn on touch emulation in the browser's device toolbar.
    The media query is repeated as PHONE in that script: change both together. */
 .m-app, .m-player { display: none; }
-@media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+@media (hover: none) and (pointer: coarse) and (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
   .skip, .bar, .shell { display: none !important; }
   .m-app { display: block; box-sizing: border-box; max-width: 560px; margin: 0 auto; padding: 36px var(--gutter-r) 48px var(--gutter-l); }
   .m-player { display: flex; }
@@ -1109,7 +1112,7 @@ main { padding-top: 28px; }
 /* the open prototype: a slim bar with the way back, and the phone filling the rest */
 .m-player { position: fixed; inset: 0; z-index: 100; flex-direction: column; background: var(--site-canvas); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .m-player[hidden] { display: none; }
-.m-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 var(--gutter-r) 0 6px; }
+.m-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 var(--gutter-r) 0 6px; touch-action: none; }
 .m-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: var(--site-fg); font: 500 15px/1 var(--f-mono); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .m-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .m-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/1 var(--f-mono); color: var(--site-muted); }
@@ -1690,13 +1693,15 @@ main { padding-top: 28px; }
 </div>
 <script>
 (function () {
-  var PHONE = window.matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 500px)");
+  // Same condition as the media query in the styles ("Phone version"): change both together.
+  var PHONE = window.matchMedia("(hover: none) and (pointer: coarse) and (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 500px)");
+  var ROUTE = /^#([a-z0-9-]+)\/(auto|manual)$/;
   var root = document.documentElement, app = document.getElementById("m-app"), items = document.getElementById("m-items");
   var player = document.getElementById("m-player"), stage = document.getElementById("m-stage"), loading = document.getElementById("m-loading");
   var back = document.getElementById("m-back"), title = document.getElementById("m-title");
   var PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>';
   // no prototype chain, so a hash like #constructor/auto cannot find "constructor" on Object
-  var byId = Object.create(null), frame = null, shown = "", entered = false;
+  var byId = Object.create(null), frame = null, shown = "";
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
@@ -1741,23 +1746,39 @@ main { padding-top: 28px; }
   function clear() { if (frame) { frame.remove(); frame = null; } }
   function close() {
     if (!shown) return;
-    var key = shown; shown = ""; entered = false;
+    var key = shown; shown = "";
     clear();
     player.hidden = true; app.inert = false; root.classList.remove("m-playing");
     var opener = items.querySelector('[data-key="' + key + '"]'); if (opener && PHONE.matches) opener.focus({ preventScroll: true });
   }
   function route(fromHash) {
-    var m = /^#([a-z0-9-]+)\/(auto|manual)$/.exec(location.hash), p = m && byId[m[1]];
-    if (PHONE.matches && p) { if (fromHash && !shown) entered = true; open(p, m[2], fromHash); } else close();
+    var m = ROUTE.exec(location.hash), p = m && byId[m[1]];
+    if (PHONE.matches && p) { if (fromHash && !shown) mark(); open(p, m[2], fromHash); } else close();
   }
 
+  // The entry made by moving to Auto or Manual from the page is marked, so Back can tell it from a page that was opened
+  // straight onto a prototype (a shared link, a reload of one). history.state survives a reload; a variable would not.
+  function marked() { return !!(history.state && history.state.m); }
+  function mark() { try { history.replaceState({ m: 1 }, "", location.href); } catch (e) {} }
   back.addEventListener("click", function () {
-    // opened from the list: step back through history, so the browser's own back agrees; opened by a link: just close
-    if (entered) history.back();
+    // from the list: step back through history, so the browser's own back agrees; opened by a link: just close
+    if (marked()) history.back();
     else { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search); route(false); }
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown) { e.preventDefault(); back.click(); } });
+
+  // A phone link (#boost/auto) on a bigger screen goes to that prototype's own page (#boost), not the Overview, which is
+  // what the page's router makes of a hash it does not know. Rewritten before the router reads it.
+  function desktopHash() {
+    var m = ROUTE.exec(location.hash);
+    if (PHONE.matches || !m || !byId[m[1]] || !history.replaceState) return false;
+    history.replaceState(null, "", "#" + m[1]);
+    return true;
+  }
+
   window.addEventListener("hashchange", function (e) {
     var was = !!shown;
+    desktopHash();
     route(true);
     // These hashes are the phone version's. The page's own router (in the script below, registered after this one) would
     // also see them, scroll to the top (the page scrolls smoothly) and drag the list up behind the player, then the list
@@ -1765,7 +1786,13 @@ main { padding-top: 28px; }
     // to bring the list back exactly where it was.
     if (PHONE.matches && (was || shown)) e.stopImmediatePropagation();
   });
-  if (PHONE.addEventListener) PHONE.addEventListener("change", function () { route(false); }); else if (PHONE.addListener) PHONE.addListener(function () { route(false); });
+  function resized() {
+    route(false);
+    // grew out of the phone layout with a prototype open: land on that prototype's own page
+    if (desktopHash()) window.dispatchEvent(new Event("hashchange"));
+  }
+  if (PHONE.addEventListener) PHONE.addEventListener("change", resized); else if (PHONE.addListener) PHONE.addListener(resized);
+  desktopHash();
   route(false);
 })();
 </script>
