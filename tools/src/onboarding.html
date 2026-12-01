@@ -44,7 +44,6 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
 .device-wrap { flex: none; }
 .device { position: relative; width: 417px; height: 876px; border-radius: 64px; background: #0c0d10; padding: 12px; box-sizing: border-box; box-shadow: 0 0 0 2px #2a2c31, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(167,18,241,.12); transform-origin: top left; }
 .screen { position: relative; width: 393px; height: 852px; border-radius: 52px; overflow: hidden; background: #eef3fb; isolation: isolate; color: var(--ink); }
-.island { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 90; }
 .home-indicator { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; z-index: 95; pointer-events: none; transition: background .3s; }
 .home-indicator.light { background: #fff; }
 
@@ -247,7 +246,6 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   <div class="device-wrap" id="deviceWrap">
     <div class="device" id="device">
       <div class="screen" id="screen">
-        <div class="island" aria-hidden="true"></div>
         <div class="home" id="home">
           <img class="art" src="{{banner}}" alt="Win $1,000 event">
           <div class="bluebg">
