@@ -313,8 +313,20 @@ def bundle_js():
     write(P('design-system', 'components', 'bundle.js'), js)
 
 
+def onboarding_block(pattern, start, end):
+    """re.search in tools/src/onboarding.html for the text between two marker comments; if one was edited away, name it."""
+    text = read(P('tools', 'src', 'onboarding.html'))
+    m = re.search(pattern, text, re.S)
+    if m is None:
+        gone = [k for k in (start, end) if k not in text]
+        raise ValueError('tools/src/onboarding.html: marker %s not found (tools/build.py copies the block from %s to %s into design-system/components/)'
+                         % (' and '.join(gone) if gone else '%s after %s' % (end, start), start, end))
+    return m
+
+
 def mission_css():
-    return re.search(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)', read(P('tools', 'src', 'onboarding.html')), re.S).group(0)
+    return onboarding_block(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)',
+                            '/* ---------- MissionCard ---------- */', '/* ---------- CoachMark ---------- */').group(0)
 
 
 def boost_css():
@@ -323,7 +335,7 @@ def boost_css():
 
 
 def glow_js():
-    return re.search(r'/\* glow:start \*/(.*?)/\* glow:end \*/', read(P('tools', 'src', 'onboarding.html')), re.S).group(1)
+    return onboarding_block(r'/\* glow:start \*/(.*?)/\* glow:end \*/', '/* glow:start */', '/* glow:end */').group(1)
 
 
 def components():
@@ -352,11 +364,18 @@ def tokens_vars():
     return '\n}\n'.join(b.split('*/\n', 1)[-1] if b.startswith('/*') else b for b in keep[:2]) + '\n}\n'
 
 
+def html_document(fragment):
+    """A prototype's source is a fragment (title, styles, markup, script). Wrap it as a complete page: opened from disk
+    without a doctype and a charset, a browser uses quirks mode and guesses the encoding (garbled text, 8 px of extra height)."""
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<style>html,body{margin:0}</style>\n</head>\n<body>\n' + fragment + '\n</body>\n</html>\n')
+
+
 def prototype(src, out, assets, extra=None):
     h = read(P('tools', 'src', src)).replace('{{tokens_css}}', tokens_vars()).replace('{{popup_css}}', read(P('tools', 'src', 'popup.css'))).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
     files = {k: P('tools', 'assets', assets, f) for k, f in assets_map(assets).items()}
     files.update(extra or {})
-    write(P('prototype', out), fill(h, files))
+    write(P('prototype', out), html_document(fill(h, files)))
 
 
 def assets_map(folder):
@@ -453,11 +472,7 @@ def site():
         shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
     for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
                       ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html'), ('referral-prototype.html', 'referral.html')):
-        body = read(P('prototype', src))
-        if not body.lstrip().lower().startswith('<!doctype'):
-            body = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                    '<style>html,body{margin:0}</style>\n</head>\n<body>\n' + body + '\n</body>\n</html>\n')
-        write(os.path.join(out, 'prototype', name), body)
+        shutil.copyfile(P('prototype', src), os.path.join(out, 'prototype', name))   # already a complete page: see html_document()
 
 
 def build_all(with_site=False):
@@ -471,6 +486,8 @@ if __name__ == '__main__':
     build_all('--site' in args)
     if '--check' in args:
         r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:   # git could not say (no .git, "dubious ownership", ...): an empty answer would read as "up to date"
+            sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
     print('built: tokens.css, components, 5 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))

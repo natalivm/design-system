@@ -1,6 +1,6 @@
 # BestPlay design system and prototypes
 
-Design system and clickable prototype for the cash-out flow, rebuilt from the Figma page "Cashout Button Rework" with iOS fixes.
+The BestPlay design system, five clickable iPhone prototypes built on it (cash out, onboarding, 2x coins, Quick Survey and referral), and the website that shows them. The cash-out flow was rebuilt from the Figma page "Cashout Button Rework" with iOS fixes.
 
 | Folder | What's in it |
 |---|---|
@@ -51,12 +51,12 @@ It is portrait only. The prototypes are portrait iPhone screens, so there is no 
 
 ## Flows
 
-The Flows page shows every screen of the prototypes, one row per flow, in order, like the flow pages in Figma. Each screen has a **Copy** button (a PNG on the clipboard: paste it into Figma), a **PNG** button, and each flow has **Download PNGs**, a zip named `01 Home.png`, `02 Cash-out sheet.png`, … so the layers arrive named and in order. The PNGs are made in the browser from the small WebP files, so the repo does not carry them.
+The Flows page shows every screen of the prototypes, one row per flow, in order, like the flow pages in Figma. Each screen has a **Copy** button (a PNG on the clipboard: paste it into Figma), a **PNG** button, and each flow has **Download PNGs**, a zip named after the flow's title (`Cash out.zip`) with one PNG per screen, named `01 Home.png`, `02 Cash-out sheet.png`, … so the layers arrive named and in order. A character a file name cannot hold (`/ \ : * ? " < > |`) becomes `-`, so "Got an invite code?" is `01 Got an invite code-.png`. The PNGs are made in the browser from the small WebP files, so the repo does not carry them.
 
 To add a feature's flow, or change a screen, edit the `FLOWS` list at the top of `tools/capture_flows.js`: each flow is a prototype, a title, and its screens, where each screen is the actions that get the prototype there. Then:
 
 ```bash
-npm i playwright   # once, in any folder; also needs Python with Pillow
+npm i playwright   # once, in the repo root or a folder above it (the script finds it by walking up from tools/); also needs Python with Pillow
 ```
 
 ```bash
@@ -112,4 +112,4 @@ python3 tools/build.py
 | `design-system/tokens.json` and `tools/assets/` | `ios/Cashout/Assets.xcassets`: a colorset per colour token, an imageset per distinct art file. The build then checks every image name in `ios/**/*.swift` against it and stops if one is not in the catalog |
 | all of the above | the blocks between `/* @gen … */` and `/* @end … */` in `website/index.html` |
 
-`python3 tools/build.py --check` rebuilds and fails if a committed file changed; CI runs it on every push.
+`python3 tools/build.py --check` rebuilds and fails if a committed file changed; it needs a git checkout, and says so when there is none. CI runs it on every pull request into `main` and on every push to `main`; only a push to `main` (or a manual run) also deploys the site.
