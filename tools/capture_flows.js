@@ -160,7 +160,8 @@ const FLOWS = [
       { name: 'My referrals, many', note: 'Ready to claim first, then in progress, done, and inactive last.', scenario: 'many', do: [['click', '#bn'], ['wait', 1200]] },
       { name: 'Friend Pass, all 7 done', note: 'The pass becomes a summary: $20 earned.', do: [['click', '#friend4'], ['wait', 1000]] },
       { name: 'Friend Pass, inactive', note: 'An inactive friend keeps their progress; nothing to claim.', do: [['click', '[data-a="back"]'], ['wait', 600], ['click', '#friend5'], ['wait', 1000]] },
-      { name: 'A streak breaks', note: 'The streak targets start again from day 1.', do: [SIM('break'), ['wait', 900]] },
+      { name: 'Friend Pass, in progress', note: 'Nothing to claim yet: the bar shows how far to the next target.', do: [['click', '[data-a="back"]'], ['wait', 600], ['click', '#friend3'], ['wait', 1000]] },
+      { name: 'A streak breaks', note: 'The streak targets start again from day 1.', do: [SIM('break'), ['js', "document.querySelector('#passScroll').scrollTop = 330"], ['wait', 900]] },
       { name: 'How it works', note: 'One code per player, only money earned after joining counts, streaks.', do: [['click', '[data-a="info"]'], ['wait', 900]] }
     ]
   },
@@ -172,12 +173,24 @@ const FLOWS = [
       { name: 'Opened from a link', note: 'From an invite link the code is already filled in; the player still taps Redeem.', scenario: 'link', do: [['wait', 1500]] },
       { name: 'Wrong code', note: 'One inline error per case: unknown, your own, too old, no connection.', scenario: 'redeem', do: [['wait', 800], TYPE('ZZZZ-0000'), ['click', '#redeemBtn'], ['wait', 1600]] },
       { name: 'Your own code', note: 'It is not allowed to use your own code.', do: [TYPE('7K2Q-X9PM'), ['click', '#redeemBtn'], ['wait', 1600]] },
+      { name: 'Account too old', note: 'Not eligible: the rule is still to be set, so "too old" stands in.', do: [TYPE('OLD1-0000'), ['click', '#redeemBtn'], ['wait', 1600]] },
+      { name: 'No connection', note: 'The code stays in the box so it can be tried again.', do: [TYPE('NET0-0000'), ['click', '#redeemBtn'], ['wait', 1600]] },
       { name: 'Code accepted', note: '200K coins land on a clean screen and fly to the balance.', do: [TYPE('R4XB-82TN'), ['click', '#redeemBtn'], ['until', "!document.querySelector('#wonGo').disabled"], ['wait', 600]] },
       { name: 'Your rewards', note: 'The redeem box is replaced by a 2/7 card.', do: [['click', '#wonGo'], ['wait', 1000]] },
+      { name: 'Another invite link', note: 'Only one code per player, so a second link says why it cannot be used.', do: [['click', '.sim[data-a="link2"]'], ['wait', 1000]] },
       { name: 'Welcome bonus', note: 'Seven coin gifts, 2,000,000 in all, and what you earned since joining.', do: [['click', '#myRewards'], ['wait', 1000]] },
       { name: 'A gift is ready', note: 'Reaching a target lights the row with a Claim button.', do: [SIM('week'), ['wait', 900]] },
       { name: 'Gift claimed', note: 'Coins fly to the balance, up in the header.', do: [['click', '#claim2'], ['wait', 3200]] },
       { name: 'Home, welcome bonus', note: 'The banner shows how many gifts are claimed.', do: [['click', '#playNow'], ['wait', 1400]] }
+    ]
+  },
+  {
+    id: 'referral-welcome-done', feature: 'Referral', title: 'Referral · all 7 gifts claimed', prototype: 'referral-prototype.html',
+    blurb: 'The end of the welcome bonus: every gift claimed, and Home goes back to the invite banner.',
+    screens: [
+      { name: 'Gifts ready', note: 'Five weeks in, every dollar target and streak is reached.', scenario: 'welcome', do: [['click', '#bn'], ['wait', 800], ['click', '#myRewards'], ['wait', 900], SIM('week'), SIM('week'), SIM('week'), SIM('week'), SIM('week'), ['js', "document.querySelector('#welScroll').scrollTop = 120"], ['wait', 1000]] },
+      { name: 'All 7 claimed', note: 'The card says so; 2,000,000 coins are in the balance.', do: [['click', '#claim2'], ['wait', 3300], ['click', '#claim3'], ['wait', 3300], ['click', '#claim4'], ['wait', 3300], ['click', '#claim5'], ['wait', 3300], ['click', '#claim6'], ['wait', 3300], ['js', "document.querySelector('#welScroll').scrollTop = 0"], ['wait', 900]] },
+      { name: 'Home, invite banner again', note: 'With nothing left to claim, the banner invites friends again.', do: [['click', '#playNow'], ['wait', 1400]] }
     ]
   }
 ];

@@ -9,6 +9,13 @@
    Built from the Figma page "Referral Program v2" (Bestplay v1 · A the invited friend, B the inviter) and the
    Referral Milestones prototype: $20 per friend through 7 milestones for the inviter, a coins-only welcome bonus
    (2,000,000 coins over 7 steps) for the invited friend, no usernames.
+   Where the Figma page left a state open, it is decided here:
+   - an invite link fills the code in and the player still taps Redeem; a second link, after a code was used, says
+     "You've already used an invite code" (the redeem box is gone by then, so the notice replaces it);
+   - when all 7 welcome gifts are claimed the card says so and the Home banner goes back to the invite banner;
+   - My referrals sorts ready to claim first, then in progress, done, and inactive last;
+   - a broken streak starts again from day 1; "too old" stands in for the not-eligible rule;
+   - cash goes to the Money Balance the moment it is claimed, as in the source prototype's copy.
    Styled from the design system: colours, radii, type and the Popup frame come from tokens.css and popup.css; the
    few values below are measured from the Home art and are not tokens yet. */
 :root {
@@ -198,6 +205,11 @@ button, input { font-family: var(--font); }
 .redeem .note[hidden] { display: none; }
 .redeem .note svg { flex: none; width: 16px; height: 16px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
+/* a link that cannot be used: one inline notice, as for a wrong code */
+.notice { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--danger-surface); color: var(--danger); font: var(--f-sub); }
+.notice svg { flex: none; width: 20px; height: 20px; margin-top: 0; stroke: var(--danger); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.notice b { font-weight: 700; }
+
 /* the 7 segments that show how far a person is */
 .seg { display: flex; gap: 4px; }
 .seg i { flex: 1; height: 8px; border-radius: 4px; background: var(--separator); transition: background .3s var(--smooth); }
@@ -362,8 +374,8 @@ button, input { font-family: var(--font); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 /* the push notification is the onboarding one */
 .push { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 96; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 24px; text-align: left; cursor: pointer; font-family: var(--font);
-  background: rgba(245,246,250,.92); color: #0b1220; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,.3); transform: translateY(-160%); transition: transform .5s var(--bouncy); }
-.push.on { transform: none; }
+  background: rgba(245,246,250,.92); color: #0b1220; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,.3); transform: translateY(-300%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .5s var(--bouncy), opacity .25s, visibility 0s .5s; }
+.push.on { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .push-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--violet-500), var(--indigo-800)); overflow: hidden; }
 .push-icon img { width: 52px; margin: -2px 0 0 -6px; }
 .push-main { flex: 1; min-width: 0; }
@@ -514,6 +526,7 @@ button, input { font-family: var(--font); }
         <button class="sim" data-a="day">A day passes</button>
         <button class="sim" data-a="week">A week passes</button>
         <button class="sim" data-a="break">A streak breaks</button>
+        <button class="sim" data-a="link2">Open an invite link</button>
       </div>
     </div>
     <div class="group">
@@ -677,6 +690,7 @@ button, input { font-family: var(--font); }
           '<div class="note" id="codeNote"' + (S.linked && !S.err ? "" : " hidden") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Code filled in from your friend\'s invite link. Tap Redeem to use it.</span></div></div>';
       } else {
         var d = nDone(S.me);
+        if (S.notice) h += '<div class="notice" id="notice" role="status">' + ICON.warn + '<span><b>This invite link can\'t be used.</b> ' + MSG.used + '</span></div>';
         h += '<div class="card tight"><button class="mine' + (S.did.fresh ? " fresh" : "") + '" id="myRewards" data-a="welcome"><span class="ic">' + ICON.gift + '</span><span class="mid"><span class="row"><b>Your rewards</b><span class="n">' + (d === 7 ? "All 7 claimed" : d + "/7") + '</span></span>' + segs(S.me, ME) + '</span>' + ICON.chev + '</button></div>';
         S.did.fresh = false;
       }
@@ -789,6 +803,7 @@ button, input { font-family: var(--font); }
     paint();
   }
   function go(route, opts) {
+    S.notice = false;
     if (opts && opts.tab) S.hubTab = opts.tab;
     if (route === "pass") S.passN = opts.n;
     if (S.stack[S.stack.length - 1] === route) { render(); return; }
@@ -796,6 +811,7 @@ button, input { font-family: var(--font); }
   }
   function back() {
     if (S.stack.length < 2 || S.busy) return;
+    S.notice = false;
     var gone = S.stack.pop(); render();
     setTimeout(function () { if (S.stack.indexOf(gone) < 0) $(gone).innerHTML = ""; }, 450);
   }
@@ -922,6 +938,13 @@ button, input { font-family: var(--font); }
   /* ---------- the buttons beside the phone: time passes, friends join ---------- */
   function sim(a) {
     if (S.busy) return;
+    if (a === "link2") {
+      // Another friend's invite link opens the hub. With no code used yet it fills the box in; after one, it says why not.
+      S.stack = ["home", "hub"]; S.hubTab = "hub"; S.err = "";
+      if (S.redeemed) { S.notice = true; toast("You've already used an invite code"); }
+      else { S.field = FRIEND_CODE; S.linked = true; }
+      render(); return;
+    }
     if (a === "join") {
       var f = person({ n: S.nextN++, joined: "today", earned: 0, days: 0, played: false });
       S.friends.push(f); S.coins += 25000; toast("Friend #" + f.n + " joined with your code. +25K coins");
@@ -978,7 +1001,7 @@ button, input { font-family: var(--font); }
     var a = b.getAttribute("data-a");
     if (a === "back") back();
     else if (a === "info") overlay("info", true);
-    else if (a === "tab") { S.hubTab = b.getAttribute("data-t"); S.stack = S.stack.filter(function (r) { return r === "home"; }).concat("hub"); render(); }
+    else if (a === "tab") { S.notice = false; S.hubTab = b.getAttribute("data-t"); S.stack = S.stack.filter(function (r) { return r === "home"; }).concat("hub"); render(); }
     else if (a === "copy") copyCode();
     else if (a === "share") { buildShare(); overlay("share", true); }
     else if (a === "redeem") redeem();
