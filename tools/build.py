@@ -27,7 +27,7 @@ def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'prototype/cashout-prototype.html', 'prototype/onboarding-prototype.html',
-             'prototype/boost-prototype.html', 'prototype/survey-prototype.html', 'design-system/components/SwiftTokens/preview.html',
+             'prototype/boost-prototype.html', 'prototype/survey-prototype.html', 'prototype/referral-prototype.html', 'design-system/components/SwiftTokens/preview.html',
              'design-system/components/Typography/preview.html', 'website/index.html']
 
 
@@ -303,6 +303,9 @@ def assets_map(folder):
                   'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg'},
         'survey': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png',
                    'head': 'head.png', 'body_pattern': 'body-pattern.png', 'coin': 'coin.svg'},
+        'referral': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'cash': 'cash.png', 'coin': 'coin.svg',
+                     'fox_duo': 'fox-duo.png', 'fox_phone': 'fox-phone.png', 'fox': 'fox.png', 'head': 'head.png', 'pile': 'pile.png',
+                     'topcoins': '../boost/topcoins.png'},
     }[folder]
 
 
@@ -312,6 +315,7 @@ def prototypes():
     prototype('onboarding.html', 'onboarding-prototype.html', 'onboarding')
     prototype('boost.html', 'boost-prototype.html', 'boost')
     prototype('survey.html', 'survey-prototype.html', 'survey')
+    prototype('referral.html', 'referral-prototype.html', 'referral')
 
 
 # ---------- previews ----------
@@ -364,6 +368,9 @@ def home_page():
     page = inline(page, 'onboarding.js', read(P('design-system', 'components', 'onboarding.js')))
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
+    # the Flows page: the screens and their notes, written by tools/capture_flows.js (empty until it has run)
+    fl = P('website', 'flows', 'flows.json')
+    page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
     write(P('website', 'index.html'), page)
 
 
@@ -373,8 +380,10 @@ def site():
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
+    if os.path.isdir(P('website', 'flows')):
+        shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
     for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
-                      ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html')):
+                      ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html'), ('referral-prototype.html', 'referral.html')):
         body = read(P('prototype', src))
         if not body.lstrip().lower().startswith('<!doctype'):
             body = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -394,4 +403,4 @@ if __name__ == '__main__':
         r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, 4 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, 5 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))
