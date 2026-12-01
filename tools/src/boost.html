@@ -35,7 +35,12 @@ button { font-family: var(--font); }
 .chip[aria-pressed="true"] { background: rgba(255,255,255,.05); color: #fff; font-weight: 600; }
 .chip[aria-pressed="true"]::before { color: #fff; }
 .chip[aria-pressed="true"]::after { opacity: 1; transform: none; }
-.chip:focus-visible, .playbtn:focus-visible, .reset:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.chip:focus-visible, .playbtn:focus-visible, .reset:focus-visible, .sim:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.sims { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 18px; }
+.sim { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 600 13px/18px var(--font); cursor: pointer; transition: background .15s; }
+.sim:hover { background: rgba(255,255,255,.08); }
+.sim:active { background: rgba(255,255,255,.14); }
+.panel .group.tight .label { padding-top: 16px; border-top: 1px solid var(--line); }
 .transport { margin: 20px 22px 0; padding: 4px; gap: 4px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid var(--line); }
 .playbtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 16px/20px var(--font); cursor: pointer; transition: background .18s, color .18s; }
 .playbtn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
@@ -264,6 +269,13 @@ button { font-family: var(--font); }
         <button class="chip" data-s="over" aria-pressed="false">Time is over</button>
       </div>
     </div>
+    <div class="group tight">
+      <span class="label">Make it happen</span>
+      <div class="sims" id="sims">
+        <button class="sim" data-a="ff">24 hours pass</button>
+        <button class="sim" data-a="last">The last 10 seconds</button>
+      </div>
+    </div>
     <div class="transport">
       <button class="playbtn" id="playBtn" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>Play</button>
       <button class="playbtn" id="pauseBtn" aria-label="Pause" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg>Pause</button>
@@ -352,7 +364,7 @@ button { font-family: var(--font); }
     $("evStartLabel").textContent = startLabel(); $("popStartLabel").textContent = startLabel();
     $("coins").textContent = nf.format(S.coins);
     $("ev").setAttribute("aria-label", S.state === "active" ? "2x coins is active. See your progress" : "2x coins, limited event. " + startLabel());
-    renderTime(); confetti.sync();
+    renderTime(); confetti.sync(); suggest();
   }
   function openPop(mode, link) {
     $("pop").setAttribute("data-mode", mode); $("modal").setAttribute("data-mode", mode);
@@ -388,7 +400,7 @@ button { font-family: var(--font); }
   function onBanner() {
     if (S.busy) return;
     if (S.state === "offer") start("banner");
-    else if (S.state === "active") { S.sawProgress = true; openPop("progress", "Close"); }
+    else if (S.state === "active") { S.sawProgress = true; openPop("progress", "Close"); suggest(); }
   }
   function onLink() {
     if (!isOn("modal")) return;
@@ -402,13 +414,13 @@ button { font-family: var(--font); }
     interstitial("Domino Legends", "Playing a round").then(function () {
       if (S !== sc) return;
       var boosted = S.state === "active";   // decided when the round ends: the clock can run out during the ad, and then it pays 1x
-      if (boosted) { S.base += PER_GAME; S.plays++; }
+      if (boosted) { S.base += PER_GAME; S.plays++; suggest(); }
       toast(boosted ? "2x boost: " + nf.format(PER_GAME) + " became " + nf.format(PER_GAME * 2) + " coins" : "You earned " + nf.format(PER_GAME) + " coins");
       return flyCoins($("game"), boosted ? 18 : 9, boosted ? PER_GAME * 2 : PER_GAME);
     }).then(function () { if (S === sc) S.busy = false; });
   }
   function timeOver() {
-    if (S.state !== "active") return; clearInterval(tickT); S.state = "over"; S.left = 0; renderTime(); openPop("over", "Tap to continue");
+    if (S.state !== "active") return; clearInterval(tickT); S.state = "over"; S.left = 0; renderTime(); openPop("over", "Tap to continue"); suggest();
   }
   function collect() {
     if (S.busy || S.state !== "over" || !isOn("modal")) return; S.busy = true; var sc = S; closePop();
@@ -479,6 +491,33 @@ button { font-family: var(--font); }
     return S.state === "done" ? "done" : null;
   }
   function autoplay() { KIT.autoplay(nextTarget); }
+
+  /* ---------- time, which the prototype cannot wait for ---------- */
+  // "24 hours pass" spins the clock down and the time-over pop-up opens; "The last 10 seconds" leaves ten seconds on it, so the
+  // clock can be watched running out on its own. Both need the boost to be running.
+  function sim(a) {
+    if (S.state !== "active") { toast(S.state === "over" || S.state === "done" ? "The boost has already ended" : "Start the boost first"); return; }
+    if (S.fast) return;
+    if (a === "ff") { closePop(); fastForward(); return; }
+    closePop(); S.left = Math.min(S.left, 10); renderTime(); toast("10 seconds left");
+  }
+  Array.prototype.forEach.call($("sims").children, function (b) { b.onclick = function () { sim(b.getAttribute("data-a")); }; });
+  // The menu behind the "i" on a phone opens with what to do next. The end of the event is the one step that cannot be tapped
+  // for: the clock is 24 hours, so that step is a button.
+  function suggest() {
+    if (!S) return;
+    var t, label = "";
+    if (S.state === "default") t = "Open the offer and start the boost";
+    else if (S.state === "offer") t = "Watch a video to start the boost";
+    else if (S.state === "active") {
+      if (S.plays < 2) t = "Play a round and see the coins double";
+      else if (!S.sawProgress) t = "Tap the banner to see your progress";
+      else { t = "Let the 24 hours run out"; label = "24 hours pass"; }
+    } else if (S.state === "over") t = "Tap to collect your coins";
+    else t = "That's the whole event";
+    Array.prototype.forEach.call($("sims").children, function (b) { b.classList.toggle("pick", !!label && b.getAttribute("data-a") === "ff"); });
+    KIT.suggest(t, label, label ? function () { sim("ff"); } : null);
+  }
   function startScenario(s, noPlay) {
     Array.prototype.forEach.call($("scenarios").children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === s ? "true" : "false"); });
     clearInterval(tickT); clearTimeout(introT); clearTimeout(toastT); $("toast").classList.remove("on"); $("modal").classList.remove("on"); $("ad").classList.remove("on");
