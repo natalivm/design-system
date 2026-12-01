@@ -520,6 +520,7 @@ var KIT = (function () {
   // next() returns the control to tap now, null to wait, or "done" to stop.
   K.autoplay = function (next) {
     var id = ++K.runId, idle = 0; K.setPlaying(true);
+    $("tap").classList.remove("show", "down"); $("ring").classList.remove("show");   // a press cut short by a scenario switch must not stay on screen
     (function step() {
       if (id !== K.runId) return;
       var t = next();
@@ -586,7 +587,7 @@ var KIT = (function () {
         { transform: "translate(" + mx + "px," + my + "px) scale(1) rotate(300deg)", opacity: 1, offset: .62, easing: "cubic-bezier(.5,0,.8,.6)" },
         { transform: "translate(" + (tx - sx) + "px," + (ty - sy) + "px) scale(.55) rotate(540deg)", opacity: 1 }
       ], { duration: K.reduce ? 1 : 900 + Math.random() * 250, delay: K.reduce ? 0 : i * 45, fill: "both" });
-      an.onfinish = function () { c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
+      an.onfinish = function () { if (!c.isConnected) return; c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
     })(i);
     return K.sleep(K.reduce ? 300 : 1000 + n * 45 + 450);
   };
@@ -602,10 +603,14 @@ var KIT = (function () {
       function sync() {
         var open = el.classList.contains("on");
         el.inert = !open;
-        if (el.getAttribute("role") === "dialog") { if (open) el.setAttribute("aria-modal", "true"); else el.removeAttribute("aria-modal"); }
+        // The dialog is the element itself, or the card inside a scrim that wraps it.
+        var dlg = el.getAttribute("role") === "dialog" ? el : el.querySelector('[role="dialog"]');
+        if (dlg) { if (open) dlg.setAttribute("aria-modal", "true"); else dlg.removeAttribute("aria-modal"); }
         if (open && noFocus.indexOf(id) < 0 && document.hasFocus()) setTimeout(function () {
           if (!el.classList.contains("on") || el.contains(document.activeElement)) return;
-          var f = el.querySelector("button:not([disabled]):not([hidden])"); if (f) f.focus({ preventScroll: true });
+          // The first button that is on screen: a mode can hide the first one in the markup, and display:none cannot take focus.
+          var f = [].filter.call(el.querySelectorAll("button:not([disabled]):not([hidden])"), function (b) { return b.getClientRects().length; })[0];
+          if (f) f.focus({ preventScroll: true });
         }, 80);
       }
       // Tapping the scrim is the same gesture as the overlay's own way out, so an overlay
@@ -618,6 +623,14 @@ var KIT = (function () {
       });
       new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class"] });
       sync();
+    });
+    // Escape is the keyboard's way out: for an open overlay that names a data-dismiss target it does what tapping the scrim does.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      for (var i = ids.length - 1; i >= 0; i--) {
+        var o = $(ids[i]), name = o && o.classList.contains("on") && o.getAttribute("data-dismiss"), b = name && $(name);
+        if (b && !b.hidden && !b.disabled) { e.preventDefault(); b.click(); return; }
+      }
     });
   };
   return K;

@@ -620,6 +620,7 @@ var KIT = (function () {
   // next() returns the control to tap now, null to wait, or "done" to stop.
   K.autoplay = function (next) {
     var id = ++K.runId, idle = 0; K.setPlaying(true);
+    $("tap").classList.remove("show", "down"); $("ring").classList.remove("show");   // a press cut short by a scenario switch must not stay on screen
     (function step() {
       if (id !== K.runId) return;
       var t = next();
@@ -686,7 +687,7 @@ var KIT = (function () {
         { transform: "translate(" + mx + "px," + my + "px) scale(1) rotate(300deg)", opacity: 1, offset: .62, easing: "cubic-bezier(.5,0,.8,.6)" },
         { transform: "translate(" + (tx - sx) + "px," + (ty - sy) + "px) scale(.55) rotate(540deg)", opacity: 1 }
       ], { duration: K.reduce ? 1 : 900 + Math.random() * 250, delay: K.reduce ? 0 : i * 45, fill: "both" });
-      an.onfinish = function () { c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
+      an.onfinish = function () { if (!c.isConnected) return; c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
     })(i);
     return K.sleep(K.reduce ? 300 : 1000 + n * 45 + 450);
   };
@@ -702,10 +703,14 @@ var KIT = (function () {
       function sync() {
         var open = el.classList.contains("on");
         el.inert = !open;
-        if (el.getAttribute("role") === "dialog") { if (open) el.setAttribute("aria-modal", "true"); else el.removeAttribute("aria-modal"); }
+        // The dialog is the element itself, or the card inside a scrim that wraps it.
+        var dlg = el.getAttribute("role") === "dialog" ? el : el.querySelector('[role="dialog"]');
+        if (dlg) { if (open) dlg.setAttribute("aria-modal", "true"); else dlg.removeAttribute("aria-modal"); }
         if (open && noFocus.indexOf(id) < 0 && document.hasFocus()) setTimeout(function () {
           if (!el.classList.contains("on") || el.contains(document.activeElement)) return;
-          var f = el.querySelector("button:not([disabled]):not([hidden])"); if (f) f.focus({ preventScroll: true });
+          // The first button that is on screen: a mode can hide the first one in the markup, and display:none cannot take focus.
+          var f = [].filter.call(el.querySelectorAll("button:not([disabled]):not([hidden])"), function (b) { return b.getClientRects().length; })[0];
+          if (f) f.focus({ preventScroll: true });
         }, 80);
       }
       // Tapping the scrim is the same gesture as the overlay's own way out, so an overlay
@@ -718,6 +723,14 @@ var KIT = (function () {
       });
       new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class"] });
       sync();
+    });
+    // Escape is the keyboard's way out: for an open overlay that names a data-dismiss target it does what tapping the scrim does.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      for (var i = ids.length - 1; i >= 0; i--) {
+        var o = $(ids[i]), name = o && o.classList.contains("on") && o.getAttribute("data-dismiss"), b = name && $(name);
+        if (b && !b.hidden && !b.disabled) { e.preventDefault(); b.click(); return; }
+      }
     });
   };
   return K;
@@ -785,7 +798,7 @@ var KIT = (function () {
   /* ---------- flying coins ---------- */
   function flyCoins(fromEl, n, add) {
     var sc = S, from = S.coins; S.coins += add;
-    setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
+    if (!KIT.reduce) setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
     return KIT.flyCoins(fromEl, $("coinTarget"), n, COIN);
   }
 
@@ -802,14 +815,14 @@ var KIT = (function () {
   function focusSecond() {
     coach("Now start your<br>second task!", $("row1"), $("btn1"), false);
     // The overlay fades by itself; the hand keeps pointing until the player taps Go.
-    var seq = S.coachSeq;
-    setTimeout(function () { if (S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
+    var seq = S.coachSeq, sc = S;
+    setTimeout(function () { if (S !== sc || S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
   }
   function showReward() {
     uncoach(); $("homeInd").classList.add("light");
     $("reward").classList.add("on"); glowReward.start();
     var el = $("rewardAmount"), t0 = null;
-    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.min(1, ((ts || t0) - t0) / 800); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
+    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.max(0, Math.min(1, ((ts || t0) - t0) / 800)); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
   }
   function claimRow(i, fromEl) {
     S.busy = true; var sc = S;
@@ -891,7 +904,9 @@ var KIT = (function () {
   };
   $("congratsOk").onclick = function () { finish(2); };
   $("congratsClose").onclick = function () { finish(1); };
-  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); };
+  // The hand is placed once, in screen coordinates; collapsing the card or scrolling the home moves what it points at, so it goes.
+  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); $("hand").classList.remove("on"); };
+  $("home").addEventListener("scroll", function () { $("hand").classList.remove("on"); });
 
   /* ---------- reward glow: god rays under the coins (WebGL shader), light motes above them (canvas) ---------- */
   /* glow:start */
@@ -1033,6 +1048,7 @@ var KIT = (function () {
   function startScenario(s, noPlay) {
     Array.prototype.forEach.call($("scenarios").children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === s ? "true" : "false"); });
     ["reward", "congrats", "boost", "ad", "terms", "trust", "push"].forEach(function (id) { $(id).classList.remove("on"); }); uncoach(); clearInterval(boostT);
+    clearTimeout(toastT); $("toast").classList.remove("on");
     KIT.clearCoins();
     S = fresh(s); S.entering = true; $("mc").classList.remove("collapsed", "finished", "boosted"); $("boostClock").textContent = "15:00"; renderRows(); $("home").scrollTop = 0;
     var sc = S;

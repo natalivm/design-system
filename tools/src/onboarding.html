@@ -437,7 +437,7 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   /* ---------- flying coins ---------- */
   function flyCoins(fromEl, n, add) {
     var sc = S, from = S.coins; S.coins += add;
-    setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
+    if (!KIT.reduce) setTimeout(function () { if (S === sc) KIT.countTo($("coins"), from, sc.coins, 700 + n * 40, function (v) { return nf.format(Math.round(v)); }, function () { return S === sc; }); }, 700);
     return KIT.flyCoins(fromEl, $("coinTarget"), n, COIN);
   }
 
@@ -454,14 +454,14 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   function focusSecond() {
     coach("Now start your<br>second task!", $("row1"), $("btn1"), false);
     // The overlay fades by itself; the hand keeps pointing until the player taps Go.
-    var seq = S.coachSeq;
-    setTimeout(function () { if (S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
+    var seq = S.coachSeq, sc = S;
+    setTimeout(function () { if (S !== sc || S.coachSeq !== seq || S.m[1] !== "go") return; clearLift(); $("dim").classList.remove("on"); $("coach").classList.remove("on"); $("homeInd").classList.remove("light"); }, 2600);
   }
   function showReward() {
     uncoach(); $("homeInd").classList.add("light");
     $("reward").classList.add("on"); glowReward.start();
     var el = $("rewardAmount"), t0 = null;
-    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.min(1, ((ts || t0) - t0) / 800); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
+    (function f(ts) { if (!t0) t0 = ts || performance.now(); var p = Math.max(0, Math.min(1, ((ts || t0) - t0) / 800)); el.textContent = "+" + nf.format(Math.round(1000 * (1 - Math.pow(1 - p, 3))));  if (p < 1) requestAnimationFrame(f); })();
   }
   function claimRow(i, fromEl) {
     S.busy = true; var sc = S;
@@ -543,7 +543,9 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   };
   $("congratsOk").onclick = function () { finish(2); };
   $("congratsClose").onclick = function () { finish(1); };
-  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); };
+  // The hand is placed once, in screen coordinates; collapsing the card or scrolling the home moves what it points at, so it goes.
+  $("mcToggle").onclick = function () { $("mc").classList.toggle("collapsed"); $("hand").classList.remove("on"); };
+  $("home").addEventListener("scroll", function () { $("hand").classList.remove("on"); });
 
   /* ---------- reward glow: god rays under the coins (WebGL shader), light motes above them (canvas) ---------- */
   /* glow:start */
@@ -685,6 +687,7 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
   function startScenario(s, noPlay) {
     Array.prototype.forEach.call($("scenarios").children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-s") === s ? "true" : "false"); });
     ["reward", "congrats", "boost", "ad", "terms", "trust", "push"].forEach(function (id) { $(id).classList.remove("on"); }); uncoach(); clearInterval(boostT);
+    clearTimeout(toastT); $("toast").classList.remove("on");
     KIT.clearCoins();
     S = fresh(s); S.entering = true; $("mc").classList.remove("collapsed", "finished", "boosted"); $("boostClock").textContent = "15:00"; renderRows(); $("home").scrollTop = 0;
     var sc = S;
