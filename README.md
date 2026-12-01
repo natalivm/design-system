@@ -37,14 +37,16 @@ Then open http://localhost:4177/.
 
 ## On a phone
 
-On a phone (a window up to 640 px wide, or a touch phone held sideways) the site is one list of the prototypes. Each has **Auto**, which plays it by itself, and **Manual**, which you tap through. It opens full screen with a **Back** bar. The pages, navigation, theme switch and Figma link are hidden; tablets and desktops get the full site.
+On a phone (a window up to 640 px wide) the site is one list of the prototypes. Each has **Auto**, which plays it by itself, and **Manual**, which you tap through. It opens full screen with a **Back** bar. The pages, navigation, theme switch and Figma link are hidden; tablets and desktops get the full site.
 
-- The list is drawn from the five `.proto-sec` sections of the Prototypes page (heading, description, frame `src`), so a new prototype added there shows up on the phone too. Nothing to add by hand.
+It is portrait only. The prototypes are portrait iPhone screens, so there is no landscape layout: held sideways, a touch phone shows a "Turn your phone upright" screen instead of the list or the prototype.
+
+- The list is drawn from the five `.proto-sec` sections of the Prototypes page (heading, description, frame `src`), so a new prototype added there shows up on the phone too. Nothing to add by hand. A section can give the phone a shorter sentence in `data-phone-desc` where the phone reaches less than the page does: Referral does, because only its invite flow is reachable without the desktop side panel.
 - Auto and Manual are links to `#<page>/auto` and `#<page>/manual` (for example `/#boost/auto`), so the browser's Back works and a link opens straight onto one. The prototype loads only when picked.
 - The prototype is opened as `prototype/<file>?play=auto` or `?play=manual`. `tools/src/kit.js` reads it and shows only the phone screen, without the scenario panel, Play/Pause/Reset or the bezel. Auto starts itself after the page loads; touching the screen stops it, so you can take over.
 - Auto plays each prototype's first scenario (what Play does from a fresh load on desktop). The other scenarios, "Make it happen" and "Try a code" controls are desktop-only.
 - The screen keeps 12 px of margin all round on purpose: where it touched the window's bottom edge, Chrome painted black into its rounded bottom corners.
-- The condition is written twice, as a media query in the styles and as `PHONE` in the script after the page; change both together.
+- The condition is written twice, as a media query in the styles and as `PHONE` in the script after the page; change both together. A touch phone held sideways matches it too, so it never gets the desktop site; the turn-upright screen is CSS only.
 
 ## Flows
 

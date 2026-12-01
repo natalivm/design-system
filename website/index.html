@@ -937,7 +937,7 @@ main { padding-top: 28px; }
 .landing .hero { min-height: calc(100svh - var(--bar-h, 66px)); box-sizing: border-box; padding-block: 40px; align-items: center; align-content: center; }
 .shell > main { padding-top: 0; }
 /* tabs under the hero; they stay under the top bar while you scroll */
-/* the Prototypes tab: the three prototypes stacked as bordered sections, a list on the left that follows the scroll */
+/* the Prototypes tab: the prototypes stacked as bordered sections, a list on the left that follows the scroll */
 .protos { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; }
 .protos[hidden] { display: none; }
 .sublist { position: sticky; top: calc(var(--bar-h, 66px) + 24px); display: flex; flex-direction: column; }
@@ -1117,7 +1117,22 @@ main { padding-top: 28px; }
 .m-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .25s; }
 .m-stage iframe.is-ready { opacity: 1; }
 .m-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 13px/1 var(--f-mono); color: var(--site-muted); }
-@media (prefers-reduced-motion: reduce) { .m-stage iframe { transition: none; } }
+/* Portrait only. The prototypes are portrait iPhone screens and the phone version has no landscape layout: held
+   sideways, a touch phone gets this screen instead of the list or the prototype. The phone query above still matches
+   there, so a phone held sideways never falls through to the desktop site. min-aspect-ratio, not just orientation, so a
+   portrait phone whose on-screen keyboard has shrunk the window is not taken for landscape. CSS only, no script. */
+.m-rotate { display: none; }
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  /* hidden, not just covered, so it is also out of reach of the keyboard and screen readers */
+  .m-app, .m-player { visibility: hidden; }
+  .m-rotate { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px)); text-align: center; background: var(--site-canvas); }
+}
+.m-rotate svg { width: 52px; height: 52px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: m-turn 3.2s cubic-bezier(.5, 0, .2, 1) infinite; }
+.m-rotate h2 { margin: 0; font: 600 20px/1.2 var(--f-display); letter-spacing: -.02em; }
+.m-rotate p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--site-muted); }
+@keyframes m-turn { 0%, 15% { transform: rotate(-90deg); } 45%, 80% { transform: rotate(0deg); } 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .m-stage iframe { transition: none; } .m-rotate svg { animation: none; } }
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -1547,7 +1562,7 @@ main { padding-top: 28px; }
     <iframe class="proto-frame" title="Quick Survey prototype" src="prototype/survey.html" loading="lazy"></iframe>
   </article>
 </section>
-<section class="page proto-sec" data-page="referral" data-label="Referral flow" hidden>
+<section class="page proto-sec" data-page="referral" data-label="Referral flow" data-phone-desc="The $20 invite banner on Home, the invite hub with a code to copy, and the share sheet." hidden>
   <article class="panel proto-panel">
     <div class="proto-head">
       <h2>Referral</h2>
@@ -1648,7 +1663,8 @@ main { padding-top: 28px; }
 
 <!-- ============================ PHONE VERSION ============================
      Shown instead of everything above on a phone (see "Phone version" in the styles). The list is drawn from the
-     .proto-sec sections of the Prototypes page: their heading, their description and the src of their frame.
+     .proto-sec sections of the Prototypes page: their heading, their description (or data-phone-desc, where the phone
+     covers less than the page does) and the src of their frame.
      Auto and Manual are links to #<page>/auto and #<page>/manual; that opens the prototype full screen as
      prototype/<file>?play=auto|manual, which tools/src/kit.js reads. Back is the browser's back, or the bar's. -->
 <div class="m-app" id="m-app" role="main" aria-labelledby="m-h">
@@ -1666,6 +1682,12 @@ main { padding-top: 28px; }
   </div>
   <div class="m-stage" id="m-stage"><p class="m-loading" id="m-loading" role="status">Loading&hellip;</p></div>
 </div>
+<!-- Shown (by CSS only) in place of the list and the player when a touch phone is held sideways: portrait only. -->
+<div class="m-rotate" id="m-rotate">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="5"/><path d="M21 9h6"/></svg>
+  <h2>Turn your phone upright</h2>
+  <p>The prototypes are portrait only.</p>
+</div>
 <script>
 (function () {
   var PHONE = window.matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 500px)");
@@ -1673,18 +1695,20 @@ main { padding-top: 28px; }
   var player = document.getElementById("m-player"), stage = document.getElementById("m-stage"), loading = document.getElementById("m-loading");
   var back = document.getElementById("m-back"), title = document.getElementById("m-title");
   var PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>';
-  var byId = {}, frame = null, shown = "", entered = false, savedY = 0;
+  // no prototype chain, so a hash like #constructor/auto cannot find "constructor" on Object
+  var byId = Object.create(null), frame = null, shown = "", entered = false;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  // one row per prototype section: its name, its sentence, and the file its frame loads
+  // one row per prototype section: its name, its sentence, and the file its frame loads. The sentence is the page's own,
+  // unless the section says the phone version covers less (data-phone-desc): there is no scenario panel on a phone.
   [].forEach.call(document.querySelectorAll(".proto-sec"), function (sec) {
     var id = sec.getAttribute("data-page"), h = sec.querySelector("h2"), d = sec.querySelector(".desc"), f = sec.querySelector("iframe");
     if (!id || !h || !f || !f.getAttribute("src")) return;
     var p = byId[id] = { id: id, name: h.textContent.trim(), src: f.getAttribute("src") };
-    var li = el("li", "m-item"), txt = el("div");
+    var li = el("li", "m-item"), txt = el("div"), sentence = sec.getAttribute("data-phone-desc") || (d ? d.textContent.trim() : "");
     txt.appendChild(el("h2", null, p.name));
-    if (d) txt.appendChild(el("p", null, d.textContent.trim()));
+    if (sentence) txt.appendChild(el("p", null, sentence));
     var btns = el("div", "m-btns");
     [["auto", "Auto"], ["manual", "Manual"]].forEach(function (m) {
       var a = el("a", "m-btn" + (m[0] === "auto" ? " is-auto" : "")); a.href = "#" + id + "/" + m[0]; a.setAttribute("data-key", id + "/" + m[0]);
@@ -1699,7 +1723,6 @@ main { padding-top: 28px; }
   function open(p, mode, focus) {
     var key = p.id + "/" + mode;
     if (shown === key) return;
-    if (!shown) savedY = window.scrollY;
     clear();
     shown = key;
     title.textContent = p.name;
@@ -1722,8 +1745,6 @@ main { padding-top: 28px; }
     clear();
     player.hidden = true; app.inert = false; root.classList.remove("m-playing");
     var opener = items.querySelector('[data-key="' + key + '"]'); if (opener && PHONE.matches) opener.focus({ preventScroll: true });
-    // the page's own hash handler scrolls to the top when the hash changes; put the list back where it was
-    setTimeout(function () { window.scrollTo(0, savedY); }, 0);
   }
   function route(fromHash) {
     var m = /^#([a-z0-9-]+)\/(auto|manual)$/.exec(location.hash), p = m && byId[m[1]];
@@ -1735,7 +1756,15 @@ main { padding-top: 28px; }
     if (entered) history.back();
     else { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search); route(false); }
   });
-  window.addEventListener("hashchange", function () { route(true); });
+  window.addEventListener("hashchange", function (e) {
+    var was = !!shown;
+    route(true);
+    // These hashes are the phone version's. The page's own router (in the script below, registered after this one) would
+    // also see them, scroll to the top (the page scrolls smoothly) and drag the list up behind the player, then the list
+    // would glide back when the player closed. Taking the event off its hands leaves the browser's own scroll restore
+    // to bring the list back exactly where it was.
+    if (PHONE.matches && (was || shown)) e.stopImmediatePropagation();
+  });
   if (PHONE.addEventListener) PHONE.addEventListener("change", function () { route(false); }); else if (PHONE.addListener) PHONE.addListener(function () { route(false); });
   route(false);
 })();
