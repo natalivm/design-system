@@ -19,8 +19,9 @@
 .mc-toggle { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .mc-toggle i { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 17px solid #fff; transition: transform .3s var(--smooth); }
 .mc.collapsed .mc-toggle i { transform: rotate(180deg); }
-.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth); max-height: 240px; }
-.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth), visibility 0s; max-height: 240px; }
+/* visibility flips only once the collapse has finished (the .45s delay on its transition), so the rows still animate closed, and the hidden buttons leave the tab order */
+.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, .45s; }
 .mc-done { display: none; position: absolute; left: 132px; right: 12px; top: 72px; justify-content: center; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 700; }
 .mc-done img { width: 22px; }
 .mc.finished .mc-dots { display: none; } .mc.finished .mc-done { display: flex; }
@@ -75,7 +76,7 @@
 .ob-pile canvas { position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; margin: -255px 0 0 -240px; pointer-events: none; mix-blend-mode: screen; }
 .ob-pile canvas.rays { z-index: 0; } .ob-pile canvas.motes { z-index: 2; }
 .ob-pile img { position: relative; z-index: 1; width: 300px; margin: 0 auto; display: block; filter: drop-shadow(0 10px 18px rgba(60,10,0,.45)); }
-@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn, .bx-flip em, .bx-rays { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn, .bx-flip em, .bx-rays, .bx-ev, .bx-over-title { animation: none !important; } }
 /* ---------- Popup ----------
    The one frame for every centered pop-up. The cash-out sheet slides up and is not a Popup.
    Fixed: width, corners, backdrop, entrance, type sizes, button height, where the dismiss link sits.
@@ -144,6 +145,9 @@
 .bx-ev-start { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--violet-400); color: #fff; font-size: 15px; line-height: 20px; font-weight: 700; transition: transform .15s var(--snappy); }
 .bx-ev:active .bx-ev-start { transform: scale(.96); }
 .bx-ev-ends { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 10px; border-radius: 999px; background: rgba(90,0,30,.55); font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The component's active banner opens progress through this button, laid over the whole banner (.bx-ev is the positioned parent). */
+.bx-ev-open { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.bx-ev-open:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: inset 0 0 0 3px rgba(90,0,30,.55); }
 .hdr[data-state="offer"] .bx-ev-timer, .hdr[data-state="active"] .bx-ev-offer { display: none; }
 
 /* ---------- FlipTimer ---------- */

@@ -210,8 +210,9 @@ body { margin: 0; background: var(--page); color: var(--text); font-family: var(
 .mc-toggle { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .mc-toggle i { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 17px solid #fff; transition: transform .3s var(--smooth); }
 .mc.collapsed .mc-toggle i { transform: rotate(180deg); }
-.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth); max-height: 240px; }
-.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth), visibility 0s; max-height: 240px; }
+/* visibility flips only once the collapse has finished (the .45s delay on its transition), so the rows still animate closed, and the hidden buttons leave the tab order */
+.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, .45s; }
 .mc-done { display: none; position: absolute; left: 132px; right: 12px; top: 72px; justify-content: center; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 700; }
 .mc-done img { width: 22px; }
 .mc.finished .mc-dots { display: none; } .mc.finished .mc-done { display: flex; }
@@ -922,6 +923,7 @@ var KIT = (function () {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), SIZE = 460;
     var rays = document.createElement("canvas"), motes = document.createElement("canvas");
     rays.className = "rays"; motes.className = "motes"; rays.width = rays.height = motes.width = motes.height = SIZE * dpr;
+    rays.setAttribute("aria-hidden", "true"); motes.setAttribute("aria-hidden", "true");   // decoration: keep both out of the accessibility tree
     pile.insertBefore(rays, pile.firstChild); pile.appendChild(motes);
     var gl = null, uTime = null;
     try {
@@ -990,14 +992,21 @@ var KIT = (function () {
       mg.viewport(0, 0, motes.width, motes.height); mg.clearColor(0, 0, 0, 0); mg.clear(mg.COLOR_BUFFER_BIT);
       mg.uniform1f(mTime, t); mg.drawArrays(mg.POINTS, 0, COUNT);
     }
-    var raf = 0, last = 0, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var raf = 0, last = 0, dead = false, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = now / 1000;
       if (gl) { gl.viewport(0, 0, rays.width, rays.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uTime, still ? 3.0 : t); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       drawMotes(dt, still ? 3.0 : t);
       raf = (!still && isActive()) ? requestAnimationFrame(frame) : 0;   // stops when no longer shown
     }
-    return { start: function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } } };
+    // destroy(), for a host that mounts and unmounts a glow (the RewardCard component): stop the loop, take both canvases out of the pile
+    // and give their WebGL contexts back now. Waiting for garbage collection is not enough: Chrome keeps about 16 contexts alive and,
+    // past that, drops the oldest, which can be another component's.
+    return { start: function () { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+             destroy: function () {
+               dead = true; cancelAnimationFrame(raf); raf = 0; rays.remove(); motes.remove();
+               [gl, mg].forEach(function (c) { var x = c && c.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); });
+             } };
   }
   /* glow:end */
   var shown = function (id) { return function () { return $(id).classList.contains("on"); }; };

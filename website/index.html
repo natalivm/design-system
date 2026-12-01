@@ -302,6 +302,7 @@
 
 .co-code { position: relative; display: flex; align-items: flex-start; gap: 8px; background: var(--navy-900); color: var(--on-accent); border-radius: var(--radius-md); padding: 10px 10px 10px 12px; min-width: 0; }
 .co-code pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font: 500 12px/18px ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; max-height: 126px; overflow-y: auto; }
+.co-code pre:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
 .co-code-label { position: absolute; top: -9px; left: 10px; font-size: 10px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--blue-500); color: var(--on-accent); padding: 0 6px; border-radius: var(--radius-pill); }
 .co-copy { flex: none; font: 600 12px/16px var(--font-sans); border: 0; border-radius: var(--radius-pill); padding: 6px 12px; background: rgba(255,255,255,0.14); color: var(--on-accent); cursor: pointer; }
 .co-copy:hover { background: rgba(255,255,255,0.24); }
@@ -694,8 +695,9 @@ footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--site-l
 .mc-toggle { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .mc-toggle i { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 17px solid #fff; transition: transform .3s var(--smooth); }
 .mc.collapsed .mc-toggle i { transform: rotate(180deg); }
-.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth); max-height: 240px; }
-.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth), visibility 0s; max-height: 240px; }
+/* visibility flips only once the collapse has finished (the .45s delay on its transition), so the rows still animate closed, and the hidden buttons leave the tab order */
+.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, .45s; }
 .mc-done { display: none; position: absolute; left: 132px; right: 12px; top: 72px; justify-content: center; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 700; }
 .mc-done img { width: 22px; }
 .mc.finished .mc-dots { display: none; } .mc.finished .mc-done { display: flex; }
@@ -750,7 +752,7 @@ footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--site-l
 .ob-pile canvas { position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; margin: -255px 0 0 -240px; pointer-events: none; mix-blend-mode: screen; }
 .ob-pile canvas.rays { z-index: 0; } .ob-pile canvas.motes { z-index: 2; }
 .ob-pile img { position: relative; z-index: 1; width: 300px; margin: 0 auto; display: block; filter: drop-shadow(0 10px 18px rgba(60,10,0,.45)); }
-@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn, .bx-flip em, .bx-rays { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn, .bx-flip em, .bx-rays, .bx-ev, .bx-over-title { animation: none !important; } }
 /* ---------- Popup ----------
    The one frame for every centered pop-up. The cash-out sheet slides up and is not a Popup.
    Fixed: width, corners, backdrop, entrance, type sizes, button height, where the dismiss link sits.
@@ -819,6 +821,9 @@ footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--site-l
 .bx-ev-start { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--violet-400); color: #fff; font-size: 15px; line-height: 20px; font-weight: 700; transition: transform .15s var(--snappy); }
 .bx-ev:active .bx-ev-start { transform: scale(.96); }
 .bx-ev-ends { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 10px; border-radius: 999px; background: rgba(90,0,30,.55); font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The component's active banner opens progress through this button, laid over the whole banner (.bx-ev is the positioned parent). */
+.bx-ev-open { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.bx-ev-open:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: inset 0 0 0 3px rgba(90,0,30,.55); }
 .hdr[data-state="offer"] .bx-ev-timer, .hdr[data-state="active"] .bx-ev-offer { display: none; }
 
 /* ---------- FlipTimer ---------- */
@@ -1841,7 +1846,8 @@ main { padding-top: 28px; }
     function go() { copyText(props.code, ref.current).then(function (ok) { set(ok ? "Copied" : "Selected"); setTimeout(function () { set(""); }, 1400); }); }
     return h("div", { className: cx("co-code", props.inline && "co-code-inline") },
       props.label ? h("span", { className: "co-code-label" }, props.label) : null,
-      h("pre", { ref: ref }, props.code),
+      /* It scrolls, so the keyboard must reach it. The role is what makes the label valid (aria-label on a bare <pre> is not); "group" rather than "region" keeps every snippet out of the landmarks list. */
+      h("pre", { ref: ref, tabIndex: 0, role: "group", "aria-label": (props.label || "Code") + " snippet" }, props.code),
       h("button", { type: "button", className: "co-copy", onClick: go, "aria-label": "Copy " + (props.label || "code") }, msg || "Copy"));
   }
 
@@ -1954,7 +1960,7 @@ main { padding-top: 28px; }
       h("div", { className: "co-grabber", "aria-hidden": "true" }),
       state === "pending" ? h(Countdown, { size: "card", seconds: props.seconds, live: props.live })
         : h(AmountHero, { state: state, amount: props.amount, currency: props.currency, locale: props.locale }, canCash ? h(Pill, { glass: true }) : null),
-      state === "success" ? null : h(InfoRow, { secondsLeft: props.secondsLeft }),
+      state === "success" || state === "pending" ? null : h(InfoRow, { secondsLeft: props.secondsLeft }),
       props.limitReached ? h(InlineMessage, null, "You've reached the maximum balance. Cash out to keep earning.") : null,
       h("div", { className: "co-sheet-actions" },
         h(Button, { fullWidth: true, loading: props.loading }, canCash ? "Cash out" : state === "success" ? "Done" : "Play games"),
@@ -2016,7 +2022,7 @@ main { padding-top: 28px; }
         h("div", { className: "mc-title" }, props.finished ? "" : (props.title || "Fast track to max earnings!")),
         h("div", { className: "mc-dots" }, [0, 1, 2].map(function (i) { return h("span", { key: i, className: "mc-dot" + (i < done ? " done" : "") }, check()); })),
         h("div", { className: "mc-done" }, h("img", { src: A.coin, alt: "" }), "Missions complete"),
-        h("button", { type: "button", className: "mc-toggle", "aria-label": "Show or hide missions", onClick: function () { set(!collapsed); } }, h("i"))),
+        h("button", { type: "button", className: "mc-toggle", "aria-label": "Show or hide missions", "aria-expanded": String(!collapsed), onClick: function () { set(!collapsed); } }, h("i"))),
       h("div", { className: "mc-rows" }, props.children));
   }
 
@@ -2055,6 +2061,7 @@ main { padding-top: 28px; }
     var dpr = Math.min(window.devicePixelRatio || 1, 2), SIZE = 460;
     var rays = document.createElement("canvas"), motes = document.createElement("canvas");
     rays.className = "rays"; motes.className = "motes"; rays.width = rays.height = motes.width = motes.height = SIZE * dpr;
+    rays.setAttribute("aria-hidden", "true"); motes.setAttribute("aria-hidden", "true");   // decoration: keep both out of the accessibility tree
     pile.insertBefore(rays, pile.firstChild); pile.appendChild(motes);
     var gl = null, uTime = null;
     try {
@@ -2123,14 +2130,21 @@ main { padding-top: 28px; }
       mg.viewport(0, 0, motes.width, motes.height); mg.clearColor(0, 0, 0, 0); mg.clear(mg.COLOR_BUFFER_BIT);
       mg.uniform1f(mTime, t); mg.drawArrays(mg.POINTS, 0, COUNT);
     }
-    var raf = 0, last = 0, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var raf = 0, last = 0, dead = false, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = now / 1000;
       if (gl) { gl.viewport(0, 0, rays.width, rays.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uTime, still ? 3.0 : t); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       drawMotes(dt, still ? 3.0 : t);
       raf = (!still && isActive()) ? requestAnimationFrame(frame) : 0;   // stops when no longer shown
     }
-    return { start: function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } } };
+    // destroy(), for a host that mounts and unmounts a glow (the RewardCard component): stop the loop, take both canvases out of the pile
+    // and give their WebGL contexts back now. Waiting for garbage collection is not enough: Chrome keeps about 16 contexts alive and,
+    // past that, drops the oldest, which can be another component's.
+    return { start: function () { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+             destroy: function () {
+               dead = true; cancelAnimationFrame(raf); raf = 0; rays.remove(); motes.remove();
+               [gl, mg].forEach(function (c) { var x = c && c.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); });
+             } };
   }
   
   // The reward moment, as a Popup (hero size, violet card) with a glowing coin pile.
@@ -2142,7 +2156,7 @@ main { padding-top: 28px; }
       var fx = makeGlow(el, function () { return seen; }, tone === "boost" ? [1.0, 0.62, 0.22] : tone === "congrats" ? [1.0, 0.78, 0.30] : [1.0, 0.82, 0.18]);
       var io = new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) fx.start(); });
       io.observe(el);
-      return function () { seen = false; io.disconnect(); };
+      return function () { seen = false; io.disconnect(); fx.destroy(); };
     }, [tone]);
     var welcome = tone === "welcome", boost = tone === "boost";
     var amount = props.amount || (welcome ? "+1,000" : boost ? "2x coins · 15 min" : "1,500");
@@ -2189,13 +2203,16 @@ main { padding-top: 28px; }
     else v = (String(raw).replace(/\D/g, "") + "000000").slice(0, 6);
     var kids = [];
     for (var k = 0; k < 6; k++) { if (k === 2 || k === 4) kids.push(h("em", { key: "c" + k }, ":")); kids.push(h("i", { key: k }, v.charAt(k))); }
-    return h("span", { className: "bx-flip" + (props.size === "small" ? " small" : ""), role: "timer", "aria-label": +v.slice(0, 2) + " hours " + +v.slice(2, 4) + " minutes " + +v.slice(4) + " seconds left" }, kids);
+    // spoken as "1 hour, 14 minutes left", not "1 hours 14 minutes 0 seconds left": singular units, no empty parts
+    var hh = +v.slice(0, 2), mm = +v.slice(2, 4), ss = +v.slice(4), unit = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+    var spoken = [hh && unit(hh, "hour"), mm && unit(mm, "minute"), (ss || !(hh || mm)) && unit(ss, "second")].filter(Boolean).join(", ") + " left";
+    return h("span", { className: "bx-flip" + (props.size === "small" ? " small" : ""), role: "timer", "aria-label": spoken }, kids);
   }
   // A running clock, so it carries the format and the role Countdown uses.
   function TimePill(props) { return h("span", { className: "bx-pill", role: "timer", "aria-label": props.spoken }, props.children || "23:59:59"); }
   function AdTag() { return h("span", { className: "pp-adtag", role: "img", "aria-label": "Watch ad", title: "Watch ad" }); }
   function BoostTag() { return h("span", { className: "bx-tag" }, "2x"); }
-  // size: "popup" (50pt, fills the body) | "banner" (44pt, hugs its label)
+  // size: "popup" (62pt, fills the body) | "banner" (44pt, hugs its label)
   function BoostButton(props) {
     var label = props.children || "Start now";
     if (props.size === "banner") return h("button", { type: "button", className: "bx-ev-start bx-reset", onClick: props.onAction }, label, h(AdTag));
@@ -2204,11 +2221,13 @@ main { padding-top: 28px; }
   // state: "offer" (Start now plays the ad: onAction) | "active" (tapping opens progress: onOpen)
   function EventBanner(props) {
     var active = props.state === "active";
-    return h("div", { className: "bx" }, h("div", { className: "bx-ev", role: "group", "aria-label": "2x coins, limited event", onClick: active ? props.onOpen : undefined, style: active && props.onOpen ? { cursor: "pointer" } : undefined },
+    return h("div", { className: "bx" }, h("div", { className: "bx-ev", role: "group", "aria-label": "2x coins, limited event" },
       h("span", { className: "bx-ev-left" },
         active ? h(FlipTimer, { size: "small", value: props.value == null ? "235842" : props.value }) : h(BoostButton, { size: "banner", onAction: props.onAction }, props.label || "Start now"),
         active ? null : h("span", { className: "bx-ev-offer bx-ev-ends", role: "timer" }, "Ends in ", props.endsIn || "23:14:00")),
-      h("span", { className: "bx-ev-right" }, h("span", null, "Limited event"), h("img", { src: A.logo, alt: "2x coins" }))));
+      h("span", { className: "bx-ev-right" }, h("span", null, "Limited event"), h("img", { src: A.logo, alt: "2x coins" })),
+      /* A real button laid over the whole banner (last, so it paints on top), so keyboard and screen readers can open progress too. */
+      active && props.onOpen ? h("button", { type: "button", className: "bx-reset bx-ev-open", "aria-label": "Show 2x coins progress", onClick: props.onOpen }) : null));
   }
   // state: "offer" | "active" | "progress" | "over" · onAction starts the boost, onDismiss closes
   function BoostPopup(props) {

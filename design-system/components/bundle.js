@@ -38,7 +38,8 @@
     function go() { copyText(props.code, ref.current).then(function (ok) { set(ok ? "Copied" : "Selected"); setTimeout(function () { set(""); }, 1400); }); }
     return h("div", { className: cx("co-code", props.inline && "co-code-inline") },
       props.label ? h("span", { className: "co-code-label" }, props.label) : null,
-      h("pre", { ref: ref }, props.code),
+      /* It scrolls, so the keyboard must reach it. The role is what makes the label valid (aria-label on a bare <pre> is not); "group" rather than "region" keeps every snippet out of the landmarks list. */
+      h("pre", { ref: ref, tabIndex: 0, role: "group", "aria-label": (props.label || "Code") + " snippet" }, props.code),
       h("button", { type: "button", className: "co-copy", onClick: go, "aria-label": "Copy " + (props.label || "code") }, msg || "Copy"));
   }
 
@@ -151,7 +152,7 @@
       h("div", { className: "co-grabber", "aria-hidden": "true" }),
       state === "pending" ? h(Countdown, { size: "card", seconds: props.seconds, live: props.live })
         : h(AmountHero, { state: state, amount: props.amount, currency: props.currency, locale: props.locale }, canCash ? h(Pill, { glass: true }) : null),
-      state === "success" ? null : h(InfoRow, { secondsLeft: props.secondsLeft }),
+      state === "success" || state === "pending" ? null : h(InfoRow, { secondsLeft: props.secondsLeft }),
       props.limitReached ? h(InlineMessage, null, "You've reached the maximum balance. Cash out to keep earning.") : null,
       h("div", { className: "co-sheet-actions" },
         h(Button, { fullWidth: true, loading: props.loading }, canCash ? "Cash out" : state === "success" ? "Done" : "Play games"),
