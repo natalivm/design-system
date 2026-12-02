@@ -12,7 +12,7 @@ let reg = null, pending = false, nav = null, hadController = !!(navigator.servic
 function reloadIfIdle() {
   if (!pending) return;
   const r = nav && nav.route;
-  if (r && r.ownDebug) return;          // a prototype is open: wait until it is closed
+  if (r && r.watching) return;          // a prototype is open: wait until it is closed
   pending = false; location.reload();
 }
 

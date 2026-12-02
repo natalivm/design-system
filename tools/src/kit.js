@@ -16,11 +16,9 @@ var KIT = (function () {
      page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes over from Auto either way. */
   var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
   K.phone = pm ? pm[1] : null;
-  // Inside the app (see app/src/screens/player.js) it also gets ?app=1 (a tick under the finger on a phone that can) and ?top=<px>, the
-  // height the status bar takes on that phone (an iPhone draws it over the app): the "i" and its menu stay below it.
+  // Inside the app (see app/src/screens/player.js) it also gets ?app=1: a tick under the finger on a phone that can, and the menu is the app's
+  // own (see K.bridge): the prototype gives the app its buttons and does what the app asks, and draws no "i" of its own.
   K.app = !!K.phone && /[?&]app=1(?:&|$)/.test(location.search);
-  K.top = K.phone && /[?&]top=(\d+)(?:&|$)/.test(location.search) ? +/[?&]top=(\d+)(?:&|$)/.exec(location.search)[1] : 0;
-  if (K.phone) document.documentElement.style.setProperty("--kit-top", K.top + "px");
   if (K.phone) {
     document.documentElement.classList.add("kit-phone");
     var ps = document.createElement("style");
@@ -28,9 +26,9 @@ var KIT = (function () {
       "html.kit-phone, html.kit-phone body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
       "html.kit-phone .statusbar, html.kit-phone .home-indicator { display: none !important; }" +
       // the menu: the panel, shut until the "i" opens it
-      "html.kit-phone .panel { display: none; position: fixed; z-index: 300; top: calc(44px + var(--kit-top, 0px)); right: 8px; left: 8px; width: auto; max-width: none; max-height: calc(100% - 56px - var(--kit-top, 0px)); overflow-y: auto; overscroll-behavior: contain; background: #0b2a22; box-shadow: 0 18px 50px rgba(0,0,0,.55); outline: 0; }" +
+      "html.kit-phone .panel { display: none; position: fixed; z-index: 300; top: 44px; right: 8px; left: 8px; width: auto; max-width: none; max-height: calc(100% - 56px); overflow-y: auto; overscroll-behavior: contain; background: #0b2a22; box-shadow: 0 18px 50px rgba(0,0,0,.55); outline: 0; }" +
       "html.kit-phone.kit-open .panel { display: flex; }" +
-      ".kit-dbg { position: fixed; z-index: 310; top: var(--kit-top, 0px); right: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
+      ".kit-dbg { position: fixed; z-index: 310; top: 0; right: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
       ".kit-dbg::before { content: ''; position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }" +
       ".kit-dbg:active::before { background: rgba(0,0,0,.62); }" +
       ".kit-dbg:focus-visible { outline: 0; } .kit-dbg:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }" +
@@ -113,7 +111,7 @@ var KIT = (function () {
     // comes before Auto has started (see below), so Auto never starts under someone who is already using the screen.
     $("screen").addEventListener("pointerdown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
     if (K.phone) document.addEventListener("keydown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
-    if (K.phone) K.debug();
+    if (K.phone) { if (K.app && window.parent !== window) K.bridge(); else K.debug(); }
     if (K.app) document.addEventListener("pointerdown", function (e) {
       if (e.isTrusted && e.target.closest && e.target.closest("button, a, [data-a], .hot")) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} }
     }, true);
@@ -149,9 +147,52 @@ var KIT = (function () {
     panel.addEventListener("click", function (e) { if (e.target.closest("button")) setTimeout(function () { open(false); }, 60); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && h.classList.contains("kit-open")) { e.preventDefault(); open(false); } }, true);
   };
+  /* The app's menu. Inside the app (?app=1, in a frame) the app draws the one debug dashboard, and what is in it depends on what is open: this
+     is the prototype's part. It reads the panel (its title, its groups of buttons, "Suggested next") and posts that to the app whenever it
+     changes; the app shows the buttons and, when one is pressed, posts back its number, and the button is clicked here. Messages are
+     { kit: "model", model: { title, groups: [{ title, items: [{ label, pick, i }] }], next: { text, label } } } up, and
+     { kit: "run", i } (i is -1 for the suggested next) or { kit: "hello" } (send the model again) down. Same origin only. */
+  K.bridge = function () {
+    var panel = document.querySelector(".panel"), els = [], last = "", timer = 0;
+    if (!panel) return;
+    function model() {
+      els = [];
+      var groups = [], head = panel.querySelector("h1");
+      function items(root) {
+        var out = [];
+        Array.prototype.forEach.call(root.querySelectorAll("button"), function (b) {
+          out.push({ label: (b.getAttribute("aria-label") || b.textContent).trim(), pick: b.classList.contains("pick") || b.getAttribute("aria-pressed") === "true", i: els.push(b) - 1 });
+        });
+        return out;
+      }
+      Array.prototype.forEach.call(panel.querySelectorAll(".group"), function (g) {
+        var l = g.querySelector(".label"); if (l) groups.push({ title: l.textContent.trim(), items: items(g) });
+      });
+      var t = panel.querySelector(".transport"), r = $("reset");
+      var play = []; if (t) play = items(t); if (r) play.push({ label: r.textContent.trim(), pick: false, i: els.push(r) - 1 });
+      if (play.length) groups.push({ title: "Playback", items: play });
+      return { title: head ? head.textContent.trim() : "", groups: groups, next: K._next ? { text: K._next.text, label: K._next.label || "" } : null };
+    }
+    function post(force) {
+      var m = JSON.stringify(model());
+      if (m === last && !force) return;
+      last = m; window.parent.postMessage({ kit: "model", model: JSON.parse(m) }, location.origin);
+    }
+    K.post = function () { clearTimeout(timer); timer = setTimeout(post, 60); };
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (e.origin !== location.origin || e.source !== window.parent || !d) return;
+      if (d.kit === "hello") post(true);
+      else if (d.kit === "run") { if (d.i === -1) { if (K._next && K._next.run) K._next.run(); } else if (els[d.i]) els[d.i].click(); }
+    });
+    new MutationObserver(K.post).observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden", "disabled"], characterData: true });
+    post(true);
+  };
   // A prototype with a story says what to try next: the line goes at the top of the menu with the button for it, and a dot on
   // the "i" says there is something to try. text "" removes it. Only on a phone, where the menu is how those buttons are reached.
   K.suggest = function (text, label, run) {
+    K._next = text ? { text: text, label: label, run: run } : null;
+    if (K.app && K.post) { K.post(); return; }   // the app shows it (see K.bridge)
     var btn = $("kitDbg"), panel = document.querySelector(".panel");
     if (!K.phone || !btn || !panel) return;
     var box = $("kitStory");

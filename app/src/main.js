@@ -1,6 +1,7 @@
 /* The app starts here: the screens and their routes, the debug dashboard on top, the updates, and the end of the launch animation. To add
-   a screen: write it in screens/, add a route here, and link to it with nav.go("/path"). A route with ownDebug: true has its own debug menu
-   (a prototype in a frame), so the app's "i" is not drawn over it. */
+   a screen: write it in screens/, add a route here, and link to it with nav.go("/path"). A route with watching: true is one you
+   watch for a while (a prototype in a frame): an update never reloads the app while one is on top. The debug dashboard (core/debug.js)
+   shows what is open: a screen puts its groups in with debug.set, a feature with debug.feature. */
 import { html, render } from "../vendor/htm-preact.js";
 import { createNav } from "./core/nav.js";
 import { DebugLayer, debug } from "./core/debug.js";
@@ -15,14 +16,14 @@ import { Player } from "./screens/player.js";
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/main", screen: Main },
-  { pattern: "/prototypes/:id/:mode", screen: Player, ownDebug: true },
+  { pattern: "/prototypes/:id/:mode", screen: Player, watching: true },
 ];
 
 const nav = createNav(document.getElementById("layers"), routes);
 render(html`<${DebugLayer} nav=${nav} />`, document.getElementById("overlay"));
 
 // "Start from", as in the prototypes' menus: the same two players as on Home, with the chosen one lit
-const scenarios = () => debug.set("scenarios", { title: "Start from", items: Object.entries(SCENARIOS).map(([id, s]) => ({ label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
+const scenarios = () => debug.set("scenarios", { title: "Start from", scope: ["/", "/main"], items: Object.entries(SCENARIOS).map(([id, s]) => ({ label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
 scenarios();
 player.subscribe(scenarios);
 startUpdates(nav);

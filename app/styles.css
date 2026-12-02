@@ -144,6 +144,9 @@ h1, h2, h3, p { margin: 0; }
 .dbg-b { min-height: 36px; padding: 0 14px; border: 1px solid var(--app-line); border-radius: 999px; background: none; font: 600 13px/18px var(--font-sans); }
 .dbg-b:active { background: rgba(255, 255, 255, .14); }
 .dbg-b.pick { border-color: var(--app-spark); background: var(--app-spark); color: #072c1d; }
+.dbg-feature { padding-bottom: 0 !important; }
+.dbg-feature h2 { margin-bottom: 4px; color: var(--app-spark); }
+.dbg-feature .name { margin-bottom: 14px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; }
 .dbg-next { padding: 16px 20px 18px; border-bottom: 1px solid var(--app-line); }
 .dbg-next small { display: block; margin-bottom: 6px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-spark); }
 .dbg-next p { margin-bottom: 10px; font-size: 16px; line-height: 22px; font-weight: 600; }
