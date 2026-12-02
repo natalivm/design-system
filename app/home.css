@@ -29,7 +29,7 @@
 .hm-btn:focus-visible { outline: 2px solid var(--h-blue); outline-offset: 2px; }
 
 /* ---------- the top: coins, the convert timer and Cash out, over the grey bar ---------- */
-.hm-head { flex: none; background: var(--h-bar); padding-top: max(calc(var(--safe-t) + 28px), calc(150 * var(--u))); }
+.hm-head { flex: none; background: var(--h-bar); padding-top: max(var(--safe-t), 6px); }
 .hm-strip { position: relative; height: calc(227 * var(--u)); }
 .hm-strip .green { color: #04ae32; }
 .hm-cash { position: absolute; left: calc(720 * var(--u)); top: calc(35 * var(--u)); width: calc(321 * var(--u)); height: calc(144 * var(--u)); }

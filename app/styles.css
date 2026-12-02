@@ -101,15 +101,19 @@ h1, h2, h3, p { margin: 0; }
 #edge { position: absolute; z-index: 800; top: 0; bottom: 0; left: 0; width: 18px; touch-action: pan-y; }
 #edge[hidden] { display: none; }
 
-/* ---------- the debug dashboard: the "i" at the top right, and its menu ---------- */
-.dbg-btn { position: absolute; z-index: 700; top: var(--safe-t); right: var(--safe-r); padding: 0; }
+/* ---------- the debug dashboard: the "i" at the bottom left, above the Home's tab bar and its Home icon, on every screen; its menu opens above it ----------
+   --hu is one Figma pixel of the Home (home.css, which is 1074 wide and at most 560 px), --dbg-y the height of the Home's tab bar: 2 + 10 + 141.64
+   of those and the home-bar room under it (at least 75). The "i" is out of the way while the "Who is playing?" sheet is up. */
+:root { --hu: calc(min(100vw, 560px) / 1074); --dbg-y: calc(153.64 * var(--hu) + max(var(--safe-b), 75 * var(--hu))); }
+.dbg-btn { position: absolute; z-index: 700; left: calc(max(0px, (100vw - 560px) / 2) + 132.5 * var(--hu) - 22px); bottom: var(--dbg-y); padding: 0; }
+#app:has(.sheet-wrap) .dbg-btn { visibility: hidden; }
 .dbg-btn.hint::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--app-spark); box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); animation: pulse 1.6s ease-in-out infinite; }
 .dbg-btn[hidden], .dbg-scrim[hidden], .dbg-menu[hidden] { display: none; }
 @keyframes pulse { 50% { transform: scale(1.35); } }
 @media (prefers-reduced-motion: reduce) { .dbg-btn.hint::after { animation: none; } }
 .dbg-btn .x { display: none; } .dbg-open .dbg-btn .i { display: none; } .dbg-open .dbg-btn .x { display: block; } .dbg-open .dbg-btn.hint::after { display: none; }
 .dbg-scrim { position: absolute; z-index: 690; inset: 0; background: rgba(0, 0, 0, .3); }
-.dbg-menu { position: absolute; z-index: 695; top: calc(var(--safe-t) + 44px); left: calc(var(--safe-l) + 8px); right: calc(var(--safe-r) + 8px); max-height: calc(100% - var(--safe-t) - var(--safe-b) - 56px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--app-line); border-radius: 20px; background: #0b2a22; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); outline: 0; }
+.dbg-menu { position: absolute; z-index: 695; bottom: calc(var(--dbg-y) + 46px); left: calc(var(--safe-l) + 8px); right: calc(var(--safe-r) + 8px); max-height: calc(100% - var(--dbg-y) - 46px - var(--safe-t) - 12px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--app-line); border-radius: 20px; background: #0b2a22; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); outline: 0; }
 .dbg-sec { padding: 16px 20px 6px; }
 .dbg-sec + .dbg-sec { border-top: 1px solid var(--app-line); }
 .dbg-sec h2 { margin-bottom: 10px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-muted); }
