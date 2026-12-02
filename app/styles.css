@@ -93,6 +93,21 @@ h1, h2, h3, p { margin: 0; }
 .home-head h1 { font-family: var(--font-display, var(--font-sans)); font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -.03em; }
 .home-head p { font-size: 16px; line-height: 22px; color: var(--app-muted); max-width: 30ch; }
 .build { margin-top: 22px; font: 400 12px/18px var(--mono); color: var(--app-muted); }
+/* the two players to start as */
+.scn-list { display: grid; gap: 14px; margin-top: 34px; }
+.scn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px; border: 1px solid var(--app-line); border-radius: 22px; background: var(--app-panel); text-align: left; transition: background .15s, transform .15s; }
+.scn:active { background: rgba(255, 255, 255, .14); transform: scale(.985); }
+.scn .ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--app-bg-deep); color: var(--app-spark); }
+.scn .ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.scn .tx { flex: 1; min-width: 0; }
+.scn b { display: block; font-size: 19px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; }
+.scn .d { display: block; margin-top: 3px; font-size: 14px; line-height: 20px; color: var(--app-muted); }
+.scn .go { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+/* the stand-in for the Home of a player who is past the onboarding */
+.main-body { padding: 36px calc(var(--safe-r) + 20px) calc(var(--safe-b) + 28px) calc(var(--safe-l) + 20px); }
+.main-body .lead { font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-spark); }
+.main-body .big { margin-top: 10px; font-family: var(--font-display, var(--font-sans)); font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -.03em; }
+.main-body .note { margin-top: 10px; max-width: 30ch; font-size: 16px; line-height: 22px; color: var(--app-muted); }
 /* what a screen does when the app opens: its parts rise in one after another once the launch animation has gone (#app gets .launched) */
 .rise { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s var(--push); transition-delay: calc(var(--i, 0) * 80ms); }
 .launched .rise { opacity: 1; transform: none; }
