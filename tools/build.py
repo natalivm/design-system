@@ -494,7 +494,17 @@ def figma_map_json():
             d = {'name': p['name'], 'area': 'system', 'status': 'triage', 'sure': 'low', 'why': 'New since the last review. Decide what it is.'}
         pages.append(dict(p, to=d))
     out = {k: snap[k] for k in ('file', 'name', 'taken', 'devStatusSet', 'deletedPages')}
-    out.update(statuses=dec['statuses'], areas=dec['areas'], pages=pages)
+    out.update(about=dec.get('about', ''), statuses=dec['statuses'], areas=dec['areas'], pages=pages)
+    # what changed: the snapshot log (tools/figma_changes.py) and the comment history (tools/figma_activity.py). Both are optional.
+    log = P('figma', 'changes.json')
+    if os.path.exists(log):
+        ch = json.load(open(log, encoding='utf-8'))
+        out['changes'] = {k: ch[k] for k in ('baseline', 'checked', 'entries')}   # "last" is the comparison fingerprint, not for the page
+        if ch['checked'] != snap['taken']: print('note: figma/changes.json was last run on %s but the snapshot is from %s. Run python3 tools/figma_changes.py.' % (ch['checked'], snap['taken']))
+    act = P('figma', 'comments-activity.json')
+    if os.path.exists(act):
+        out['activity'] = json.load(open(act, encoding='utf-8'))
+        if out['activity']['asOf'] != snap['taken']: print('note: figma/comments-activity.json is as of %s but the snapshot is from %s.' % (out['activity']['asOf'], snap['taken']))
     return json.dumps(out, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
 
 
