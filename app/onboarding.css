@@ -1,9 +1,13 @@
 /* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js): the missions card for a first-time player, the coach
    marks, the popups and the two full screens. Sizes are Figma pixels times --u, as in home.css, so everything scales with the Home. */
 
+/* The onboarding's purple: the missions card and the popups with coins (welcome reward, congrats, boost) are violet at the top and a deep purple
+   at the bottom. (The prototype ended them in indigo-800, a pure blue; this keeps them purple all the way down.) */
+:root { --ob-top: var(--violet-500); --ob-bottom: #5018c4; }
+
 /* ---------- the missions card, above the Tasks and Money Safe tiles ---------- */
-.screen.home .hm-ob { width: calc(1038 * var(--u)); border-radius: calc(46 * var(--u)); background: #124ab3; overflow: hidden; padding-bottom: calc(24 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) rgba(22, 63, 126, .15); }
-.hm-ob .hd { position: relative; height: calc(268 * var(--u)); border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; background: #187ae3; }
+.screen.home .hm-ob { width: calc(1038 * var(--u)); border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--ob-top) 24%, var(--ob-bottom)); overflow: hidden; padding-bottom: calc(24 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) rgba(60, 12, 130, .24); }
+.hm-ob .hd { position: relative; height: calc(268 * var(--u)); border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; }
 .hm-ob.shut { padding-bottom: 0; }
 .hm-ob.shut .hd { border-radius: calc(46 * var(--u)); }
 .hm-ob.shut .rows { display: none; }
@@ -12,9 +16,12 @@
 .hm-ob .timer img { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
 .hm-ob .head { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 .hm-ob .ttl { line-height: calc(62 * var(--u)); }
+/* the title's outline and its light rim are the Home's blue ones; on the purple card they are violet */
+.screen.home .hm-ob .ttl.out { color: #3a0a86; -webkit-text-fill-color: #3a0a86; -webkit-text-stroke: calc(10 * var(--u)) #3a0a86; text-shadow: 0 calc(3 * var(--u)) calc(5 * var(--u)) rgba(30, 0, 90, .5); }
+.screen.home .hm-ob .ttl.cy { background-image: linear-gradient(180.14deg, #ffd6ff 23.88%, #f5cdff 48.64%, #d98cff 48.65%, #efb9ff 75.9%); }
 .hm-ob .dots { position: absolute; left: calc(244 * var(--u)); top: calc(192 * var(--u)); display: flex; gap: calc(22 * var(--u)); }
-.hm-ob .dots i { display: grid; place-items: center; width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: 50%; background: #002c5a; }
-.hm-ob .dots i.on { background: #11d933; }
+.hm-ob .dots i { display: grid; place-items: center; width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: 50%; background: none; box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--mint-400); transition: background .3s; }
+.hm-ob .dots i.on { background: #11d933; box-shadow: inset 0 0 0 calc(5 * var(--u)) #fff; }
 .hm-ob .dots svg { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
 .hm-ob .dots i.on svg { opacity: 1; }
 .hm-ob .all { display: none; position: absolute; left: calc(244 * var(--u)); top: calc(78 * var(--u)); align-items: center; gap: calc(16 * var(--u)); color: #fff; font-size: calc(58 * var(--u)); font-weight: 800; }
@@ -28,7 +35,7 @@
 .hm-ob .tog i { width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-right: calc(7 * var(--u)) solid #fff; border-bottom: calc(7 * var(--u)) solid #fff; transform: translateY(18%) rotate(-135deg); transition: transform .25s var(--push); }
 .hm-ob.shut .tog i { transform: translateY(-18%) rotate(45deg); }
 .hm-ob .rows { padding: calc(20 * var(--u)) calc(24 * var(--u)) 0; }
-.hm-ob .mr { display: grid; grid-template-columns: calc(176 * var(--u)) 1fr calc(214 * var(--u)); align-items: center; column-gap: calc(14 * var(--u)); height: calc(150 * var(--u)); margin-top: calc(14 * var(--u)); padding: 0 calc(20 * var(--u)); border: calc(3 * var(--u)) solid #d6ddec; border-radius: calc(46 * var(--u)); background: var(--h-page); transition: background .25s, border-color .25s; }
+.hm-ob .mr { display: grid; grid-template-columns: calc(176 * var(--u)) 1fr calc(214 * var(--u)); align-items: center; column-gap: calc(14 * var(--u)); min-height: calc(150 * var(--u)); margin-top: calc(14 * var(--u)); padding: calc(20 * var(--u)) calc(20 * var(--u)); border: calc(3 * var(--u)) solid #d6ddec; border-radius: calc(46 * var(--u)); background: var(--h-page); transition: background .25s, border-color .25s; }
 .hm-ob .mr:first-child { margin-top: 0; }
 .hm-ob .mr.claimed { background: #e9f8ee; border-color: #bfe6cb; }
 .hm-ob .coin { display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u)); }
@@ -43,10 +50,10 @@
 .hm-ob .mb { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); min-width: calc(208 * var(--u)); height: calc(88 * var(--u)); padding: 0 calc(44 * var(--u)); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: inherit; font-size: calc(41 * var(--u)); line-height: calc(54 * var(--u)); font-weight: 700; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1), opacity .15s; }
 .hm-ob .mb::after { content: ""; position: absolute; inset: calc(-16 * var(--u)) calc(-10 * var(--u)); }
 .hm-ob .mb:active:not(:disabled) { transform: scale(.95); opacity: .8; }
-.hm-ob .mb svg { width: calc(38 * var(--u)); height: calc(38 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.hm-ob .mb svg { flex: none; width: calc(38 * var(--u)); height: calc(38 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .hm-ob .mr.claim .mb { background: var(--claim-fill); color: var(--claim-ink); animation: ob-pulse 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 .hm-ob .mr.progress .mb { opacity: .45; }
-.hm-ob .mr.claimed .mb { background: none; color: var(--green-700); padding: 0 calc(16 * var(--u)); min-width: 0; }
+.hm-ob .mr.claimed .mb { background: none; color: var(--green-700); padding: 0; gap: calc(6 * var(--u)); min-width: 0; white-space: nowrap; }   /* the check and "Claimed" in the button's column, the check at its own size */
 
 /* ---------- the layer over the Home: the prototype's own overlays ----------
    The coach marks, the reward popups, the terms and trust screens, the rewarded video and the notification are the prototype's, as it styles
@@ -138,7 +145,7 @@
 @keyframes poke { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(-7px, -9px) rotate(-8deg) scale(.94); } }
 
 /* ---------- onboarding pop-ups: what this feature puts in the Popup's free slots ---------- */
-.obx .ob-pop { --pp-bg: linear-gradient(180deg, var(--mission-top) 10%, var(--mission-bottom) 100%); }
+.obx .ob-pop { --pp-bg: linear-gradient(180deg, var(--ob-top) 10%, var(--ob-bottom) 100%); }
 .obx .ob-pop .pp-card { box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12); }
 /* Everything but the pile rides above its glow. The button is left out: the pop-up frame
    pins it to the bottom of the card, and position:relative here cancelled that and dropped
