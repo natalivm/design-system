@@ -1,8 +1,9 @@
 # The Home in Figma, and how it is kept in step with the app
 
-The Home screen exists in Figma as **components**, so a change to its text or colours can be picked up without comparing whole frames.
+The Home screen exists in Figma as **components**, and the screen itself is built from them, so a change to its text or colours can be picked up without comparing whole frames.
 
-- **Where:** file "test" (`xx3Wl01iiG5MWSoqtC0vz8`), page **home**, section **Home components** (node `31505:1610`), to the right of the two Home frames. The frames are the older flat copy; the designer works in the components.
+- **Components:** file "test" (`xx3Wl01iiG5MWSoqtC0vz8`), page **home**, section **Home components** (node `31505:1610`): the designer works there.
+- **The Home screen:** section **Home screen** (node `31518:1860`) has two frames made only of instances of those components, at the positions of the original design: **Home screen** (`31518:1861`, the first screen with the phone chrome) and **Home screen - full length** (`31518:3308`, the whole scroll). They follow the components by themselves. They are pixel for pixel the same as the hand-made frames they replace (`31486:4897`, `31492:4381`), which can be deleted.
 - **Colours:** the variable collection **Home/Color** (21 variables). Each variable's name matches a CSS custom property, which is its *code syntax*: `home/surface/chip` is `--h-chip-bg`.
 - **Words:** each component has TEXT properties (the instance panel) for what changes: `Balance`, `Chip time`, `Card title`, `Title`, `Count`, and so on.
 
@@ -16,7 +17,8 @@ The Home screen exists in Figma as **components**, so a change to its text or co
 | `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()`; `.hm-tile` |
 | `Home/Ad banner` | `Ad()`; `.hm-ad` (art only) |
 | `Home/Keep Playing` | `Recent()`; `.hm-rec` |
-| `Home/Game card` | `Games()` and `GAMES`; `.game`, `.lb` (the speed label is a library instance: Hyper, Fast or Slow) |
+| `Home/Section title` | the title row above the games in `Games()`; `.hm-title` |
+| `Home/Game card - <game>` (seven: Domino Legends, Yatzy, Water Sort Puzzle, Spades Stars, Domino Legends 2, Ball Sort Puzzle, Yatzy 2) | `Games()` and `GAMES`; `.game`, `.lb` (the speed label is a library instance: Hyper, Fast or Slow; the amount is its text) |
 | `Home/Offer wall` | `Offer()`; `.hm-offer` (a local copy of the library `offerwall`) |
 | `Home/Tab bar` | the `<nav>` in `Home()`; `.hm-tabs`, `.tab` |
 
@@ -36,4 +38,4 @@ The Home screen exists in Figma as **components**, so a change to its text or co
 - **Art is not tracked.** The pictures (banner, tiles, game cards, icons) are exported images in `app/assets/home/`. A changed picture, or a colour baked into one (the clock is `#053183` inside `goal-timer.svg`), reaches the app only when that picture is exported again.
 - **New component or layer.** The diff lists it; add it to the app, then to the snapshot.
 - **Variables.** Add a variable in Figma with its CSS name as WEB code syntax, add the custom property to `app/home.css`, and `check` will keep the two honest.
-- **The Home frames** (`31486:4897`, `31492:4381`) are untouched by this. If they should follow the components, replace their sections with instances.
+- **A new section on the screen.** Add it as a component, then place an instance in both screen frames (and add it to `snapshot.json`).
