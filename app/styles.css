@@ -1,0 +1,126 @@
+/* The app's own styles: the frame (layers and their transitions, safe areas, the launch animation, the player and the debug layer). The
+   Home has its own, in home.css. Colours, type and spacing for real screens come from tokens.css (design-system/tokens.css, copied in by
+   tools/build.py). */
+:root {
+  --app-bg: #075c46;
+  --app-bg-deep: #05493a;
+  --app-fg: #fff;
+  --app-muted: rgba(255, 255, 255, .78);
+  --app-line: rgba(255, 255, 255, .2);
+  --app-panel: rgba(255, 255, 255, .07);
+  --app-spark: #8df06f;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --push: cubic-bezier(.32, .72, 0, 1);
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: var(--app-bg); color: var(--app-fg);
+  font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p { margin: 0; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#layers, #overlay { position: absolute; inset: 0; }
+#overlay { pointer-events: none; }
+#overlay > * { pointer-events: auto; }
+
+/* ---------- the launch animation (about 1.2 s): the mark draws itself, pops, rings once, and the name rises; then it fades into Home ---------- */
+#splash { position: absolute; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: var(--app-bg); transition: opacity .4s ease; }
+#splash.gone { opacity: 0; pointer-events: none; }
+#splash .mark { position: relative; width: 112px; height: 112px; animation: splash-pop .7s cubic-bezier(.34, 1.56, .64, 1) .1s both; transition: transform .4s ease; }
+#splash.gone .mark { transform: scale(1.12); }
+#splash .mark svg { display: block; width: 100%; height: 100%; border-radius: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+#splash .stroke { stroke-dasharray: 100; stroke-dashoffset: 101; animation: splash-draw .65s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
+#splash .tick { opacity: 0; animation: splash-tick .25s ease .85s forwards; }
+#splash .ring { position: absolute; inset: 0; border-radius: 28px; border: 2px solid var(--app-spark); opacity: 0; animation: splash-ring .9s ease-out .75s both; }
+#splash .word { font: 800 30px/1 var(--font-display, var(--font-sans, system-ui)); letter-spacing: -.03em; opacity: 0; transform: translateY(10px); animation: splash-rise .5s ease .8s forwards; }
+@keyframes splash-pop { from { transform: scale(.78); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-tick { to { opacity: 1; } }
+@keyframes splash-ring { 0% { opacity: .65; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes splash-rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #splash *, #splash .mark { animation: none !important; transition: none !important; }
+  #splash .stroke { stroke-dashoffset: 0; } #splash .tick { opacity: 1; } #splash .word { opacity: 1; transform: none; } #splash .ring { display: none; }
+}
+
+/* portrait only */
+#rotate { display: none; }
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  #layers, #overlay { visibility: hidden; }
+  #rotate { position: absolute; inset: 0; z-index: 950; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: var(--app-bg); }
+  #rotate svg { width: 52px; height: 52px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #rotate h2 { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  #rotate p { font-size: 14px; color: var(--app-muted); }
+}
+
+/* ---------- the frame: screens as layers that slide over each other ---------- */
+.layer { position: absolute; inset: 0; overflow: hidden; background: var(--app-bg); transform: translateX(100%); transition: transform .4s var(--push), filter .4s var(--push); will-change: transform; }
+.layer.on { transform: none; }
+.layer.under { transform: translateX(-26%); filter: brightness(.8); }
+.layer.leave { transform: translateX(100%); }
+.layer.hide { visibility: hidden; transition: none; }
+.layer.drag { transition: none; }
+.screen { position: absolute; inset: 0; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .layer { transition: opacity .2s; transform: none; opacity: 0; }
+  .layer.on { opacity: 1; }
+  .layer.under { opacity: 1; filter: none; }
+  .layer.leave { opacity: 0; }
+}
+
+/* ---------- a bar with the way back, for screens that scroll ---------- */
+.navbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px; padding: calc(var(--safe-t) + 4px) calc(var(--safe-r) + 8px) 6px calc(var(--safe-l) + 6px); background: linear-gradient(var(--app-bg) 72%, rgba(7, 92, 70, 0)); }
+.navbar h1 { font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -.01em; }
+.disc { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; }
+.disc::before { content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.disc:active::before { background: rgba(0, 0, 0, .62); }
+.disc:focus-visible { outline: 0; } .disc:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+.disc svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- a prototype, full screen ---------- */
+.player { container-type: size; display: flex; align-items: center; justify-content: center; background: var(--proto-bg, var(--app-bg)); }
+.stage { position: relative; align-self: stretch; flex: 1; min-height: 0; }
+@supports (width: 1cqw) { .stage { align-self: auto; flex: none; width: min(100cqw, 100cqh * 393 / 852); aspect-ratio: 393 / 852; } }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .25s; }
+.stage iframe.ready { opacity: 1; }
+.stage .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 400 13px/1 var(--mono); color: var(--app-muted); }
+.player .back { position: absolute; z-index: 3; top: var(--safe-t); left: var(--safe-l); }
+/* on an iPhone the status bar is see-through over the app: a soft shade behind its white clock keeps it readable on a light screen */
+.player::after { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: calc(var(--safe-t) + 6px); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .32), rgba(0, 0, 0, 0)); opacity: calc(var(--safe-t) / 1px); }
+/* the swipe from the left edge that goes back (iPhone: an installed app has no back button or gesture of its own) */
+#edge { position: absolute; z-index: 800; top: 0; bottom: 0; left: 0; width: 18px; touch-action: pan-y; }
+#edge[hidden] { display: none; }
+
+/* ---------- the debug dashboard: the "i" at the top right, and its menu ---------- */
+.dbg-btn { position: absolute; z-index: 700; top: var(--safe-t); right: var(--safe-r); padding: 0; }
+.dbg-btn.hint::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--app-spark); box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); animation: pulse 1.6s ease-in-out infinite; }
+.dbg-btn[hidden], .dbg-scrim[hidden], .dbg-menu[hidden] { display: none; }
+@keyframes pulse { 50% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .dbg-btn.hint::after { animation: none; } }
+.dbg-btn .x { display: none; } .dbg-open .dbg-btn .i { display: none; } .dbg-open .dbg-btn .x { display: block; } .dbg-open .dbg-btn.hint::after { display: none; }
+.dbg-scrim { position: absolute; z-index: 690; inset: 0; background: rgba(0, 0, 0, .3); }
+.dbg-menu { position: absolute; z-index: 695; top: calc(var(--safe-t) + 44px); left: calc(var(--safe-l) + 8px); right: calc(var(--safe-r) + 8px); max-height: calc(100% - var(--safe-t) - var(--safe-b) - 56px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--app-line); border-radius: 20px; background: #0b2a22; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); outline: 0; }
+.dbg-sec { padding: 16px 20px 6px; }
+.dbg-sec + .dbg-sec { border-top: 1px solid var(--app-line); }
+.dbg-sec h2 { margin-bottom: 10px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-muted); }
+.dbg-sec .note { margin-bottom: 10px; font-size: 14px; line-height: 20px; color: var(--app-muted); }
+.dbg-row { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
+.dbg-b { min-height: 36px; padding: 0 14px; border: 1px solid var(--app-line); border-radius: 999px; background: none; font: 600 13px/18px var(--font-sans); }
+.dbg-b:active { background: rgba(255, 255, 255, .14); }
+.dbg-b.pick { border-color: var(--app-spark); background: var(--app-spark); color: #072c1d; }
+.dbg-feature { padding-bottom: 0 !important; }
+.dbg-feature h2 { margin-bottom: 4px; color: var(--app-spark); }
+.dbg-feature .name { margin-bottom: 14px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; }
+.dbg-next { padding: 16px 20px 18px; border-bottom: 1px solid var(--app-line); }
+.dbg-next small { display: block; margin-bottom: 6px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-spark); }
+.dbg-next p { margin-bottom: 10px; font-size: 16px; line-height: 22px; font-weight: 600; }

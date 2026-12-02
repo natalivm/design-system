@@ -1,0 +1,132 @@
+/* Navigation: screens are layers that slide over each other, the way a native app's do, and the address (#/prototypes/referral/auto) says
+   where you are, so a link, a home-screen shortcut and the system back all work.
+
+   A path is a stack: /prototypes/referral/auto is Home, then Prototypes, then the player, so back from the player lands on the list even
+   when the app was opened straight onto it. Screens are Preact components; a route is { pattern, screen }, and pattern may have :params.
+
+     const nav = createNav(layersEl, routes)
+     nav.go("/prototypes")      push (adds a history entry)
+     nav.back()                 pop (the history entry, or, for a link that opened deep, up one level)
+     nav.replace("/")           swap without an animation
+     nav.path / nav.route       where we are; nav.subscribe(fn) hears every change */
+import { html, render } from "../../vendor/htm-preact.js";
+import { isIOS, installed } from "./platform.js";
+
+function compile(pattern) {
+  const names = [], re = pattern.replace(/\/:([a-z]+)/g, (_, n) => { names.push(n); return "/([^/]+)"; });
+  return { re: new RegExp("^" + re + "$"), names };
+}
+
+export function createNav(layersEl, routes) {
+  const table = routes.map((r) => ({ ...r, ...compile(r.pattern) }));
+  const layers = [];   // [{ path, route, params, el }], bottom first
+  const subs = new Set();
+  let swiped = false;
+
+  const match = (path) => {
+    for (const r of table) { const m = r.re.exec(path); if (m) return { route: r, params: Object.fromEntries(r.names.map((n, i) => [n, decodeURIComponent(m[i + 1])])) }; }
+    return null;
+  };
+  const here = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") || "/";
+  // the stack for a path: every prefix of it that is a screen
+  function stackFor(path) {
+    const parts = path.split("/").filter(Boolean), out = [];
+    for (let i = 0; i <= parts.length; i++) {
+      const p = "/" + parts.slice(0, i).join("/"), m = match(p);
+      if (m) out.push({ path: p, route: m.route, params: m.params });
+    }
+    return out;
+  }
+
+  function mount(entry, cls) {
+    const el = document.createElement("div");
+    el.className = "layer " + cls;
+    layersEl.appendChild(el);
+    render(html`<${entry.route.screen} params=${entry.params} nav=${api} />`, el);
+    return { ...entry, el };
+  }
+  function destroy(l) { render(null, l.el); l.el.remove(); }
+  // only the layer under the top one needs to be there to slide back to; the rest are hidden
+  function settle() {
+    layers.forEach((l, i) => {
+      l.el.classList.toggle("hide", i < layers.length - 2);
+      l.el.classList.toggle("under", i === layers.length - 2);
+    });
+  }
+
+  function sync() {
+    const next = stackFor(here());
+    if (!next.length) { location.replace("#/"); return; }
+    const end = next[next.length - 1].path;
+    if (end !== here()) history.replaceState(history.state, "", "#" + end);   // e.g. a link to a screen that no longer exists
+    let i = 0;
+    while (i < layers.length && i < next.length && layers[i].path === next[i].path) i++;
+    const animate = !swiped && layers.length > 0;
+    if (i === layers.length && i === next.length) return;                         // nowhere new
+    // pop what is no longer in the stack; the top one slides out, the rest go at once
+    const gone = layers.splice(i);
+    gone.slice(0, -1).forEach(destroy);
+    const top = gone[gone.length - 1];
+    const pushing = next.length > i;
+    if (top) {
+      if (animate && !pushing) { top.el.classList.remove("on"); top.el.classList.add("leave"); const t = top; setTimeout(() => destroy(t), 450); }
+      else destroy(top);
+    }
+    // push what is new: the last one slides in, the ones before it are simply there
+    next.slice(i).forEach((entry, k, all) => {
+      const last = k === all.length - 1;
+      const l = mount(entry, animate && last && i > 0 && gone.length === 0 ? "" : "on");
+      layers.push(l);
+      if (l.el.className.indexOf(" on") < 0) { void l.el.offsetWidth; requestAnimationFrame(() => l.el.classList.add("on")); }
+    });
+    swiped = false;
+    settle();
+    subs.forEach((f) => f(api));
+  }
+
+  // ---- the swipe from the left edge (an installed iPhone app has no back of its own) ----
+  const edge = document.getElementById("edge") || Object.assign(document.createElement("div"), { id: "edge" });
+  if (!edge.parentNode) layersEl.parentNode.appendChild(edge);
+  function edgeSwipe() {
+    let x0 = 0, y0 = 0, dx = 0, on = false, top, below;
+    const w = () => layersEl.clientWidth;
+    edge.addEventListener("touchstart", (e) => {
+      if (layers.length < 2) return;
+      const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true;
+      top = layers[layers.length - 1].el; below = layers[layers.length - 2].el; top.classList.add("drag"); below.classList.add("drag");
+    }, { passive: true });
+    edge.addEventListener("touchmove", (e) => {
+      if (!on) return;
+      const t = e.touches[0]; dx = Math.max(0, t.clientX - x0);
+      top.style.transform = `translateX(${dx}px)`;
+      below.style.transform = `translateX(${-26 + 26 * Math.min(1, dx / w())}%)`;
+      below.style.filter = `brightness(${.8 + .2 * Math.min(1, dx / w())})`;
+    }, { passive: true });
+    const end = () => {
+      if (!on) return; on = false;
+      const done = dx > w() * .33;
+      top.classList.remove("drag"); below.classList.remove("drag");
+      top.style.transform = done ? "translateX(100%)" : ""; below.style.transform = ""; below.style.filter = "";
+      if (done) { swiped = true; setTimeout(() => history.back(), 360); }
+    };
+    edge.addEventListener("touchend", end); edge.addEventListener("touchcancel", end);
+  }
+  if (isIOS && installed) edgeSwipe(); else edge.hidden = true;
+
+  const api = {
+    get path() { return here(); },
+    get route() { const l = layers[layers.length - 1]; return l ? l.route : null; },
+    get depth() { return layers.length; },
+    subscribe(f) { subs.add(f); return () => subs.delete(f); },
+    go(path) { history.pushState({ app: (history.state && history.state.app || 0) + 1 }, "", "#" + path); sync(); },
+    replace(path) { history.replaceState(history.state, "", "#" + path); swiped = true; sync(); },
+    back() {
+      if (history.state && history.state.app) { history.back(); return; }          // we pushed it: step back through history
+      const up = stackFor(here()); const parent = up.length > 1 ? up[up.length - 2].path : "/";   // opened by a link: up one level
+      history.replaceState(null, "", "#" + parent); sync();
+    },
+  };
+  window.addEventListener("popstate", sync);
+  sync();
+  return api;
+}
