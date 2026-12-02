@@ -124,6 +124,7 @@
 .tab { position: relative; flex: none; width: calc(94 * var(--u)); height: calc(141.64 * var(--u)); color: var(--h-grey); }
 .tab:nth-child(1), .tab:nth-child(4) { width: calc(92.16 * var(--u)); }
 .tab img { position: absolute; }
+.tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
 .tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28.8 * var(--u)); line-height: calc(60.48 * var(--u)); letter-spacing: calc(.0538 * var(--u)); font-weight: 500; white-space: nowrap; }
 .tab.on { color: var(--h-blue); }
 .tab.on span { font-weight: 600; }

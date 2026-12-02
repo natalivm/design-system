@@ -86,8 +86,8 @@ export function Home({ nav }) {
   return html`<section class="screen home">
     <header class="hm-head">
       <div class="hm-strip">
-        <span class="f" data-coach="coins" style="--x:18;--y:42;--w:300;--h:142;pointer-events:none"></span>
-        <span class="f" data-coach="convert" style="--x:400;--y:-6;--w:652;--h:192;pointer-events:none"></span>
+        <span class="f" data-coach="coins" style="--x:6;--y:28;--w:330;--h:188;pointer-events:none"></span>
+        <span class="f" data-coach="convert" style="--x:404;--y:-12;--w:662;--h:230;pointer-events:none"></span>
         <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
         <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
         <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
