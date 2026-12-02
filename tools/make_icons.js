@@ -7,12 +7,13 @@
 
      node tools/make_icons.js
 
+   The same four files are written to app/icons/ for the app, so the two can be told apart later by changing one of them.
    Needs Playwright with Chromium (npm i playwright). Run it when the favicon changes, and commit the PNGs. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'website', 'icons');
+const OUTS = [path.join(ROOT, 'website', 'icons'), path.join(ROOT, 'app', 'icons')];
 
 // the favicon is a data: URI on the page's <link rel="icon">; take the green and the glyph from it
 const html = fs.readFileSync(path.join(ROOT, 'website', 'index.html'), 'utf8');
@@ -35,14 +36,15 @@ const ICONS = [
 ];
 
 (async () => {
-  fs.mkdirSync(OUT, { recursive: true });
+  OUTS.forEach((d) => fs.mkdirSync(d, { recursive: true }));
   const browser = await chromium.launch();
   for (const [file, size, rounded] of ICONS) {
     const page = await browser.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
     await page.setContent(draw(size, rounded));
-    fs.writeFileSync(path.join(OUT, file), await page.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: size, height: size } }));
+    const png = await page.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: size, height: size } });
+    OUTS.forEach((d) => fs.writeFileSync(path.join(d, file), png));
     await page.close();
-    console.log('wrote website/icons/' + file);
+    console.log('wrote website/icons/' + file + ' and app/icons/' + file);
   }
   await browser.close();
 })();

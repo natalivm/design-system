@@ -22,7 +22,7 @@ design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
 """
-import base64, difflib, hashlib, json, os, re, shutil, subprocess, sys
+import base64, datetime, difflib, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
@@ -31,9 +31,40 @@ def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
-             'design-system/components/onboarding.css', 'prototype/cashout-prototype.html', 'prototype/onboarding-prototype.html',
-             'prototype/boost-prototype.html', 'prototype/survey-prototype.html', 'prototype/referral-prototype.html', 'design-system/components/SwiftTokens/preview.html',
-             'design-system/components/Typography/preview.html', 'website/index.html']
+             'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
+             'design-system/components/Typography/preview.html', 'website/index.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
+
+
+def registry():
+    """tools/prototypes.json: the one list of the prototypes. It drives the generated pages, dist/prototype/, the app's Prototypes
+    screen (and its offline file list and home-screen shortcuts) and the Flows capture, so a new prototype is one entry here plus its
+    source in tools/src/ and its section on the website's Prototypes page (the build says if that is missing)."""
+    with open(P('tools', 'prototypes.json'), encoding='utf-8') as f:
+        items = json.load(f)['prototypes']
+    seen = set()
+    for p in items:
+        for k in ('id', 'name', 'description', 'page', 'source', 'generated', 'dist', 'assets'):
+            if not p.get(k):
+                sys.exit('tools/prototypes.json: the entry %r has no "%s".' % (p.get('id', '?'), k))
+        if p['id'] in seen:
+            sys.exit('tools/prototypes.json: the id "%s" is used twice.' % p['id'])
+        seen.add(p['id'])
+        if not os.path.isfile(P('tools', 'src', p['source'])):
+            sys.exit('tools/prototypes.json: "%s" lists tools/src/%s, which does not exist.' % (p['id'], p['source']))
+    return items
+
+
+def check_website_sections():
+    """Every prototype in the list needs its section on the website's Prototypes page, and every section needs an entry in the list."""
+    page = read(P('website', 'index.html'))
+    found = {m.group(1): m.group(2) for m in re.finditer(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)}
+    want = {p['page']: 'prototype/' + p['dist'] for p in registry()}
+    for pg, src in want.items():
+        if found.get(pg) != src:
+            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s (tools/prototypes.json lists it). Add the section.' % (pg, src))
+    for pg in found:
+        if pg not in want:
+            sys.exit('website/index.html has a Prototypes section "%s" that tools/prototypes.json does not list. Add it there.' % pg)
 
 
 def uri(path):
@@ -398,12 +429,8 @@ def assets_map(folder):
 
 
 def prototypes():
-    icons = P('tools', 'assets', 'icons')
-    prototype('proto.html', 'cashout-prototype.html', 'prototype', {'star': os.path.join(icons, 'coin.svg'), 'tip': os.path.join(icons, 'tip96.png')})
-    prototype('onboarding.html', 'onboarding-prototype.html', 'onboarding')
-    prototype('boost.html', 'boost-prototype.html', 'boost')
-    prototype('survey.html', 'survey-prototype.html', 'survey')
-    prototype('referral.html', 'referral-prototype.html', 'referral')
+    for p in registry():
+        prototype(p['source'], p['generated'], p['assets'], {k: P('tools', 'assets', v) for k, v in p.get('extraAssets', {}).items()})
 
 
 # ---------- previews ----------
@@ -471,14 +498,14 @@ def site():
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
     if os.path.isdir(P('website', 'flows')):
         shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
-    for src, name in (('cashout-prototype.html', 'index.html'), ('onboarding-prototype.html', 'onboarding.html'),
-                      ('boost-prototype.html', 'boost.html'), ('survey-prototype.html', 'survey.html'), ('referral-prototype.html', 'referral.html')):
-        shutil.copyfile(P('prototype', src), os.path.join(out, 'prototype', name))   # already a complete page: see html_document()
-    app(out)
+    for p in registry():
+        shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
+    site_install(out)
+    build_app(out)
 
 
-def app(out):
-    """The phone version as an installable app: website/manifest.webmanifest and website/icons/ as they are, and website/sw.js with
+def site_install(out):
+    """The website's phone version as an installable app: website/manifest.webmanifest and website/icons/ as they are, and website/sw.js with
     its two "stamped" lines filled in: the prototype pages (the worker keeps them for offline use) and a hash of every file the app is
     made of, so a deploy that changes any of them changes sw.js and the phone installs the new worker."""
     with open(P('website', 'manifest.webmanifest'), encoding='utf-8') as f:
@@ -504,8 +531,63 @@ def app(out):
         f.write(sw)
 
 
+def build_info():
+    """Which commit this build is made from, for the app to show (a + means there are changes that are not committed)."""
+    def git(*a):
+        r = subprocess.run(['git'] + list(a), cwd=ROOT, capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else ''
+    sha = git('rev-parse', '--short', 'HEAD')
+    if not sha:
+        return {'id': 'dev', 'date': ''}
+    day = git('log', '-1', '--format=%cs', 'HEAD')
+    try:
+        d = datetime.date.fromisoformat(day); day = '%d %s' % (d.day, d.strftime('%b %Y'))
+    except ValueError:
+        day = ''
+    return {'id': sha + ('+' if git('status', '--porcelain') else ''), 'date': day}
+
+
+def build_app(out):
+    """The app (app/) as dist/app/: its own page, manifest, worker and icons, the design tokens (tokens.css), the prototype list as a module
+    (src/registry.js, from tools/prototypes.json) and the prototype pages as p/<id>.html. They are copies on purpose: the app's worker only
+    keeps files under the app's own folder offline. The manifest gets a home-screen shortcut per prototype, and sw.js its three "stamped"
+    lines: the app's files, the prototype pages, and a hash of all of them, so a deploy that changes any file changes the worker."""
+    dst = os.path.join(out, 'app')
+    shutil.copytree(P('app'), dst, ignore=shutil.ignore_patterns('*.md'))
+    shutil.copyfile(P('design-system', 'tokens.css'), os.path.join(dst, 'tokens.css'))
+    protos = registry()
+    os.makedirs(os.path.join(dst, 'p'))
+    for p in protos:
+        shutil.copyfile(P('prototype', p['generated']), os.path.join(dst, 'p', p['id'] + '.html'))
+    items = [{k: p[k] for k in ('id', 'name', 'description', 'bg') if k in p} for p in protos]
+    write(os.path.join(dst, 'src', 'registry.js'), '/* generated by tools/build.py from tools/prototypes.json */\nexport const prototypes = %s;\nexport const build = %s;\n'
+          % (json.dumps(items, indent=1, ensure_ascii=False), json.dumps(build_info())))
+    with open(P('app', 'manifest.webmanifest'), encoding='utf-8') as f:
+        m = json.load(f)
+    for icon in m.get('icons', []):   # a wrong path would quietly make the app not installable
+        if not os.path.isfile(P('app', icon['src'])):
+            sys.exit('app/manifest.webmanifest lists %s, which is not in app/. Run `node tools/make_icons.js`.' % icon['src'])
+    m['shortcuts'] = [{'name': p['name'], 'short_name': p['name'], 'description': p['description'], 'url': './#/prototypes/%s/manual' % p['id'],
+                       'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]} for p in protos]
+    write(os.path.join(dst, 'manifest.webmanifest'), json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+    files = sorted(os.path.relpath(os.path.join(d, f), dst).replace(os.sep, '/') for d, _, fs in os.walk(dst) for f in fs)
+    files = [f for f in files if f != 'sw.js']
+    shell = ['./'] + [f for f in files if f != 'index.html' and not f.startswith('p/')]
+    pages = [f for f in files if f.startswith('p/')]
+    h = hashlib.sha256()
+    for rel in files:
+        with open(os.path.join(dst, rel), 'rb') as f:
+            h.update(rel.encode() + b'\0' + f.read() + b'\0')
+    sw = read(P('app', 'sw.js'))
+    for name, value, tail in (('VERSION', h.hexdigest()[:12], ''), ('SHELL', shell, ': the app\'s own files, as paths from this file'), ('PROTOTYPES', pages, ': the prototype pages, as paths from this file')):
+        sw, n = re.subn(r'^var %s = .*$' % name, lambda mo: 'var %s = %s;  // stamped%s' % (name, json.dumps(value), tail), sw, flags=re.M)
+        if n != 1:
+            sys.exit('app/sw.js has lost its `var %s = ...` line: tools/build.py fills it in.' % name)
+    write(os.path.join(dst, 'sw.js'), sw)
+
+
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page()
+    tokens_css(); design_tokens_swift(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 
@@ -514,7 +596,7 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     build_all('--site' in args)
     if '--check' in args:
-        r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED + ['prototype/' + p['generated'] for p in registry()], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:   # git could not say (no .git, "dubious ownership", ...): an empty answer would read as "up to date"
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():

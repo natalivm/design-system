@@ -1,0 +1,94 @@
+/* The Home, from the Figma design: coins, the convert timer and Cash out on top; the event, today's goal, the three tiles, the ad and the
+   games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the parts that scroll.
+
+   What opens what: Cash out opens the Cash out prototype and today's goal ("Double Your Coins") the 2x coins one; the rest says what is
+   coming next (ui/toast.js) until its screen is built.
+
+   When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player goes to the onboarding, a player of
+   a week stays here. It asks once a launch, and only when the app opened on Home (a link or a shortcut into a prototype goes straight there).
+   The same two are in the debug dashboard ("Start from", main.js) for switching later. */
+import { html, useState, useRef } from "../../vendor/htm-preact.js";
+import { SCENARIOS, player, startAs } from "../core/player.js";
+import { press } from "../ui/kit.js";
+import { soon } from "../ui/toast.js";
+import { Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
+
+const A = (f) => "assets/home/" + f;
+const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
+let asked = false;
+
+const ICON = {
+  first: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" /></svg>`,
+  week: html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" /><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M9.7 14.2h4.6l-2 3.6" /></svg>`,
+};
+
+// the four tabs; the icon of each is placed as the design has it (x, y, w, h in the tab's own box)
+const TABS = [
+  { id: "home", label: "Home", src: "tab-home.svg", at: [11.52, 11.52, 69.12, 69.12] },
+  { id: "events", label: "Events", src: "tab-events.svg", at: [11.57, 11.58, 69, 69] },
+  { id: "leaders", label: "Leaderboard", src: "tab-leaders.svg", at: [3.89, 1.2, 84, 92] },
+  { id: "profile", label: "Profile", src: "tab-profile.svg", at: [11.52, 11.52, 69.12, 69.12] },
+];
+
+function StartSheet({ nav, state, close }) {
+  const pick = (id) => () => { close(); startAs(nav, id); };
+  return html`<div class=${"sheet-wrap " + (state === "in" ? "in" : "")}>
+    <div class="sheet-scrim" onClick=${close}></div>
+    <section class="sheet" role="dialog" aria-label="Who is playing?">
+      <i class="grab"></i>
+      <h2>Who is playing?</h2>
+      <p class="lead">Pick who the app starts as. You can switch any time from the “i” menu.</p>
+      ${Object.entries(SCENARIOS).map(([id, s]) => html`<button class=${"opt" + (player.scenario === id ? " cur" : "")} key=${id} onClick=${press(pick(id))}>
+        <span class="ic">${ICON[id]}</span>
+        <span class="tx"><b>${s.name}</b><span class="d">${s.about}</span></span>
+        <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>`)}
+    </section>
+  </div>`;
+}
+
+export function Home({ nav }) {
+  // "" (not asking), "in" (the sheet is up), "out" (on its way down)
+  const [sheet, setSheet] = useState(() => { if (!openedOnHome || asked) return ""; asked = true; return "in"; });
+  const scroller = useRef(null);
+  const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
+  const go = (path) => () => nav.go(path);
+
+  return html`<section class="screen home">
+    <header class="hm-head">
+      <div class="hm-strip">
+        <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
+        <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">5.900.378</p>
+        <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
+        <img class="f" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
+        <p class="t c green" style="--x:437;--y:54;--w:200;--fs:52">3h 45m</p>
+        <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
+        <button class="hm-btn hm-cash" aria-label="Cash out $99.99" onClick=${press(go("/prototypes/cashout/manual"))}>
+          <img class="bg" src=${A("top-cash.svg")} alt="" />
+          <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
+          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">$99.99</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hm-scroll" ref=${scroller}>
+      <${Banner} onOpen=${soon("Events")} onInfo=${soon("Event rules")} />
+      <${Goal} onOpen=${go("/prototypes/boost/manual")} />
+      <${Missions} onTasks=${soon("Tasks")} onSafe=${soon("Money Safe")} onSpin=${soon("Roulette")} />
+      <${Ad} onOpen=${soon("Watch a video")} />
+      <${Recent} onOpen=${(name) => soon(name)()} />
+      <${Games} onOpen=${(name) => soon(name)()} />
+      <${Offer} onOpen=${soon("Unique Deals")} />
+    </div>
+
+    <nav class="hm-tabs" aria-label="Main">
+      ${TABS.map((t) => html`<button class=${"hm-btn tab" + (t.id === "home" ? " on" : "")} key=${t.id} aria-current=${t.id === "home" ? "page" : null}
+        onClick=${press(t.id === "home" ? () => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" }) : soon(t.label))}>
+        <img style=${`left:calc(${t.at[0]} * var(--u));top:calc(${t.at[1]} * var(--u));width:calc(${t.at[2]} * var(--u));height:calc(${t.at[3]} * var(--u))`} src=${A(t.src)} alt="" />
+        <span>${t.label}</span>
+      </button>`)}
+    </nav>
+
+    ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} />`}
+  </section>`;
+}
