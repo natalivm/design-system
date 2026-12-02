@@ -8,22 +8,20 @@ import { DebugLayer, debug } from "./core/debug.js";
 import { SCENARIOS, player, startAs } from "./core/player.js";
 import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
-import { Main } from "./screens/main.js";
 import { Player } from "./screens/player.js";
 
 // A prototype opens full screen at /prototypes/<id>/auto or /manual (a link, a home-screen shortcut, or a button on a real screen later).
 // There is no list of them: they are reached from the screens that lead to them.
 const routes = [
   { pattern: "/", screen: Home },
-  { pattern: "/main", screen: Main },
   { pattern: "/prototypes/:id/:mode", screen: Player, watching: true },
 ];
 
 const nav = createNav(document.getElementById("layers"), routes);
 render(html`<${DebugLayer} nav=${nav} />`, document.getElementById("overlay"));
 
-// "Start from", as in the prototypes' menus: the same two players as on Home, with the chosen one lit
-const scenarios = () => debug.set("scenarios", { title: "Start from", scope: ["/", "/main"], items: Object.entries(SCENARIOS).map(([id, s]) => ({ label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
+// "Start from", as in the prototypes' menus: the same two players as in the sheet Home opens with, with the chosen one lit
+const scenarios = () => debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({ label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
 scenarios();
 player.subscribe(scenarios);
 startUpdates(nav);

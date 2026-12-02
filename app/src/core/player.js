@@ -7,7 +7,7 @@
      startAs(nav, "first")        choose and go where that player begins
 
    Where a scenario begins is the one place to change as the real screens arrive: today a first-time player begins in the Onboarding
-   prototype (it has the coach marks and the welcome reward), and a player of a week in the stand-in for the Home. */
+   prototype (it has the coach marks and the welcome reward), and a player of a week on the Home itself. */
 const KEY = "bestplay.player";
 
 export const SCENARIOS = {
@@ -33,6 +33,6 @@ export const player = {
 
 export function startAs(nav, id) {
   player.set(id);
-  const to = id === "first" ? "/prototypes/onboarding/manual" : "/main";
+  const to = id === "first" ? "/prototypes/onboarding/manual" : "/";
   if (nav.path !== to) nav.go(to);
 }

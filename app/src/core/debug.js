@@ -7,7 +7,7 @@
 
    A screen puts its own actions in, and takes them out when it goes:
 
-     debug.set("home", { title: "Start from", scope: ["/", "/main"], items: [{ label: "A friend joins", run: () => ..., pick: true }] })
+     debug.set("home", { title: "Start from", scope: ["/"], items: [{ label: "A friend joins", run: () => ..., pick: true }] })
      debug.remove("home")
 
    scope lists the route patterns the group is for (none: every screen). A feature that is open (a prototype in a frame today, a native one

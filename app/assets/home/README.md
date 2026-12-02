@@ -1,0 +1,24 @@
+# Home artwork
+
+Exported from the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "home". Frame `31486:4897` is the Home as it fits one screen;
+`31486:6342` is a copy of its scroll content that is not clipped, so what is below the fold can be exported from it. The pictures are
+re-encoded here (WebP for the big ones, about 1.5x the size they are shown at), and anything that has to sit on art is cut out to
+transparent: Figma exports a node on an opaque light background, so the background is keyed back out and the soft edge is un-mixed from it.
+
+| File | Figma node |
+|---|---|
+| `banner-bg.webp` | `31486:4905` (cropped to the 1028 x 418 the banner shows) |
+| `banner-title.webp` | `31486:4907` (the "The $4,000 Treasure Trove" art, cut out) |
+| `top-coin.png`, `top-arrow.svg`, `top-cash.svg` | `31486:6001`, `31486:5995`, `31486:6012` |
+| `dyc-target.png`, `dyc-2x.png`, `dyc-fire.png` | `31486:6433`, `31486:6399`, `31486:6441` (cut out) |
+| `dyc-done.svg`, `dyc-now.svg`, `dyc-next.svg`, `dyc-check.svg`, `goal-timer.svg` | the day circles, the check and the clock in `31486:4941` |
+| `coin.webp`, `cash.webp` | the coin and the cash picture used all over the Home |
+| `m-tasks.webp`, `m-safe.webp`, `m-wheel.webp` | the pictures in the three tiles (`31486:5097`) |
+| `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out) |
+| `tab-*.svg` | the four icons of `31486:5869` |
+| `recent-1..4.webp`, `title-icon.png` | the Keep Playing tiles (`31486:6779` ...) and the controller icon (`31486:6918`) |
+| `game-1..7.webp`, `logo-bsp.webp` | the seven game cards in `31486:6916` (art only) and the Ball Sort logo |
+| `label-*.svg` | the Speed label component (Hyper, Fast, Slow): ribbons, shadows and dollar signs |
+| `offer-*.webp`, `offer-deco.svg` | the art of the offer wall (`31486:5540`) |
+
+The game labels are drawn live (`home-cards.js`), so what has been paid can change; the words Hyper / Fast / Slow use Baloo 2.
