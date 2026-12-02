@@ -57,6 +57,8 @@ export function createNav(layersEl, routes) {
   function sync() {
     const next = stackFor(here());
     if (!next.length) { location.replace("#/"); return; }
+    const end = next[next.length - 1].path;
+    if (end !== here()) history.replaceState(history.state, "", "#" + end);   // e.g. a link to a screen that no longer exists
     let i = 0;
     while (i < layers.length && i < next.length && layers[i].path === next[i].path) i++;
     const animate = !swiped && layers.length > 0;

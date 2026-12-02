@@ -12,7 +12,7 @@ import { BackIcon, press } from "../ui/kit.js";
 export function Player({ params, nav }) {
   const p = prototypes.find((x) => x.id === params.id), mode = params.mode === "auto" ? "auto" : "manual";
   const [ready, setReady] = useState(false);
-  useEffect(() => { if (!p) nav.replace("/prototypes"); }, []);
+  useEffect(() => { if (!p) nav.replace("/"); }, []);
   useEffect(() => { keepAwake(true); return () => keepAwake(false); }, []);
   if (!p) return null;
   const src = `p/${p.id}.html?play=${mode}&app=1&top=${Math.round(insets().top)}`;
