@@ -131,7 +131,7 @@
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
 .sheet-scrim { position: absolute; inset: 0; background: rgba(11, 20, 50, .5); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.sheet { position: relative; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 400; }
+.sheet { position: relative; max-height: calc(100% - var(--safe-t) - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 400; }
 .launched .sheet-wrap.in .sheet-scrim { opacity: 1; pointer-events: auto; transition-delay: .1s; }
 .launched .sheet-wrap.in .sheet { transform: none; pointer-events: auto; transition-delay: .1s; }
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }
@@ -147,6 +147,23 @@
 .opt .d { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 500; color: #5b6378; }
 .opt .go { flex: none; width: 20px; height: 20px; fill: none; stroke: #9aa3b8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .sheet, .sheet-scrim, .hm-btn { transition: none; } }
+
+/* the Install button under the two players (browser only), and the steps when Chrome has no install dialog to open */
+.install { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e6eaf4; }
+.inst-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 0; border-radius: 20px; background: var(--h-blue); color: #fff; text-align: left; transition: transform .14s, filter .14s; }
+.inst-btn:active { transform: scale(.985); filter: brightness(.94); }
+.inst-btn .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .2); }
+.inst-btn .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.inst-btn .tx { flex: 1; min-width: 0; }
+.inst-btn b { display: block; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -.01em; }
+.inst-btn .d { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 500; opacity: .92; }
+.how { padding: 6px 4px 0; }
+.steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: 15px; line-height: 21px; font-weight: 500; color: var(--h-ink); }
+.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--h-blue); color: #fff; font-size: 13px; line-height: 1; font-weight: 700; }
+.warn { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff6e5; color: #7a4b00; font-size: 13px; line-height: 18px; font-weight: 500; }
+.inst-copy { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1.5px solid #d6ddec; border-radius: 14px; background: none; color: var(--h-ink); font-size: 15px; font-weight: 600; }
+.inst-done { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #e9f9ee; color: #0a5c25; font-size: 14px; line-height: 20px; font-weight: 600; }
 
 /* a short message for what is not built yet */
 .toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: rgba(23, 27, 32, .92); color: #fff; font: 600 14px/20px var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }

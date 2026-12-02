@@ -6,11 +6,13 @@
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player goes to the onboarding, a player of
    a week stays here. It asks once a launch, and only when the app opened on Home (a link or a shortcut into a prototype goes straight there).
-   The same two are in the debug dashboard ("Start from", main.js) for switching later. */
+   The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
+   button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
+import { InstallBlock } from "../ui/install-block.js";
 import { Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 
 const A = (f) => "assets/home/" + f;
@@ -43,6 +45,7 @@ function StartSheet({ nav, state, close }) {
         <span class="tx"><b>${s.name}</b><span class="d">${s.about}</span></span>
         <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>`)}
+      <${InstallBlock} />
     </section>
   </div>`;
 }
