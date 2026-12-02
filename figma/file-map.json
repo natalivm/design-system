@@ -1,0 +1,617 @@
+{
+ "about": "Proposals for tidying the Best-Play_App Figma file. Facts (layers, comments) are in pages-snapshot.json; this file is the decisions. Edit a page's status, name, area or merge target here, add an \"owner\", and run tools/build.py.",
+ "statuses": [
+  {
+   "id": "triage",
+   "label": "Needs triage",
+   "means": "Nobody has said yet what this page is. Decide within a week of it showing up here.",
+   "divider": "NEEDS TRIAGE"
+  },
+  {
+   "id": "active",
+   "label": "Active",
+   "means": "Being designed or reviewed now. Has an owner and something changed in the last 30 days.",
+   "divider": "ACTIVE"
+  },
+  {
+   "id": "ready",
+   "label": "Ready for dev",
+   "means": "Final screens, states and specs are done and handed to engineering.",
+   "divider": "READY FOR DEV"
+  },
+  {
+   "id": "shipped",
+   "label": "Shipped",
+   "means": "Live in the app. The page is the reference for what was built.",
+   "divider": "SHIPPED"
+  },
+  {
+   "id": "library",
+   "label": "Library",
+   "means": "Shared art and components that several features use.",
+   "divider": "LIBRARY"
+  },
+  {
+   "id": "sandbox",
+   "label": "Sandbox",
+   "means": "One person's scratch work. Never a source of truth.",
+   "divider": "SANDBOX"
+  },
+  {
+   "id": "archive",
+   "label": "Archive",
+   "means": "Old or replaced. Kept for history below the divider, never deleted.",
+   "divider": "ARCHIVE"
+  },
+  {
+   "id": "remove",
+   "label": "Remove",
+   "means": "Empty pages and the old dividers. The new structure replaces them.",
+   "divider": null
+  }
+ ],
+ "areas": [
+  {
+   "id": "home",
+   "label": "Home & shell"
+  },
+  {
+   "id": "cashout",
+   "label": "Cash out & wallet"
+  },
+  {
+   "id": "onboarding",
+   "label": "Onboarding & trust"
+  },
+  {
+   "id": "events",
+   "label": "Events & live-ops"
+  },
+  {
+   "id": "ads",
+   "label": "Ads & offers"
+  },
+  {
+   "id": "games",
+   "label": "Games & boosts"
+  },
+  {
+   "id": "engage",
+   "label": "Social & engagement"
+  },
+  {
+   "id": "popups",
+   "label": "Pop-ups & notifications"
+  },
+  {
+   "id": "platform",
+   "label": "Platforms & PTP"
+  },
+  {
+   "id": "system",
+   "label": "Library, sandbox & structure"
+  }
+ ],
+ "pages": {
+  "14401:5817": {
+   "name": "Library · Key art",
+   "area": "system",
+   "status": "library",
+   "sure": "high",
+   "why": "The Gerard character art. 7 threads, last on 20 Nov."
+  },
+  "31777:2446": {
+   "name": "Trust · Chatbot FAQ",
+   "area": "onboarding",
+   "status": "active",
+   "sure": "medium",
+   "why": "One of the newest pages: 49 FAQ frames, no comments yet."
+  },
+  "31723:2446": {
+   "name": "Engage · Referral",
+   "area": "engage",
+   "status": "active",
+   "sure": "high",
+   "why": "One of the newest pages. The referral prototype was built from it."
+  },
+  "28475:4820": {
+   "name": "Events · Piñata",
+   "area": "events",
+   "status": "active",
+   "sure": "high",
+   "why": "Active 18 to 20 Nov."
+  },
+  "30441:12626": {
+   "name": "Events · First try bonus",
+   "area": "events",
+   "status": "active",
+   "sure": "high",
+   "why": "Active 19 to 20 Nov."
+  },
+  "30973:517": {
+   "name": "Pop-ups · Congrats",
+   "area": "popups",
+   "status": "active",
+   "sure": "high",
+   "why": "Last on 24 Nov."
+  },
+  "31408:19161": {
+   "name": "Pop-ups · Qualification",
+   "area": "popups",
+   "status": "active",
+   "sure": "high",
+   "why": "5 open threads, last on 26 Nov."
+  },
+  "10973:281": {
+   "name": "Games · Coin boost pop-ups",
+   "area": "games",
+   "status": "ready",
+   "sure": "high",
+   "why": "All 28 threads resolved, last on 20 Nov."
+  },
+  "12575:1472": {
+   "name": "Home · Homescreen",
+   "area": "home",
+   "status": "active",
+   "sure": "high",
+   "why": "Source for the Home components. 22 threads, last on 5 Nov."
+  },
+  "21332:9184": {
+   "name": "Home · Banner animation",
+   "area": "home",
+   "status": "archive",
+   "sure": "low",
+   "into": "12575:1472",
+   "why": "Two layers and one open thread (21 Aug). Belongs on the Homescreen page."
+  },
+  "26145:3627": {
+   "name": "Events · Liveops customization",
+   "area": "events",
+   "status": "active",
+   "sure": "medium",
+   "why": "15 threads, all open, all since 15 Oct."
+  },
+  "23349:5645": {
+   "name": "Events · Item hunt",
+   "area": "events",
+   "status": "active",
+   "sure": "high",
+   "why": "11 open threads, last on 17 Nov. A FINAL FLOW sits beside a DEPRECATED frame."
+  },
+  "22242:849": {
+   "name": "Games · Embedded games",
+   "area": "games",
+   "status": "active",
+   "sure": "high",
+   "why": "19 open threads, last on 16 Nov. A READY section next to Deprecated and outdated frames. 52,508 × 79,134 px."
+  },
+  "16523:19202": {
+   "name": "Ads · Roulette",
+   "area": "ads",
+   "status": "active",
+   "sure": "medium",
+   "why": "A PROPOSAL section. 2 open threads, last on 22 Oct."
+  },
+  "20532:2447": {
+   "name": "Events · Lucky draw",
+   "area": "events",
+   "status": "ready",
+   "sure": "medium",
+   "why": "Has 'Flow with Final Mockups'. 5 of 38 threads open, last on 9 Nov."
+  },
+  "10204:262": {
+   "name": "Events · Cashpot",
+   "area": "events",
+   "status": "active",
+   "sure": "medium",
+   "why": "30 open threads, last on 14 Oct. References, wireframes and a prototype."
+  },
+  "13147:1026": {
+   "name": "Engage · Leaderboard",
+   "area": "engage",
+   "status": "active",
+   "sure": "high",
+   "why": "66 open threads, last on 1 Dec. 273 loose layers and a deprecated wireframe section."
+  },
+  "19051:2464": {
+   "name": "Ads · Queue",
+   "area": "ads",
+   "status": "ready",
+   "sure": "medium",
+   "why": "A READY section. One open thread, last on 3 Aug."
+  },
+  "18969:2446": {
+   "name": "Onboarding · Intro pop-up",
+   "area": "onboarding",
+   "status": "triage",
+   "sure": "low",
+   "why": "Holds one imported HTML wireframe section with nothing inside. No comments."
+  },
+  "17133:2314": {
+   "name": "Games · Install more games",
+   "area": "games",
+   "status": "ready",
+   "sure": "medium",
+   "why": "A FINAL UI section. Last on 7 Sep."
+  },
+  "18643:2446": {
+   "name": "Cash out · W-9 form",
+   "area": "cashout",
+   "status": "triage",
+   "sure": "low",
+   "why": "One flow, no comments. Is the tax form live?"
+  },
+  "17739:2502": {
+   "name": "Pop-ups · Location permission",
+   "area": "popups",
+   "status": "shipped",
+   "sure": "high",
+   "why": "A frame is named 'v2.2 - live version'. OLD and deprecated frames are still on the page."
+  },
+  "15906:1277": {
+   "name": "Trust · Bot check",
+   "area": "onboarding",
+   "status": "triage",
+   "sure": "low",
+   "why": "One frame, no comments."
+  },
+  "17184:32879": {
+   "name": "Games · Roulette offer",
+   "area": "games",
+   "status": "archive",
+   "sure": "medium",
+   "into": "10973:281",
+   "why": "Repeats the 'Coin Boost - Games' and 'Cash Drop - Games' frames of CoinBoost_popups."
+  },
+  "17700:8302": {
+   "name": "Cash out · Flow",
+   "area": "cashout",
+   "status": "active",
+   "sure": "high",
+   "why": "21 open threads, last on 9 Nov. 132 loose layers: fold old versions into an 'Old' section."
+  },
+  "16671:42948": {
+   "name": "Cash out · Button rework",
+   "area": "cashout",
+   "status": "ready",
+   "sure": "medium",
+   "why": "The cash-out prototype in this repo was built from it. 5 open threads, last on 2 Jul."
+  },
+  "11130:281": {
+   "name": "Cash out · Commission",
+   "area": "cashout",
+   "status": "shipped",
+   "sure": "low",
+   "why": "Runs from drafts to 'legal tweaks'. All threads resolved, last on 23 Jun."
+  },
+  "16832:16237": {
+   "name": "Home · Profile button",
+   "area": "home",
+   "status": "triage",
+   "sure": "low",
+   "why": "2 threads still open, last on 18 Aug. Is the burger menu decided?"
+  },
+  "26722:80776": {
+   "name": "Ads · Reward feature",
+   "area": "ads",
+   "status": "remove",
+   "sure": "high",
+   "why": "Empty. Delete it, or add a README frame if the feature is coming."
+  },
+  "9560:239": {
+   "name": "Events · 2x Coins",
+   "area": "events",
+   "status": "active",
+   "sure": "high",
+   "why": "82 threads, 1 open, last on 30 Nov. The 2x prototype was built from it. An 'Old version' is still on the page."
+  },
+  "23625:70428": {
+   "name": "Ads · Audio ads",
+   "area": "ads",
+   "status": "triage",
+   "sure": "low",
+   "why": "One section holding one layer. No comments."
+  },
+  "11465:281": {
+   "name": "Ads · Interstitial progress bar",
+   "area": "ads",
+   "status": "archive",
+   "sure": "low",
+   "why": "265 loose layers, 224 of them rectangles. The name has a typo."
+  },
+  "9761:274": {
+   "name": "Onboarding · Missions v1",
+   "area": "onboarding",
+   "status": "archive",
+   "sure": "medium",
+   "into": "27975:368",
+   "why": "Replaced by v2. Last comment 13 Jul, 7 still open."
+  },
+  "27975:368": {
+   "name": "Onboarding · Missions",
+   "area": "onboarding",
+   "status": "ready",
+   "sure": "medium",
+   "why": "All 16 threads resolved, last on 9 Nov. Becomes the one Missions page."
+  },
+  "28050:368": {
+   "name": "Engage · Survey",
+   "area": "engage",
+   "status": "active",
+   "sure": "high",
+   "why": "7 open threads, last on 25 Nov. The Quick Survey prototype was built from it."
+  },
+  "28743:14993": {
+   "name": "Ads · Opt-in boost",
+   "area": "ads",
+   "status": "active",
+   "sure": "high",
+   "why": "WIP and a prototype section. Last on 16 Nov."
+  },
+  "9515:281": {
+   "name": "Onboarding · Sign-up bonus",
+   "area": "onboarding",
+   "status": "shipped",
+   "sure": "low",
+   "why": "Versions MVP to V2.2 (two sections called V1). Keep the latest, archive the rest."
+  },
+  "10655:468": {
+   "name": "Events · Giveaway",
+   "area": "events",
+   "status": "triage",
+   "sure": "low",
+   "why": "Typo in the name. CURRENT FLOW, MVP and V1, no comments. Keeps the Weekend Giveaway."
+  },
+  "10990:333": {
+   "name": "Ads · High-CPM offer",
+   "area": "ads",
+   "status": "archive",
+   "sure": "low",
+   "into": "8330:278",
+   "why": "Its frames share a name with Coins for ads ('After Active Period 5, top prio')."
+  },
+  "11007:281": {
+   "name": "Games · Install incentive",
+   "area": "games",
+   "status": "shipped",
+   "sure": "low",
+   "why": "Six frames named 'Final Art'. No comments."
+  },
+  "11404:309": {
+   "name": "Engage · Feedback pop-ups",
+   "area": "engage",
+   "status": "triage",
+   "sure": "low",
+   "why": "Typo in the name ('feecback'). Four frames, no comments."
+  },
+  "9475:265": {
+   "name": "Onboarding · Tutorial",
+   "area": "onboarding",
+   "status": "archive",
+   "sure": "low",
+   "why": "Has a 'Final Flow'. 6 open threads, nothing since 8 Apr. Replaced by the missions?"
+  },
+  "8975:239": {
+   "name": "Trust · Trustpilot ask",
+   "area": "onboarding",
+   "status": "triage",
+   "sure": "low",
+   "why": "A pop-up and a settings row, no comments."
+  },
+  "8247:239": {
+   "name": "Trust · Building trust",
+   "area": "onboarding",
+   "status": "archive",
+   "sure": "low",
+   "into": "27975:368",
+   "why": "The same 'Building Trust' screens sit in Onboarding Missions v2. No comments."
+  },
+  "8330:278": {
+   "name": "Ads · Coins for ads",
+   "area": "ads",
+   "status": "archive",
+   "sure": "low",
+   "why": "Last comment 23 Sep 2025."
+  },
+  "8537:239": {
+   "name": "Ads · Offerwall",
+   "area": "ads",
+   "status": "shipped",
+   "sure": "medium",
+   "why": "The app's Home has an offer wall. Four sections, no comments."
+  },
+  "4234:2": {
+   "name": "Engage · Referral v1",
+   "area": "engage",
+   "status": "archive",
+   "sure": "medium",
+   "into": "31723:2446",
+   "why": "Started Sep 2024. 10 threads still open, last on 16 Oct: move what matters first."
+  },
+  "10655:450": {
+   "name": "",
+   "area": "system",
+   "status": "remove",
+   "sure": "high",
+   "why": "Divider page. The new structure has its own."
+  },
+  "2867:2": {
+   "name": "Platform · Android revamp",
+   "area": "platform",
+   "status": "archive",
+   "sure": "medium",
+   "why": "Last comment 4 Oct 2024. 304 loose layers, 157 frames."
+  },
+  "6958:365": {
+   "name": "Platform · PTP asset download",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "why": "No comments."
+  },
+  "6487:4341": {
+   "name": "Platform · Android review",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "why": "'Android screens 22.02'. No comments."
+  },
+  "4940:2": {
+   "name": "Cash out · Vouchers",
+   "area": "cashout",
+   "status": "triage",
+   "sure": "low",
+   "why": "15 threads still open but nothing since 27 Jan 2025. Live or dropped?"
+  },
+  "6496:8622": {
+   "name": "Platform · PTP risk mitigation",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "why": "No comments."
+  },
+  "6823:6487": {
+   "name": "",
+   "area": "system",
+   "status": "remove",
+   "sure": "high",
+   "why": "Divider page. The new structure has its own."
+  },
+  "6701:17663": {
+   "name": "Platform · BPY Android CMP",
+   "area": "platform",
+   "status": "archive",
+   "sure": "medium",
+   "why": "Last comment 28 Mar 2025, resolved."
+  },
+  "15050:4327": {
+   "name": "Cash out · Piggy bank",
+   "area": "cashout",
+   "status": "active",
+   "sure": "high",
+   "why": "Six sections, 9 open threads, last on 13 Nov."
+  },
+  "6742:146": {
+   "name": "Platform · PTP iOS CMP",
+   "area": "platform",
+   "status": "archive",
+   "sure": "medium",
+   "why": "Last comment 4 Apr 2025, all resolved."
+  },
+  "6860:275": {
+   "name": "Platform · PTP embedded games",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "into": "22242:849",
+   "why": "'(WIP)' in the name, 33 connectors, no comments. The Embedded Games page replaced it."
+  },
+  "6823:6488": {
+   "name": "",
+   "area": "system",
+   "status": "remove",
+   "sure": "high",
+   "why": "Divider page. The new structure has its own."
+  },
+  "6591:45": {
+   "name": "Events · Weekend giveaway",
+   "area": "events",
+   "status": "archive",
+   "sure": "low",
+   "into": "10655:468",
+   "why": "Last comment 17 Mar 2025, all resolved. Same family as Giveaway Event Rework."
+  },
+  "6823:6486": {
+   "name": "Ads · Gaming offers",
+   "area": "ads",
+   "status": "archive",
+   "sure": "low",
+   "why": "16 components, no comments, one of the oldest page IDs."
+  },
+  "4090:2": {
+   "name": "Platform · PTP mitigation",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "why": "No comments."
+  },
+  "3606:2": {
+   "name": "Platform · Playtest Pro website",
+   "area": "platform",
+   "status": "archive",
+   "sure": "low",
+   "why": "Another product's website screens. Belongs in its own file."
+  },
+  "3592:90": {
+   "name": "Games · Bestplay connection",
+   "area": "games",
+   "status": "archive",
+   "sure": "low",
+   "why": "Game store screenshots and 'First Bestplay launch'. No comments."
+  },
+  "4420:3766": {
+   "name": "Events · Coins collection",
+   "area": "events",
+   "status": "archive",
+   "sure": "low",
+   "why": "Special-offer stickers ('$100 for each of top 10 players'). No comments."
+  },
+  "23914:96440": {
+   "name": "Home · Header",
+   "area": "home",
+   "status": "archive",
+   "sure": "low",
+   "into": "12575:1472",
+   "why": "A/B header explorations with no comments. Same 'Homescreen_minimized' frames as Homescreen+."
+  },
+  "21362:48921": {
+   "name": "Pop-ups · Notifications",
+   "area": "popups",
+   "status": "active",
+   "sure": "medium",
+   "why": "88 threads, 75 open, last on 9 Oct. 446 loose layers, 109,943 px tall: split it."
+  },
+  "24711:41687": {
+   "name": "Pop-ups · Push permission",
+   "area": "popups",
+   "status": "active",
+   "sure": "high",
+   "why": "9 open threads, last on 6 Nov. 'SCREENS (old)' sits beside 'SCREENS'."
+  },
+  "20992:9347": {
+   "name": "Platform · iOS-Android parity",
+   "area": "platform",
+   "status": "active",
+   "sure": "medium",
+   "why": "12 open threads, last on 17 Sep."
+  },
+  "19947:2523": {
+   "name": "AIStaging",
+   "area": "system",
+   "status": "remove",
+   "sure": "high",
+   "why": "Empty."
+  },
+  "19360:39829": {
+   "name": "Sandbox · Jaq",
+   "area": "system",
+   "status": "sandbox",
+   "sure": "medium",
+   "why": "12 open threads, last on 1 Oct. Holds 'Free Gift' (56 layers) that may belong on an Events page."
+  },
+  "30186:13415": {
+   "name": "Sandbox · Natalia",
+   "area": "system",
+   "status": "sandbox",
+   "sure": "medium",
+   "why": "'AD break' before and after. No comments."
+  },
+  "28068:5732": {
+   "name": "Sandbox · Elora",
+   "area": "system",
+   "status": "sandbox",
+   "sure": "medium",
+   "why": "Coin Boost and pop-up consistency work that overlaps CoinBoost_popups."
+  }
+ }
+}
