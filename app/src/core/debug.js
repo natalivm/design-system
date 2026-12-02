@@ -1,4 +1,4 @@
-/* The debug dashboard: an "i" at the top right opens a menu of things to make happen, the way the prototypes' own menu does. What is in it
+/* The debug dashboard: an "i" at the bottom left (above the Home tab, on every screen) opens a menu of things to make happen, the way the prototypes' own menu does. What is in it
    depends on what is open:
 
      - the top screen's own groups (Home: the two players to Start from), shown only while that screen is on top

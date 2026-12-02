@@ -4,16 +4,19 @@
    What opens what: Cash out opens the Cash out prototype and today's goal ("Double Your Coins") the 2x coins one; the rest says what is
    coming next (ui/toast.js) until its screen is built.
 
-   When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player goes to the onboarding, a player of
-   a week stays here. It asks once a launch, and only when the app opened on Home (a link or a shortcut into a prototype goes straight there).
+   When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
+   its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
+   none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link or a shortcut into a prototype goes straight there).
    The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
-import { html, useState, useRef } from "../../vendor/htm-preact.js";
+import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
+import { money } from "../core/onboarding.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
+import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
 
 const A = (f) => "assets/home/" + f;
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
@@ -32,10 +35,10 @@ const TABS = [
   { id: "profile", label: "Profile", src: "tab-profile.svg", at: [11.52, 11.52, 69.12, 69.12] },
 ];
 
-function StartSheet({ nav, state, close }) {
+function StartSheet({ nav, state, close, dismiss }) {
   const pick = (id) => () => { close(); startAs(nav, id); };
   return html`<div class=${"sheet-wrap " + (state === "in" ? "in" : "")}>
-    <div class="sheet-scrim" onClick=${close}></div>
+    <div class="sheet-scrim" onClick=${dismiss}></div>
     <section class="sheet" role="dialog" aria-label="Who is playing?">
       <i class="grab"></i>
       <h2>Who is playing?</h2>
@@ -50,26 +53,51 @@ function StartSheet({ nav, state, close }) {
   </div>`;
 }
 
+// the balance in the top bar: the Home's own number, or the onboarding's, which counts up when coins land
+function useBalance(to, run) {
+  const [v, setV] = useState(to), shown = useRef(to), lastRun = useRef(run);
+  shown.current = v;
+  useEffect(() => {
+    if (to == null) { setV(null); return; }
+    const again = lastRun.current !== run; lastRun.current = run;   // a new run starts at its own number at once
+    const from = shown.current == null || again ? to : shown.current;
+    if (from >= to || matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }   // it only counts up; a new run starts at once
+    let raf = 0, t0 = 0;
+    const start = setTimeout(() => {   // the coins take a moment to get there
+      const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / 800); setV(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(f); };
+      raf = requestAnimationFrame(f);
+    }, 700);
+    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
+  }, [to]);
+  return v;
+}
+
 export function Home({ nav }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
   const [sheet, setSheet] = useState(() => { if (!openedOnHome || asked) return ""; asked = true; return "in"; });
   const scroller = useRef(null);
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
+  const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
   const go = (path) => () => nav.go(path);
+  const ob = useOnboarding();
+  const shown = useBalance(ob ? ob.coins : null, ob ? ob.id : 0);
+  const coins = ob ? money(shown == null ? ob.coins : shown) : "5.900.378", cash = ob ? "$5.37" : "$99.99";
 
   return html`<section class="screen home">
     <header class="hm-head">
       <div class="hm-strip">
+        <span class="f" data-coach="coins" style="--x:18;--y:42;--w:300;--h:142;pointer-events:none"></span>
+        <span class="f" data-coach="convert" style="--x:400;--y:-6;--w:652;--h:192;pointer-events:none"></span>
         <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
-        <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">5.900.378</p>
+        <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
         <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
-        <img class="f" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
+        <img class="f" data-fly="balance" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
         <p class="t c green" style="--x:437;--y:54;--w:200;--fs:52">3h 45m</p>
         <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
-        <button class="hm-btn hm-cash" aria-label="Cash out $99.99" onClick=${press(go("/prototypes/cashout/manual"))}>
+        <button class="hm-btn hm-cash" aria-label=${"Cash out " + cash} onClick=${press(go("/prototypes/cashout/manual"))}>
           <img class="bg" src=${A("top-cash.svg")} alt="" />
           <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
-          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">$99.99</span>
+          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
         </button>
       </div>
     </header>
@@ -77,6 +105,7 @@ export function Home({ nav }) {
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${soon("Events")} onInfo=${soon("Event rules")} />
       <${Goal} onOpen=${go("/prototypes/boost/manual")} />
+      <${MissionCard} />
       <${Missions} onTasks=${soon("Tasks")} onSafe=${soon("Money Safe")} onSpin=${soon("Roulette")} />
       <${Ad} onOpen=${soon("Watch a video")} />
       <${Recent} onOpen=${(name) => soon(name)()} />
@@ -92,6 +121,7 @@ export function Home({ nav }) {
       </button>`)}
     </nav>
 
-    ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} />`}
+    <${OnboardingLayer} scroller=${scroller} />
+    ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}
   </section>`;
 }

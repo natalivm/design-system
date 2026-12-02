@@ -1,0 +1,209 @@
+/* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js): the missions card for a first-time player, the coach
+   marks, the popups and the two full screens. Sizes are Figma pixels times --u, as in home.css, so everything scales with the Home. */
+
+/* ---------- the missions card, above the Tasks and Money Safe tiles ---------- */
+.screen.home .hm-ob { width: calc(1038 * var(--u)); border-radius: calc(46 * var(--u)); background: #124ab3; overflow: hidden; padding-bottom: calc(24 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) rgba(22, 63, 126, .15); }
+.hm-ob .hd { position: relative; height: calc(268 * var(--u)); border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; background: #187ae3; }
+.hm-ob.shut { padding-bottom: 0; }
+.hm-ob.shut .hd { border-radius: calc(46 * var(--u)); }
+.hm-ob.shut .rows { display: none; }
+.hm-ob .fox { position: absolute; left: calc(12 * var(--u)); top: calc(16 * var(--u)); width: calc(214 * var(--u)); }
+.hm-ob .timer { position: absolute; right: calc(26 * var(--u)); top: calc(24 * var(--u)); display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(64 * var(--u)); padding: 0 calc(26 * var(--u)) 0 calc(18 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--h-page); color: var(--h-navy); font-size: calc(38 * var(--u)); }
+.hm-ob .timer img { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+.hm-ob .head { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.hm-ob .ttl { line-height: calc(62 * var(--u)); }
+.hm-ob .dots { position: absolute; left: calc(244 * var(--u)); top: calc(192 * var(--u)); display: flex; gap: calc(22 * var(--u)); }
+.hm-ob .dots i { display: grid; place-items: center; width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: 50%; background: #002c5a; }
+.hm-ob .dots i.on { background: #11d933; }
+.hm-ob .dots svg { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.hm-ob .dots i.on svg { opacity: 1; }
+.hm-ob .all { display: none; position: absolute; left: calc(244 * var(--u)); top: calc(78 * var(--u)); align-items: center; gap: calc(16 * var(--u)); color: #fff; font-size: calc(58 * var(--u)); font-weight: 800; }
+.hm-ob .all img { width: calc(58 * var(--u)); height: auto; }
+.hm-ob .boost { display: none; position: absolute; left: calc(244 * var(--u)); top: calc(150 * var(--u)); align-items: center; height: calc(80 * var(--u)); padding: 0 calc(34 * var(--u)); border-radius: 999px; background: linear-gradient(#ffd34e, #ff9f4b); color: #5a2a00; font-size: calc(46 * var(--u)); font-weight: 800; }
+.hm-ob.finished .head, .hm-ob.finished .dots { display: none; }
+.hm-ob.finished .all { display: flex; }
+.hm-ob.boosted .boost { display: flex; }
+.hm-ob .tog { position: absolute; right: calc(28 * var(--u)); top: calc(176 * var(--u)); display: grid; place-items: center; width: calc(76 * var(--u)); height: calc(76 * var(--u)); padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .24); }
+.hm-ob .tog::after { content: ""; position: absolute; inset: calc(-16 * var(--u)); }
+.hm-ob .tog i { width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-right: calc(7 * var(--u)) solid #fff; border-bottom: calc(7 * var(--u)) solid #fff; transform: translateY(18%) rotate(-135deg); transition: transform .25s var(--push); }
+.hm-ob.shut .tog i { transform: translateY(-18%) rotate(45deg); }
+.hm-ob .rows { padding: calc(20 * var(--u)) calc(24 * var(--u)) 0; }
+.hm-ob .mr { display: grid; grid-template-columns: calc(176 * var(--u)) 1fr calc(214 * var(--u)); align-items: center; column-gap: calc(14 * var(--u)); height: calc(150 * var(--u)); margin-top: calc(14 * var(--u)); padding: 0 calc(20 * var(--u)); border: calc(3 * var(--u)) solid #d6ddec; border-radius: calc(46 * var(--u)); background: var(--h-page); transition: background .25s, border-color .25s; }
+.hm-ob .mr:first-child { margin-top: 0; }
+.hm-ob .mr.claimed { background: #e9f8ee; border-color: #bfe6cb; }
+.hm-ob .coin { display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u)); }
+.hm-ob .coin img { width: calc(52 * var(--u)); height: calc(61 * var(--u)); }
+.hm-ob .coin b { font-size: calc(36 * var(--u)); line-height: calc(40 * var(--u)); color: #022c7f; }
+.hm-ob .mid { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: calc(10 * var(--u)); min-width: 0; }
+.hm-ob .what { grid-column: 1 / -1; font-size: calc(38 * var(--u)); line-height: calc(44 * var(--u)); font-weight: 600; color: var(--h-navy); }
+.hm-ob .what b { font-weight: 800; }
+.hm-ob .bar { position: relative; height: calc(24 * var(--u)); border: calc(3 * var(--u)) solid #d6ddec; border-radius: 999px; background: #a5b1cc; overflow: hidden; }
+.hm-ob .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px 0 0 999px; background: #0e3eee; transition: width .2s linear; }
+.hm-ob .cnt { margin-left: calc(16 * var(--u)); font-size: calc(36 * var(--u)); color: #022c7f; white-space: nowrap; }
+.hm-ob .mb { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); min-width: calc(208 * var(--u)); height: calc(88 * var(--u)); padding: 0 calc(44 * var(--u)); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: inherit; font-size: calc(41 * var(--u)); line-height: calc(54 * var(--u)); font-weight: 700; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1), opacity .15s; }
+.hm-ob .mb::after { content: ""; position: absolute; inset: calc(-16 * var(--u)) calc(-10 * var(--u)); }
+.hm-ob .mb:active:not(:disabled) { transform: scale(.95); opacity: .8; }
+.hm-ob .mb svg { width: calc(38 * var(--u)); height: calc(38 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.hm-ob .mr.claim .mb { background: var(--claim-fill); color: var(--claim-ink); animation: ob-pulse 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.hm-ob .mr.progress .mb { opacity: .45; }
+.hm-ob .mr.claimed .mb { background: none; color: var(--green-700); padding: 0 calc(16 * var(--u)); min-width: 0; }
+
+/* ---------- the layer over the Home: the prototype's own overlays ----------
+   The coach marks, the reward popups, the terms and trust screens, the rewarded video and the notification are the prototype's, as it styles
+   them (tools/src/onboarding.html and popup.css, with the design tokens): so they are drawn at the prototype's size, a 393 px wide screen,
+   and the layer (.obx) is scaled to the width of this one. The generated rules below are the prototype's with ".obx " in front of each. */
+.obx { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; z-index: 70; pointer-events: none; font-family: var(--font-sans); font-weight: 400; color: #fff; -webkit-font-smoothing: antialiased;
+  --st: calc(var(--safe-t) / var(--k, 1)); --sb: calc(var(--safe-b) / var(--k, 1));
+  --font: var(--font-sans);   /* the prototype's name for the body font; without it the buttons' "font:" shorthand is dropped and they render light */
+  --snappy: cubic-bezier(0.2, 0.9, 0.3, 1); --smooth: cubic-bezier(0.4, 0, 0.2, 1); --bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mission-top: var(--violet-500); --mission-bottom: var(--indigo-800); --gold: var(--gold-400); --mint: var(--mint-400); --orange: var(--orange-500); }
+.obx button { font-family: inherit; }
+.obx h2, .obx h3, .obx p { margin-top: 0; }
+
+/* what the Home needs to make them work: the spotlight (the prototype lifts what it points at above the dim; here a hole is cut in the dim),
+   the host of the glow's two canvases, and the screens clearing the status bar and the home bar */
+.obx .ob-hole { position: absolute; box-shadow: 0 0 0 3000px var(--scrim-strong, rgba(8,10,28,.84)); animation: ob-fade .45s var(--smooth); transition: left .35s var(--smooth), top .35s var(--smooth), width .35s var(--smooth), height .35s var(--smooth); }
+.obx .ob-block, .obx .ob-catch { position: absolute; pointer-events: auto; }
+.obx .ob-catch { inset: 0; }
+.obx .glow { display: contents; }
+.obx .trust-top { padding-top: max(64px, calc(var(--st) + 24px)); }
+.obx .full-foot { padding-bottom: max(34px, calc(var(--sb) + 16px)); }
+.obx .full-foot.solo { padding-bottom: calc(max(34px, calc(var(--sb) + 16px)) + 48px); }
+.obx .push { top: max(54px, calc(var(--st) + 8px)); }
+.obx .pp-btn:disabled, .obx .pp-dismiss:disabled { opacity: .7; }
+.obx .pp-dismiss { bottom: max(52px, calc(var(--sb) + 18px)); }
+@keyframes ob-fade { from { opacity: 0; } }
+@keyframes ob-pulse { 50% { box-shadow: 0 0 0 calc(16 * var(--u)) rgba(11, 221, 102, .28); } }
+@keyframes bump { 50% { transform: scale(1.35); } }
+.bump { animation: bump .28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@media (prefers-reduced-motion: reduce) { .obx *, .obx *::before, .obx *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; } }
+
+/* ---------- Popup ----------
+   The one frame for every centered pop-up. The cash-out sheet slides up and is not a Popup.
+   Fixed: width, corners, backdrop, entrance, type sizes, button height, where the dismiss link sits.
+   Free: the header (colour, art, effects), art that pokes out above the card, and what goes in the body.
+   Cards stay light (white, navy text) in both app themes unless a feature sets data-card="dark". */
+.obx .pp-scrim { position: absolute; inset: 0; z-index: 50; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; background: var(--scrim-strong, rgba(8,10,28,.84)); opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(0.4, 0, 0.2, 1); }
+.obx .pp-scrim.on { opacity: 1; pointer-events: auto; }
+.obx .pp { position: relative; width: 100%; max-width: 345px; }
+.obx .pp-scrim.on .pp { animation: pp-in .5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes pp-in { from { transform: scale(.7) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.obx .pp-over { position: absolute; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none; }
+.obx .bx-coins { display: block; width: 272px; margin: -19px auto 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.obx .pp-scrim.on .bx-coins { animation: bx-coins-in .7s .15s var(--bouncy) both; }
+@keyframes bx-coins-in { from { transform: translateY(-26px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+/* One card height for every pop-up built on this frame, so a dismiss link under a card never
+   makes it come out shorter than its siblings. The cash-out sheet is a separate component on a
+   different frame and keeps its own heights. */
+.obx .pp[data-size="hero"] .pp-card, .obx .bpop .pp-card { min-height: 544px; display: flex; flex-direction: column; }
+.obx .pp[data-size="hero"] .pp-body, .obx .bpop .pp-body { flex: 1; justify-content: center; }
+/* Progress and Time over show the same earned block in cards whose heads differ in height.
+   Bottom-aligning it puts the amount at the same place on both. */
+.obx .bpop[data-mode="progress"] .pp-body, .obx .bpop[data-mode="over"] .pp-body { justify-content: flex-end; }
+.obx .pp-card { position: relative; border-radius: 26px; overflow: hidden; background: var(--pp-bg, #fff); color: var(--pp-ink, #02266e); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); transition: background .3s; }
+.obx .pp[data-card="dark"] .pp-card { --pp-ink: var(--on-accent, #fff); background: var(--pp-bg, var(--overlay, #0a0c1e)); }
+.obx .pp[data-card="dark"] .pp-head[data-curve]::after { background: var(--pp-bg, var(--overlay, #0a0c1e)); }
+.obx .pp-head { position: relative; box-sizing: border-box; min-height: 150px; padding: 22px 20px 0; color: #fff; background: var(--pp-head, linear-gradient(180deg, var(--violet-500, #a712f1), var(--indigo-800, #0017aa))); }
+.obx .pp-head[data-curve]::after { content: ""; position: absolute; left: -45%; right: -45%; bottom: -190px; height: 220px; border-radius: 50%; background: var(--pp-bg, #fff); transition: background .3s; }
+.obx .pp-body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 24px 20px 20px; }
+/* subheadline, but held at 600: this sits on the pink gradient, where 500 goes soft. */
+.obx .pp-eyebrow { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 600; }
+.obx .pp-title { margin: 0; font-family: var(--font-display); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
+.obx .pp[data-size="hero"] .pp-title { font-size: var(--text-popup-title-size); line-height: var(--text-popup-title-line); }
+.obx .pp-text { margin: 8px 0 0; font-size: var(--text-popup-body-size); line-height: var(--text-popup-body-line); font-weight: var(--text-popup-body-weight); text-wrap: balance; }
+.obx .pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); letter-spacing: var(--text-amount-track); font-variant-numeric: tabular-nums; }
+/* the pinned button plus the 20 above and below it, so it follows the control height */
+.obx .pp[data-size="hero"] .pp-body, .obx .bpop[data-mode="intro"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
+.obx .pp[data-size="hero"] .pp-btn, .obx .bpop[data-mode="intro"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
+.obx .pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 62px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.obx .pp-btn:active { transform: scale(.97); }
+.obx .pp-btn, .obx .pp-btn[data-tone="claim"] { background: var(--claim-fill, #77c926); color: var(--claim-ink, #ffffff); }
+.obx .pp-btn[data-tone="boost"] { background: var(--violet-400, #9b51e0); color: var(--on-accent, #fff); }
+.obx .pp-btn[data-tone="offer"] { background: var(--orange-500, #ff7a1a); color: var(--on-accent, #fff); }
+.obx .pp-btn:focus-visible { outline: 3px solid var(--blue-500, #1464ff); outline-offset: 2px; }
+/* A button that plays an ad ends with this icon, after the label. It carries its own label for screen
+   readers, so the button still announces "Watch ad" with nothing written on it. */
+.obx .pp-adtag { flex: none; display: inline-block; width: 32px; height: 22px; border-radius: 7px; vertical-align: -5px; background: var(--chip-dark, rgba(0,0,0,.55)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M4.4 2.11 10.44 5.6a.46.46 0 0 1 0 .8L4.4 9.89A.46.46 0 0 1 3.7 9.49V2.51a.46.46 0 0 1 .7-.4Z'/%3E%3C/svg%3E") center/12px no-repeat; }
+.obx .pp-dismiss { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); min-width: 120px; padding: 0 12px; background: none; border: 0; color: #fff; font-family: inherit; font-size: var(--text-button-large-size); line-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
+
+/* ---------- CoachMark ---------- */
+.obx .dim { position: absolute; inset: 0; z-index: 30; background: var(--scrim-strong, rgba(8,10,28,.84)); opacity: 0; pointer-events: none; transition: opacity .45s var(--smooth); }
+.obx .dim.on { opacity: 1; pointer-events: auto; }
+.obx .lift { position: relative; z-index: 35; }
+.obx .coach { position: absolute; left: 24px; right: 24px; z-index: 36; text-align: center; color: #fff; font-size: 28px; line-height: 34px; font-weight: 700; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .35s, transform .45s var(--snappy), top .45s var(--smooth); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.obx .coach.on { opacity: 1; transform: none; }
+.obx .coach em { font-style: normal; color: var(--gold); } .obx .coach strong { color: var(--mint); font-weight: 700; }
+.obx .hand { position: absolute; z-index: 37; width: 64px; pointer-events: none; opacity: 0; transition: opacity .3s, left .5s var(--smooth), top .5s var(--smooth); transform-origin: 30% 10%; }
+.obx .hand.on { opacity: 1; animation: poke 1s var(--smooth) infinite; }
+@keyframes poke { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(-7px, -9px) rotate(-8deg) scale(.94); } }
+
+/* ---------- onboarding pop-ups: what this feature puts in the Popup's free slots ---------- */
+.obx .ob-pop { --pp-bg: linear-gradient(180deg, var(--mission-top) 10%, var(--mission-bottom) 100%); }
+.obx .ob-pop .pp-card { box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12); }
+/* Everything but the pile rides above its glow. The button is left out: the pop-up frame
+   pins it to the bottom of the card, and position:relative here cancelled that and dropped
+   it into the middle, 20px up from where it sat, over the amount. */
+.obx .ob-pop .pp-body > :not(.pile):not(.pp-btn) { position: relative; z-index: 3; }
+.obx .ob-pop .pp-title { color: var(--gold); text-shadow: 0 3px 0 rgba(60,20,0,.5); }
+.obx .ob-pop .pp-text { margin-top: 2px; font-weight: 600; }
+.obx .pile { position: relative; width: 100%; height: 215px; display: grid; place-items: center; }
+.obx .pile::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255,221,32,.14), transparent 68%); }
+.obx .pile canvas { position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; margin: -255px 0 0 -240px; pointer-events: none; }
+.obx .pile canvas.rays { z-index: 0; mix-blend-mode: screen; }
+.obx .pile canvas.motes { z-index: 2; mix-blend-mode: screen; }
+.obx .pile img { position: relative; z-index: 1; width: 300px; filter: drop-shadow(0 10px 18px rgba(60,10,0,.45)); }
+.obx .pp-scrim.on .pile img { animation: pop .6s var(--bouncy) both; }
+@keyframes pop { from { transform: scale(.5) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- full screens: Terms, Trusted by ---------- */
+.obx .full { position: absolute; inset: 0; z-index: 70; background: #fff; color: var(--ink); display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; pointer-events: none; transform: translateY(16px); transition: opacity .35s var(--smooth), transform .45s var(--snappy); }
+.obx .full.on { opacity: 1; pointer-events: auto; transform: none; }
+.obx .full-foot { width: 100%; box-sizing: border-box; padding: 16px 16px 34px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* The primary sits at the same height on every full screen. A footer with no link under
+   the button reserves the room one would take, instead of dropping 48px lower. */
+.obx .full-foot.solo { padding-bottom: 82px; }
+.obx .primary { width: 100%; height: var(--control-height); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: 600 17px/22px var(--font); cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.obx .primary:active { transform: scale(.98); opacity: .7; }
+.obx .plain { min-height: 44px; padding: 0 20px; border: 0; background: none; color: var(--ink); font: 600 17px/22px var(--font); cursor: pointer; }
+.obx .terms-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 32px; }
+.obx .terms-body img { width: 120px; margin-bottom: 12px; }
+.obx .full h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+.obx .terms-body p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--ink-secondary); }
+.obx .terms-body p span { color: var(--blue-500); font-weight: 600; }
+.obx .trust-top { flex: 1; width: 100%; box-sizing: border-box; padding: 64px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 60% at 50% 0%, #4a22d6 0%, transparent 70%), linear-gradient(180deg, #2b12a8, var(--mission-bottom)); }
+.obx .trust-top h2 { font-size: 28px; line-height: 34px; }
+.obx .trust-top h3 { margin: 8px 0 0; font-size: 17px; line-height: 22px; font-weight: 600; }
+.obx .trust-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.obx .trust-card { background: #fff; color: var(--ink); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.obx .trust-card small { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-secondary); }
+.obx .trust-card b { font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.obx .trust-card .stars { color: #e8a200; font-size: 15px; line-height: 20px; letter-spacing: 2px; }
+.obx .trust-card.wide { grid-column: 1 / -1; align-items: flex-start; text-align: left; gap: 8px; }
+.obx .trust-card.wide p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
+.obx .trust-card.pay b { font-size: 20px; line-height: 25px; }
+.obx .trust-top .more { font-size: 15px; line-height: 20px; font-weight: 500; opacity: .85; }
+
+/* ---------- Congrats extras, boost offer, rewarded video ---------- */
+.obx .amount-row { display: flex; align-items: flex-start; justify-content: center; gap: 8px; }
+.obx .x2 { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--gold); transform: rotate(-8deg); text-shadow: 0 2px 0 rgba(60,20,0,.5); }
+.obx .boost-row { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--gold); font-size: 22px; line-height: 28px; font-weight: 800; text-shadow: 0 2px 0 rgba(60,20,0,.5); }
+.obx .ad { position: absolute; inset: 0; z-index: 75; background: #05060a; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.obx .ad.on { opacity: 1; pointer-events: auto; }
+.obx .ad b { font-size: 17px; line-height: 22px; font-weight: 600; } .obx .ad small { font-size: 13px; line-height: 18px; color: #9aa5b5; }
+.obx .ad-bar { width: 200px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+.obx .ad-bar i { display: block; height: 100%; width: 0; background: #fff; }
+.obx .ad.on .ad-bar i { width: 100%; transition: width 1.7s linear; }
+
+/* ---------- push notification ---------- */
+.obx .push { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 80; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 24px; text-align: left; cursor: pointer; font-family: var(--font);
+  background: rgba(245,246,250,.92); color: #0b1220; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,.3); transform: translateY(-160%); transition: transform .5s var(--bouncy); }
+.obx .push.on { transform: none; pointer-events: auto; }   /* the layer lets taps through; the notification, once it is down, takes its own */
+.obx .push-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--mission-top), var(--mission-bottom)); overflow: hidden; }
+.obx .push-icon img { width: 52px; margin: -2px 0 0 -6px; }
+.obx .push-main { flex: 1; min-width: 0; }
+.obx .push-top { display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 600; } .obx .push-top span { color: #5b6378; font-weight: 500; }
+.obx .push-main p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
+.obx .push-dots { display: flex; gap: 4px; margin-top: 4px; }
+.obx .push-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0bb35a; box-sizing: border-box; } .obx .push-dots i.done { background: #0bb35a; }
+

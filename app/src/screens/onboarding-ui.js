@@ -1,0 +1,260 @@
+/* What the onboarding looks like on the real Home (the logic is core/onboarding.js): the missions card that sits above the Tasks and Money
+   Safe tiles for a first-time player, in the Home's own shapes (Figma pixels, home.css); and a layer over the Home with the prototype's own
+   overlays: the terms and trust screens, the coach marks, the reward popups, the rewarded video and the notification. Those use the
+   prototype's markup and styles (onboarding.css), drawn at its 393 px size and scaled to this screen. */
+import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
+import { onboarding, hooks, MISSIONS, BONUS } from "../core/onboarding.js";
+import { press } from "../ui/kit.js";
+import { rectOf, fly } from "../ui/fly.js";
+import { makeGlow } from "../ui/glow.js";
+
+hooks.rect = rectOf;
+hooks.fly = fly;
+
+const A = (f) => "assets/onboarding/" + f;
+const H = (f) => "assets/home/" + f;
+const nf = new Intl.NumberFormat("en-US");
+const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHECK = html`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.8 10.5 11.5 4" /></svg>`;
+
+export function useOnboarding() {
+  const [, tick] = useState(0);
+  useEffect(() => onboarding.subscribe(() => tick((n) => n + 1)), []);
+  return onboarding.state;
+}
+
+/* ---------- the missions card ---------- */
+export function MissionCard() {
+  const s = useOnboarding();
+  if (!s) return null;
+  const done = s.m.filter((x) => x === "claimed").length;
+  const title = done ? ["Fast track to", "max earnings!"] : ["Complete the", "missions"];
+  const clock = `${Math.floor(s.left / 60)}:${String(s.left % 60).padStart(2, "0")}`;
+  return html`<section class=${"hm-sec hm-ob" + (s.collapsed ? " shut" : "") + (s.boosted ? " boosted" : "") + (s.bonus ? " finished" : "")} data-coach="missions" aria-label="Missions">
+    <div class="hd">
+      <img class="fox" src=${A("fox.webp")} alt="" />
+      <span class="timer"><img src=${A("clock.svg")} alt="" />3d 8h</span>
+      <h3 class="head" aria-label=${title.join(" ")}>
+        <span class="t ttl out" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
+        <span class="t ttl cy" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
+        <span class="t ttl wh" style="--x:244;--y:49;--fs:54">${title[0]}<br />${title[1]}</span>
+      </h3>
+      <span class="dots" aria-label=${done + " of 3 missions done"}>${[0, 1, 2].map((i) => html`<i class=${i < done ? "on" : ""} key=${i}>${CHECK}</i>`)}</span>
+      <span class="all"><img src=${H("coin.webp")} alt="" />Missions complete</span>
+      <span class="boost">2x coins · ${clock}</span>
+      <button class="tog" aria-label="Show or hide the missions" aria-expanded=${!s.collapsed} onClick=${press(() => onboarding.toggle())}><i></i></button>
+    </div>
+    <div class="rows">${MISSIONS.map((m, i) => {
+      const st = s.m[i], label = st === "claimed" ? "Claimed" : st === "claim" ? "Claim" : "Go";
+      return html`<div class=${"mr " + st} key=${i} data-coach=${"row" + i}>
+        <span class="coin"><img src=${H("coin.webp")} alt="" /><b>${nf.format(m.coins)}</b></span>
+        <span class="mid">
+          <span class="what">${m.title.map(([t, b]) => (b ? html`<b>${t}</b>` : t))}</span>
+          ${m.total ? html`<span class="bar"><i style=${"width:" + (s.p[i] / m.total) * 100 + "%"}></i></span><span class="cnt">${s.p[i]}/${m.total}</span>` : null}
+        </span>
+        <button class="mb" data-coach=${"btn" + i} data-fly=${"btn" + i} disabled=${st === "claimed" || st === "progress"} onClick=${press(() => onboarding.pressRow(i))}>${st === "claimed" ? CHECK : null}${label}</button>
+      </div>`;
+    })}</div>
+  </section>`;
+}
+
+/* ---------- the layer over the Home: the prototype's overlays, drawn at 393 px wide and scaled to this screen ---------- */
+// the prototype fades things in with a class once they are there
+function useOn() {
+  const [on, set] = useState(false);
+  useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => set(true))); return () => cancelAnimationFrame(r); }, []);
+  return on;
+}
+
+export function OnboardingLayer({ scroller }) {
+  const s = useOnboarding();
+  const ref = useRef(null);
+  const [g, setG] = useState({ k: 1, h: 852 });
+  useLayoutEffect(() => {
+    const host = ref.current && ref.current.parentElement;
+    if (!host) return;
+    const fit = () => { const r = host.getBoundingClientRect(), k = r.width / 393; setG({ k, h: r.height / k }); };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(host);
+    return () => ro.disconnect();
+  }, [!!s]);
+  if (!s) return null;
+  return html`<div class="obx" ref=${ref} style=${`--k:${g.k};transform:scale(${g.k});height:${g.h}px`}>
+    ${s.push && html`<${Push} />`}
+    ${s.step === "terms" && html`<${Terms} />`}
+    ${s.step === "trust" && html`<${Trust} />`}
+    <${Coach} s=${s} scroller=${scroller} g=${g} />
+    <${PopupHost} s=${s} />
+    ${s.ad && html`<${Ad} />`}
+  </div>`;
+}
+
+function Push() {
+  const on = useOn();
+  return html`<button class=${"push" + (on ? " on" : "")} aria-label="Notification: Fast track to max earnings" onClick=${press(() => onboarding.openPush())}>
+    <span class="push-icon"><img src=${A("fox.webp")} alt="" /></span>
+    <span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p>Fast track to max earnings! 1 of 3 done, keep going.</p><span class="push-dots"><i class="done"></i><i></i><i></i></span></span>
+  </button>`;
+}
+
+function Terms() {
+  const on = useOn();
+  return html`<div class=${"full" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label="Terms and conditions">
+    <div class="terms-body">
+      <img src=${A("handshake.webp")} alt="" />
+      <h2>Terms and conditions</h2>
+      <p>To continue playing, confirm that you agree to our <span>Terms of Service</span> and have read our <span>Privacy Policy</span>.</p>
+    </div>
+    <div class="full-foot solo"><button class="primary" onClick=${press(() => onboarding.acceptTerms())}>Accept</button></div>
+  </div>`;
+}
+
+function Trust() {
+  const on = useOn();
+  const stars = html`<span class="stars" aria-hidden="true">★★★★★</span>`;
+  return html`<div class=${"full" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label="Trusted by players">
+    <div class="trust-top">
+      <h2>Trusted by<br />10M+ users</h2>
+      <div class="trust-row">
+        <div class="trust-card"><small>Google reviews</small><b>4.6</b>${stars}<small>Based on 123 reviews</small></div>
+        <div class="trust-card"><small>Trustpilot</small><b>4.8 / 5</b>${stars}<small>Based on 456 reviews</small></div>
+      </div>
+      <h3>Don’t believe us? Check our reviews</h3>
+      <div class="trust-row"><div class="trust-card wide"><small>Player review · placeholder</small>${stars}<p>A real, verified player review goes here, with the reviewer’s permission.</p></div></div>
+      <h3>Cash outs with</h3>
+      <div class="trust-row"><div class="trust-card pay"><b>PayPal</b></div><div class="trust-card pay"><b>Amazon</b></div></div>
+      <span class="more">and many more!</span>
+    </div>
+    <div class="full-foot"><button class="primary" onClick=${press(() => onboarding.continueTrust())}>Continue</button><button class="plain" onClick=${press(() => onboarding.continueTrust())}>Skip</button></div>
+  </div>`;
+}
+
+/* ---------- the coach marks: what to look at lit, a hand on what to press, a line of text ---------- */
+const COACH = {
+  hint0: { say: html`Collect <em>game coins!</em>`, target: ["coins"], hand: "coins", next: true },
+  hint1: { say: html`In <em>3h 45m</em> your coins<br />turn into <strong>money</strong>`, target: ["convert"], hand: "convert", next: true },
+  hint2: { say: html`Complete your <em>tasks</em><br />to earn <strong>big!</strong>`, target: ["missions"], hand: "row2", next: true },
+  first: { say: html`First task:<br />claim your reward!`, target: ["row0"], hand: "btn0", next: false },
+  second: { say: html`Now start your<br />second task!`, target: ["row1"], hand: "btn1", next: false },
+};
+
+function Coach({ s, scroller, g: canvas }) {
+  const c = COACH[s.step] || null;
+  const [g, setG] = useState(null);
+  const k = canvas.k;
+  useLayoutEffect(() => {
+    if (!c) { setG(null); return; }
+    let dead = false, t = 0;
+    const sc = scroller.current;
+    const find = (n) => document.querySelector(`[data-coach="${n}"]`);
+    const place = () => {
+      const root = document.querySelector(".screen.home");
+      const els = c.target.map(find).filter(Boolean), hand = find(c.hand);
+      if (dead || !root || !els.length || !hand) return;
+      const R = root.getBoundingClientRect(), rs = els.map((e) => e.getBoundingClientRect());
+      const x0 = Math.min(...rs.map((r) => r.left)), y0 = Math.min(...rs.map((r) => r.top)), x1 = Math.max(...rs.map((r) => r.right)), y1 = Math.max(...rs.map((r) => r.bottom));
+      const hr = hand.getBoundingClientRect(), rad = parseFloat(getComputedStyle(els[0]).borderTopLeftRadius) || 14 * k;
+      setG({ hole: { x: (x0 - R.left) / k, y: (y0 - R.top) / k, w: (x1 - x0) / k, h: (y1 - y0) / k, r: rad / k }, hand: { x: (hr.left - R.left + hr.width * .55) / k, y: (hr.top - R.top + hr.height * .55) / k } });
+    };
+    // bring the first thing to look at into view (the top bar stays where it is), then place everything
+    const first = find(c.target[0]);
+    let wait = 40;
+    if (sc && first && sc.contains(first)) {
+      const r = first.getBoundingClientRect(), b = sc.getBoundingClientRect();
+      if (r.top < b.top + 6 || r.bottom > b.bottom - 6) { first.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); wait = reduce() ? 40 : 520; }
+    }
+    t = setTimeout(place, wait);
+    if (sc) sc.style.overflowY = "hidden";   // what is lit must not move
+    addEventListener("resize", place);
+    return () => { dead = true; clearTimeout(t); removeEventListener("resize", place); if (sc) sc.style.overflowY = ""; };
+  }, [s.step, k]);
+  const on = useOn();
+  if (!c || !g) return null;
+  const { hole, hand } = g, H = canvas.h, W = 393;
+  const below = hole.y + hole.h + 78 <= H - 212;   // the prototype puts the line 78 px under what is lit, and no lower than 640 on its 852
+  const key = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onboarding.nextHint(); } };
+  const away = () => onboarding.dismissCoach();
+  const at = (x, y, w, h) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  return html`<${Fragment}>
+    ${s.dim && html`<div class="ob-hole" style=${at(hole.x, hole.y, hole.w, hole.h) + `;border-radius:${hole.r}px`}></div>`}
+    ${s.dim && (c.next
+      ? html`<div class="ob-catch" role="button" tabindex="0" aria-label="Continue" onClick=${() => onboarding.nextHint()} onKeyDown=${key}></div>`
+      : html`<${Fragment}>
+          <div class="ob-block" onClick=${away} style=${at(0, 0, W, hole.y)}></div>
+          <div class="ob-block" onClick=${away} style=${at(0, hole.y + hole.h, W, H - hole.y - hole.h)}></div>
+          <div class="ob-block" onClick=${away} style=${at(0, hole.y, hole.x, hole.h)}></div>
+          <div class="ob-block" onClick=${away} style=${at(hole.x + hole.w, hole.y, W - hole.x - hole.w, hole.h)}></div>
+        </${Fragment}>`)}
+    ${s.dim && html`<div class=${"coach" + (on ? " on" : "")} role="status" style=${below ? `top:${hole.y + hole.h + 78}px` : `top:${Math.max(hole.y - 78 - 68, 60)}px`}>${c.say}</div>`}
+    <img class=${"hand" + (on ? " on" : "")} src=${A("hand.webp")} alt="" style=${`left:${hand.x}px;top:${hand.y}px`} />
+  </${Fragment}>`;
+}
+
+/* ---------- the reward popups: welcome reward, missions complete, the 2x coins boost ---------- */
+function useCountUp(to, ms = 800) {
+  const [v, setV] = useState(reduce() ? to : 0);
+  useEffect(() => {
+    if (reduce()) { setV(to); return; }
+    let raf = 0, t0 = 0;
+    const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / ms); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return v;
+}
+
+// the popup stays a moment after it is done with, so it fades out as the prototype's does
+function PopupHost({ s }) {
+  const [last, setLast] = useState(null);
+  const kind = s.popup;
+  useEffect(() => {
+    if (kind) { setLast(kind); return; }
+    const t = setTimeout(() => setLast(null), 340);
+    return () => clearTimeout(t);
+  }, [kind]);
+  const cur = kind || last;
+  return cur ? html`<${Popup} s=${s} kind=${cur} live=${!!kind} key=${cur} />` : null;
+}
+
+const TINT = { reward: [1.0, 0.82, 0.18], congrats: [1.0, 0.78, 0.30], boost: [1.0, 0.62, 0.22] };
+
+function Popup({ s, kind, live }) {
+  const on = useOn() && live, reward = useCountUp(1000), glow = useRef(null), alive = useRef(live);
+  alive.current = on;
+  useEffect(() => {   // the rays and the motes under and over the coins
+    if (!glow.current) return;
+    const gl = makeGlow(glow.current, () => alive.current, TINT[kind]);
+    gl.start();
+    return () => gl.destroy();
+  }, [kind]);
+  const AD = html`<span class="pp-adtag" role="img" aria-label="Watch ad" title="Watch ad"></span>`;
+  const P = {
+    reward: { title: "Welcome reward!", pile: "rewardPile", main: () => onboarding.rewardOk(), back: () => onboarding.rewardOk() },
+    congrats: { title: "Congrats!", pile: "congratsPile", main: () => onboarding.finish(2), back: () => onboarding.finish(1) },
+    boost: { title: "Congrats!", pile: "boostPile", main: () => onboarding.boost(true), back: () => onboarding.boost(false) },
+  }[kind];
+  return html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${P.title} onClick=${(e) => { if (e.target === e.currentTarget && live && !s.busy) P.back(); }}>
+    <div class="pp ob-pop" data-size="hero" data-card="dark">
+      <div class="pp-over"><img class="bx-coins" src=${A("topcoins.webp")} alt="" /></div>
+      <div class="pp-card"><div class="pp-body">
+        <h2 class="pp-title">${P.title}</h2>
+        ${kind === "congrats" && html`<p class="pp-text">Missions complete!</p>`}
+        ${kind === "boost" && html`<p class="pp-text">Get a 2x coins boost</p>`}
+        <div class="pile" data-fly=${P.pile}><span class="glow" ref=${glow}></span><img src=${A("pile.webp")} alt="" /></div>
+        ${kind === "reward" && html`<div class="pp-amount">+${nf.format(reward)}</div><p class="pp-text">Start playing to earn even more!</p>`}
+        ${kind === "congrats" && html`<div class="amount-row"><div class="pp-amount">${nf.format(BONUS)}</div><span class="x2" aria-label="times two">x2</span></div>`}
+        ${kind === "boost" && html`<div class="boost-row">2x coins · 15 min</div>`}
+        <button class="pp-btn" data-tone=${kind === "boost" ? "offer" : "claim"} disabled=${s.busy} onClick=${press(P.main)}>${kind === "reward" ? "Awesome!" : kind === "congrats" ? "Get double" : "Boost now"}${kind === "reward" ? null : AD}</button>
+      </div></div>
+    </div>
+    ${kind === "congrats" && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(() => onboarding.finish(1))}>Claim ${nf.format(BONUS)}</button>`}
+    ${kind === "boost" && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(() => onboarding.boost(false))}>Skip</button>`}
+  </div>`;
+}
+
+function Ad() {
+  const on = useOn();
+  return html`<div class=${"ad" + (on ? " on" : "")} role="status"><b>Rewarded video</b><div class="ad-bar"><i></i></div><small>Your reward unlocks when it ends</small></div>`;
+}
+
+function Fragment({ children }) { return children; }
