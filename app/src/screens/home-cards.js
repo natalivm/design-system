@@ -3,6 +3,7 @@
    --fs (see home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
 import { html } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
+import { Countdown, useRemaining, words } from "../core/clock.js";
 
 const A = (f) => "assets/home/" + f;
 const u = (n) => `calc(${n} * var(--u))`;
@@ -10,13 +11,14 @@ const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";"); 
 
 /* ---------- the event banner ---------- */
 export function Banner({ onOpen, onInfo }) {
+  const left = useRemaining("event", 60);   // the label is kept to the minute; the chip counts the seconds
   return html`<div class="hm-sec hm-banner">
-    <button class="hm-btn hit" aria-label="The $4,000 Treasure Trove. Starts in 22 hours 30 minutes." onClick=${press(onOpen)}>
+    <button class="hm-btn hit" aria-label=${`The $4,000 Treasure Trove. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="fill" src=${A("banner-bg.webp")} alt="" />
       <img class="f" style="--x:20.4;--y:39.1;--w:469;--h:230.5" src=${A("banner-title.webp")} alt="" />
       <span class="pill"></span>
       <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:38">Starts in</span>
-      <span class="t r chip" style="--x:0;--y:289;--w:442;--fs:40">22h:30m</span>
+      <span class="t r chip tick" style="--x:0;--y:289;--w:442;--fs:40"><${Countdown} id="event" /></span>
       <span class="dots"><i></i><i></i><i></i><i></i></span>
     </button>
     <button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>
@@ -36,12 +38,13 @@ const DAYS = [
 ];
 
 export function Goal({ onOpen }) {
-  return html`<button class="hm-btn hm-sec hm-goal" aria-label="Complete today's goal to double your coins: 200 of 400k. Ends in 4 hours 15 minutes. Day 3 of 7." onClick=${press(onOpen)}>
+  const left = useRemaining("goal", 60);
+  return html`<button class="hm-btn hm-sec hm-goal" aria-label=${`Complete today's goal to double your coins: 200 of 400k. Ends in ${words(left)}. Day 3 of 7.`} onClick=${press(onOpen)}>
     <span class="back"></span><span class="top"></span>
     <span class="t ttl cy" style="--x:280;--y:89;--fs:52">Double Your Coins!</span>
     <span class="t ttl wh" style="--x:280;--y:88;--fs:52">Double Your Coins!</span>
     <span class="t c navy" style="--x:12;--y:0;--w:469;--fs:42">Complete today’s goal</span>
-    <span class="t r navy" style="--x:0;--y:-2;--w:1004;--fs:42">04:15:25</span>
+    <span class="t r navy tick" style="--x:0;--y:-2;--w:1004;--fs:42"><${Countdown} id="goal" /></span>
     <img class="f" style="--x:753;--y:-5;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
     <span class="track"></span><span class="done"></span>
     <span class="t c navy" style="--x:434;--y:185;--w:248;--fs:48">200/400k</span>

@@ -29,7 +29,7 @@
   "components": {
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "Home() header in app/src/screens/home.js; .hm-head, .hm-strip, .hm-cash in app/home.css",
+      "code": "Home() header in app/src/screens/home.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
       "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:home/surface/bar #f2f2f2", "stroke": "", "weight": 1.9, "radius": 46, "box": [0, 22, 1038, 170]},
@@ -43,7 +43,7 @@
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 418],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; art app/assets/home/banner-*.webp",
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; art app/assets/home/banner-*.webp; Starts in counts down from START.event in app/src/core/clock.js",
       "props": {"Chip label": "Starts in", "Chip time": "22h:30m"},
       "layers": [
         {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [121, 48, 89, 80]},
@@ -62,7 +62,7 @@
     },
     "Home/Goal card": {
       "id": "31507:1755", "size": [1038, 481],
-      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal and .ttl in app/home.css; art app/assets/home/dyc-*",
+      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal and .ttl in app/home.css; art app/assets/home/dyc-*; the timer counts down from START.goal in app/src/core/clock.js",
       "props": {"Card title": "Double Your Coins!", "Goal title": "Complete today’s goal", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
       "layers": [
         {"k": "text", "name": "goal title", "chars": "Complete today’s goal", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [12, 0, 469, 53]},
