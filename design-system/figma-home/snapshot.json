@@ -3,6 +3,7 @@
   "_page": "31477:3594",
   "_section": "31505:1610",
   "_collection": "VariableCollectionId:31502:1015",
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31518:3308"},
   "variables": {
     "home/text/ink": {"hex": "#171b20", "css": "--h-ink"},
     "home/text/title": {"hex": "#053183", "css": "--h-title"},
@@ -140,9 +141,9 @@
         {"k": "text", "name": "title", "chars": "Keep Playing", "font": "Plus Jakarta Sans SemiBold", "size": 40, "fill": "#000000", "box": [77, 2, 264, 50]}
       ]
     },
-    "Home/Game card": {
+    "Home/Game card - Domino Legends": {
       "id": "31509:1627", "size": [1039, 519],
-      "code": "Games() / GAMES in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-*.webp",
+      "code": "Games() / GAMES[0] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-1.webp",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [0, 377.6, 1038, 141.4]},
@@ -160,6 +161,80 @@
         {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#512300", "box": [310.6, 40, 343.6, 63]},
         {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans SemiBold", "size": 45, "fill": "#ffffff", "box": [310.4, 120, 664.7, 114]},
         {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans ExtraBold", "size": 49.8, "fill": "#ffffff", "box": [971.4, -5.2, 20.9, 100.7]}
+      ]
+    },
+    "Home/Game card - Yatzy": {
+      "id": "31517:1672", "size": [1038, 519],
+      "code": "Games() / GAMES[1] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-2.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$10,586", "chars": "$10,586"},
+        {"k": "text", "name": "Fast", "chars": "Fast"}
+      ]
+    },
+    "Home/Game card - Water Sort Puzzle": {
+      "id": "31517:1710", "size": [1038, 519],
+      "code": "Games() / GAMES[2] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-3.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$2,432", "chars": "$2,432"},
+        {"k": "text", "name": "Slow", "chars": "Slow"}
+      ]
+    },
+    "Home/Game card - Spades Stars": {
+      "id": "31517:1743", "size": [1050, 525],
+      "code": "Games() / GAMES[3] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-4.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$10,586", "chars": "$10,586"},
+        {"k": "text", "name": "Fast", "chars": "Fast"}
+      ]
+    },
+    "Home/Game card - Domino Legends 2": {
+      "id": "31517:1776", "size": [1039, 519],
+      "code": "Games() / GAMES[4] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-5.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$2,432", "chars": "$2,432"},
+        {"k": "text", "name": "Slow", "chars": "Slow"}
+      ]
+    },
+    "Home/Game card - Ball Sort Puzzle": {
+      "id": "31517:1825", "size": [1038, 519],
+      "code": "Games() / GAMES[5] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-6.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$10,586", "chars": "$10,586"},
+        {"k": "text", "name": "Fast", "chars": "Fast"}
+      ]
+    },
+    "Home/Game card - Yatzy 2": {
+      "id": "31517:1872", "size": [1038, 519],
+      "code": "Games() / GAMES[6] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-7.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
+        {"k": "text", "name": "$10,586", "chars": "$10,586"},
+        {"k": "text", "name": "Fast", "chars": "Fast"}
+      ]
+    },
+    "Home/Section title": {
+      "id": "31517:1910", "size": [587, 65],
+      "code": "the title row in Games() (app/src/screens/home-cards.js): .hm-title and the title icon; Keep Playing has its own title inside Home/Keep Playing",
+      "props": {"Title": "Browse New Games"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Browse New Games", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#3144a2", "box": [303, 2, 510, 63]}
       ]
     },
     "Home/Tab bar": {
