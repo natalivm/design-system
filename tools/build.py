@@ -472,6 +472,32 @@ def inline(page, name, text, where='website/index.html'):
     return page[:a] + text.rstrip('\n') + '\n' + page[b:]
 
 
+def figma_map_json():
+    """The Dashboard tab's data: what was measured in the Figma file (figma/pages-snapshot.json) joined to what is proposed for each
+    page (figma/file-map.json). A page in the snapshot with no entry in the map shows as "Needs triage", so a new page cannot go unnoticed."""
+    snap = json.load(open(P('figma', 'pages-snapshot.json'), encoding='utf-8'))
+    dec = json.load(open(P('figma', 'file-map.json'), encoding='utf-8'))
+    statuses = {s['id'] for s in dec['statuses']}; areas = {a['id'] for a in dec['areas']}
+    ids = {p['id'] for p in snap['pages']}
+    for pid, d in dec['pages'].items():
+        where = 'figma/file-map.json, page %s' % pid
+        if pid not in ids: print('note: %s is not in figma/pages-snapshot.json (a deleted page?). It is left out.' % where)
+        if d.get('status') not in statuses: sys.exit('%s: status "%s" is not one of %s.' % (where, d.get('status'), sorted(statuses)))
+        if d.get('area') not in areas: sys.exit('%s: area "%s" is not one of %s.' % (where, d.get('area'), sorted(areas)))
+        if d.get('sure') not in ('high', 'medium', 'low'): sys.exit('%s: "sure" must be high, medium or low.' % where)
+        if d.get('into') and d['into'] not in dec['pages']: sys.exit('%s: "into" names %s, which is not in the map.' % (where, d['into']))
+    pages = []
+    for p in snap['pages']:
+        d = dec['pages'].get(p['id'])
+        if d is None:
+            print('note: new page "%s" (%s) has no entry in figma/file-map.json yet. It shows as Needs triage.' % (p['name'], p['id']))
+            d = {'name': p['name'], 'area': 'system', 'status': 'triage', 'sure': 'low', 'why': 'New since the last review. Decide what it is.'}
+        pages.append(dict(p, to=d))
+    out = {k: snap[k] for k in ('file', 'name', 'taken', 'devStatusSet', 'deletedPages')}
+    out.update(statuses=dec['statuses'], areas=dec['areas'], pages=pages)
+    return json.dumps(out, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
+
+
 def home_page():
     page = read(P('website', 'index.html'))
     page = inline(page, 'tokens.css', read(P('design-system', 'tokens.css')))
@@ -486,6 +512,8 @@ def home_page():
     # the Flows page: the screens and their notes, written by tools/capture_flows.js (empty until it has run)
     fl = P('website', 'flows', 'flows.json')
     page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
+    # the Dashboard tab: the Figma file's pages (figma/pages-snapshot.json) and what is proposed for each (figma/file-map.json)
+    page = inline(page, 'figma-map.json', '  var FIGMA_MAP = ' + figma_map_json() + ';')
     write(P('website', 'index.html'), page)
 
 
