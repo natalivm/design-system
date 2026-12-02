@@ -6,6 +6,7 @@ import { html, render } from "../vendor/htm-preact.js";
 import { createNav } from "./core/nav.js";
 import { DebugLayer, debug } from "./core/debug.js";
 import { SCENARIOS, player, startAs } from "./core/player.js";
+import { onboarding } from "./core/onboarding.js";
 import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
 import { Player } from "./screens/player.js";
@@ -24,6 +25,12 @@ render(html`<${DebugLayer} nav=${nav} />`, document.getElementById("overlay"));
 const scenarios = () => debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({ label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
 scenarios();
 player.subscribe(scenarios);
+
+// where to start the first-time player's onboarding from, as the prototype's menu had it
+const ob = (label, scenario) => ({ label, pick: onboarding.on && onboarding.state.scenario === scenario, run: () => { player.set("first"); onboarding.start(scenario); if (nav.path !== "/") nav.go("/"); } });
+const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete")] });
+onboardingGroup();
+onboarding.subscribe(onboardingGroup);
 startUpdates(nav);
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
