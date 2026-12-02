@@ -1,0 +1,177 @@
+{
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', section 'Home components' held when the app last matched it. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract.",
+  "_page": "31477:3594",
+  "_section": "31505:1610",
+  "_collection": "VariableCollectionId:31502:1015",
+  "variables": {
+    "home/text/ink": {"hex": "#171b20", "css": "--h-ink"},
+    "home/text/title": {"hex": "#053183", "css": "--h-title"},
+    "home/text/count": {"hex": "#022c7f", "css": "--h-count"},
+    "home/text/green": {"hex": "#04ae32", "css": "--h-green"},
+    "home/text/grey": {"hex": "#6a6e72", "css": "--h-grey"},
+    "home/text/chip": {"hex": "#fafcff", "css": "--h-chip-text"},
+    "home/accent/blue": {"hex": "#1364ff", "css": "--h-blue"},
+    "home/surface/page": {"hex": "#f7f8ff", "css": "--h-page"},
+    "home/surface/bar": {"hex": "#f2f2f2", "css": "--h-bar"},
+    "home/surface/chip": {"hex": "#205f0e", "css": "--h-chip-bg"},
+    "home/surface/info": {"hex": "#3396ea", "css": "--h-info"},
+    "home/surface/goal-back": {"hex": "#2163de", "css": "--h-goal-back"},
+    "home/surface/goal-rail": {"hex": "#0a44b0", "css": "--h-goal-rail"},
+    "home/surface/goal-fill": {"hex": "#8eff6f", "css": "--h-goal-fill"},
+    "home/surface/day-off": {"hex": "#002c5a", "css": "--h-day-off"},
+    "home/surface/day-done": {"hex": "#11d933", "css": "--h-day-done"},
+    "home/surface/track": {"hex": "#a5b1cc", "css": "--h-track"},
+    "home/surface/fill": {"hex": "#0e3eee", "css": "--h-fill"},
+    "home/surface/spin": {"hex": "#1154d0", "css": "--h-spin"},
+    "home/line/panel": {"hex": "#d6ddec", "css": "--h-panel-line"},
+    "home/line/tabbar": {"hex": "#e1e1e1", "css": "--h-line"}
+  },
+  "components": {
+    "Home/Top strip": {
+      "id": "31504:1037", "size": [1038, 192],
+      "code": "Home() header in app/src/screens/home.js; .hm-head, .hm-strip, .hm-cash in app/home.css",
+      "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
+      "layers": [
+        {"k": "shape", "name": "bar", "fill": "var:home/surface/bar #f2f2f2", "stroke": "", "weight": 1.9, "radius": 46, "box": [0, 22, 1038, 170]},
+        {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [15, 51, 270, 66]},
+        {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [15, 121, 254, 56]},
+        {"k": "text", "name": "convert time", "chars": "3h 45m", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/green #04ae32", "box": [419, 54, 200, 49.6]},
+        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [392, 124, 254, 56]},
+        {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [760, 50, 204.1, 69]},
+        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [777, 121, 171.1, 41]}
+      ]
+    },
+    "Home/Event banner": {
+      "id": "31504:1058", "size": [1028, 418],
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; art app/assets/home/banner-*.webp",
+      "props": {"Chip label": "Starts in", "Chip time": "22h:30m"},
+      "layers": [
+        {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [121, 48, 89, 80]},
+        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 100, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [74, 137, 311, 50]},
+        {"k": "text", "name": "Treasure Trove", "chars": "Treasure Trove", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [43, 185, 424, 80]},
+        {"k": "shape", "name": "chip", "fill": "var:home/surface/chip #205f0e", "stroke": "", "weight": 0, "radius": 46, "box": [39, 283, 461, 64]},
+        {"k": "text", "name": "chip time", "chars": "22h:30m", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "var:home/text/chip #fafcff", "box": [265, 289, 177, 50]},
+        {"k": "text", "name": "chip label", "chars": "Starts in", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "var:home/text/chip #fafcff", "box": [94, 291, 152, 48]},
+        {"k": "shape", "name": "Ellipse 1393", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [442, 369, 24, 24]},
+        {"k": "shape", "name": "Ellipse 1391", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [483, 369, 24, 24]},
+        {"k": "shape", "name": "Ellipse 1394", "fill": "#ffffff", "stroke": "", "weight": 2, "radius": 0, "box": [524, 369, 24, 24]},
+        {"k": "shape", "name": "Ellipse 1392", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [565, 369, 24, 24]},
+        {"k": "shape", "name": "info", "fill": "var:home/surface/info #3396ea", "stroke": "", "weight": 0, "radius": 46, "box": [952, 14, 63, 63]},
+        {"k": "text", "name": "i", "chars": "i", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [988, 19, 1.4, 53.4]}
+      ]
+    },
+    "Home/Goal card": {
+      "id": "31507:1755", "size": [1038, 481],
+      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal and .ttl in app/home.css; art app/assets/home/dyc-*",
+      "props": {"Card title": "Double Your Coins!", "Goal title": "Complete today’s goal", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
+      "layers": [
+        {"k": "text", "name": "goal title", "chars": "Complete today’s goal", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [12, 0, 469, 53]},
+        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [821, -2, 183, 53]},
+        {"k": "shape", "name": "card back", "fill": "var:home/surface/goal-back #2163de", "stroke": "", "weight": 0, "radius": 46, "box": [0, 66, 1038, 415]},
+        {"k": "shape", "name": "card top", "fill": "GRADIAL[#31abf1 0, #187ae3 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 66, 1038, 219]},
+        {"k": "text", "name": "card title (cyan layer)", "chars": "Double Your Coins!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "GLINEAR[#35ffff 0, #95fdff 47.6, #08d8fd 47.6, #79f8fe 100]", "box": [280, 89, 479, 66]},
+        {"k": "text", "name": "card title (white layer)", "chars": "Double Your Coins!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "GLINEAR[#f2ffff 0, #ffffff 100]", "box": [280, 88, 479, 66]},
+        {"k": "shape", "name": "progress track", "fill": "var:home/surface/page #f7f8ff", "stroke": "", "weight": 0, "radius": 247.3, "box": [111, 185, 893, 68]},
+        {"k": "shape", "name": "progress fill", "fill": "var:home/surface/goal-fill #8eff6f", "stroke": "", "weight": 0, "radius": 260, "box": [111, 185, 444, 68]},
+        {"k": "text", "name": "progress label", "chars": "200/400k", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/text/title #053183", "box": [434, 185, 248, 60]},
+        {"k": "shape", "name": "day rail", "fill": "var:home/surface/goal-rail #0a44b0", "stroke": "", "weight": 0, "radius": 0, "box": [114, 340, 856, 25]},
+        {"k": "shape", "name": "day 1", "fill": "var:home/surface/day-done #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [257, 319, 65, 65]},
+        {"k": "shape", "name": "day 2", "fill": "var:home/surface/day-done #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [369, 319, 65, 65]},
+        {"k": "shape", "name": "day 3", "fill": "var:home/surface/day-off #002c5a", "stroke": "#11d933", "weight": 5, "radius": 0, "box": [481, 319, 65, 65]},
+        {"k": "shape", "name": "day 4", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [593, 319, 65, 65]},
+        {"k": "shape", "name": "day 5", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [705, 319, 65, 65]},
+        {"k": "shape", "name": "day 6", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [817, 319, 65, 65]},
+        {"k": "shape", "name": "day 7", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [929, 319, 65, 65]},
+        {"k": "text", "name": "day label", "chars": "Day 3", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [67, 396, 103, 48]},
+        {"k": "text", "name": "day number 1", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [281, 396, 16, 48]},
+        {"k": "text", "name": "day number 2", "chars": "2", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [386, 396, 23, 48]},
+        {"k": "text", "name": "day number 3", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [503, 396, 24, 48]},
+        {"k": "text", "name": "day number 4", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [611, 396, 25, 48]},
+        {"k": "text", "name": "day number 5", "chars": "5", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [725, 396, 24, 48]},
+        {"k": "text", "name": "day number 6", "chars": "6", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [843, 396, 23, 48]},
+        {"k": "text", "name": "day number 7", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [949, 396, 22, 48]}
+      ]
+    },
+    "Home/Tile - Tasks": {
+      "id": "31508:1633", "size": [325, 441],
+      "code": "Missions() in app/src/screens/home-cards.js (first .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-tasks.webp",
+      "props": {"Title": "Tasks", "Count": "3/5"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Tasks", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [16.5, 0, 273, 46]},
+        {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f7f8ff", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [0, 59, 324, 382]},
+        {"k": "text", "name": "count", "chars": "3/5", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #022c7f", "box": [237, 357, 73, 53]},
+        {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [33.9, 378, 188, 24]},
+        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [33.9, 378, 140, 24]}
+      ]
+    },
+    "Home/Tile - Money Safe": {
+      "id": "31508:1661", "size": [325, 441],
+      "code": "Missions() in app/src/screens/home-cards.js (second .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-safe.webp",
+      "props": {"Title": "Money Safe", "Count": "9/10"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Money Safe", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [3.5, 0, 315, 46]},
+        {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f7f8ff", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [0, 59, 325, 382]},
+        {"k": "text", "name": "count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #022c7f", "box": [220, 356, 94, 53]},
+        {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [34.8, 377, 165, 24]},
+        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [35.8, 377, 133, 24]}
+      ]
+    },
+    "Home/Tile - Roulette": {
+      "id": "31508:1709", "size": [325, 441],
+      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin); .hm-tile.spin in app/home.css; art app/assets/home/m-wheel.webp",
+      "props": {"Title": "Roulette", "Spin label": "Spin!"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [0.5, 0, 315, 46]},
+        {"k": "shape", "name": "spin button", "fill": "var:home/surface/spin #1154d0", "stroke": "", "weight": 0, "radius": 54, "box": [-0.4, 334, 324.9, 107]},
+        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#ffffff", "box": [102, 355, 133, 63]}
+      ]
+    },
+    "Home/Ad banner": {
+      "id": "31503:1066", "size": [1038, 293],
+      "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
+      "props": {},
+      "layers": []
+    },
+    "Home/Keep Playing": {
+      "id": "31507:1914", "size": [979.8, 300],
+      "code": "Recent() in app/src/screens/home-cards.js; .hm-rec, .hm-title in app/home.css; icons app/assets/home/recent-*.webp",
+      "props": {"Title": "Keep Playing"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Keep Playing", "font": "Plus Jakarta Sans SemiBold", "size": 40, "fill": "#000000", "box": [77, 2, 264, 50]}
+      ]
+    },
+    "Home/Game card": {
+      "id": "31509:1627", "size": [1039, 519],
+      "code": "Games() / GAMES in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-*.webp",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [573, 448.6, 192, 50]},
+        {"k": "text", "name": "$ 59,093", "chars": "$ 59,093", "font": "Plus Jakarta Sans ExtraBold", "size": 60, "fill": "#fff308", "box": [781, 435.6, 230, 76]},
+        {"k": "text", "name": "Hyper", "chars": "Hyper", "font": "Baloo Regular", "size": 70, "fill": "#fff308", "box": [16, 401.9, 195, 110]}
+      ]
+    },
+    "Home/Offer wall": {
+      "id": "31509:1752", "size": [1038, 281.1],
+      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer in app/home.css; art app/assets/home/offer-*.webp",
+      "props": {"Title": "Unique Deals!", "Body": "Check them out, many games available and big payouts!"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[#fff3a1 0, #efa400 40.3, #985100 100]", "stroke": "GLINEAR[#843e00 0, #fff3c2 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
+        {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#512300", "box": [310.6, 40, 343.6, 63]},
+        {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans SemiBold", "size": 45, "fill": "#ffffff", "box": [310.4, 120, 664.7, 114]},
+        {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans ExtraBold", "size": 49.8, "fill": "#ffffff", "box": [971.4, -5.2, 20.9, 100.7]}
+      ]
+    },
+    "Home/Tab bar": {
+      "id": "31507:1886", "size": [1080, 229],
+      "code": "<nav class=\"hm-tabs\"> in Home() (app/src/screens/home.js) and TABS; .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg",
+      "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
+      "layers": [
+        {"k": "text", "name": "tab 1 label", "chars": "Home", "font": "Plus Jakarta Sans SemiBold", "size": 28.8, "fill": "var:home/accent/blue #1364ff", "box": [89.3, 90.6, 85, 61]},
+        {"k": "text", "name": "tab 2 label", "chars": "Events", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [356.9, 90.6, 94, 61]},
+        {"k": "text", "name": "tab 3 label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [585.1, 90.6, 182, 61]},
+        {"k": "text", "name": "tab 4 label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [904.3, 90.6, 89, 61]}
+      ]
+    }
+  }
+}

@@ -15,8 +15,8 @@ export function Banner({ onOpen, onInfo }) {
       <img class="fill" src=${A("banner-bg.webp")} alt="" />
       <img class="f" style="--x:20.4;--y:39.1;--w:469;--h:230.5" src=${A("banner-title.webp")} alt="" />
       <span class="pill"></span>
-      <span class="t r navy" style="--x:0;--y:291;--w:246;--fs:38">Starts in</span>
-      <span class="t r navy" style="--x:0;--y:289;--w:442;--fs:40">22h:30m</span>
+      <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:38">Starts in</span>
+      <span class="t r chip" style="--x:0;--y:289;--w:442;--fs:40">22h:30m</span>
       <span class="dots"><i></i><i></i><i></i><i></i></span>
     </button>
     <button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>
@@ -38,28 +38,25 @@ const DAYS = [
 export function Goal({ onOpen }) {
   return html`<button class="hm-btn hm-sec hm-goal" aria-label="Complete today's goal to double your coins: 200 of 400k. Ends in 4 hours 15 minutes. Day 3 of 7." onClick=${press(onOpen)}>
     <span class="back"></span><span class="top"></span>
-    <span class="t ttl out" style="--x:280;--y:128;--fs:52">Double Your Coins!</span>
-    <span class="t ttl cy" style="--x:280;--y:128;--fs:52">Double Your Coins!</span>
-    <span class="t ttl wh" style="--x:280;--y:127;--fs:52">Double Your Coins!</span>
-    <span class="t c navy" style="--x:31;--y:13;--w:536;--fs:48">Complete today’s goal</span>
-    <span class="t r navy" style="--x:0;--y:18;--w:1004;--fs:48">04:15:25</span>
-    <img class="f" style="--x:729;--y:19;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
+    <span class="t ttl cy" style="--x:280;--y:89;--fs:52">Double Your Coins!</span>
+    <span class="t ttl wh" style="--x:280;--y:88;--fs:52">Double Your Coins!</span>
+    <span class="t c navy" style="--x:12;--y:0;--w:469;--fs:42">Complete today’s goal</span>
+    <span class="t r navy" style="--x:0;--y:-2;--w:1004;--fs:42">04:15:25</span>
+    <img class="f" style="--x:753;--y:-5;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
     <span class="track"></span><span class="done"></span>
-    <span class="t c" style="--x:434;--y:224;--w:248;--fs:48;color:#022a76">200/400k</span>
-    <img class="f" style="--x:31.6;--y:190.3;--w:164;--h:133" src=${A("dyc-target.png")} alt="" />
-    <img class="f" style="--x:913.8;--y:164.9;--w:126;--h:155.5" src=${A("dyc-2x.png")} alt="" />
+    <span class="t c navy" style="--x:434;--y:185;--w:248;--fs:48">200/400k</span>
+    <img class="f" style="--x:31.6;--y:151.3;--w:164;--h:133" src=${A("dyc-target.png")} alt="" />
+    <img class="f" style="--x:913.8;--y:125.9;--w:126;--h:155.5" src=${A("dyc-2x.png")} alt="" />
     <span class="rail"></span>
     ${DAYS.map((d) => html`<${Fragment} key=${d.n}>
-      ${d.kind === "now"
-        ? html`<img class="f" style=${`--x:${d.x - 5};--y:353;--w:75;--h:75`} src=${A("dyc-now.svg")} alt="" />`
-        : html`<img class="f" style=${`--x:${d.x};--y:358;--w:65;--h:65`} src=${A(d.kind === "done" ? "dyc-done.svg" : "dyc-next.svg")} alt="" />`}
-      ${d.kind === "done" && html`<img class="f" style=${`--x:${d.x + 15};--y:372;--w:40;--h:40`} src=${A("dyc-check.svg")} alt="" />`}
-      ${d.reward === "coin" && html`<img class="f" style=${`--x:${d.x + 1};--y:351;--w:64.85;--h:76.03`} src=${A("coin.webp")} alt="" />`}
+      <span class=${"day " + d.kind} style=${pos({ left: d.x, top: 319 })}></span>
+      ${d.kind === "done" && html`<img class="f" style=${`--x:${d.x + 15};--y:333;--w:40;--h:40`} src=${A("dyc-check.svg")} alt="" />`}
+      ${d.reward === "coin" && html`<img class="f" style=${`--x:${d.x + 1};--y:312;--w:64.85;--h:76.03`} src=${A("coin.webp")} alt="" />`}
       ${d.reward === "cash" && html`<span class="cashbox" style=${pos({ left: d.cx })}><img src=${A("cash.webp")} alt="" /></span>`}
-      <span class="t white" style=${`--x:${d.nx};--y:435;--fs:38`}>${d.n}</span>
+      <span class="t white" style=${`--x:${d.nx};--y:396;--fs:38`}>${d.n}</span>
     </${Fragment}>`)}
-    <img class="f" style="--x:62.1;--y:324.7;--w:88.5;--h:110" src=${A("dyc-fire.png")} alt="" />
-    <span class="t white" style="--x:67;--y:435;--fs:38">Day 3</span>
+    <img class="f" style="--x:62.1;--y:285.7;--w:88.5;--h:110" src=${A("dyc-fire.png")} alt="" />
+    <span class="t white" style="--x:67;--y:396;--fs:38">Day 3</span>
   </button>`;
 }
 
@@ -172,11 +169,13 @@ function Label({ speed, paid }) {
   </span>`;
 }
 
+const GAME_TOPS = [105, 664, 1223, 1782, 2347, 2906, 3465];   // y of each card in the design (the fourth is 6 taller: the next ones are 6 lower)
+
 export function Games({ onOpen }) {
-  return html`<div class="hm-sec hm-games" style=${"height:" + u(105 + 559 * GAMES.length - 40)}>
+  return html`<div class="hm-sec hm-games" style=${"height:" + u(3985)}>
     <img class="f" style="--x:225.5;--y:0;--w:58;--h:58.7" src=${A("title-icon.png")} alt="" />
     <h2 class="hm-title" style=${pos({ left: 302.5, top: 2 }) + ";font-size:" + u(50) + ";letter-spacing:" + u(2) + ";--ttl:#3144a2"}>Browse New Games</h2>
-    ${GAMES.map((g, i) => html`<button class="hm-btn game" key=${i} style=${pos({ top: 105 + 559 * i })} aria-label=${`${g.name}. ${g.speed} payouts, ${g.paid} paid now.`} onClick=${press(() => onOpen(g.name))}>
+    ${GAMES.map((g, i) => html`<button class="hm-btn game" key=${i} style=${pos({ top: GAME_TOPS[i] })} aria-label=${`${g.name}. ${g.speed} payouts, ${g.paid} paid now.`} onClick=${press(() => onOpen(g.name))}>
       <img class="fill" src=${A(`game-${g.art}.webp`)} alt="" />
       ${g.logo && html`<img class="f" style="--x:19;--y:31;--w:415;--h:275" src=${A("logo-bsp.webp")} alt="" />`}
       <${Label} speed=${g.speed} paid=${g.paid} />

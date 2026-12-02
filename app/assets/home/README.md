@@ -11,7 +11,7 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 | `banner-title.webp` | `31486:4907` (the "The $4,000 Treasure Trove" art, cut out) |
 | `top-coin.png`, `top-arrow.svg`, `top-cash.svg` | `31486:6001`, `31486:5995`, `31486:6012` |
 | `dyc-target.png`, `dyc-2x.png`, `dyc-fire.png` | `31486:6433`, `31486:6399`, `31486:6441` (cut out) |
-| `dyc-done.svg`, `dyc-now.svg`, `dyc-next.svg`, `dyc-check.svg`, `goal-timer.svg` | the day circles, the check and the clock in `31486:4941` |
+| `dyc-check.svg`, `goal-timer.svg` | the check and the clock in `31486:4941` (the day circles are drawn in CSS from the Figma variables `home/surface/day-off` and `day-done`, see `.hm-goal .day`). A colour baked into one of these pictures (the clock is `#053183`) changes only when the picture is exported again |
 | `coin.webp`, `cash.webp` | the coin and the cash picture used all over the Home |
 | `m-tasks.webp`, `m-safe.webp`, `m-wheel.webp` | the pictures in the three tiles (`31486:5097`) |
 | `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out) |

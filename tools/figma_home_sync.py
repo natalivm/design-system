@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Pick up the designer's changes to the Home components in Figma.
+
+  python3 tools/figma_home_sync.py diff FRESH.json   what changed in Figma since design-system/figma-home/snapshot.json,
+                                                     with the place in the app each change belongs to
+  python3 tools/figma_home_sync.py check             the Home colours in app/home.css against the snapshot's variables
+
+FRESH.json is the result of design-system/figma-home/extract.js run through use_figma (the plain JSON, or the tool result saved as
+it came back). Nothing here changes any file: it reads and prints. See design-system/figma-home/README.md for the whole routine."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAP = ROOT / "design-system/figma-home/snapshot.json"
+CSS = ROOT / "app/home.css"
+TOL = 0.6   # Figma pixels
+
+
+def load(path):
+    data = json.loads(Path(path).read_text())
+    if isinstance(data, list):   # a saved tool result: [{"type": "text", "text": "<json>"}]
+        data = json.loads("".join(x.get("text", "") for x in data if isinstance(x, dict)))
+    return data
+
+
+def same(a, b):
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return all(same(x, y) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+        return abs(a - b) <= TOL
+    return a == b
+
+
+def keyed(layers):
+    """layers by (kind, name, nth time that name appears), so two layers called the same are told apart"""
+    seen, out = {}, {}
+    for layer in layers:
+        base = (layer["k"], layer["name"])
+        seen[base] = seen.get(base, 0) + 1
+        out[base + (seen[base],)] = layer
+    return out
+
+
+FIELDS = ["chars", "font", "size", "fill", "stroke", "weight", "radius", "main", "props", "box"]
+
+
+def diff(fresh_path):
+    snap, fresh = load(SNAP), load(fresh_path)
+    lines = []
+    for name in sorted(set(snap["variables"]) | set(fresh["variables"])):
+        a, b = snap["variables"].get(name), fresh["variables"].get(name)
+        if a is None:
+            lines.append(f"variable NEW      {name} = {b['hex']}  ({b['css']}): add it to app/home.css")
+        elif b is None:
+            lines.append(f"variable REMOVED  {name} ({a['css']})")
+        elif a["hex"].lower() != b["hex"].lower():
+            lines.append(f"variable CHANGED  {name}: {a['hex']} -> {b['hex']}   set {a['css']} in app/home.css")
+    for cname in sorted(set(snap["components"]) | set(fresh["components"])):
+        a, b = snap["components"].get(cname), fresh["components"].get(cname)
+        if a is None:
+            lines.append(f"{cname}: NEW component (node {b['id']}): build it in the app")
+            continue
+        if b is None:
+            lines.append(f"{cname}: component REMOVED or renamed")
+            continue
+        where = a.get("code", "")
+        here = []
+        if not same(a["size"], b["size"]):
+            here.append(f"size {a['size']} -> {b['size']}")
+        for p in sorted(set(a["props"]) | set(b["props"])):
+            if a["props"].get(p) != b["props"].get(p):
+                here.append(f"property '{p}': {a['props'].get(p)!r} -> {b['props'].get(p)!r}")
+        ka, kb = keyed(a["layers"]), keyed(b["layers"])
+        for key, la in ka.items():
+            lb = kb.get(key)
+            if lb is None:
+                here.append(f"layer '{key[1]}' is gone")
+                continue
+            for f in FIELDS:
+                if f in la and not same(la[f], lb.get(f)):
+                    here.append(f"'{key[1]}' {f}: {la[f]!r} -> {lb.get(f)!r}")
+        for key, lb in kb.items():
+            if key not in ka and (lb["k"] == "text" or "var:" in str(lb.get("fill", ""))):
+                what = lb.get("chars", lb.get("fill", ""))
+                here.append(f"new layer '{key[1]}' ({lb['k']}): {what!r} @ {lb.get('box')}")
+        if here:
+            lines.append(f"{cname}  (node {b['id']}; app: {where})")
+            lines.extend("    " + h for h in here)
+    if not lines:
+        print("Nothing changed since the snapshot.")
+        return 0
+    print("\n".join(lines))
+    print("\nThen: update the app, and save the fresh extract over design-system/figma-home/snapshot.json (keep the 'code' lines).")
+    return 1
+
+
+def check():
+    snap = load(SNAP)
+    css = CSS.read_text()
+    bad = 0
+    for name, v in sorted(snap["variables"].items()):
+        m = re.search(re.escape(v["css"]) + r"\s*:\s*(#[0-9a-fA-F]{3,8})", css)
+        if not m:
+            print(f"MISSING  {v['css']} (Figma {name} = {v['hex']}) is not defined in app/home.css")
+            bad += 1
+        elif m.group(1).lower() != v["hex"].lower():
+            print(f"DIFFERS  {v['css']}: app {m.group(1)}, Figma {name} = {v['hex']}")
+            bad += 1
+    print("The Home colours match the Figma variables." if not bad else f"{bad} differ.")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "diff":
+        sys.exit(diff(sys.argv[2]))
+    if len(sys.argv) == 2 and sys.argv[1] == "check":
+        sys.exit(check())
+    print(__doc__)
+    sys.exit(2)
