@@ -32,6 +32,7 @@ The Home screen exists in Figma as **components**, so a change to its text or co
 
 ## Things to know
 
+- **Timers.** The sample times in the components (`Convert time`, `Chip time`, `Goal timer`) are where the app's countdowns *start*: it shows them live as `HH:MM:SS` and counts down (`START` in `app/src/core/clock.js`). If the designer changes a sample time, change `START`; a timer written in days ("3d 8h") stays text in the app.
 - **Art is not tracked.** The pictures (banner, tiles, game cards, icons) are exported images in `app/assets/home/`. A changed picture, or a colour baked into one (the clock is `#053183` inside `goal-timer.svg`), reaches the app only when that picture is exported again.
 - **New component or layer.** The diff lists it; add it to the app, then to the snapshot.
 - **Variables.** Add a variable in Figma with its CSS name as WEB code syntax, add the custom property to `app/home.css`, and `check` will keep the two honest.

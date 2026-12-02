@@ -4,6 +4,7 @@
    prototype's markup and styles (onboarding.css), drawn at its 393 px size and scaled to this screen. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS, BONUS } from "../core/onboarding.js";
+import { hms, hm, remaining } from "../core/clock.js";
 import { press } from "../ui/kit.js";
 import { rectOf, fly } from "../ui/fly.js";
 import { makeGlow } from "../ui/glow.js";
@@ -29,7 +30,7 @@ export function MissionCard() {
   if (!s) return null;
   const done = s.m.filter((x) => x === "claimed").length;
   const title = done ? ["Fast track to", "max earnings!"] : ["Complete the", "missions"];
-  const clock = `${Math.floor(s.left / 60)}:${String(s.left % 60).padStart(2, "0")}`;
+  const clock = hms(s.left);
   return html`<section class=${"hm-sec hm-ob" + (s.collapsed ? " shut" : "") + (s.boosted ? " boosted" : "") + (s.bonus ? " finished" : "")} data-coach="missions" aria-label="Missions">
     <div class="hd">
       <img class="fox" src=${A("fox.webp")} alt="" />
@@ -132,7 +133,7 @@ function Trust() {
 /* ---------- the coach marks: what to look at lit, a hand on what to press, a line of text ---------- */
 const COACH = {
   hint0: { say: html`Collect <em>game coins!</em>`, target: ["coins"], hand: "coins", next: true },
-  hint1: { say: html`In <em>3h 45m</em> your coins<br />turn into <strong>money</strong>`, target: ["convert"], hand: "convert", next: true },
+  hint1: { say: () => html`In <em>${hm(remaining("convert"))}</em> your coins<br />turn into <strong>money</strong>`, target: ["convert"], hand: "convert", next: true },
   hint2: { say: html`Complete your <em>tasks</em><br />to earn <strong>big!</strong>`, target: ["missions"], hand: "row2", next: true },
   first: { say: html`First task:<br />claim your reward!`, target: ["row0"], hand: "btn0", next: false },
   second: { say: html`Now start your<br />second task!`, target: ["row1"], hand: "btn1", next: false },
@@ -185,7 +186,7 @@ function Coach({ s, scroller, g: canvas }) {
           <div class="ob-block" onClick=${away} style=${at(0, hole.y, hole.x, hole.h)}></div>
           <div class="ob-block" onClick=${away} style=${at(hole.x + hole.w, hole.y, W - hole.x - hole.w, hole.h)}></div>
         </${Fragment}>`)}
-    ${s.dim && html`<div class=${"coach" + (on ? " on" : "")} role="status" style=${below ? `top:${hole.y + hole.h + 78}px` : `top:${Math.max(hole.y - 78 - 68, 60)}px`}>${c.say}</div>`}
+    ${s.dim && html`<div class=${"coach" + (on ? " on" : "")} role="status" style=${below ? `top:${hole.y + hole.h + 78}px` : `top:${Math.max(hole.y - 78 - 68, 60)}px`}>${typeof c.say === "function" ? c.say() : c.say}</div>`}
     <img class=${"hand" + (on ? " on" : "")} src=${A("hand.webp")} alt="" style=${`left:${hand.x}px;top:${hand.y}px`} />
   </${Fragment}>`;
 }

@@ -10,6 +10,7 @@
    The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
+import { Countdown } from "../core/clock.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { money } from "../core/onboarding.js";
 import { press } from "../ui/kit.js";
@@ -87,12 +88,12 @@ export function Home({ nav }) {
     <header class="hm-head">
       <div class="hm-strip">
         <span class="f" data-coach="coins" style="--x:6;--y:28;--w:330;--h:188;pointer-events:none"></span>
-        <span class="f" data-coach="convert" style="--x:404;--y:-12;--w:662;--h:230;pointer-events:none"></span>
+        <span class="f" data-coach="convert" style="--x:392;--y:-12;--w:674;--h:230;pointer-events:none"></span>
         <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
         <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
         <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
         <img class="f" data-fly="balance" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
-        <p class="t c green" style="--x:437;--y:54;--w:200;--fs:52">3h 45m</p>
+        <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
         <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
         <button class="hm-btn hm-cash" aria-label=${"Cash out " + cash} onClick=${press(go("/prototypes/cashout/manual"))}>
           <img class="bg" src=${A("top-cash.svg")} alt="" />

@@ -25,6 +25,7 @@
 .f { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 .t { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: 0; font-size: calc(var(--fs) * var(--u)); line-height: normal; white-space: nowrap; }
 .t.c { text-align: center; } .t.r { text-align: right; }
+.tick { font-variant-numeric: tabular-nums; }   /* a countdown: every digit the same width, so the text does not shift as it counts */
 .t.mid { display: flex; align-items: center; } .t.mid.c { justify-content: center; }
 .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
