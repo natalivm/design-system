@@ -17,7 +17,9 @@ The BestPlay design system, five clickable iPhone prototypes built on it (cash o
 | `website/flows/` | The Flows page's screens: one folder per flow of `<NN>-<name>.webp` images (393 × 852 pt at 2x, transparent corners) and `flows.json`. Written by `tools/capture_flows.js`. |
 | `tools/capture_flows.js` | Drives the five prototypes to each screen and saves it to `website/flows/`. The list of flows is at the top of the file. |
 | `website/manifest.webmanifest`, `website/sw.js` and `website/icons/` | The phone version as an installable app: the manifest, the service worker that keeps it working with no network, and the icons. See [Install it as an app](#install-it-as-an-app). `tools/build.py --site` copies them into `dist/` and fills in the worker's file list. |
-| `tools/make_icons.js` | Draws the app icons in `website/icons/` from the favicon in `website/index.html`. |
+| `tools/make_icons.js` | Draws the app icons in `website/icons/` and `app/icons/` from the favicon in `website/index.html`. |
+| `app/` | The BestPlay app: its own installable, full-screen app, separate from the website. See [The app](#the-app). |
+| `tools/prototypes.json` | The one list of the prototypes (name, sentence, source, generated page). It drives the generated pages, `dist/prototype/`, the app and the Flows capture. |
 
 ## Website (GitHub Pages)
 
@@ -62,6 +64,29 @@ The phone version installs on a phone's home screen and then opens full screen, 
 - **The pieces.** `website/manifest.webmanifest` (name, colours, portrait, standalone), `website/icons/` (drawn from the favicon by `node tools/make_icons.js`; run it again if the favicon changes) and `website/sw.js` (the service worker). `tools/build.py --site` copies them into `dist/` and fills in two lines of `sw.js`: the prototype pages, and a hash of every file the app is made of, so a deploy that changes any of them changes the worker file and phones install the new one. The page registers the worker on touch devices only (a desktop browser is never touched by it), and a browser only allows one over https or on localhost.
 - **Why the head matters.** A browser looks for the manifest link in `<head>`. `website/index.html` used to close its head on its first line, which left the title, description, favicon and theme colour in the body, so the manifest would have been ignored (and the favicon was). The head now stays open down to the skip link.
 - **Checking it.** Chrome's own verdict is `Page.getInstallabilityErrors` over the DevTools protocol, which needs the full Chromium (Playwright's `channel: 'chromium'`) and a normal, non-incognito profile (`launchPersistentContext`); the default headless shell returns an empty answer whatever the page says.
+
+## The app
+
+`app/` is the BestPlay app: an installable, full-screen app of its own, at https://natalivm.github.io/design-system/app/. It is not the website's phone view: it has its own page, manifest, worker, icons and screens, and the website does not forward to it. It is built from the same sources and deployed by the same workflow, so a change to a prototype reaches the phone with the next deploy.
+
+**Install it** from that link. Android, Chrome: the ⋮ menu, **Install app**. iPhone, Safari: Share, **Add to Home Screen**. It opens full screen and in portrait. On Android the status and navigation bars are hidden (`display: fullscreen`); an iPhone cannot hide its status bar, so there it is see-through and the app draws under it. If the website's older phone app (`https://natalivm.github.io/design-system/`) is installed, remove it first: its address covers the app's, so Android may open the link inside it.
+
+**What is in it** (a start; screens are added one at a time):
+
+- **Home**: a stand-in until the Figma Home is built.
+- **Prototypes**: every prototype in `tools/prototypes.json`, each with Auto (it plays itself) and Manual (you tap through it). A prototype opens full screen in a frame, in its phone mode, with its own debug menu behind the **i** (see [On a phone](#on-a-phone)).
+- **The debug dashboard**: an **i** at the top right of the app's own screens opens a menu. Its App section shows the build and has Check for updates and Reload. Screens put their own actions in it with `debug.set(id, { title, items })` and `debug.suggest(text, label, run)` (the "Suggested next" block and a dot on the i), as the prototypes' menu does. It is `app/src/core/debug.js`.
+
+**How it is put together.** Plain ES modules, no build step for the app's code: screens are Preact components written with `htm` (`app/vendor/htm-preact.js`, 13 KB, see its README). `app/src/core/nav.js` is the navigator: screens are layers that slide over each other, and the address (`#/prototypes/referral/auto`) is the stack, so a link, a home-screen shortcut and the system back all work; on an installed iPhone it adds a swipe from the left edge. `app/src/core/platform.js` has the native touches (a tick under the finger on Android, the screen kept awake while a prototype is open, the safe-area insets). Colours, type and spacing come from `tokens.css` (`design-system/tokens.css`, copied in by the build).
+
+**Adding to it**
+
+- *A prototype*: add its source to `tools/src/`, an entry to `tools/prototypes.json` (name, sentence, source, generated page, assets folder) and its section to the website's Prototypes page. The build fails with a message if the list and that page disagree. The app, its offline copy, its home-screen shortcut and the Flows capture then know about it.
+- *A screen*: write it in `app/src/screens/`, add a route in `app/src/main.js`, and open it with `nav.go("/path")`. A route with `ownDebug: true` has its own debug menu, so the app's **i** is not drawn over it.
+
+**Updates need nothing from you.** `python3 tools/build.py --site` writes `dist/app/`, copies the prototype pages into it (`p/<id>.html`: only files under the app's own folder are kept offline by its worker), generates `src/registry.js` from `tools/prototypes.json` and stamps `sw.js` with the file list and a hash of every file, so every deploy that changes anything changes the worker. The app asks for an update each time it comes back to the front, and reloads itself on the next screen that is not a prototype when a new worker has taken over. The build it shows (Home and the debug menu) is the commit it was built from, with a + when there were uncommitted changes. The whole app and all five prototypes are kept for offline use (the prototypes a few seconds after the first launch, unless the phone's data saver is on).
+
+**Not done yet**: the real Home and its tab bar and components (they come from Figma), self-hosted fonts (they are kept offline after their first use, but the very first launch needs the network for them), and iOS start-up images.
 
 ## Flows
 

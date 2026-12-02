@@ -737,6 +737,11 @@ var KIT = (function () {
      page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes over from Auto either way. */
   var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
   K.phone = pm ? pm[1] : null;
+  // Inside the app (see app/src/screens/player.js) it also gets ?app=1 (a tick under the finger on a phone that can) and ?top=<px>, the
+  // height the status bar takes on that phone (an iPhone draws it over the app): the "i" and its menu stay below it.
+  K.app = !!K.phone && /[?&]app=1(?:&|$)/.test(location.search);
+  K.top = K.phone && /[?&]top=(\d+)(?:&|$)/.test(location.search) ? +/[?&]top=(\d+)(?:&|$)/.exec(location.search)[1] : 0;
+  if (K.phone) document.documentElement.style.setProperty("--kit-top", K.top + "px");
   if (K.phone) {
     document.documentElement.classList.add("kit-phone");
     var ps = document.createElement("style");
@@ -744,9 +749,9 @@ var KIT = (function () {
       "html.kit-phone, html.kit-phone body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
       "html.kit-phone .statusbar, html.kit-phone .home-indicator { display: none !important; }" +
       // the menu: the panel, shut until the "i" opens it
-      "html.kit-phone .panel { display: none; position: fixed; z-index: 300; top: 44px; right: 8px; left: 8px; width: auto; max-width: none; max-height: calc(100% - 56px); overflow-y: auto; overscroll-behavior: contain; background: #0b2a22; box-shadow: 0 18px 50px rgba(0,0,0,.55); outline: 0; }" +
+      "html.kit-phone .panel { display: none; position: fixed; z-index: 300; top: calc(44px + var(--kit-top, 0px)); right: 8px; left: 8px; width: auto; max-width: none; max-height: calc(100% - 56px - var(--kit-top, 0px)); overflow-y: auto; overscroll-behavior: contain; background: #0b2a22; box-shadow: 0 18px 50px rgba(0,0,0,.55); outline: 0; }" +
       "html.kit-phone.kit-open .panel { display: flex; }" +
-      ".kit-dbg { position: fixed; z-index: 310; top: 0; right: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
+      ".kit-dbg { position: fixed; z-index: 310; top: var(--kit-top, 0px); right: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }" +
       ".kit-dbg::before { content: ''; position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }" +
       ".kit-dbg:active::before { background: rgba(0,0,0,.62); }" +
       ".kit-dbg:focus-visible { outline: 0; } .kit-dbg:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }" +
@@ -830,6 +835,9 @@ var KIT = (function () {
     $("screen").addEventListener("pointerdown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
     if (K.phone) document.addEventListener("keydown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
     if (K.phone) K.debug();
+    if (K.app) document.addEventListener("pointerdown", function (e) {
+      if (e.isTrusted && e.target.closest && e.target.closest("button, a, [data-a], .hot")) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} }
+    }, true);
     // Phone mode, Auto: let the first screen be seen for a moment, then start. Each prototype's setup runs after
     // this call and may stop playback, so it waits for the page to finish loading before pressing Play.
     if (K.phone === "auto") {

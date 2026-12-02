@@ -27,7 +27,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'website', 'flows');
 
 // where each prototype lives on the published site (tools/build.py site())
-const PROTO_PAGE = { 'cashout-prototype.html': 'prototype', 'onboarding-prototype.html': 'onboarding', 'boost-prototype.html': 'boost', 'survey-prototype.html': 'survey', 'referral-prototype.html': 'referral' };
+const PROTO_PAGE = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 'prototypes.json'), 'utf8')).prototypes.map(p => [p.generated, p.page]));   // from tools/prototypes.json
 
 
 // typing into the redeem box, the way a player does
