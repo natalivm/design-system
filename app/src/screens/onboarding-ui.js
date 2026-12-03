@@ -142,6 +142,31 @@ function Trust() {
   </div>`;
 }
 
+/* ---------- Play on the website: what a player taps next ----------
+   The web-app page (tools/src/webapp.html, through core/embed.js) plays the onboarding by itself, tapping these with its finger marker as
+   the retired prototype did: the full screens' buttons, the notification, the coach marks (anywhere, where they say so), Claim and Go on
+   the missions card, and the popups' main buttons (the double with its video, then the boost). null: wait (a level being played, coins
+   flying, a video, something fading in). "done" when the onboarding has run its course. A fresh one for every run. */
+export function onboardingStory() {
+  const q = (sel) => document.querySelector(sel);
+  let offered = false;   // the boost offer comes half a second after the double is collected: the end is once it is answered
+  return () => {
+    const s = onboarding.state;
+    if (!s) return "done";
+    if (s.busy || s.ad) return null;
+    if (s.push) return q(".push.on");
+    if (s.step === "terms" || s.step === "trust") return q(".full.on .primary");
+    if (s.popup === "boost") offered = true;
+    if (s.popup) return q(".pp-scrim.on .pp-btn");
+    if (s.step && s.dim && COACH[s.step] && COACH[s.step].next) return q(".ob-catch");
+    if (s.bonus) return offered || s.boosted ? "done" : null;
+    if (s.m.includes("progress")) return null;
+    const i = s.m.findIndex((x) => x === "claim" || x === "go");
+    if (i < 0) return null;   // all three claimed: the congrats popup is on its way
+    return s.collapsed ? q(".hm-ob .tog") : q(`[data-coach="btn${i}"]`);
+  };
+}
+
 /* ---------- the coach marks: what to look at lit, a hand on what to press, a line of text ---------- */
 const COACH = Object.fromEntries(Object.entries(FLOW.hints).map(([step, h]) => [step, {
   say: () => say(h.say.map((line) => line.replace("{time}", hm(remaining("convert"))))),   // "In 3h 44m your coins" counts down with the Home's timer

@@ -15,6 +15,8 @@ import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
+import { onboardingStory } from "./screens/onboarding-ui.js";
+import { cashoutStory } from "./screens/cashout-ui.js";
 import { Player } from "./screens/player.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer } from "./screens/referral-ui.js";
 
@@ -114,6 +116,6 @@ setTimeout(() => {
 // first-time player's; the cash-out is shown on the Home of a player of a week, with no onboarding over it.
 const homeFirst = () => { if (nav.path !== "/") nav.replace("/"); };
 if (embed) startEmbed({
-  onboarding: { machine: onboarding, setup: () => { player.set("first"); homeFirst(); } },
-  cashout: { machine: cashout, setup: () => { player.set("week"); onboarding.stop(); homeFirst(); } },
+  onboarding: { machine: onboarding, setup: () => { player.set("first"); homeFirst(); }, story: onboardingStory },
+  cashout: { machine: cashout, setup: () => { player.set("week"); onboarding.stop(); homeFirst(); }, story: cashoutStory },
 });

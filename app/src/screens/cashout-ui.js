@@ -72,6 +72,30 @@ export function CashoutLayer() {
   </div>`;
 }
 
+/* ---------- Play on the website: what a player taps next ----------
+   The web-app page (tools/src/webapp.html, through core/embed.js) plays the cash-out by itself, tapping these with its finger marker: Cash
+   out on the Home; on the sheet, a look at the History (where it has one) and Back, then Cash out and, when the money is on its way, Done;
+   with nothing to cash out, Back to home. null: wait (the sheet sliding in, the payout spinning). "done" once it is back on the Home. A
+   fresh one for every run. */
+export function cashoutStory() {
+  const q = (sel) => document.querySelector(sel);
+  let opened = false, looked = false;
+  return () => {
+    const s = cashout.state;
+    if (s.cashing) return null;
+    if (!s.view) {
+      if (opened) return "done";
+      const b = q(".hm-cash"); if (b) opened = true;
+      return b;
+    }
+    if (s.view === "history") return q(".cox.on .co-back");
+    if (s.view === "success") return q(".cox.on .co-btn-filled");
+    if (sheetOf(s).history && !looked) { const h = q(".cox.on .co-pill"); if (h) looked = true; return h; }
+    const m = mode(s);
+    return q(m === "earned" || m === "limit" ? ".cox.on .co-btn-filled" : ".cox.on .co-btn:not(.co-btn-filled)");
+  };
+}
+
 /* ---------- the sheet: CashoutSheet, in the state the run is in ---------- */
 function Sheet({ s }) {
   const m = mode(s), sh = sheetOf(s), success = s.view === "success";
