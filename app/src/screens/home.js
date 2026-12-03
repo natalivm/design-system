@@ -12,6 +12,7 @@
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { Countdown } from "../core/clock.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
+import { embed } from "../core/embed.js";
 import { money } from "../core/onboarding.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
@@ -75,7 +76,7 @@ function useBalance(to, run) {
 
 export function Home({ nav }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
-  const [sheet, setSheet] = useState(() => { if (!openedOnHome || asked) return ""; asked = true; return "in"; });
+  const [sheet, setSheet] = useState(() => { if (embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
   const scroller = useRef(null);
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time

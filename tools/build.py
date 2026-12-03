@@ -18,7 +18,8 @@ tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
-design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift
+design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
+                                          and the States page in website/index.html (with website/states/ for the Figma frames)
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -525,18 +526,21 @@ def home_page():
     page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
     # the Dashboard tab: the Figma file's pages (figma/pages-snapshot.json) and what is proposed for each (figma/file-map.json)
     page = inline(page, 'figma-map.json', '  var FIGMA_MAP = ' + figma_map_json() + ';')
+    # the States page: each flow's states (design-system/<name>-flow.json) with their Figma images (website/states/)
+    page = inline(page, 'states.json', '  var STATES = ' + states_json() + ';')
     write(P('website', 'index.html'), page)
 
 
 def site():
-    """dist/: the home page at the root, the Flows screens under flows/, the five prototypes under prototype/ and the installable
+    """dist/: the home page at the root, the Flows screens under flows/, the States page's Figma frames under states/, the five prototypes under prototype/ and the installable
     app's manifest, icons and service worker, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
-    if os.path.isdir(P('website', 'flows')):
-        shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
+    for folder in ('flows', 'states'):   # the Flows screens and the States page's Figma frames
+        if os.path.isdir(P('website', folder)):
+            shutil.copytree(P('website', folder), os.path.join(out, folder))
     for p in registry():
         shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
     site_install(out)
@@ -627,14 +631,15 @@ def build_app(out):
 # ---------- the onboarding flow ----------
 FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
 FLOW_KINDS = ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push')
+FLOW_FILES = ['onboarding']   # design-system/<name>-flow.json: the flows the website's States page shows
 FLOW_VARS = ('time', 'bonus', 'minutes')   # {time} is the app's (a live countdown); the build fills the other two
 
 
-def flow_load():
-    """design-system/onboarding-flow.json, checked, with what the build can work out filled in: the amounts the two reward popups pay,
+def flow_load(name='onboarding'):
+    """design-system/<name>-flow.json, checked, with what the build can work out filled in: the amounts the two reward popups pay,
     and {bonus} and {minutes} in the copy. Everything the web app and the native app have to agree on is in it; the layout is not."""
-    f = json.load(open(P('design-system', 'onboarding-flow.json'), encoding='utf-8'))
-    W = 'design-system/onboarding-flow.json'
+    W = 'design-system/%s-flow.json' % name
+    f = json.load(open(P(W), encoding='utf-8'))
     def bad(msg): sys.exit('%s: %s' % (W, msg))
 
     n = len(f['missions'])
@@ -664,6 +669,22 @@ def flow_load():
             bad('%s: needs %d mission states from %s' % (where, n, ', '.join(FLOW_STATUSES)))
         for nx in x['next']:
             if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
+        extra = x.get('show', {})
+        if set(extra) - {'bonus', 'collapsed', 'push', 'play'}: bad('%s: show has %s; the app knows bonus, collapsed, push and play' % (where, sorted(set(extra) - {'bonus', 'collapsed', 'push', 'play'})))
+        if extra.get('play') not in (None, 'rewardOk'): bad('%s: show.play "%s" is not one the app can play (rewardOk)' % (where, extra['play']))
+        if x['web'] and x['kind'] != 'card' and x.get('card') not in byid:
+            bad('%s: it is in the web app, so it needs a "card": the card state (M1 to M8) the missions card shows while it is up' % where)
+        if not os.path.isfile(P('website', 'states', f['id'], x['id'] + '.webp')):
+            bad('%s: no image website/states/%s/%s.webp (the Figma frame %s, exported)' % (where, f['id'], x['id'], x['figma']))
+        x['nativePath'] = None
+        if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
+            fname, _, sym = x['native'].partition(' · ')
+            found = [os.path.relpath(os.path.join(d, fn), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(P('ios', 'Cashout', 'Sources')) for fn in fs if fn == fname]
+            if len(found) != 1: bad('%s: native "%s" is in %d places under ios/Cashout/Sources, it should be in one' % (where, fname, len(found)))
+            if sym and not re.search(r'\b%s\b' % re.escape(sym.split('.')[-1]), read(P(found[0]))): bad('%s: %s has no "%s" any more' % (where, found[0], sym))
+            x['nativePath'] = found[0]
+    placed = [i for ph in f['phases'] for i in ph['states']]
+    if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
 
     f['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
     f['popups']['congrats']['amount']['value'] = f['bonus']['coins']
@@ -760,6 +781,12 @@ def onboarding_flow():
     v = f['video']
     out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']), I + '}', '}', '']
     write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
+
+
+def states_json():
+    """The States page's data: every flow in FLOW_FILES, checked by flow_load (its states, native files and Figma images)."""
+    flows = [flow_load(n) for n in FLOW_FILES]
+    return json.dumps({'flows': flows}, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
 
 
 def build_all(with_site=False):

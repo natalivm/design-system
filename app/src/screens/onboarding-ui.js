@@ -24,7 +24,12 @@ const CHECK = html`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5
 
 export function useOnboarding() {
   const [, tick] = useState(0);
-  useEffect(() => onboarding.subscribe(() => tick((n) => n + 1)), []);
+  useEffect(() => {
+    const f = () => tick((n) => n + 1);
+    const off = onboarding.subscribe(f);
+    if (onboarding.state) f();   // a run that began before this was listening (the state viewer opens the app in the middle of one)
+    return off;
+  }, []);
   return onboarding.state;
 }
 

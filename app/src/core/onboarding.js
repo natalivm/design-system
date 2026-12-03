@@ -28,6 +28,13 @@ export const MISSIONS = FLOW.missions.map((m) => ({ ...m, title: rich(m.title) }
 export const BONUS = FLOW.bonus.coins;
 const BOOST_SECONDS = FLOW.boost.minutes * 60;
 
+// the flow's states, for jumping to one (show) and for saying which one the player is in (stateId)
+const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
+const byKind = (kind) => FLOW.states.filter((x) => x.kind === kind);
+const STEP = Object.fromEntries(FLOW.states.filter((x) => x.web && x.kind !== "card" && (x.step || x.hint)).map((x) => [x.step || x.hint, x.id]));
+const POPUP = Object.fromEntries(byKind("popup").filter((x) => x.web).map((x) => [x.popup, x.id]));
+const CARD = Object.fromEntries(byKind("card").map((x) => [x.missions.join(), x.id]));
+
 let S = null;                       // this run
 let runs = 0;
 const subs = new Set();
@@ -89,6 +96,34 @@ export const onboarding = {
   get state() { return S; },
   get on() { return !!S; },
   subscribe(f) { subs.add(f); return () => subs.delete(f); },
+
+  /** Start the run at one of the flow's states (N1 ... M8, as in onboarding-flow.json), still a live run: the player goes on from there. */
+  show(id) {
+    const x = STATE[id];
+    if (!x || !x.web) return false;
+    const card = STATE[x.kind === "card" ? id : x.card], play = x.show && x.show.play, s = fresh("first");
+    onboarding.stop();
+    Object.assign(s, {
+      m: [...card.missions],
+      p: card.missions.map((st, i) => (st === "claimed" || st === "claim" ? MISSIONS[i].total : st === "progress" ? Math.floor(MISSIONS[i].total / 2) : 0)),
+      coins: s.coins + card.missions.reduce((n, st, i) => n + (st === "claimed" ? MISSIONS[i].coins : 0), 0) + (x.show && x.show.bonus ? BONUS : 0),
+      step: x.step || x.hint || null, popup: x.popup || (play === "rewardOk" ? "reward" : null),
+      push: !!(x.show && x.show.push), bonus: !!(x.show && x.show.bonus), collapsed: !!(x.show && x.show.collapsed),
+    });
+    S = s; emit();
+    if (play === "rewardOk") sleep(700).then(() => { if (alive(s)) onboarding.rewardOk(); });   // the coins fly: the state is the motion
+    return true;
+  },
+  /** which of the flow's states the player is in now (null between two, e.g. a row started out of order) */
+  stateId() {
+    const s = S;
+    if (!s) return null;
+    if (s.step && STEP[s.step]) return STEP[s.step];
+    if (s.popup) return POPUP[s.popup] || null;
+    if (s.push) return byKind("push")[0].id;
+    if (s.bonus) return byKind("home")[0].id;
+    return CARD[s.m.join()] || null;
+  },
 
   start(scenario = "first") {
     onboarding.stop();

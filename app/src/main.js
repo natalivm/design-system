@@ -7,6 +7,7 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer, debug } from "./core/debug.js";
 import { SCENARIOS, player, startAs } from "./core/player.js";
 import { onboarding } from "./core/onboarding.js";
+import { embed, startEmbed } from "./core/embed.js";
 import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
 import { Player } from "./screens/player.js";
@@ -31,11 +32,11 @@ const ob = (label, scenario) => ({ label, pick: onboarding.on && onboarding.stat
 const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete")] });
 onboardingGroup();
 onboarding.subscribe(onboardingGroup);
-startUpdates(nav);
+if (!embed) startUpdates(nav);   // in the state viewer an update must not reload the frame
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
 // animation has had its time the splash fades out and Home's parts rise in (#app.launched). A slow start only shortens the wait.
-const SPLASH_MS = matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 1300;
+const SPLASH_MS = embed ? 0 : matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 1300;
 const painted = performance.getEntriesByType("paint").map((e) => e.startTime).filter(Boolean);
 const since = painted.length ? Math.min(...painted) : performance.now();   // not painted yet (rare): it plays in full from now
 setTimeout(() => {
@@ -43,3 +44,4 @@ setTimeout(() => {
   const splash = document.getElementById("splash");
   if (splash) { splash.classList.add("gone"); setTimeout(() => splash.remove(), 450); }
 }, Math.max(0, SPLASH_MS - (performance.now() - since)));
+if (embed) startEmbed(onboarding, player);   // opened by the website's state viewer: at that state of the flow

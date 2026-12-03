@@ -1019,6 +1019,83 @@ main { padding-top: 28px; }
   .flow-row { padding: 18px 18px 22px; gap: 36px; scroll-padding-inline: 18px; }
 }
 
+/* ---------- States page: every state of a flow in Figma, in the web app and in the native app. Drawn from STATES (the script at the end of the page). ---------- */
+.st-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
+.st-list { position: sticky; top: calc(var(--bar-h, 66px) + 24px); max-height: calc(100vh - var(--bar-h, 66px) - 48px); max-height: calc(100dvh - var(--bar-h, 66px) - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--site-line) transparent; display: flex; flex-direction: column; gap: 16px; padding-right: 6px; }
+.st-phase { margin: 0 0 2px; font: 500 11px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--site-spark); }
+.st-list ul { list-style: none; margin: 0; padding: 0; }
+.st-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 5px 8px; margin: 0 -8px; border: 0; border-radius: 8px; background: none; color: var(--site-muted); font: 400 14px/1.3 var(--f-display); text-align: left; cursor: pointer; }
+.st-list button:hover { color: var(--site-fg); background: var(--site-panel); }
+.st-list button[aria-current="true"] { color: var(--site-fg); background: var(--site-chip); }
+.st-list button i { flex: none; width: 26px; font: 500 12px/1 var(--f-mono); font-style: normal; color: var(--site-spark); }
+.st-list button .nm { flex: 1; min-width: 0; }
+.st-list button[data-live="1"] .nm::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--site-spark); vertical-align: middle; animation: st-pulse 1.6s ease-in-out infinite; }
+.st-pips { flex: none; display: inline-flex; gap: 3px; }
+.st-pips b { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--site-faint); box-sizing: border-box; }
+.st-pips b.on { background: var(--site-spark); border-color: var(--site-spark); }
+.st-legend { margin: 0; font: 400 12px/1.5 var(--f-mono); color: var(--site-faint); }
+@keyframes st-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .st-list button[data-live="1"] .nm::after { animation: none; } }
+
+.st-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.st-cover { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; font: 400 13px/1.4 var(--f-mono); color: var(--site-muted); }
+.st-cover b { font: 600 22px/1 var(--f-display); color: var(--site-fg); margin-right: 6px; }
+.st-detail { padding: 26px 30px 30px; gap: 22px; }
+.st-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.st-kicker { margin: 0 0 4px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--site-spark); }
+.st-detail h2 { margin: 0; }
+.st-what { margin: 8px 0 0; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--site-muted); text-wrap: pretty; }
+.st-step { display: flex; gap: 8px; }
+.st-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.st-view { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.st-view > h3 { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--site-faint); }
+.st-detail h3::before { content: none; }   /* the panel title mark is for the panel's h2 */
+.st-view > h3 em { font-style: normal; letter-spacing: .04em; text-transform: none; color: var(--site-spark); }
+.st-view > h3 em[data-no] { color: var(--site-faint); }
+.st-box { position: relative; width: 100%; aspect-ratio: 0.457; border-radius: 14px; background: var(--site-panel); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.st-box img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.st-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.st-box[data-off] { aspect-ratio: auto; min-height: 150px; }
+.st-box[data-off] .st-frame { display: none; }
+.st-empty { padding: 20px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--site-muted); }
+.st-empty b { display: block; margin-bottom: 4px; color: var(--site-fg); font-weight: 600; }
+.st-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--site-muted); min-height: 2.9em; }
+.st-note a, .st-links a, .st-links button { color: var(--site-fg); text-underline-offset: 3px; }
+.st-links button { font: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.st-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font: 400 12px/1.5 var(--f-mono); }
+.st-native { aspect-ratio: auto; min-height: 120px; align-items: flex-start; justify-content: flex-start; padding: 18px; flex-direction: column; gap: 10px; }
+.st-native code { display: block; font: 400 13px/1.4 var(--f-mono); color: var(--site-fg); word-break: break-word; }
+.st-native p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--site-muted); }
+.st-now { margin: 0; min-height: 2.9em; font-size: 12.5px; line-height: 1.45; color: var(--site-muted); }
+.st-now button { font: inherit; color: var(--site-fg); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.st-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
+.st-cols h3 { margin: 0 0 10px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--site-faint); }
+.st-says { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 16px; margin: 0; font-size: 14px; line-height: 1.45; }
+.st-says dt { color: var(--site-faint); font: 400 12px/1.7 var(--f-mono); }
+.st-says dd { margin: 0; color: var(--site-fg); white-space: pre-line; }
+.st-go { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
+.st-go button { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 0; border: 0; background: none; color: var(--site-fg); font: inherit; text-align: left; cursor: pointer; }
+.st-go button i { font: 500 12px/1 var(--f-mono); font-style: normal; color: var(--site-spark); }
+.st-go button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.st-go small { color: var(--site-muted); font-size: 13px; }
+.st-src { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--site-faint); }
+.st-src code { font: 400 12px/1.6 var(--f-mono); color: var(--site-muted); }
+@media (max-width: 1100px) { .st-views { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st-views > .st-view:nth-child(3) { grid-column: 1 / -1; } }
+@media (max-width: 860px) {
+  .st-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .st-list { position: static; max-height: none; flex-direction: row; gap: 18px; overflow-x: auto; overflow-y: visible; padding: 0 0 6px; }
+  .st-list > div { flex: none; }
+  .st-list ul { display: flex; gap: 6px; }
+  .st-list button { width: auto; margin: 0; min-height: 36px; white-space: nowrap; background: var(--site-panel); border-radius: 999px; padding: 6px 12px; }
+  .st-list button .nm, .st-list button .st-pips { display: none; }
+  .st-list button i { width: auto; }
+  .st-legend { display: none; }
+  .st-detail { padding: 20px 18px 24px; }
+  .st-views { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .st-views > .st-view { max-width: 340px; }
+  .st-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Dashboard: the Figma file's pages, sorted. Drawn from FIGMA_MAP (see the script after the footer). ----------
    This tab is white: while it is open the whole page flips the site's tokens to ink on white (the router sets data-route on <body>).
    Each section has its own tint and accent, as decoration only. Data colours are the validated light-mode set (dataviz check,
@@ -1910,6 +1987,21 @@ details.db-det summary:focus-visible { outline: 2px solid var(--site-fg); outlin
   <div class="flows-layout">
     <nav class="sublist" id="flows-nav" aria-label="Flows by feature"></nav>
     <div class="flows-main" id="flows-main"></div>
+  </div>
+</section>
+
+<!-- ============================ STATES ============================
+     One flow, state by state, in Figma, in the web app (the real app, live) and in the native app. Drawn from STATES (the states.json
+     block in the script at the end of the page), which tools/build.py makes from design-system/onboarding-flow.json. To add a flow, add
+     its file there and its name to FLOW_FILES in tools/build.py; no markup here. -->
+<section class="page" data-page="states" data-label="States" hidden>
+  <div class="page-head">
+    <h1 id="st-title">Every state, live.</h1>
+    <p class="lede" id="st-lede">Each state of the flow in Figma, in the web app and in the native app, side by side. The web app is the real one: play it, and the list follows.</p>
+  </div>
+  <div class="st-layout">
+    <nav class="st-list" id="st-list" aria-label="States"></nav>
+    <div class="st-main" id="st-main"></div>
   </div>
 </section>
 
@@ -3487,7 +3579,7 @@ Last review    [date]</pre>
   var pages = [].slice.call(document.querySelectorAll(".page")), overview = pages[0];
   /* components and foundations are parked: still in the page, but not here, so they have no tab. */
   /* No prototype chain: a hash like #constructor or #toString must not find a property of Object and show a blank page. */
-  var TAB = Object.assign(Object.create(null), { flows: "flows", prototype: "prototypes", onboarding: "prototypes", boost: "prototypes", survey: "prototypes", referral: "prototypes",
+  var TAB = Object.assign(Object.create(null), { flows: "flows", states: "states", prototype: "prototypes", onboarding: "prototypes", boost: "prototypes", survey: "prototypes", referral: "prototypes",
               motion: "motion", writing: "writing", dashboard: "dashboard" });
   /* A prototype added the documented way (a .proto-sec in #protos, a line in its list) joins the Prototypes tab
      without a line above; without this its #hash fell back to the Overview. */
@@ -4399,4 +4491,212 @@ Last review    [date]</pre>
 })();
 </script>
 
+<script>
+(function () {
+/* @gen states.json */
+  var STATES = {"flows":[{"version":1,"id":"onboarding","name":"Onboarding","summary":"A new player's first session: the terms, the coach marks, the welcome reward and coins flying into the balance, then the three missions and the 2x coins offer.","about":"The onboarding flow, once. Copy, amounts, the missions, the hints, the popups, the full screens, the scenarios and the order of the states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each platform; this file is what the two have to agree on. In a string, *words* are emphasised and **words** are bold; {time} is filled in by the app. The build fills in the amounts: the reward popup pays the first mission, the congrats popup pays bonus.coins, and {bonus} and {minutes} in the copy are bonus.coins and boost.minutes.","figma":{"fileKey":"xx3Wl01iiG5MWSoqtC0vz8","file":"test","page":"Home - Onboarding","pageNode":"27975:368"},"card":{"chip":"3d 8h","title":["Complete the","missions"],"titleProgress":["Fast track to","max earnings!"],"complete":"Missions complete","boost":"2x coins \u00b7 {time}"},"missions":[{"id":"welcome","title":"Collect the welcome bonus","coins":1000,"total":0,"fly":12},{"id":"level","title":"Win 1 regular level","coins":1000,"total":1,"fly":12,"toast":"Playing Water Sort\u2026"},{"id":"ninja","title":"Play **10 levels** in **Kitchen Ninja**","coins":1500,"total":10,"fly":16,"toast":"Playing Kitchen Ninja\u2026"}],"bonus":{"coins":1500,"fly":{"single":20,"double":28}},"boost":{"minutes":15},"toasts":{"missionDone":"Mission done. Claim your coins!","boostOn":"2x coins for 15 minutes","boostOff":"2x coins has ended","allDone":"All missions complete"},"scenarios":{"first":{"name":"First launch","coins":236378,"missions":["claim","go","go"],"start":{"step":"terms"}},"progress":{"name":"Second task","coins":237378,"missions":["claimed","go","go"],"start":{"step":"second","delay":1200}},"push":{"name":"Push notification","coins":237378,"missions":["claimed","go","go"],"start":{"push":true,"delay":1200}},"complete":{"name":"All missions done","coins":239878,"missions":["claimed","claimed","claimed"],"start":{"popup":"congrats","delay":900}}},"screens":{"terms":{"title":"Terms and conditions","body":"To continue playing, confirm that you agree to our Terms of Service and have read our Privacy Policy.","links":["Terms of Service","Privacy Policy"],"primary":"Accept"},"trust":{"title":["Trusted by","10M+ users"],"ratings":[{"source":"Google reviews","score":"4.6","note":"Based on 123 reviews"},{"source":"Trustpilot","score":"4.8 / 5","note":"Based on 456 reviews"}],"reviewsTitle":"Don\u2019t believe us? Check our reviews","reviews":[{"meta":"Player review \u00b7 placed 2 days ago","body":"Cashed out twice already. Took about a day both times, no fuss."},{"meta":"Player review \u00b7 placed a week ago","body":"The missions make it worth opening every day."}],"cashOuts":{"title":"Cash outs with","items":["PayPal","Amazon"],"more":"and many more!"},"primary":"Continue","skip":"Skip"}},"hints":{"hint0":{"say":["Collect *game coins!*"],"target":["coins"],"hand":"coins","next":true},"hint1":{"say":["In *{time}* your coins","turn into **money**"],"target":["convert"],"hand":"convert","next":true},"hint2":{"say":["Complete your *tasks*","to earn **big!**"],"target":["missions"],"hand":"row2","next":true},"first":{"say":["First task:","claim your reward!"],"target":["row0"],"hand":"btn0","next":false},"second":{"say":["Now start your","second task!"],"target":["row1"],"hand":"btn1","next":false}},"popups":{"reward":{"label":"Welcome reward","title":"Welcome reward!","subtitle":null,"amount":{"prefix":"+","value":1000},"text":"Start playing to earn even more!","action":"Awesome!","ad":false,"dismiss":null},"congrats":{"label":"Missions complete","title":"Congrats!","subtitle":"Missions complete!","amount":{"x2":true,"value":1500},"text":null,"action":"Get double","ad":true,"dismiss":"Claim 1,500"},"boost":{"label":"2x boost","title":"Congrats!","subtitle":"Get a 2x coins boost","amount":null,"text":"2x coins \u00b7 15 min","action":"Boost now","ad":true,"dismiss":"Skip"}},"push":{"app":"BestPlay","when":"now","text":"Fast track to max earnings! 1 of 3 done, keep going."},"video":{"title":"Rewarded video","note":"Your reward unlocks when it ends"},"phases":[{"id":"screens","name":"Before the Home","states":["N1","N2"]},{"id":"coach","name":"Coach marks","states":["H1","H2","H3","H4"]},{"id":"welcome","name":"Welcome reward","states":["R1","R2"]},{"id":"second","name":"Second task","states":["H5","P1"]},{"id":"card","name":"The missions card, step by step","states":["M1","M2","M3","M4","M5","M6","M7","M8"]},{"id":"done","name":"All done","states":["F1","F2","F3"]},{"id":"unbuilt","name":"Designed, not built","states":["H6"]}],"states":[{"id":"N1","name":"Terms and conditions","kind":"screen","what":"The first screen of all. The player has to accept the terms before anything else.","figma":"28227:9343","native":"OnboardingStep.swift \u00b7 Step.terms","web":true,"step":"terms","card":"M1","next":[{"to":"N2","via":"Accept"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"N2","name":"Trusted by 10M+ users","kind":"screen","what":"Proof that other people use the app: ratings, two player reviews and how they cash out. Continue and Skip both go on.","figma":"28227:11566","native":"OnboardingStep.swift \u00b7 Step.trustedBy","web":true,"step":"trust","card":"M1","next":[{"to":"H1","via":"Continue or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"H1","name":"Hint \u00b7 coins","kind":"coach","what":"The Home appears dimmed with the coins lit. Tap anywhere to go on.","figma":"31599:1667","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint0","card":"M1","next":[{"to":"H2","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H2","name":"Hint \u00b7 cash-out timer","kind":"coach","what":"The cash-out timer is lit, and its live time is in the sentence: this is when the coins turn into money.","figma":"31599:2990","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint1","card":"M1","next":[{"to":"H3","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H3","name":"Hint \u00b7 tasks","kind":"coach","what":"The missions card is lit: three tasks to earn big.","figma":"31599:4387","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint2","card":"M1","next":[{"to":"H4","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H4","name":"First task","kind":"coach","what":"Only the first task's Claim button works, and the hand points at it.","figma":"31599:5929","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"first","card":"M1","next":[{"to":"R1","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"R1","name":"Welcome reward","kind":"popup","what":"Claiming the welcome bonus opens the welcome reward. Awesome! collects it.","figma":"31599:12100","native":"RewardCard.swift \u00b7 Tone.welcome","web":true,"popup":"reward","card":"M1","next":[{"to":"R2","via":"Awesome!"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"R2","name":"Coins fly to the balance","kind":"motion","what":"No screen of its own: the coins fly from the popup to the balance, which counts up. Every claim ends this way, with more coins for bigger rewards.","figma":"31599:23899","native":null,"web":true,"card":"M1","show":{"play":"rewardOk"},"next":[{"to":"H5","via":"after the first claim"},{"to":"M5","via":"after the second claim"},{"to":"M8","via":"after the third claim"}],"nativePath":null},{"id":"H5","name":"Second task","kind":"coach","what":"The second task is lit and the hand points at Go. The dim fades after a moment but the hand stays.","figma":"31599:7555","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"second","card":"M2","next":[{"to":"M3","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M1","name":"First launch","kind":"card","what":"First launch: the welcome bonus is ready to claim, the other two have not started. The title says Complete the missions.","figma":"31571:1721","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claim","go","go"],"done":0,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M2","name":"Welcome bonus claimed","kind":"card","what":"The welcome bonus is claimed (1 of 3) and the title changes to Fast track to max earnings!","figma":"31571:1783","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","go","go"],"done":1,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M3","name":"Playing the second task","kind":"card","what":"Go is pressed on the second task: its bar fills and the button is off while the level plays.","figma":"31571:1836","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","progress","go"],"done":1,"next":[{"to":"M4","via":"level won"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M4","name":"Second task ready","kind":"card","what":"The level is won. The second task has turned into Claim and a toast says Mission done.","figma":"31571:1892","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claim","go"],"done":1,"next":[{"to":"M5","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M5","name":"Second task claimed","kind":"card","what":"The second task is claimed (2 of 3). The third is next.","figma":"31571:1936","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","go"],"done":2,"next":[{"to":"M6","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M6","name":"Playing the third task","kind":"card","what":"Go is pressed on the third task: its bar counts the ten levels.","figma":"31571:1989","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","progress"],"done":2,"next":[{"to":"M7","via":"10 levels played"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M7","name":"Third task ready","kind":"card","what":"Ten levels played: the third task is ready to claim.","figma":"31571:2054","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claim"],"done":2,"next":[{"to":"M8","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M8","name":"All three claimed","kind":"card","what":"All three claimed (3 of 3). After a short pause the congrats popup opens.","figma":"31571:2116","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claimed"],"done":3,"next":[{"to":"F1","via":"after a short pause"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"F1","name":"Missions complete","kind":"popup","what":"Missions complete. Get double plays a rewarded video for 2x the bonus; Claim takes the plain bonus.","figma":"31599:13672","native":"RewardCard.swift \u00b7 Tone.congrats","web":true,"popup":"congrats","card":"M8","next":[{"to":"F2","via":"Get double (video) or Claim"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F2","name":"2x boost offer","kind":"popup","what":"A 2x coins boost for 15 minutes, again for a rewarded video. Skip declines it.","figma":"31599:15245","native":"RewardCard.swift \u00b7 Tone.boost","web":true,"popup":"boost","card":"M8","next":[{"to":"F3","via":"Boost now (video) or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F3","name":"Home \u00b7 missions complete","kind":"home","what":"Back on the Home with the card shut to one line saying Missions complete, and a 2x clock on it if the boost was taken.","figma":"31599:16818","native":null,"web":true,"card":"M8","show":{"bonus":true,"collapsed":true},"next":[],"nativePath":null},{"id":"P1","name":"Notification for a returning player","kind":"push","what":"A player who left after the first task gets a notification. Tapping it lands on the second task.","figma":"31576:1711","native":null,"web":true,"card":"M2","show":{"push":true},"next":[{"to":"H5","via":"tap the notification"}],"nativePath":null},{"id":"H6","name":"Reach your target","kind":"coach","what":"Designed in Figma but in neither app: a hint about reaching your target (open question Q1 on the Figma page).","figma":"31599:9185","native":null,"web":false,"note":"Designed, not in the app (Q1 on the Figma page).","next":[],"nativePath":null}]}]};
+/* @end states.json */
+  /* The States page. Everything on it is drawn from STATES: the flow files (design-system/*-flow.json) as tools/build.py checked them.
+     The web app is the real app in a frame (app/index.html?flow=&state=): picking a state sends it there without a reload (a message,
+     core/embed.js in the app), and it says which state the player has reached, so the list follows what is played. */
+  var root = document.querySelector('[data-page="states"]');
+  if (!root || !STATES.flows.length) return;
+  var flow = STATES.flows[0];
+  var byId = {}, order = [], cameFrom = {};
+  flow.states.forEach(function (x) { byId[x.id] = x; });
+  flow.phases.forEach(function (ph) { ph.states.forEach(function (id) { order.push(id); }); });
+  flow.states.forEach(function (x) { x.next.forEach(function (n) { (cameFrom[n.to] = cameFrom[n.to] || []).push({ from: x.id, via: n.via }); }); });
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  var nf = new Intl.NumberFormat("en-US");
+  // a flow string without its *emphasis* marks; {time} is the live countdown in the app
+  function plain(v) { return (Array.isArray(v) ? v.join(" ") : v).replace(/\*{1,2}([^*]+)\*{1,2}/g, "$1").replace("{time}", "[time left]"); }
+  var WHAT = { coins: "the coin balance", convert: "the cash-out timer", missions: "the missions card", row0: "the first task", row1: "the second task", row2: "the third task",
+               btn0: "the first task's Claim button", btn1: "the second task's Go button" };
+  var STATUS = { claim: "Claim", go: "Go", progress: "playing", claimed: "Claimed" };
+  var KIND = { screen: "Full screen", coach: "Coach mark", popup: "Popup", motion: "Motion", card: "Missions card", home: "Home", push: "Notification" };
+
+  /* ---------- what a state says, from the flow's own copy ---------- */
+  function says(x) {
+    var rows = [], row = function (k, v) { if (v != null && v !== "") rows.push([k, v]); };
+    if (x.step === "terms") {
+      var t = flow.screens.terms; row("Title", t.title); row("Text", t.body); row("Button", t.primary);
+    } else if (x.step === "trust") {
+      var r = flow.screens.trust;
+      row("Title", r.title.join("\n")); row("Ratings", r.ratings.map(function (q) { return q.source + " " + q.score + ", " + q.note; }).join("\n"));
+      row("Reviews", r.reviews.map(function (q) { return q.meta + ": " + q.body; }).join("\n")); row("Cash outs", r.cashOuts.title + " " + r.cashOuts.items.join(", ") + ", " + r.cashOuts.more);
+      row("Buttons", r.primary + " and " + r.skip);
+    } else if (x.hint) {
+      var h = flow.hints[x.hint];
+      row("Line", plain(h.say)); row("Lit", h.target.map(function (n) { return WHAT[n] || n; }).join(", ")); row("Hand on", WHAT[h.hand] || h.hand);
+      row("Goes on with", h.next ? "a tap anywhere" : "the button the hand points at");
+    } else if (x.popup) {
+      var p = flow.popups[x.popup], a = p.amount;
+      row("Title", p.title); row("Subtitle", p.subtitle); row("Amount", a ? (a.prefix || "") + nf.format(a.value) + (a.x2 ? "  ×2" : "") : null); row("Text", p.text);
+      row("Button", p.action + (p.ad ? "  (with the watch-an-ad chip)" : "")); row("Other way out", p.dismiss);
+    } else if (x.kind === "card") {
+      row("Title", plain(x.done ? flow.card.titleProgress : flow.card.title)); row("Time left", flow.card.chip); row("Done", x.done + " of " + x.missions.length);
+      x.missions.forEach(function (st, i) { var m = flow.missions[i]; row("Task " + (i + 1), plain(m.title) + " · " + nf.format(m.coins) + " · " + STATUS[st]); });
+    } else if (x.kind === "motion") {
+      row("Coins", flow.missions.map(function (m, i) { return (i + 1) + ": " + m.fly; }).join(", ") + ", bonus " + flow.bonus.fly.single + " (" + flow.bonus.fly.double + " doubled)");
+      row("Then", "the balance counts up to the new total");
+    } else if (x.kind === "home") {
+      row("Card says", flow.card.complete); row("With the boost", flow.card.boost.replace("{time}", flow.boost.minutes + ":00")); row("Toast", flow.toasts.allDone + " (if the boost was skipped)");
+    } else if (x.kind === "push") {
+      row("App", flow.push.app + ", " + flow.push.when); row("Text", flow.push.text);
+    }
+    return rows;
+  }
+
+  /* ---------- the list ---------- */
+  var list = document.getElementById("st-list"), buttons = {};
+  function pips(x) {
+    var s = el("span", "st-pips"), have = [["Figma", true], ["web app", x.web], ["native app", !!x.native]];
+    have.forEach(function (h) { s.appendChild(el("b", h[1] ? "on" : "")); });
+    s.appendChild(el("span", "vh", "In " + have.filter(function (h) { return h[1]; }).map(function (h) { return h[0]; }).join(", ") + "; not in " + (have.filter(function (h) { return !h[1]; }).map(function (h) { return h[0]; }).join(", ") || "none")));
+    return s;
+  }
+  flow.phases.forEach(function (ph) {
+    var box = el("div"), ul = el("ul");
+    box.appendChild(el("h3", "st-phase", ph.name));
+    ph.states.forEach(function (id) {
+      var x = byId[id], li = el("li"), b = el("button");
+      b.type = "button"; b.setAttribute("aria-current", "false");
+      add(b, el("i", null, id), el("span", "nm", x.name), pips(x));
+      b.addEventListener("click", function () { select(id); });
+      buttons[id] = b; li.appendChild(b); ul.appendChild(li);
+    });
+    box.appendChild(ul); list.appendChild(box);
+  });
+  list.appendChild(el("p", "st-legend", "Dots: Figma · web app · native app. Filled means it is there."));
+
+  /* ---------- the detail ---------- */
+  var main = document.getElementById("st-main");
+  var count = function (f) { return flow.states.filter(f).length; }, total = flow.states.length;
+  var cover = el("ul", "st-cover");
+  [["Figma", total], ["Web app", count(function (x) { return x.web; })], ["Native app", count(function (x) { return !!x.native; })]].forEach(function (c) {
+    var li = el("li"); add(li, el("b", null, c[1] + "/" + total), document.createTextNode(c[0])); cover.appendChild(li);
+  });
+  var detail = el("article", "panel st-detail");
+  add(main, cover, detail);
+
+  var kicker = el("p", "st-kicker"), title = el("h2"), what = el("p", "st-what");
+  var prev = el("button", "pillbtn", "‹ Previous"), next = el("button", "pillbtn", "Next ›");
+  prev.type = next.type = "button";
+  prev.addEventListener("click", function () { go(-1); }); next.addEventListener("click", function () { go(1); });
+  var top = el("div", "st-top"), heading = el("div"), step = el("div", "st-step");
+  add(heading, kicker, title, what); add(step, prev, next); add(top, heading, step);
+
+  // three views
+  var views = el("div", "st-views");
+  function view(name) { var f = el("figure", "st-view"), h = el("h3", null, name), em = el("em"); h.appendChild(em); f.appendChild(h); return { fig: f, tag: em }; }
+  var vF = view("Figma"), vW = view("Web app"), vN = view("Native app");
+  var figBox = el("div", "st-box"), figImg = el("img"); figImg.decoding = "async"; figBox.appendChild(figImg);
+  var figNote = el("p", "st-note"), figLinks = el("p", "st-links"), figA = el("a", null, "Open in Figma ↗");
+  figA.target = "_blank"; figA.rel = "noopener"; figLinks.appendChild(figA);
+  add(vF.fig, figBox, figNote, figLinks);
+  var liveBox = el("div", "st-box"), liveEmpty = el("div", "st-empty"), now = el("p", "st-now"), liveLinks = el("p", "st-links");
+  var restart = el("button", null, "Restart this state"), full = el("a", null, "Open the app here ↗"); restart.type = "button"; full.target = "_blank"; full.rel = "noopener";
+  restart.addEventListener("click", function () { send(cur); });
+  add(liveLinks, restart, full); add(liveBox, liveEmpty); add(vW.fig, liveBox, now, liveLinks);
+  var natBox = el("div", "st-box st-native"), natCode = el("code"), natText = el("p"), natNote = el("p", "st-note"), natLinks = el("p", "st-links"), natA = el("a", null, "Open the file ↗");
+  natA.target = "_blank"; natA.rel = "noopener"; natLinks.appendChild(natA);
+  add(natBox, natCode, natText); add(vN.fig, natBox, natNote, natLinks);
+  add(views, vF.fig, vW.fig, vN.fig);
+
+  var cols = el("div", "st-cols"), colSays = el("section"), colGo = el("section");
+  var saysList = el("dl", "st-says"), goList = el("ul", "st-go");
+  add(colSays, el("h3", null, "What it says"), saysList); add(colGo, el("h3", null, "Where it goes"), goList);
+  add(cols, colSays, colGo);
+  var src = el("p", "st-src");
+  src.innerHTML = "These states, their words and their numbers are <code>design-system/" + flow.id + "-flow.json</code>. Change one there and run <code>python3 tools/build.py</code>: the web app and the native app follow, and the build checks the Figma frames, the images and the native files it names.";
+  add(detail, top, views, cols, src);
+
+  /* ---------- the live app ---------- */
+  var frame = null, ready = false, pending = null, appState = null, cur = null;
+  var appUrl = function (id) { return "app/index.html?flow=" + encodeURIComponent(flow.id) + "&state=" + encodeURIComponent(id); };
+  function send(id) {
+    if (!frame || !byId[id].web) return;
+    if (ready) frame.contentWindow.postMessage({ type: "flow-show", state: id }, "*"); else pending = id;
+  }
+  function loadApp(id) {
+    var on = byId[id].web;
+    if (on) liveBox.removeAttribute("data-off"); else liveBox.setAttribute("data-off", "");
+    liveEmpty.hidden = on;
+    if (!on) return;
+    if (!frame) {
+      frame = el("iframe", "st-frame"); frame.title = flow.name + " in the web app, at the state picked";
+      frame.setAttribute("loading", "lazy"); frame.src = appUrl(id);   // lazy first: a page nobody has opened yet does not load the app
+      liveBox.insertBefore(frame, liveEmpty);
+    } else send(id);
+  }
+  function showNow() {
+    now.textContent = "";
+    var x = byId[cur];
+    if (!x.web) return;
+    if (appState && appState !== cur && byId[appState]) {
+      var b = el("button", null, appState + " · " + byId[appState].name);
+      b.type = "button"; b.addEventListener("click", function () { select(appState, "app"); });
+      add(now, document.createTextNode("The app is now at "), b, document.createTextNode(". Play it: the list follows."));
+    } else now.textContent = "Play it: tap, and the list follows.";
+    Object.keys(buttons).forEach(function (id) { if (id === appState && id !== cur) buttons[id].setAttribute("data-live", "1"); else buttons[id].removeAttribute("data-live"); });
+  }
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === "flow-ready") { ready = true; if (pending) { send(pending); pending = null; } }
+    if (e.data.type === "flow-state" && e.data.flow === flow.id) { appState = e.data.state; showNow(); }
+  });
+
+  /* ---------- picking a state ---------- */
+  var figmaUrl = function (x) { return "https://www.figma.com/design/" + flow.figma.fileKey + "/" + flow.figma.file + "?node-id=" + x.figma.replace(":", "-"); };
+  var REPO = "https://github.com/natalivm/design-system/blob/main/";
+  function select(id, how) {
+    var x = byId[id], fromApp = how === "app", quiet = how === "quiet"; if (!x) return;
+    cur = id;
+    Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute("aria-current", k === id ? "true" : "false"); });
+    kicker.textContent = id + " · " + (KIND[x.kind] || x.kind);
+    title.textContent = x.name; what.textContent = x.what;
+    var i = order.indexOf(id); prev.disabled = i <= 0; next.disabled = i >= order.length - 1;
+    figImg.src = "states/" + flow.id + "/" + id + ".webp"; figImg.alt = "Figma frame " + id + ", " + x.name;
+    figA.href = figmaUrl(x);
+    figNote.textContent = "Figma frame " + x.figma + ", in the test file. A picture of it; open it for the live frame.";
+    vF.tag.textContent = ""; vW.tag.textContent = x.web ? "live" : "not built"; vW.tag.toggleAttribute("data-no", !x.web);
+    vN.tag.textContent = x.native ? "built" : "not built"; vN.tag.toggleAttribute("data-no", !x.native);
+    full.href = appUrl(id); full.hidden = restart.hidden = !x.web;
+    liveEmpty.textContent = ""; add(liveEmpty, el("b", null, "Not in the web app"), document.createTextNode(x.note || "Designed in Figma, not built here yet."));
+    if (x.native) {
+      natCode.textContent = x.native;
+      natText.textContent = "Its words come from OnboardingFlow.swift, generated from the flow file, so they match the web app.";
+      natA.href = REPO + x.nativePath; natLinks.hidden = false;
+    } else {
+      natCode.textContent = "Not in the native app yet";
+      natText.textContent = x.kind === "motion" || x.kind === "home" || x.kind === "push" ? "No native screen for this one yet." : "Not built in the native app yet.";
+      natLinks.hidden = true;
+    }
+    natNote.textContent = x.native ? "A SwiftUI view: there is no picture of it here, open the file." : "";
+    saysList.textContent = "";
+    says(x).forEach(function (r) { add(saysList, el("dt", null, r[0]), el("dd", null, r[1])); });
+    goList.textContent = "";
+    var link = function (arrow, to, via) {
+      var li = el("li"), b = el("button"); b.type = "button";
+      add(b, el("i", null, arrow + " " + to), el("span", null, byId[to].name), el("small", null, "· " + via));
+      b.addEventListener("click", function () { select(to); }); li.appendChild(b); goList.appendChild(li);
+    };
+    x.next.forEach(function (n) { link("→", n.to, n.via); });
+    if (!x.next.length) goList.appendChild(el("li", null, x.kind === "card" ? "Not a step of its own: the card moves on as the tasks are played." : "The end of the flow."));
+    (cameFrom[id] || []).forEach(function (c) { link("←", c.from, c.via); });
+    if (!fromApp) loadApp(id); else { liveEmpty.hidden = true; }
+    showNow();
+    if (!quiet) try { var q = new URLSearchParams(location.search); q.set("state", id); history.replaceState(null, "", "?" + q.toString() + location.hash); } catch (e) {}   // a link to this state
+  }
+  function go(d) { var i = order.indexOf(cur) + d; if (i >= 0 && i < order.length) select(order[i]); }
+  document.addEventListener("keydown", function (e) {
+    if (root.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test((document.activeElement || {}).tagName || "")) return;
+    if (e.key === "ArrowRight") { go(1); e.preventDefault(); } else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+  });
+  var wanted = new URLSearchParams(location.search).get("state");
+  select(byId[wanted] ? wanted : order[0], "quiet");
+})();
+</script>
 </body></html>
