@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', section 'Home components' held when the app last matched it. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract.",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components' and 'Events and Leaderboard components' held when the app last matched it. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_section": "31505:1610",
-  "_collection": "VariableCollectionId:31502:1015",
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31518:3308"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533"},
+  "_collections": {"Home/Color": "VariableCollectionId:31502:1015", "Events and Leaderboard/Color": "VariableCollectionId:31665:621"},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31518:3308", "Events and Leaderboard section": "31671:2611", "Events screen": "31671:2612", "Leaderboard screen": "31671:2842"},
   "variables": {
     "home/text/ink": {"hex": "#171b20", "css": "--h-ink"},
     "home/text/title": {"hex": "#053183", "css": "--h-title"},
@@ -25,37 +25,68 @@
     "home/surface/fill": {"hex": "#0e3eee", "css": "--h-fill"},
     "home/surface/spin": {"hex": "#1154d0", "css": "--h-spin"},
     "home/line/panel": {"hex": "#d6ddec", "css": "--h-panel-line"},
-    "home/line/tabbar": {"hex": "#e1e1e1", "css": "--h-line"}
+    "home/line/tabbar": {"hex": "#e1e1e1", "css": "--h-line"},
+    "screen/page": {"hex": "#f5f4f4", "css": "--s-page"},
+    "screen/ink": {"hex": "#231a4f", "css": "--s-ink"},
+    "screen/band": {"hex": "#0a72f5", "css": "--s-band"},
+    "events/card": {"hex": "#124ab3", "css": "--ev-card"},
+    "events/soon": {"hex": "#aebad6", "css": "--ev-soon"},
+    "leaderboard/timer": {"hex": "#086ff6", "css": "--ld-timer"},
+    "leaderboard/pill": {"hex": "#f2f2f2", "css": "--ld-pill"},
+    "leaderboard/pill-text": {"hex": "#171b20", "css": "--ld-pill-text"},
+    "leaderboard/name": {"hex": "#11478d", "css": "--ld-name"},
+    "leaderboard/you-score": {"hex": "#f9fffe", "css": "--ld-you-score"},
+    "leaderboard/gold": {"hex": "#f6c810", "css": "--ld-gold"},
+    "leaderboard/gold-edge": {"hex": "#ffed26", "css": "--ld-gold-edge"},
+    "leaderboard/silver": {"hex": "#bce8e7", "css": "--ld-silver"},
+    "leaderboard/silver-edge": {"hex": "#befaff", "css": "--ld-silver-edge"},
+    "leaderboard/bronze": {"hex": "#faa83e", "css": "--ld-bronze"},
+    "leaderboard/bronze-edge": {"hex": "#f7c63d", "css": "--ld-bronze-edge"},
+    "leaderboard/plain": {"hex": "#f5f4f4", "css": "--ld-plain"},
+    "leaderboard/plain-edge": {"hex": "#dfe5f2", "css": "--ld-plain-edge"},
+    "leaderboard/you": {"hex": "#77c826", "css": "--ld-you"},
+    "leaderboard/you-edge": {"hex": "#73ff54", "css": "--ld-you-edge"}
   },
   "components": {
+    "Home/Ad banner": {
+      "id": "31503:1066", "size": [1038, 293],
+      "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
+      "props": {},
+      "layers": [
+        {"k": "text", "name": "50,000", "chars": "50,000", "font": "QUARTZO Light", "size": 140, "fill": "GLINEAR[#fff308 0, #ff9f4b 100]", "box": [531, 161, 400, 140]}
+      ]
+    },
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
       "code": "TopStrip() in app/src/screens/home-cards.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
       "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
       "layers": [
-        {"k": "shape", "name": "bar", "fill": "var:home/surface/bar #f2f2f2", "stroke": "", "weight": 1.9, "radius": 46, "box": [0, 22, 1038, 170]},
+        {"k": "shape", "name": "bar", "fill": "var:home/surface/page #f7f8ff", "stroke": "", "weight": 1.8872727155685425, "radius": 46, "box": [0, 22, 1038, 170]},
         {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [15, 51, 270, 66]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 50.336280822753906, "fill": "#ea7e00", "box": [250.3, 110, 25, 79]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 50.336280822753906, "fill": "#fff503", "box": [248.9, 110, 25, 79]},
         {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [15, 121, 254, 56]},
         {"k": "text", "name": "convert time", "chars": "3h 45m", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/green #04ae32", "box": [419, 54, 200, 49.6]},
-        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [392, 124, 254, 56]},
+        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [777, 121, 171.1, 41]},
         {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [760, 50, 204.1, 69]},
-        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [777, 121, 171.1, 41]}
+        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [392, 124, 254, 56]}
       ]
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 418],
       "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; art app/assets/home/banner-*.webp; Starts in counts down from START.event in app/src/core/clock.js",
-      "props": {"Chip label": "Starts in", "Chip time": "22h:30m"},
+      "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": true},
       "layers": [
+        {"k": "shape", "name": "Rectangle 7491", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 418]},
         {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [121, 48, 89, 80]},
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 100, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [74, 137, 311, 50]},
         {"k": "text", "name": "Treasure Trove", "chars": "Treasure Trove", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [43, 185, 424, 80]},
-        {"k": "shape", "name": "chip", "fill": "var:home/surface/chip #205f0e", "stroke": "", "weight": 0, "radius": 46, "box": [39, 283, 461, 64]},
-        {"k": "text", "name": "chip time", "chars": "22h:30m", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "var:home/text/chip #fafcff", "box": [265, 289, 177, 50]},
-        {"k": "text", "name": "chip label", "chars": "Starts in", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "var:home/text/chip #fafcff", "box": [94, 291, 152, 48]},
-        {"k": "shape", "name": "Ellipse 1393", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [442, 369, 24, 24]},
+        {"k": "shape", "name": "chip", "fill": "var:home/surface/page #f7f8ff", "stroke": "", "weight": 0, "radius": 46, "box": [39, 283, 461, 64]},
+        {"k": "text", "name": "chip time", "chars": "22h:30m", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "var:home/text/title #053183", "box": [265, 289, 177, 50]},
+        {"k": "text", "name": "chip label", "chars": "Starts in", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "var:home/text/title #053183", "box": [94, 291, 152, 48]},
         {"k": "shape", "name": "Ellipse 1391", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [483, 369, 24, 24]},
         {"k": "shape", "name": "Ellipse 1394", "fill": "#ffffff", "stroke": "", "weight": 2, "radius": 0, "box": [524, 369, 24, 24]},
+        {"k": "shape", "name": "Ellipse 1393", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [442, 369, 24, 24]},
         {"k": "shape", "name": "Ellipse 1392", "fill": "#c4c4c4", "stroke": "", "weight": 2, "radius": 0, "box": [565, 369, 24, 24]},
         {"k": "shape", "name": "info", "fill": "var:home/surface/info #3396ea", "stroke": "", "weight": 0, "radius": 46, "box": [952, 14, 63, 63]},
         {"k": "text", "name": "i", "chars": "i", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [988, 19, 1.4, 53.4]}
@@ -66,15 +97,21 @@
       "code": "Goal() in app/src/screens/home-cards.js; .hm-goal and .ttl in app/home.css; art app/assets/home/dyc-*; the timer counts down from START.goal in app/src/core/clock.js",
       "props": {"Card title": "Double Your Coins!", "Goal title": "Complete today’s goal", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
       "layers": [
-        {"k": "text", "name": "goal title", "chars": "Complete today’s goal", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [12, 0, 469, 53]},
-        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [821, -2, 183, 53]},
         {"k": "shape", "name": "card back", "fill": "var:home/surface/goal-back #2163de", "stroke": "", "weight": 0, "radius": 46, "box": [0, 66, 1038, 415]},
         {"k": "shape", "name": "card top", "fill": "GRADIAL[#31abf1 0, #187ae3 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 66, 1038, 219]},
         {"k": "text", "name": "card title (cyan layer)", "chars": "Double Your Coins!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "GLINEAR[#35ffff 0, #95fdff 47.6, #08d8fd 47.6, #79f8fe 100]", "box": [280, 89, 479, 66]},
         {"k": "text", "name": "card title (white layer)", "chars": "Double Your Coins!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "GLINEAR[#f2ffff 0, #ffffff 100]", "box": [280, 88, 479, 66]},
-        {"k": "shape", "name": "progress track", "fill": "var:home/surface/page #f7f8ff", "stroke": "", "weight": 0, "radius": 247.3, "box": [111, 185, 893, 68]},
+        {"k": "text", "name": "goal title", "chars": "Complete today’s goal", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [12, 0, 469, 53]},
+        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [821, -2, 183, 53]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [753, -5, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "#ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [760.7, 2.7, 46.5, 46.5]},
+        {"k": "shape", "name": "progress track", "fill": "var:home/surface/page #f7f8ff", "stroke": "", "weight": 0, "radius": 247.30418395996094, "box": [111, 185, 893, 68]},
         {"k": "shape", "name": "progress fill", "fill": "var:home/surface/goal-fill #8eff6f", "stroke": "", "weight": 0, "radius": 260, "box": [111, 185, 444, 68]},
         {"k": "text", "name": "progress label", "chars": "200/400k", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/text/title #053183", "box": [434, 185, 248, 60]},
+        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "#043290", "box": [918, 131.8, 60.3, 130.4]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 90, "fill": "#043290", "box": [961.9, 150.8, 60.3, 130.4]},
+        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[#ffef13 59.6, #ffb32f 100] + GLINEAR[#f4ff53 0, #ffffff@0 85.2]", "box": [916.6, 126, 60.3, 130.4]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 90, "fill": "GLINEAR[#ffef13 59.6, #ffb32f 100] + GLINEAR[#f4ff53 0, #ffffff@0 85.2]", "box": [961, 144.9, 60.3, 130.4]},
         {"k": "shape", "name": "day rail", "fill": "var:home/surface/goal-rail #0a44b0", "stroke": "", "weight": 0, "radius": 0, "box": [114, 340, 856, 25]},
         {"k": "shape", "name": "day 1", "fill": "var:home/surface/day-done #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [257, 319, 65, 65]},
         {"k": "shape", "name": "day 2", "fill": "var:home/surface/day-done #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [369, 319, 65, 65]},
@@ -83,9 +120,19 @@
         {"k": "shape", "name": "day 5", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [705, 319, 65, 65]},
         {"k": "shape", "name": "day 6", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [817, 319, 65, 65]},
         {"k": "shape", "name": "day 7", "fill": "var:home/surface/day-off #002c5a", "stroke": "", "weight": 0, "radius": 0, "box": [929, 319, 65, 65]},
+        {"k": "instance", "name": "icon_check", "main": "icon_check", "props": {}, "box": [272, 333, 40, 40]},
+        {"k": "shape", "name": "Rectangle 5991", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [272, 333, 40, 40]},
+        {"k": "shape", "name": "Rectangle 5934", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 3, "box": [272.8, 347.2, 20.7, 20.9]},
+        {"k": "shape", "name": "Rectangle 5935", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 3, "box": [281, 337.8, 30.2, 30.5]},
+        {"k": "instance", "name": "icon_check", "main": "icon_check", "props": {}, "box": [382, 333, 40, 40]},
+        {"k": "shape", "name": "Rectangle 5991", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [382, 333, 40, 40]},
+        {"k": "shape", "name": "Rectangle 5934", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 3, "box": [382.8, 347.2, 20.7, 20.9]},
+        {"k": "shape", "name": "Rectangle 5935", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 3, "box": [391, 337.8, 30.2, 30.5]},
+        {"k": "shape", "name": "Ellipse 1356", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [31, 152, 134, 133]},
+        {"k": "shape", "name": "Rectangle 7324", "fill": "#003f48", "stroke": "", "weight": 0, "radius": 6, "box": [110.8, 170.9, 72.7, 43.8]},
         {"k": "text", "name": "day label", "chars": "Day 3", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [67, 396, 103, 48]},
-        {"k": "text", "name": "day number 1", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [281, 396, 16, 48]},
         {"k": "text", "name": "day number 2", "chars": "2", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [386, 396, 23, 48]},
+        {"k": "text", "name": "day number 1", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [281, 396, 16, 48]},
         {"k": "text", "name": "day number 3", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [503, 396, 24, 48]},
         {"k": "text", "name": "day number 4", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [611, 396, 25, 48]},
         {"k": "text", "name": "day number 5", "chars": "5", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [725, 396, 24, 48]},
@@ -93,16 +140,27 @@
         {"k": "text", "name": "day number 7", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 38, "fill": "#ffffff", "box": [949, 396, 22, 48]}
       ]
     },
+    "Home/Keep Playing": {
+      "id": "31507:1914", "size": [979.8, 300],
+      "code": "Recent() in app/src/screens/home-cards.js; .hm-rec, .hm-title in app/home.css; icons app/assets/home/recent-*.webp",
+      "props": {"Title": "Keep Playing"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7273", "fill": "#125def", "stroke": "", "weight": 0, "radius": 15, "box": [0, 11.6, 53, 42]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Pixelify Sans Bold", "size": 25, "fill": "#ffffff", "box": [10, 15, 16, 28]},
+        {"k": "text", "name": "title", "chars": "Keep Playing", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [77, 2, 279, 53]}
+      ]
+    },
     "Home/Tile - Tasks": {
       "id": "31508:1633", "size": [325, 441],
       "code": "Missions() in app/src/screens/home-cards.js (first .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-tasks.webp",
       "props": {"Title": "Tasks", "Count": "3/5"},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Tasks", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [16.5, 0, 273, 46]},
         {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f7f8ff", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [0, 59, 324, 382]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[#70acfb 0, #1a71e3 100]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 324, 277]},
         {"k": "text", "name": "count", "chars": "3/5", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #022c7f", "box": [237, 357, 73, 53]},
         {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [33.9, 378, 188, 24]},
-        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [33.9, 378, 140, 24]}
+        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [33.9, 378, 140, 24]},
+        {"k": "text", "name": "title", "chars": "Tasks", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [16.5, 0, 273, 46]}
       ]
     },
     "Home/Tile - Money Safe": {
@@ -110,11 +168,12 @@
       "code": "Missions() in app/src/screens/home-cards.js (second .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-safe.webp",
       "props": {"Title": "Money Safe", "Count": "9/10"},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Money Safe", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [3.5, 0, 315, 46]},
         {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f7f8ff", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [0, 59, 325, 382]},
-        {"k": "text", "name": "count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #022c7f", "box": [220, 356, 94, 53]},
         {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #d6ddec", "weight": 3, "radius": 54, "box": [34.8, 377, 165, 24]},
-        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [35.8, 377, 133, 24]}
+        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [35.8, 377, 133, 24]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[#ffae35 23.1, #ffd012 59]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 325, 277]},
+        {"k": "text", "name": "count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #022c7f", "box": [220, 356, 94, 53]},
+        {"k": "text", "name": "title", "chars": "Money Safe", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [3.5, 0, 315, 46]}
       ]
     },
     "Home/Tile - Roulette": {
@@ -122,23 +181,10 @@
       "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin); .hm-tile.spin in app/home.css; art app/assets/home/m-wheel.webp",
       "props": {"Title": "Roulette", "Spin label": "Spin!"},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [0.5, 0, 315, 46]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[#ff8935 23.1, #dd51ce 59]", "stroke": "", "weight": 3, "radius": 54, "box": [0, 58, 325, 383]},
         {"k": "shape", "name": "spin button", "fill": "var:home/surface/spin #1154d0", "stroke": "", "weight": 0, "radius": 54, "box": [-0.4, 334, 324.9, 107]},
-        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#ffffff", "box": [102, 355, 133, 63]}
-      ]
-    },
-    "Home/Ad banner": {
-      "id": "31503:1066", "size": [1038, 293],
-      "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
-      "props": {},
-      "layers": []
-    },
-    "Home/Keep Playing": {
-      "id": "31507:1914", "size": [979.8, 300],
-      "code": "Recent() in app/src/screens/home-cards.js; .hm-rec, .hm-title in app/home.css; icons app/assets/home/recent-*.webp",
-      "props": {"Title": "Keep Playing"},
-      "layers": [
-        {"k": "text", "name": "title", "chars": "Keep Playing", "font": "Plus Jakarta Sans SemiBold", "size": 40, "fill": "#000000", "box": [77, 2, 264, 50]}
+        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#ffffff", "box": [102, 355, 133, 63]},
+        {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [0.5, 0, 315, 46]}
       ]
     },
     "Home/Game card - Domino Legends": {
@@ -146,7 +192,10 @@
       "code": "Games() / GAMES[0] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-1.webp",
       "props": {},
       "layers": [
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Variant2", "props": {"Property 1": "Variant2"}, "box": [1, 0, 1038, 519]},
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "Rectangle 7495", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
         {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [573, 448.6, 192, 50]},
         {"k": "text", "name": "$ 59,093", "chars": "$ 59,093", "font": "Plus Jakarta Sans ExtraBold", "size": 60, "fill": "#fff308", "box": [781, 435.6, 230, 76]},
         {"k": "text", "name": "Hyper", "chars": "Hyper", "font": "Baloo Regular", "size": 70, "fill": "#fff308", "box": [16, 401.9, 195, 110]}
@@ -160,7 +209,12 @@
         {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[#fff3a1 0, #efa400 40.3, #985100 100]", "stroke": "GLINEAR[#843e00 0, #fff3c2 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
         {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#512300", "box": [310.6, 40, 343.6, 63]},
         {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans SemiBold", "size": 45, "fill": "#ffffff", "box": [310.4, 120, 664.7, 114]},
-        {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans ExtraBold", "size": 49.8, "fill": "#ffffff", "box": [971.4, -5.2, 20.9, 100.7]}
+        {"k": "shape", "name": "Rectangle 7267", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18, 59.5, 58]},
+        {"k": "shape", "name": "Ellipse 1062", "fill": "#ff0000", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18.2, 59.5, 58]},
+        {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans ExtraBold", "size": 49.761905670166016, "fill": "#ffffff", "box": [971.4, -5.2, 20.9, 100.7]},
+        {"k": "shape", "name": "Rectangle 6038", "fill": "GLINEAR[#fff3a1 0, #f3be4b 44.6, #aa6a11 100]", "stroke": "GLINEAR[#ffe67c 0, #9f4a00 100]", "weight": 3.3669204711914062, "radius": 33.66920471191406, "box": [36.9, 29, 222.6, 217]},
+        {"k": "shape", "name": "Rectangle 6037", "fill": "GLINEAR[#ffed76 0, #f2af1f 44.6, #a26109 100]", "stroke": "GLINEAR[#ce6c17 0, #ffe67c 100]", "weight": 2.5251903533935547, "radius": 33.66920471191406, "box": [36.9, 29, 222.6, 217]},
+        {"k": "shape", "name": "Rectangle 6038", "fill": "GLINEAR[#fff3a1 0, #f3be4b 44.6, #aa6a11 100]", "stroke": "GLINEAR[#ffe67c 0, #9f4a00 100]", "weight": 3.3669204711914062, "radius": 33.66920471191406, "box": [36.9, 28.8, 222.6, 217]}
       ]
     },
     "Home/Game card - Yatzy": {
@@ -168,10 +222,13 @@
       "code": "Games() / GAMES[1] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-2.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$10,586", "chars": "$10,586"},
-        {"k": "text", "name": "Fast", "chars": "Fast"}
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [0, 0, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "shadow", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [583, 448.6, 192, 50]},
+        {"k": "text", "name": "$10,586", "chars": "$10,586", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [791, 439.1, 220, 69]},
+        {"k": "text", "name": "Fast", "chars": "Fast", "font": "Baloo Regular", "size": 69, "fill": "#fff308", "box": [28, 407.2, 134, 107.6]}
       ]
     },
     "Home/Game card - Water Sort Puzzle": {
@@ -179,10 +236,13 @@
       "code": "Games() / GAMES[2] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-3.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$2,432", "chars": "$2,432"},
-        {"k": "text", "name": "Slow", "chars": "Slow"}
+        {"k": "instance", "name": "WSP_1050x525", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [0, 0, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "Rectangle 7495", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [203, 431.6, 835, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [610, 448.6, 192, 50]},
+        {"k": "text", "name": "$2,432", "chars": "$2,432", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [818, 439.1, 193, 69]},
+        {"k": "text", "name": "Slow", "chars": "Slow", "font": "Baloo Regular", "size": 65, "fill": "#fff308", "box": [34, 419.8, 136.1, 102]}
       ]
     },
     "Home/Game card - Spades Stars": {
@@ -190,10 +250,13 @@
       "code": "Games() / GAMES[3] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-4.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$10,586", "chars": "$10,586"},
-        {"k": "text", "name": "Fast", "chars": "Fast"}
+        {"k": "shape", "name": "SPD_3 4", "fill": "IMG + IMG", "stroke": "", "weight": 0, "radius": 0, "box": [-92, -64, 1179, 589]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [6, 380.7, 1038, 141.4]},
+        {"k": "shape", "name": "shadow", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [6, 394.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [278, 434.7, 766, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [589, 451.7, 192, 50]},
+        {"k": "text", "name": "$10,586", "chars": "$10,586", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [797, 442.2, 220, 69]},
+        {"k": "text", "name": "Fast", "chars": "Fast", "font": "Baloo Regular", "size": 69, "fill": "#fff308", "box": [34, 410.2, 134, 107.6]}
       ]
     },
     "Home/Game card - Domino Legends 2": {
@@ -201,10 +264,13 @@
       "code": "Games() / GAMES[4] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-5.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$2,432", "chars": "$2,432"},
-        {"k": "text", "name": "Slow", "chars": "Slow"}
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [1, 0, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "Rectangle 7495", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [203, 431.6, 835, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [610, 448.6, 192, 50]},
+        {"k": "text", "name": "$2,432", "chars": "$2,432", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [818, 439.1, 193, 69]},
+        {"k": "text", "name": "Slow", "chars": "Slow", "font": "Baloo Regular", "size": 65, "fill": "#fff308", "box": [34, 419.8, 136.1, 102]}
       ]
     },
     "Home/Game card - Ball Sort Puzzle": {
@@ -212,10 +278,12 @@
       "code": "Games() / GAMES[5] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-6.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$10,586", "chars": "$10,586"},
-        {"k": "text", "name": "Fast", "chars": "Fast"}
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "shadow", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [583, 448.6, 192, 50]},
+        {"k": "text", "name": "$10,586", "chars": "$10,586", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [791, 439.1, 220, 69]},
+        {"k": "text", "name": "Fast", "chars": "Fast", "font": "Baloo Regular", "size": 69, "fill": "#fff308", "box": [28, 407.2, 134, 107.6]}
       ]
     },
     "Home/Game card - Yatzy 2": {
@@ -223,10 +291,13 @@
       "code": "Games() / GAMES[6] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-7.webp",
       "props": {},
       "layers": [
-        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:"},
-        {"k": "text", "name": "$10,586", "chars": "$10,586"},
-        {"k": "text", "name": "Fast", "chars": "Fast"}
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [0, 0, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [0, 377.6, 1038, 141.4]},
+        {"k": "shape", "name": "shadow", "fill": "GLINEAR[#252476@0 0, #252476 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
+        {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[#1053d0 93.2, #0083d2 96.9]", "stroke": "GLINEAR[#00a4fd 0, #187ae3 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 40, "fill": "#ffffff", "box": [583, 448.6, 192, 50]},
+        {"k": "text", "name": "$10,586", "chars": "$10,586", "font": "Plus Jakarta Sans ExtraBold", "size": 55, "fill": "#ffffff", "box": [791, 439.1, 220, 69]},
+        {"k": "text", "name": "Fast", "chars": "Fast", "font": "Baloo Regular", "size": 69, "fill": "#fff308", "box": [28, 407.2, 134, 107.6]}
       ]
     },
     "Home/Section title": {
@@ -234,18 +305,211 @@
       "code": "the title row in Games() (app/src/screens/home-cards.js): .hm-title and the title icon; Keep Playing has its own title inside Home/Keep Playing",
       "props": {"Title": "Browse New Games"},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Browse New Games", "font": "Plus Jakarta Sans Bold", "size": 50, "fill": "#3144a2", "box": [303, 2, 510, 63]}
+        {"k": "shape", "name": "Rectangle 7273", "fill": "#125def", "stroke": "", "weight": 0, "radius": 15, "box": [0, 11.6, 53, 42]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Pixelify Sans Bold", "size": 30, "fill": "#ffffff", "box": [9.1, 13.7, 17.4, 32.9]},
+        {"k": "text", "name": "title", "chars": "Browse New Games", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [77, 2, 429, 53]}
       ]
     },
-    "Home/Tab bar": {
-      "id": "31507:1886", "size": [1080, 229],
-      "code": "<nav class=\"hm-tabs\"> in Home() (app/src/screens/home.js) and TABS; .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg",
+    "Tab bar / Current=Home": {
+      "id": "31666:2538", "size": [1080, 229],
+      "code": "TabBar in app/src/ui/tab-bar.js with on=\"home\" (Home() in app/src/screens/home.js); .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in --h-blue for the current tab and --h-grey for the rest",
       "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
       "layers": [
-        {"k": "text", "name": "tab 1 label", "chars": "Home", "font": "Plus Jakarta Sans SemiBold", "size": 28.8, "fill": "var:home/accent/blue #1364ff", "box": [89.3, 90.6, 85, 61]},
-        {"k": "text", "name": "tab 2 label", "chars": "Events", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [356.9, 90.6, 94, 61]},
-        {"k": "text", "name": "tab 3 label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [585.1, 90.6, 182, 61]},
-        {"k": "text", "name": "tab 4 label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28.8, "fill": "var:home/text/grey #6a6e72", "box": [904.3, 90.6, 89, 61]}
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/accent/blue #1364ff", "weight": 4.320000171661377, "radius": 0, "box": [103.7, 27.3, 57.6, 57.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/accent/blue #1364ff", "weight": 2.880000114440918, "radius": 0, "box": [97.9, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Home", "font": "Plus Jakarta Sans SemiBold", "size": 28.799999237060547, "fill": "var:home/accent/blue #1364ff", "box": [90, 90.6, 85, 61]},
+        {"k": "instance", "name": "Trophy", "main": "Trophy", "props": {}, "box": [361.5, 5.7, 84, 92]},
+        {"k": "text", "name": "label", "chars": "Events", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [356.9, 90.6, 94, 61]},
+        {"k": "text", "name": "label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [585.1, 90.6, 182, 61]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [934.7, 27.3, 25.6, 25.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [928.3, 59.5, 39.3, 24.8]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 2.880000114440918, "radius": 0, "box": [913, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [903, 90.6, 89, 61]}
+      ]
+    },
+    "Tab bar / Current=Events": {
+      "id": "31666:2570", "size": [1080, 229],
+      "code": "TabBar in app/src/ui/tab-bar.js with on=\"events\" (Events() in app/src/screens/events.js); .hm-tabs, .tab in app/home.css",
+      "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
+      "layers": [
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [103.7, 27.3, 57.6, 57.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 2.880000114440918, "radius": 0, "box": [97.9, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Home", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [90, 90.6, 85, 61]},
+        {"k": "instance", "name": "Trophy", "main": "Trophy", "props": {}, "box": [361.5, 5.7, 84, 92]},
+        {"k": "text", "name": "label", "chars": "Events", "font": "Plus Jakarta Sans SemiBold", "size": 28.799999237060547, "fill": "var:home/accent/blue #1364ff", "box": [356.4, 90.6, 95, 61]},
+        {"k": "text", "name": "label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [585.1, 90.6, 182, 61]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [934.7, 27.3, 25.6, 25.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [928.3, 59.5, 39.3, 24.8]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 2.880000114440918, "radius": 0, "box": [913, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [903, 90.6, 89, 61]}
+      ]
+    },
+    "Tab bar / Current=Leaderboard": {
+      "id": "31666:2602", "size": [1080, 229],
+      "code": "TabBar in app/src/ui/tab-bar.js with on=\"leaders\" (Leaders() in app/src/screens/leaders.js); .hm-tabs, .tab in app/home.css",
+      "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
+      "layers": [
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [103.7, 27.3, 57.6, 57.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 2.880000114440918, "radius": 0, "box": [97.9, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Home", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [90, 90.6, 85, 61]},
+        {"k": "instance", "name": "Trophy", "main": "Trophy", "props": {}, "box": [361.5, 5.7, 84, 92]},
+        {"k": "text", "name": "label", "chars": "Events", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [356.9, 90.6, 94, 61]},
+        {"k": "text", "name": "label", "chars": "Leaderboard", "font": "Plus Jakarta Sans SemiBold", "size": 28.799999237060547, "fill": "var:home/accent/blue #1364ff", "box": [584.6, 90.6, 183, 61]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [934.7, 27.3, 25.6, 25.5]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 4.320000171661377, "radius": 0, "box": [928.3, 59.5, 39.3, 24.8]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:home/text/grey #6a6e72", "weight": 2.880000114440918, "radius": 0, "box": [913, 21.5, 69.1, 69.1]},
+        {"k": "text", "name": "label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28.799999237060547, "fill": "var:home/text/grey #6a6e72", "box": [903, 90.6, 89, 61]}
+      ]
+    },
+    "Screen title": {
+      "id": "31669:2535", "size": [345, 168],
+      "code": "HeadTitle in app/src/ui/screen-head.js (lines = the title's lines); .head-title in app/events.css; Events and Leaderboard",
+      "props": {"Title": "Exclusive\nEvents"},
+      "layers": [
+        {"k": "text", "name": "title", "chars": "Exclusive\nEvents", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [0, 0, 345, 168]}
+      ]
+    },
+    "Band": {
+      "id": "31669:2930", "size": [1113, 118],
+      "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (--s-band); Events has its text, the Leaderboard has Show text off and the Timer",
+      "props": {"Text": "Win real rewards", "Show text": true},
+      "layers": [
+        {"k": "shape", "name": "band", "fill": "#05b8fa + var:screen/band #0a72f5", "stroke": "", "weight": 3, "radius": 0, "box": [0, 0, 1113, 118]},
+        {"k": "text", "name": "text", "chars": "Win real rewards", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [290, 16, 533, 81]}
+      ]
+    },
+    "Leaderboard/Timer": {
+      "id": "31669:3343", "size": [321, 87],
+      "code": ".ld-timer in Leaders() (app/src/screens/leaders.js), ClockIcon from app/src/ui/screen-head.js; app/leaders.css (--ld-timer); the time counts down from START.tournament in app/src/core/clock.js",
+      "props": {"Time": "22:15:22"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7480", "fill": "var:leaderboard/timer #086ff6", "stroke": "", "weight": 0, "radius": 82.19747924804688, "box": [0, 0, 321, 87]},
+        {"k": "text", "name": "22:15:22", "chars": "22:15:22", "font": "Plus Jakarta Sans Medium", "size": 49.073123931884766, "fill": "#ffffff", "box": [101.7, 12.6, 198, 62]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [14.7, 12.6, 61.3, 61.3]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "#ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [22.4, 20.2, 46, 46]}
+      ]
+    },
+    "Leaderboard/Medals": {
+      "id": "31669:3575", "size": [321, 87],
+      "code": ".ld-medals in Leaders() (app/src/screens/leaders.js); app/leaders.css (--ld-pill, --ld-pill-text); art app/assets/leaders/medal.webp",
+      "props": {"Medals": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle", "fill": "var:leaderboard/pill #f2f2f2", "stroke": "", "weight": 1.8872727155685425, "radius": 48, "box": [0, 0, 321, 87]},
+        {"k": "text", "name": "9,999", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:leaderboard/pill-text #171b20", "box": [129, 10, 132, 60]}
+      ]
+    },
+    "Events/Month row": {
+      "id": "31669:3776", "size": [1038, 105],
+      "code": "Row() in app/src/screens/events.js; .ev-row in app/events.css; calendar app/assets/events/calendar.png",
+      "props": {"Month": "August", "When": "Starts in 22:30:00", "Clock": false},
+      "layers": [
+        {"k": "text", "name": "month", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #231a4f", "box": [86, 13, 167, 60]},
+        {"k": "text", "name": "when", "chars": "Starts in 22:30:00", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #231a4f", "box": [304, 18, 700, 60]}
+      ]
+    },
+    "Events/Card / Month=August": {
+      "id": "31670:2536", "size": [1038, 520],
+      "code": "August() in app/src/screens/events.js: Row and the Home's Banner with plain (no chip, dots or i); counts down from START.event in app/src/core/clock.js",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Events/Month row", "main": "Events/Month row", "props": {"When": "Starts in 22:30:00", "Clock": false, "Month": "August"}, "box": [0, 0, 1038, 105]},
+        {"k": "text", "name": "month", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #231a4f", "box": [86, 13, 167, 60]},
+        {"k": "text", "name": "when", "chars": "Starts in 22:30:00", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #231a4f", "box": [304, 18, 700, 60]},
+        {"k": "instance", "name": "Home/Event banner", "main": "Home/Event banner", "props": {"Chip and i": false, "Chip time": "22h:30m", "Chip label": "Starts in"}, "box": [5, 105, 1028, 418]},
+        {"k": "shape", "name": "Rectangle 7491", "fill": "#d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [5, 105, 1028, 418]},
+        {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [126, 153, 89, 80]},
+        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 100, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [79, 242, 311, 50]},
+        {"k": "text", "name": "Treasure Trove", "chars": "Treasure Trove", "font": "QUARTZO Bold", "size": 60, "fill": "GLINEAR[#003b3b 0, #0c685c 100] + GLINEAR[#fff824 0, #ff9e01 100]", "box": [48, 290, 424, 80]}
+      ]
+    },
+    "Events/Card / Month=July": {
+      "id": "31670:2566", "size": [1038, 520],
+      "code": "July() in app/src/screens/events.js; .ev-art, .ev-bar in app/events.css (--ev-card); art app/assets/events/card-july*.webp; counts down from START.july",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Events/Month row", "main": "Events/Month row", "props": {"When": "04:15:25", "Clock": true, "Month": "July"}, "box": [0, 0, 1038, 105]},
+        {"k": "text", "name": "month", "chars": "July", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #231a4f", "box": [86, 13, 88, 60]},
+        {"k": "instance", "name": "clock", "main": "icon_time_left", "props": {}, "box": [729, 19, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "#ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [736.8, 26.8, 46.5, 46.5]},
+        {"k": "text", "name": "when", "chars": "04:15:25", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #231a4f", "box": [304, 18, 700, 60]},
+        {"k": "shape", "name": "Rectangle 7642", "fill": "var:events/card #124ab3", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "var:events/card #124ab3", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
+        {"k": "shape", "name": "Rectangle 7646", "fill": "#6a14da@67", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 392, 569, 107]},
+        {"k": "text", "name": "Win real rewards!", "chars": "Win real rewards!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [4, 409, 533, 60]}
+      ]
+    },
+    "Events/Card / Month=June": {
+      "id": "31670:2586", "size": [1038, 520],
+      "code": "June() in app/src/screens/events.js; .ev-art.soon in app/events.css (--ev-soon); hourglass app/assets/events/hourglass.svg",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Events/Month row", "main": "Events/Month row", "props": {"When": "Coming soon", "Clock": false, "Month": "Jun"}, "box": [0, 0, 1038, 105]},
+        {"k": "text", "name": "month", "chars": "Jun", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #231a4f", "box": [86, 13, 76, 60]},
+        {"k": "text", "name": "when", "chars": "Coming soon", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #231a4f", "box": [304, 18, 700, 60]},
+        {"k": "shape", "name": "Rectangle 7642", "fill": "var:events/soon #aebad6", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
+        {"k": "text", "name": "Coming soon...", "chars": "Coming soon...", "font": "Plus Jakarta Sans Regular", "size": 52, "fill": "#ffffff", "box": [379, 285, 376, 50]}
+      ]
+    },
+    "Leaderboard/Row / Kind=Gold": {
+      "id": "31670:2718", "size": [1018, 219],
+      "code": "Row() in app/src/screens/leaders.js (kind gold); .ld-row.gold in app/leaders.css (--ld-gold, --ld-gold-edge); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/gold #f6c810", "stroke": "GLINEAR[#ffed26 0, #ffb804 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
+        {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[#8fbcc8 0, #5487de 100]", "stroke": "#dbdcef", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+      ]
+    },
+    "Leaderboard/Row / Kind=Silver": {
+      "id": "31670:2832", "size": [1018, 219],
+      "code": "Row() in app/src/screens/leaders.js (kind silver); .ld-row.silver in app/leaders.css (--ld-silver, --ld-silver-edge); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/silver #bce8e7", "stroke": "GLINEAR[#befaff 0, #9ed9f8 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
+        {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[#8fbcc8 0, #5487de 100]", "stroke": "#dbdcef", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+      ]
+    },
+    "Leaderboard/Row / Kind=Bronze": {
+      "id": "31670:2946", "size": [1018, 219],
+      "code": "Row() in app/src/screens/leaders.js (kind bronze); .ld-row.bronze in app/leaders.css (--ld-bronze, --ld-bronze-edge); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/bronze #faa83e", "stroke": "GLINEAR[#f7c63d 0, #ed9836 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
+        {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[#8fbcc8 0, #5487de 100]", "stroke": "#dbdcef", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+      ]
+    },
+    "Leaderboard/Row / Kind=Plain": {
+      "id": "31670:3060", "size": [1018, 219],
+      "code": "Row() in app/src/screens/leaders.js (kind plain); .ld-row.plain in app/leaders.css (--ld-plain, --ld-plain-edge); star app/assets/leaders/rank-star.svg",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7473", "fill": "var:leaderboard/plain #f5f4f4", "stroke": "var:leaderboard/plain-edge #dfe5f2", "weight": 6, "radius": 46, "box": [0, 0, 1018, 219]},
+        {"k": "text", "name": "rank", "chars": "4", "font": "Plus Jakarta Sans ExtraBold", "size": 60, "fill": "#ffffff", "box": [79, 66, 40, 76]},
+        {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[#8fbcc8 0, #5487de 100]", "stroke": "#dbdcef", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+      ]
+    },
+    "Leaderboard/Row / Kind=You": {
+      "id": "31670:3166", "size": [1052, 226],
+      "code": "Row() in app/src/screens/leaders.js (kind you); .ld-row.you in app/leaders.css (--ld-you, --ld-you-edge); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7473", "fill": "var:leaderboard/you #77c826", "stroke": "GLINEAR[#73ff54 0, #2edd02 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
+        {"k": "text", "name": "rank", "chars": "4", "font": "Plus Jakarta Sans ExtraBold", "size": 60, "fill": "#ffffff", "box": [79, 69, 40, 76]},
+        {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[#8fbcc8 0, #5487de 100]", "stroke": "#dbdcef", "weight": 6, "radius": 90, "box": [210, 47, 131, 131]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans ExtraBold", "size": 40, "fill": "#ffffff", "box": [366, 87.5, 395, 50]},
+        {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 66, 93, 93]},
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/you-score #f9fffe", "box": [806, 83.7, 149.1, 57.6]}
       ]
     }
   }

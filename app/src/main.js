@@ -13,16 +13,21 @@ import { embed, startEmbed } from "./core/embed.js";
 import { referral, SCENARIOS as RF_SCENARIOS, FRIEND_CODE, MY_CODE, LABEL as RF_LABEL } from "./core/referral.js";
 import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
+import { Events } from "./screens/events.js";
+import { Leaders } from "./screens/leaders.js";
 import { onboardingStory } from "./screens/onboarding-ui.js";
 import { cashoutStory } from "./screens/cashout-ui.js";
 import { Player } from "./screens/player.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer } from "./screens/referral-ui.js";
 
+// Events and the Leaderboard open over the Home (its tabs and its event banner), so back from either is the Home.
 // A prototype opens full screen at /prototypes/<id>/auto or /manual (a link, a home-screen shortcut, or a button on a real screen later).
 // There is no list of them: they are reached from the screens that lead to them. The referral program's pages are stacked as they are
 // reached: Home, the invite hub, then a friend's page or the welcome bonus.
 const routes = [
   { pattern: "/", screen: Home },
+  { pattern: "/events", screen: Events },
+  { pattern: "/leaders", screen: Leaders },
   { pattern: "/referral", screen: ReferralHub },
   { pattern: "/referral/friend/:n", screen: ReferralPass },
   { pattern: "/referral/welcome", screen: ReferralWelcome },

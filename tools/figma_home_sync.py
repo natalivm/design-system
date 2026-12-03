@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Pick up the designer's changes to the Home components in Figma.
+"""Pick up the designer's changes to the Home, Events and Leaderboard components in Figma.
 
   python3 tools/figma_home_sync.py diff FRESH.json   what changed in Figma since design-system/figma-home/snapshot.json,
                                                      with the place in the app each change belongs to
-  python3 tools/figma_home_sync.py check             the Home colours in app/home.css against the snapshot's variables
+  python3 tools/figma_home_sync.py check             the colours in app/home.css, app/events.css and app/leaders.css against
+                                                     the snapshot's variables (Home/Color and Events and Leaderboard/Color)
 
 FRESH.json is the result of design-system/figma-home/extract.js run through use_figma (the plain JSON, or the tool result saved as
 it came back). Nothing here changes any file: it reads and prints. See design-system/figma-home/README.md for the whole routine."""
@@ -14,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "design-system/figma-home/snapshot.json"
-CSS = ROOT / "app/home.css"
+CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css"]
 TOL = 0.6   # Figma pixels
 
 
@@ -52,11 +53,11 @@ def diff(fresh_path):
     for name in sorted(set(snap["variables"]) | set(fresh["variables"])):
         a, b = snap["variables"].get(name), fresh["variables"].get(name)
         if a is None:
-            lines.append(f"variable NEW      {name} = {b['hex']}  ({b['css']}): add it to app/home.css")
+            lines.append(f"variable NEW      {name} = {b['hex']}  ({b['css']}): add it to the app's CSS ({where_css(name)})")
         elif b is None:
             lines.append(f"variable REMOVED  {name} ({a['css']})")
         elif a["hex"].lower() != b["hex"].lower():
-            lines.append(f"variable CHANGED  {name}: {a['hex']} -> {b['hex']}   set {a['css']} in app/home.css")
+            lines.append(f"variable CHANGED  {name}: {a['hex']} -> {b['hex']}   set {a['css']} in {where_css(name)}")
     for cname in sorted(set(snap["components"]) | set(fresh["components"])):
         a, b = snap["components"].get(cname), fresh["components"].get(cname)
         if a is None:
@@ -96,19 +97,24 @@ def diff(fresh_path):
     return 1
 
 
+def where_css(name):
+    """the stylesheet a variable lives in: home/* in app/home.css, leaderboard/* in app/leaders.css, the rest in app/events.css"""
+    return "app/home.css" if name.startswith("home/") else "app/leaders.css" if name.startswith("leaderboard/") else "app/events.css"
+
+
 def check():
     snap = load(SNAP)
-    css = CSS.read_text()
+    css = "\n".join(p.read_text() for p in CSS)
     bad = 0
     for name, v in sorted(snap["variables"].items()):
         m = re.search(re.escape(v["css"]) + r"\s*:\s*(#[0-9a-fA-F]{3,8})", css)
         if not m:
-            print(f"MISSING  {v['css']} (Figma {name} = {v['hex']}) is not defined in app/home.css")
+            print(f"MISSING  {v['css']} (Figma {name} = {v['hex']}) is not defined in {where_css(name)}")
             bad += 1
         elif m.group(1).lower() != v["hex"].lower():
-            print(f"DIFFERS  {v['css']}: app {m.group(1)}, Figma {name} = {v['hex']}")
+            print(f"DIFFERS  {v['css']}: app {m.group(1)}, Figma {name} = {v['hex']} ({where_css(name)})")
             bad += 1
-    print("The Home colours match the Figma variables." if not bad else f"{bad} differ.")
+    print(f"The colours match the {len(snap['variables'])} Figma variables." if not bad else f"{bad} differ.")
     return 1 if bad else 0
 
 

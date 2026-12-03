@@ -1,0 +1,69 @@
+/* Events (screens/events.js) and what it shares with the Leaderboard (leaders.css): the screen, the title, the band and the entrance.
+
+   Like the Home (home.css), every size is a Figma pixel times --u, and --u is one Figma pixel at the width the screen has: Events is 1074
+   wide in Figma, the Leaderboard 1080. Pieces are placed with the numbers Figma gives (--x --y --w --h, and --fs for text: .f and .t in
+   home.css). The tabs at the bottom are the Home's (.hm-tabs), with their own --u.
+
+   The colours are the Figma variables "Events and Leaderboard/Color", each under its code syntax (screen/band is --s-band);
+   tools/figma_home_sync.py check keeps the two the same. */
+
+.screen.fig {
+  max-width: 560px; margin-inline: auto;
+  container-type: inline-size;
+  display: flex; flex-direction: column; overflow: hidden;
+  --s-page: #f5f4f4; --s-ink: #231a4f; --s-band: #0a72f5;
+  background: var(--s-page); color: var(--s-ink);
+  font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
+}
+.screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
+.screen.ev { --u: calc(100cqw / 1074); --ev-card: #124ab3; --ev-soon: #aebad6; }
+.screen.ld { --u: calc(100cqw / 1080); }
+.fig .clock { display: block; fill: currentColor; }
+
+/* the title: Baloo, white, a 5 px gradient stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how) */
+.head-title {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
+  font: 800 calc(82 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+  letter-spacing: calc(-.82 * var(--u)); color: #fff; white-space: nowrap; pointer-events: none;
+}
+.head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
+.head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: #0c23cf; -webkit-text-stroke: calc(10 * var(--u)) #0c23cf; }
+/* the gradient, with Figma's 20% black over it: #253db5 > #1e3191, #09e2fa > #07b5c8, the top of the letters about 80% of the way to it */
+.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, #0c9abd 8%, #1e3191 82%); -webkit-background-clip: text; background-clip: text; }
+
+/* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
+.band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: #fff; }
+.band .t { line-height: 1.4; }
+
+/* ---------- the entrance, once, from the Figma timeline (2 s). Everything waits, at its start, until the screen is in place (.go) ---------- */
+.fig .in-left { animation: fig-from-left .205s cubic-bezier(.47, 1.66, .47, 1) .252s both paused; }
+.fig .in-right { animation: fig-from-right var(--t) cubic-bezier(.47, 1.66, .47, 1) var(--d) both paused, fig-show 1ms var(--d) both paused; }
+.fig .rise { animation: fig-rise var(--t) var(--e) var(--d) both paused, fig-squash .354s linear var(--s) both paused; }
+.fig .pop { animation: fig-pop .343s cubic-bezier(.47, 1.66, .47, 1) 1.595s both paused; }
+.fig .after { animation: fig-show 1ms 1.595s both paused; }
+.fig.go .in-left, .fig.go .in-right, .fig.go .rise, .fig.go .pop, .fig.go .after { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .fig .in-left, .fig .in-right, .fig .rise, .fig .pop, .fig .after { animation: none; } }
+@keyframes fig-from-left { from { translate: calc(-1128 * var(--u)) 0; } }
+@keyframes fig-from-right { from { translate: calc(var(--dx) * var(--u)) 0; } }
+@keyframes fig-show { from { visibility: hidden; } }
+@keyframes fig-rise { from { translate: 0 calc(1640 * var(--u)); } }
+@keyframes fig-squash {
+  0% { scale: .9 1.34; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  18.64% { scale: 1.16 .52; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  46.95% { scale: .91 1.13; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  100% { scale: 1 1; }
+}
+@keyframes fig-pop { from { scale: 0; } }
+
+/* ---------- Events ---------- */
+.ev-head { position: relative; flex: none; height: calc(553 * var(--u)); }
+.ev-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: calc(23 * var(--u)); padding: calc(42 * var(--u)) 0; }
+.ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
+.ev-row { position: relative; height: calc(105 * var(--u)); }
+.ev-row h2.t { font-weight: 700; }
+.ev-card .hm-banner { margin: 0 auto; }   /* the Home's banner, as it is there */
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); }
+.ev-bar { position: absolute; left: 0; top: calc(287 * var(--u)); width: calc(569 * var(--u)); height: calc(107 * var(--u)); border-radius: 0 calc(38 * var(--u)) calc(38 * var(--u)) 0; background: rgba(106, 20, 218, .67); }
+.ev-bar-text { color: #fff; font-weight: 700; line-height: 1.05; }
+.ev-art.soon { background: var(--ev-soon); color: #fff; }
+.ev-art.soon .t { font-weight: 400; line-height: calc(50 * var(--u)); }
