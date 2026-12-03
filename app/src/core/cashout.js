@@ -114,4 +114,7 @@ export const cashout = {
   /** Done (or Back to home) on the success sheet: the Home, at $0.00 */
   done() { const s = S; if (s.view !== "success") return; s.view = null; emit(); toast(FLOW.toasts.cashedOut); },
   playGames() { toast(FLOW.toasts.games); },
+  /** Cash that lands from elsewhere (a claim in the referral program): it adds to the balance the Cash out button shows, which is the
+      app's one wallet. */
+  credit(amount) { const s = S; s.balance = Math.round((s.balance + amount) * 100) / 100; emit(); },
 };

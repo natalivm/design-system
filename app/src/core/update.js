@@ -16,15 +16,6 @@ function reloadIfIdle() {
   pending = false; location.reload();
 }
 
-export const updates = {
-  // the debug menu's "Check for updates": says what it found
-  async check() {
-    if (!reg) return "No offline copy here (this browser has no service workers)";
-    try { await reg.update(); } catch (e) { return "Could not reach the server"; }
-    return reg.installing || reg.waiting ? "Updating…" : "You have the latest build";
-  },
-};
-
 export function startUpdates(navigation) {
   nav = navigation;
   nav.subscribe(reloadIfIdle);
