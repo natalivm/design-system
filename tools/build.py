@@ -10,11 +10,12 @@ tools/src/bundle.src.js + icons      ->   design-system/components/bundle.js
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
 tools/src/proto.html                 ->   prototype/cashout-prototype.html
-tools/src/onboarding.html            ->   prototype/onboarding-prototype.html
 tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
+tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
+                                          (the onboarding itself is no longer a prototype: it is a flow, see design-system/onboarding-flow.json)
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
@@ -346,20 +347,9 @@ def bundle_js():
     write(P('design-system', 'components', 'bundle.js'), js)
 
 
-def onboarding_block(pattern, start, end):
-    """re.search in tools/src/onboarding.html for the text between two marker comments; if one was edited away, name it."""
-    text = read(P('tools', 'src', 'onboarding.html'))
-    m = re.search(pattern, text, re.S)
-    if m is None:
-        gone = [k for k in (start, end) if k not in text]
-        raise ValueError('tools/src/onboarding.html: marker %s not found (tools/build.py copies the block from %s to %s into design-system/components/)'
-                         % (' and '.join(gone) if gone else '%s after %s' % (end, start), start, end))
-    return m
-
-
 def mission_css():
-    return onboarding_block(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)',
-                            '/* ---------- MissionCard ---------- */', '/* ---------- CoachMark ---------- */').group(0)
+    """The mission rows' CSS (tools/src/missions.css): the design-system components take it, and the app's onboarding.css has its own copy."""
+    return read(P('tools', 'src', 'missions.css'))
 
 
 def boost_css():
@@ -368,20 +358,21 @@ def boost_css():
 
 
 def glow_js():
-    return onboarding_block(r'/\* glow:start \*/(.*?)/\* glow:end \*/', '/* glow:start */', '/* glow:end */').group(1)
+    """The God rays and light motes (tools/src/glow.js), as the components draw them; app/src/ui/glow.js is the app's copy."""
+    return read(P('tools', 'src', 'glow.js'))
 
 
 def components():
     ob, bo = P('tools', 'assets', 'onboarding'), P('tools', 'assets', 'boost')
     js = read(P('tools', 'src', 'onboarding-components.src.js'))
-    js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the prototype (tools/src/onboarding.html). */' + glow_js())
+    js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the app (tools/src/glow.js). */' + glow_js())
     js = fill(js, {'COIN': os.path.join(ob, 'coin.svg'), 'FOX': os.path.join(ob, 'fox.png'), 'HAND': os.path.join(ob, 'hand.png'),
                    'PILE': os.path.join(ob, 'pile.png'), 'CLOCK': os.path.join(ob, 'clock.svg'),
                    'LOGO': os.path.join(bo, 'logo.png'), 'TOPCOINS': os.path.join(bo, 'topcoins.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'onboarding.js'), js)
     css = read(P('tools', 'src', 'components.css'))
-    for name, text in (('mission rows from tools/src/onboarding.html', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css'))),
+    for name, text in (('mission rows from tools/src/missions.css', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css'))),
                        ('2x coins from tools/src/boost.html', boost_css())):
         marker = '/* @include %s */\n' % name
         assert css.count(marker) == 1, marker
@@ -417,9 +408,6 @@ def assets_map(folder):
                       'success_art': 'success-art.jpg', 'cash': 'cash.png', 'wallet': 'wallet.png', 'fox_briefcase': 'fox-briefcase.png',
                       'fox_think': 'fox-think.png', 'fox_thumb': 'fox-thumb.png', 'timer': 'timer.png', 'games': 'games.png',
                       'coin': 'coin.svg', 'arrow': 'arrow.svg'},
-        'onboarding': {'banner': 'banner.jpg', 'below': 'below.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png', 'hand': 'hand.png',
-                       'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg', 'handshake': 'handshake.png',
-                       'topcoins': '../boost/topcoins.png'},
         'boost': {'banner': 'banner.jpg', 'body': 'body.jpg', 'tabbar': 'tabbar.jpg', 'logo': 'logo.png', 'topcoins': 'topcoins.png',
                   'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg'},
         'survey': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png',
@@ -532,7 +520,7 @@ def home_page():
 
 
 def site():
-    """dist/: the home page at the root, the Flows screens under flows/, the States page's Figma frames under states/, the five prototypes under prototype/ and the installable
+    """dist/: the home page at the root, the Flows screens under flows/, the States page's Figma frames under states/, the four prototypes under prototype/ (and a page that sends a retired one's old link to its flow) and the installable
     app's manifest, icons and service worker, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
@@ -544,7 +532,23 @@ def site():
     for p in registry():
         shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
     site_install(out)
+    retired(out)
     build_app(out)
+
+
+RETIRED = {'onboarding': '../index.html#states'}   # prototypes that became flows: where their old address goes now
+
+
+def retired(out):
+    """dist/prototype/<id>.html for each prototype that became a flow (see FLOW_FILES). Slack messages, Figma links and home-screen
+    shortcuts still point at the old page, so it is a page that sends them on to the flow's first state on the States page. Written after
+    site_install, so the service worker does not keep it for offline use."""
+    for name, target in RETIRED.items():
+        with open(os.path.join(out, 'prototype', name + '.html'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n'
+                    '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                    '<meta http-equiv="refresh" content="0; url=%(t)s"><script>location.replace("%(t)s");</script></head>\n'
+                    '<body><p>This prototype is now the <a href="%(t)s">States page</a>.</p></body></html>\n' % {'t': target})
 
 
 def site_install(out):
@@ -804,4 +808,4 @@ if __name__ == '__main__':
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, 5 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, %d prototypes, previews, website/index.html' % len(registry()) + (', dist/' if '--site' in args else ''))

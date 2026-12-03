@@ -55,10 +55,10 @@
 .hm-ob .mr.progress .mb { opacity: .45; }
 .hm-ob .mr.claimed .mb { background: none; color: var(--green-700); padding: 0; gap: calc(6 * var(--u)); min-width: 0; white-space: nowrap; }   /* the check and "Claimed" in the button's column, the check at its own size */
 
-/* ---------- the layer over the Home: the prototype's own overlays ----------
-   The coach marks, the reward popups, the terms and trust screens, the rewarded video and the notification are the prototype's, as it styles
-   them (tools/src/onboarding.html and popup.css, with the design tokens): so they are drawn at the prototype's size, a 393 px wide screen,
-   and the layer (.obx) is scaled to the width of this one. The generated rules below are the prototype's with ".obx " in front of each. */
+/* ---------- the layer over the Home: the onboarding's own overlays ----------
+   The coach marks, the reward popups, the terms and trust screens, the rewarded video and the notification keep the look the onboarding
+   prototype gave them (the prototype is retired; this file and popup.css, with the design tokens, are now where it lives): so they are drawn
+   at that size, a 393 px wide screen, and the layer (.obx) is scaled to the width of this one. The rules below are that prototype's with ".obx " in front of each. */
 .obx { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; z-index: 70; pointer-events: none; font-family: var(--font-sans); font-weight: 400; color: #fff; -webkit-font-smoothing: antialiased;
   --st: calc(var(--safe-t) / var(--k, 1)); --sb: calc(var(--safe-b) / var(--k, 1));
   --font: var(--font-sans);   /* the prototype's name for the body font; without it the buttons' "font:" shorthand is dropped and they render light */

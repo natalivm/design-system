@@ -9,17 +9,10 @@
       "generated": "cashout-prototype.html",
       "dist": "index.html",
       "assets": "prototype",
-      "extraAssets": { "star": "icons/coin.svg", "tip": "icons/tip96.png" }
-    },
-    {
-      "id": "onboarding",
-      "name": "Onboarding",
-      "description": "A new player's first session: coach marks, the welcome reward and coins flying into the balance.",
-      "page": "onboarding",
-      "source": "onboarding.html",
-      "generated": "onboarding-prototype.html",
-      "dist": "onboarding.html",
-      "assets": "onboarding"
+      "extraAssets": {
+        "star": "icons/coin.svg",
+        "tip": "icons/tip96.png"
+      }
     },
     {
       "id": "boost",

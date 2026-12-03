@@ -57,41 +57,6 @@ const FLOWS = [
     ]
   },
   {
-    id: 'onboarding', feature: 'Onboarding', title: 'Onboarding · first session', prototype: 'onboarding-prototype.html',
-    blurb: "A new player's first minutes: terms, three coach marks, the first task and its welcome reward.",
-    screens: [
-      { name: 'Terms and conditions', note: 'Shown once, before anything else.', scenario: 'first', do: [['wait', 1800]] },
-      { name: 'Trusted by 10M+ users', note: 'Reviews and payout methods, with a way to skip.', do: [['click', '#termsOk'], ['wait', 1300]] },
-      { name: 'Coach mark 1', note: 'Collect game coins.', do: [['click', '#trustOk'], ['wait', 1600]] },
-      { name: 'Coach mark 2', note: 'Coins turn into money.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'Coach mark 3', note: 'Complete tasks to earn big.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'First task', note: 'The hand points at the reward to claim.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'Welcome reward', note: '+1,000 coins for the first claim.', do: [['click', '#btn0'], ['wait', 1800]] }
-    ]
-  },
-  {
-    id: 'onboarding-missions', feature: 'Onboarding', title: 'Onboarding · missions and rewards', prototype: 'onboarding-prototype.html',
-    blurb: 'Playing the next tasks, claiming each reward, the missions-complete card and the 2x coins offer.',
-    screens: [
-      { name: 'Second task', note: 'The next task is lit; the hand points at Go.', scenario: 'progress', do: [['wait', 2200]] },
-      { name: 'Task in progress', note: 'The bar fills while the player plays.', do: [['click', '#btn1'], ['wait', 1200]] },
-      { name: 'Ready to claim', note: 'The row turns green when the level is won.', do: [['until', "/Claim/.test(document.querySelector('#btn1').textContent)"], ['wait', 600]] },
-      { name: 'Third task', note: 'The first level is claimed; Kitchen Ninja is next.', do: [['click', '#btn1'], ['wait', 3200]] },
-      { name: 'Last claim', note: 'Kitchen Ninja is done; one tap to claim.', do: [['click', '#btn2'], ['until', "/Claim/.test(document.querySelector('#btn2').textContent)"], ['wait', 600]] },
-      { name: 'Missions complete', note: 'Congrats, with a watch-an-ad way to double it.', do: [['click', '#btn2'], ['until', "document.querySelector('#congrats').classList.contains('on')"], ['wait', 1600]] },
-      { name: '2x coins offer', note: 'Offered once the bonus has landed.', do: [['click', '#congratsOk'], ['until', "document.querySelector('#boost').classList.contains('on')"], ['wait', 1600]] },
-      { name: 'Boost active', note: 'The missions card shows 2x and a 15-minute clock.', do: [['click', '#boostOk'], ['wait', 2600]] }
-    ]
-  },
-  {
-    id: 'onboarding-push', feature: 'Onboarding', title: 'Onboarding · returning by notification', prototype: 'onboarding-prototype.html',
-    blurb: 'A player who left mid-way comes back from a push notification.',
-    screens: [
-      { name: 'Push notification', note: 'Progress, in the notification itself.', scenario: 'push', do: [['wait', 2200]] },
-      { name: 'Back in the app', note: 'The tap lands on the next task.', do: [['click', '#push'], ['wait', 2600]] }
-    ]
-  },
-  {
     id: 'boost', feature: '2x coins', title: '2x coins', prototype: 'boost-prototype.html',
     blurb: 'Double coins for 24 hours: the offer, an ad to start, the live timer on Home and the progress so far.',
     screens: [
