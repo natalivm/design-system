@@ -14,7 +14,7 @@ Nothing here is a blanket "we disagree". If you add a rule to this file, add the
 | `nested-cards` | Fires where an app card (a pop-up, a mission card) is shown inside the website panel that frames it. The nesting is the gallery, not the app. | If the *website* starts nesting its own panels, that is a real finding this will hide. |
 | `ai-color-palette` | The violet → indigo gradient is the game's mission art, documented as `violet-500` / `indigo-800` with contrast notes, and drawn with the fox mascot. It is brand, not a generated tell. | Any *new* purple gradient in site chrome would be the real thing. |
 | `text-occlusion` | All nine hits are the pop-up scrims in the boost and onboarding prototypes, which open on load and are supposed to dim what is behind them. Verified by dismissing the modal: the strip underneath is exposed again. | — |
-| `buried-raster` | One hit, the cash-out mascot at `opacity: 0`. That is its resting state before `mascot-in` runs; after the sheet opens it renders at full opacity with `naturalWidth` 560. | — |
+| `buried-raster` | Its one hit was the cash-out prototype's mascot at `opacity: 0` (its resting state before `mascot-in` ran). That prototype is retired, so nothing should trip this now: turn it back on after the next scan comes back clean. | — |
 | `overused-font` = *Plus Jakarta Sans* | The brand typeface, set in Figma and carried in `tokens.json` under `type.families.sans`. | — |
 
 ## Known findings that are left on, and why
@@ -45,8 +45,8 @@ python3 -m http.server 4177 --directory dist
 .claude/skills/impeccable/scripts/impeccable detect --no-advisory http://localhost:4177/
 ```
 
-Scan each route separately (`#overview`, `#flows`, `#states`, `#prototype`, `#motion`, `#writing`; `#foundations`
-and `#components` are parked and have no route, see the main README) and the four prototypes under
+Scan each route separately (`#overview`, `#flows`, `#states`, `#boost`, `#motion`, `#writing`; `#foundations`
+and `#components` are parked and have no route, see the main README) and the three prototypes under
 `/prototype/`. The detector does not follow hash routes' content into iframes, so
-`/prototype/index.html`, `boost.html`, `survey.html` and `referral.html` need their own scans (and
-`/app/index.html?flow=onboarding&state=H3`, the live app the States tab frames).
+`/prototype/boost.html`, `survey.html` and `referral.html` need their own scans (and
+`/app/index.html?flow=onboarding&state=H3` and `?flow=cashout&state=S1`, the live app the States tab frames).

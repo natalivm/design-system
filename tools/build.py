@@ -6,16 +6,16 @@
 
 Sources                                   Generated
 design-system/tokens.json            ->   design-system/tokens.css
-tools/src/bundle.src.js + icons      ->   design-system/components/bundle.js
+tools/src/bundle.src.js + icons,
+design-system/cashout-flow.json      ->   design-system/components/bundle.js (the cash-out components say the flow's words)
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
-tools/src/proto.html                 ->   prototype/cashout-prototype.html
 tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
-                                          (the onboarding itself is no longer a prototype: it is a flow, see design-system/onboarding-flow.json)
+                                          (the onboarding and the cash out are no longer prototypes: they are flows, see design-system/*-flow.json)
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
@@ -343,8 +343,13 @@ def check_swift_images(images, stale):
 # ---------- components ----------
 def bundle_js():
     icons = P('tools', 'assets', 'icons')
-    js = fill(read(P('tools', 'src', 'bundle.src.js')), {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
-                                                        'TIP': os.path.join(icons, 'tip96.png')}, '__%s__')
+    flow = json.load(open(P('design-system', 'cashout-flow.json'), encoding='utf-8'))
+    words = {k: flow[k] for k in ('sheets', 'cashing', 'historyPill', 'info', 'limit', 'history')}   # what the components say
+    js = read(P('tools', 'src', 'bundle.src.js'))
+    assert js.count('/*@flow*/{}') == 1, 'tools/src/bundle.src.js: the /*@flow*/{} marker must appear once'
+    js = js.replace('/*@flow*/{}', json.dumps(words, ensure_ascii=False, separators=(',', ':')))
+    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
+                   'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'bundle.js'), js)
 
@@ -406,10 +411,6 @@ def prototype(src, out, assets, extra=None):
 
 def assets_map(folder):
     return {
-        'prototype': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'pattern': 'pattern.png',
-                      'success_art': 'success-art.jpg', 'cash': 'cash.png', 'wallet': 'wallet.png', 'fox_briefcase': 'fox-briefcase.png',
-                      'fox_think': 'fox-think.png', 'fox_thumb': 'fox-thumb.png', 'timer': 'timer.png', 'games': 'games.png',
-                      'coin': 'coin.svg', 'arrow': 'arrow.svg'},
         'boost': {'banner': 'banner.jpg', 'body': 'body.jpg', 'tabbar': 'tabbar.jpg', 'logo': 'logo.png', 'topcoins': 'topcoins.png',
                   'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg'},
         'survey': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png',
@@ -538,15 +539,17 @@ def site():
     build_app(out)
 
 
-RETIRED = {'onboarding': '../index.html#states'}   # prototypes that became flows: where their old address goes now
+# prototypes that became flows: their old page in dist/prototype/, and where it goes now (the flow on the States page). The cash out was the
+# site's first prototype, so its page was prototype/index.html.
+RETIRED = {'onboarding.html': '../index.html?flow=onboarding#states', 'index.html': '../index.html?flow=cashout#states'}
 
 
 def retired(out):
-    """dist/prototype/<id>.html for each prototype that became a flow (see FLOW_FILES). Slack messages, Figma links and home-screen
-    shortcuts still point at the old page, so it is a page that sends them on to the flow's first state on the States page. Written after
-    site_install, so the service worker does not keep it for offline use."""
+    """dist/prototype/<page> for each prototype that became a flow (RETIRED). Slack messages, Figma links and home-screen shortcuts still
+    point at the old page, so it is a page that sends them on to the flow on the States page. Written after site_install, so the service
+    worker does not keep it for offline use."""
     for name, target in RETIRED.items():
-        with open(os.path.join(out, 'prototype', name + '.html'), 'w', encoding='utf-8', newline='\n') as f:
+        with open(os.path.join(out, 'prototype', name), 'w', encoding='utf-8', newline='\n') as f:
             f.write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n'
                     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                     '<meta http-equiv="refresh" content="0; url=%(t)s"><script>location.replace("%(t)s");</script></head>\n'

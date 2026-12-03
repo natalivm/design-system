@@ -1,40 +1,16 @@
 /* The cash-out over the Home (screens/cashout-ui.js). The sheet, its hero, the info row, the red message, the buttons and the History list
    are the design system's components: their styles are components.css (the co-* classes of design-system/components/bundle.css, copied in
    by tools/build.py). This file is only what is around them: the layer, drawn at 393 px like the Figma components and scaled to this
-   screen; the dim behind the sheet; the slide; the History's header (HistoryHeader in Figma); and the Home's Cash out button at $0.00. */
+   screen; the dim behind the sheet; the slide; and the Home's Cash out button at $0.00. Nothing here changes a component: where the
+   component code and Figma differed, the components were brought to Figma. */
 .cox { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; z-index: 72; overflow: hidden; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .cox button { font-family: inherit; }
 .cox-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--duration-base) linear; }
 .cox.on .cox-scrim { opacity: 1; }
 /* the sheet hugs what it holds and sits at the bottom, as in Figma */
-.cox-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 40px); overflow-y: auto; box-shadow: none; transform: translateY(100%); transition: transform var(--duration-slow) var(--easing-smooth); }
+.cox-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 40px); overflow-y: auto; transform: translateY(100%); transition: transform var(--duration-slow) var(--easing-smooth); }
 .cox.on .cox-sheet { transform: none; }
 .cox-body { display: flex; flex-direction: column; gap: var(--space-6); }
-.cox h2 { margin: 0; }
-/* Figma's spacing where the component adds its own: the History pill 8 under the subtitle (the hero's gap), the buttons 24 under the info
-   row (the sheet's gap) */
-.cox .co-hero-slot, .cox .co-sheet-actions { margin-top: 0; }
-/* while the payout is on its way both buttons stay solid, as Figma draws them (S3); they only stop answering (the component fades a
-   disabled button) */
-.cox .co-sheet-actions .co-btn:disabled { opacity: 1; cursor: default; }
-.cox .co-pill:disabled { cursor: default; }
-/* the bulb in the info row as Figma's Icon/Tip draws it: 18 x 28.2 in the 40 pt tile */
-.cox .co-info-tile img { width: 18px; height: 28.2px; }
-/* type as Figma sets it: the amounts in plain figures, History's amounts semibold; the converting clock in the Large Title style (Nunito
-   34/41 ExtraBold) under a 0.9 caption. The clock keeps tabular figures so it does not shift as it ticks. */
-.cox .co-hero-amount, .cox .co-list-amount { font-variant-numeric: normal; }
-.cox .co-list-amount { font-weight: 600; }
-.cox .co-count-value { font-family: var(--font-display); font-weight: 800; }
-.cox .co-count-caption { opacity: .9; }
-/* in Figma each row after the first carries its 1 pt separator in the flow */
-.cox .co-list-row + .co-list-row { padding-top: 13px; }
-
-/* HistoryHeader: Back on the left, the title in the middle */
-.cox-hh { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
-.cox-hh h2 { font-size: 17px; line-height: 22px; font-weight: 700; color: var(--ink); }
-.cox-back { position: absolute; left: 0; top: 6px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer; }
-.cox-back::after { content: ""; position: absolute; inset: -6px -4px; }   /* a 44 pt target */
-.cox-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 
 /* the Home's Cash out button with nothing to cash out: grey, as in Figma (C2) */
 .hm-cash.zero .bg { visibility: hidden; }

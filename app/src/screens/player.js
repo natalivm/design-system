@@ -9,6 +9,7 @@ import { html, useEffect, useRef, useState } from "../../vendor/htm-preact.js";
 import { prototypes } from "../registry.js";
 import { keepAwake } from "../core/platform.js";
 import { startAs } from "../core/player.js";
+import { cashout } from "../core/cashout.js";
 import { debug } from "../core/debug.js";
 import { BackIcon, press } from "../ui/kit.js";
 
@@ -16,9 +17,15 @@ export function Player({ params, nav }) {
   const p = prototypes.find((x) => x.id === params.id), mode = params.mode === "auto" ? "auto" : "manual";
   const [ready, setReady] = useState(false);
   const frame = useRef(null);
-  /* A link to a prototype that is gone goes Home. The onboarding was one (#/prototypes/onboarding/manual): it is the real Home now, so that
-     link starts a first-time player where it used to lead. */
-  useEffect(() => { if (!p) { nav.replace("/"); if (params.id === "onboarding") startAs(nav, "first"); } }, []);
+  /* A link to a prototype that is gone goes Home. Two were: the onboarding (#/prototypes/onboarding/manual), which starts a first-time
+     player, and the cash out (#/prototypes/cashout/manual), which opens the real cash-out sheet for a player of a week. Both are
+     the real Home now. */
+  useEffect(() => {
+    if (p) return;
+    nav.replace("/");
+    if (params.id === "onboarding") startAs(nav, "first");
+    if (params.id === "cashout") { startAs(nav, "week"); cashout.show("S1"); }
+  }, []);
   useEffect(() => { keepAwake(true); return () => keepAwake(false); }, []);
   useEffect(() => {
     const send = (msg) => { const w = frame.current && frame.current.contentWindow; if (w) w.postMessage(msg, location.origin); };

@@ -1,11 +1,8 @@
 /* What the cash-out looks like on the real Home (the logic is core/cashout.js): the sheet over the dimmed Home, the History in it, and the
    success sheet. They are the design system's components (design-system/components, the co-* classes in components.css, which the build
-   copies in from bundle.css), the same ones the Figma page "Home - Cash out" is drawn from, at their 393 px size and scaled to this screen.
-   What they say is not written here: it is FLOW (design-system/cashout-flow.json, shared with the native app); this file is how it looks.
-
-   Where the design-system code and the Figma page differ, this follows Figma: the converting sheet keeps the info row; the buttons stay
-   solid while cashing out; the History pill sits 8 under the subtitle and the buttons 24 under the info row; the bulb is Figma's Icon/Tip
-   (cashout.css). */
+   copies in from bundle.css), the same ones the Figma page "Home - Cash out" is drawn from, at their 393 px size and scaled to this screen,
+   with nothing changed: where the code and Figma differed, the components were brought to Figma. What they say is not written here: it is
+   FLOW (design-system/cashout-flow.json, shared with the native app and the components); this file is how it is put together. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
 import { FLOW } from "../core/cashout-flow.js";
@@ -88,7 +85,7 @@ function Sheet({ s }) {
       <div class="co-hero-eyebrow">${sh.eyebrow}</div>
       <div class="co-hero-amount">${amount}</div>
       ${sh.sub && html`<div class="co-hero-sub">${sh.sub}</div>`}
-      ${sh.history && html`<div class="co-hero-slot"><button type="button" class="co-pill co-pill-glass" disabled=${s.cashing} onClick=${press(() => cashout.history())}><img src=${A("history.svg")} alt="" />${FLOW.historyPill}</button></div>`}
+      ${sh.history && html`<div class="co-hero-slot"><button type="button" class="co-pill co-pill-glass" aria-disabled=${s.cashing ? "true" : null} onClick=${s.cashing ? null : press(() => cashout.history())}><img src=${A("history.svg")} alt="" />${FLOW.historyPill}</button></div>`}
     </section>`}
     ${sh.info && html`<div class="co-info" role="note">
       <div class="co-info-tile" aria-hidden="true"><img src=${A("tip.png")} alt="" /></div>
@@ -99,7 +96,7 @@ function Sheet({ s }) {
       <button type="button" class="co-btn co-btn-filled co-btn-full" disabled=${s.cashing} aria-busy=${s.cashing ? "true" : null} onClick=${press(primary)}>
         ${s.cashing ? html`<span class="co-spinner" aria-hidden="true"></span>${FLOW.cashing}` : sh.primary}
       </button>
-      <button type="button" class="co-btn" disabled=${s.cashing} onClick=${press(secondary)}>${sh.secondary}</button>
+      <button type="button" class="co-btn" aria-disabled=${s.cashing ? "true" : null} onClick=${s.cashing ? null : press(secondary)}>${sh.secondary}</button>
     </div>
   </div>`;
 }
@@ -118,9 +115,9 @@ function History({ s }) {
   const h = FLOW.history;
   const rows = (s.paid ? [{ date: h.today, status: "pending", amount: s.paid }] : []).concat(h.entries);
   return html`<div class="cox-body co-anim-fade">
-    <div class="cox-hh">
-      <button type="button" class="cox-back" onClick=${press(() => cashout.back())}>${h.back}</button>
-      <h2>${h.title}</h2>
+    <div class="co-hh">
+      <button type="button" class="co-back" onClick=${press(() => cashout.back())}>${h.back}</button>
+      <h2 class="co-hh-title">${h.title}</h2>
     </div>
     <div class="co-list" role="list">${rows.map((r, i) => html`<div class="co-list-row" role="listitem" key=${i}>
       <div class="co-list-main"><span class="co-list-title">${r.date}</span><span class=${"co-list-meta is-" + STATUS[r.status]}>${h.status[r.status]}</span></div>

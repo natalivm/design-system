@@ -10,7 +10,7 @@
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
    - Everything else (the Flows images, the scripts of the full site) goes straight to the network: this is the phone app. */
 var VERSION = "dev";                    // stamped
-var PROTOTYPES = ["prototype/index.html"];   // stamped: the prototype pages, as paths from this file
+var PROTOTYPES = ["prototype/boost.html", "prototype/referral.html", "prototype/survey.html"];   // stamped: the prototype pages, as paths from this file
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";
 var SHELL = ["./"];
 var TIMEOUT = 4000;

@@ -1,7 +1,7 @@
 /* Captures every screen of the Flows page from the real prototypes.
 
      node tools/capture_flows.js            all flows
-     node tools/capture_flows.js cashout    only the flow(s) named
+     node tools/capture_flows.js boost      only the flow(s) named
 
    Needs Playwright with Chromium (npm i playwright) and Python with Pillow. For each screen it drives
    the prototype in prototype/*.html to that state, saves website/flows/<flow>/<NN>-<slug>.webp (393 x 852
@@ -35,27 +35,6 @@ const TYPE = c => ['js', `(function(){var i=document.querySelector('#code');i.va
 const SIM = a => ['click', `.sim[data-a="${a}"]`];
 
 const FLOWS = [
-  {
-    id: 'cashout', feature: 'Cash out', title: 'Cash out', prototype: 'cashout-prototype.html',
-    blurb: 'From the green Cash out button on Home to the money on its way, then the wait for the next round of stars.',
-    screens: [
-      { name: 'Home', note: 'The Cash out button in the strip shows what is ready to take.', scenario: 'earned', do: [['wait', 1200]] },
-      { name: 'Cash-out sheet', note: 'The amount, the fee line and the two ways out.', do: [['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'History', note: 'Every payout so far, one tap from the sheet.', do: [['click', '#openHistory'], ['wait', 900]] },
-      { name: 'Success', note: 'Money is on the way. Done returns to Home.', do: [['click', '#histBack'], ['wait', 900], ['click', '#cashOut'], ['wait', 4200]] },
-      { name: 'Home, paid out', note: 'The strip reads $0.00 until more stars are earned.', do: [['click', '#successDone'], ['wait', 1600]] },
-      { name: 'Wait timer', note: 'Reopening the sheet shows when the next stars convert.', do: [['click', '#stripCash'], ['wait', 1200]] }
-    ]
-  },
-  {
-    id: 'cashout-states', feature: 'Cash out', title: 'Cash out · other states', prototype: 'cashout-prototype.html',
-    blurb: 'What the sheet says when there is nothing to take yet.',
-    screens: [
-      { name: 'Nothing earned', note: 'Oh no! A way back to the games.', scenario: 'empty', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'Waiting for stars', note: 'Stars are not money yet; a timer says when they convert.', scenario: 'waiting', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'Balance limit', note: 'Cash out is paused until the balance drops under the limit.', scenario: 'limit', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] }
-    ]
-  },
   {
     id: 'boost', feature: '2x coins', title: '2x coins', prototype: 'boost-prototype.html',
     blurb: 'Double coins for 24 hours: the offer, an ad to start, the live timer on Home and the progress so far.',

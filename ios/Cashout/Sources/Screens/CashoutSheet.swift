@@ -140,7 +140,7 @@ struct CashoutSheet: View {
         return VStack(spacing: 8) {
             Text(sheet.eyebrow)
                 .font(.ds(.subheadline))
-                .opacity(0.9)
+                .opacity(0.85)   // as Figma's Countdown card sets its caption
             Text(CashoutFlow.clock(left))
                 .font(.ds(.largeTitle))
                 .monospacedDigit()   // it ticks: the digits keep their places
