@@ -14,13 +14,16 @@ import { BackIcon, press } from "../ui/kit.js";
 export function Player({ params, nav }) {
   const p = prototypes.find((x) => x.id === params.id), mode = params.mode === "auto" ? "auto" : "manual";
   const [ready, setReady] = useState(false);
+  const [ownBack, setOwnBack] = useState(false);   // the prototype draws a Back of its own: this one steps aside, so there is one Back in the corner
   const frame = useRef(null);
   useEffect(() => { if (!p) nav.replace("/"); }, []);
   useEffect(() => { keepAwake(true); return () => keepAwake(false); }, []);
   useEffect(() => {
     const send = (msg) => { const w = frame.current && frame.current.contentWindow; if (w) w.postMessage(msg, location.origin); };
     const onMessage = (e) => {
-      if (e.origin !== location.origin || !frame.current || e.source !== frame.current.contentWindow || !e.data || e.data.kit !== "model") return;
+      if (e.origin !== location.origin || !frame.current || e.source !== frame.current.contentWindow || !e.data) return;
+      if (e.data.kit === "chrome") { setOwnBack(!!e.data.back); return; }
+      if (e.data.kit !== "model") return;
       const m = e.data.model;
       debug.feature({ title: m.title, groups: m.groups.map((g) => ({ title: g.title, items: g.items.map((it) => ({ label: it.label, pick: it.pick, run: () => send({ kit: "run", i: it.i }) })) })) });
       debug.suggest(m.next && m.next.text, m.next && m.next.label, () => send({ kit: "run", i: -1 }));
@@ -36,6 +39,6 @@ export function Player({ params, nav }) {
       <iframe ref=${frame} class=${ready ? "ready" : ""} src=${src} title=${p.name + " prototype"} onLoad=${loaded}></iframe>
       ${!ready && html`<p class="loading" role="status">Loading…</p>`}
     </div>
-    <button class="disc back" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>
+    <button class=${"disc back" + (ownBack ? " away" : "")} aria-label="Back" tabindex=${ownBack ? -1 : null} onClick=${press(() => nav.back())}><${BackIcon} /></button>
   </section>`;
 }
