@@ -1,6 +1,6 @@
 /* The Leaderboard (screens/leaders.js). Sized like Events (events.css, which also has the title, the band and the entrance): Figma pixels
    times --u, 1080 wide. The header and the band stay; the list (the top 25, you in it) scrolls under them. Your card is pinned over the
-   tabs while your row in the list is out of sight; it is the row's size and place (Figma: 1 px apart), so the two hand over without a jump.
+   tabs while your row in the list is out of sight; it is the same size and place as the row, so the two hand over without a jump.
    The colours are the Figma variables "Events and Leaderboard/Color" (leaderboard/gold is --ld-gold). */
 
 .screen.ld {
@@ -20,9 +20,9 @@
 .ld-list { position: absolute; inset: 0; margin: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(33 * var(--u)) 0 calc(261 * var(--u)) calc(30 * var(--u)); }
 .ld-you { position: absolute; left: calc(14 * var(--u)); bottom: calc(5 * var(--u)); width: calc(1052 * var(--u)); height: calc(226 * var(--u)); margin: 0; padding: 0; list-style: none; }
 .ld-you.off { visibility: hidden; }
-/* your row in the list (Figma: "Leaderboard/Row 20 you" in "playerlist", which centres its rows): the pinned card's size, a little wider
-   than the others (30 to 1048), centred on them, so at 13 to 1065 */
-.ld-list .ld-row.you { width: calc(1052 * var(--u)); height: calc(226 * var(--u)); margin-left: calc(-17 * var(--u)); }
+/* your row in the list (the app's only; Figma draws the pinned card): the card's size and left edge (14), a little wider than the others
+   (30 to 1048), centred on them */
+.ld-list .ld-row.you { width: calc(1052 * var(--u)); height: calc(226 * var(--u)); margin-left: calc(-16 * var(--u)); }
 
 /* a row (Figma "Leaderboard row"): its colour, the ring inside its edge and its shadow, by kind */
 .ld-row { position: relative; flex: none; width: calc(1018 * var(--u)); height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--edge), 0 calc(4 * var(--u)) calc(9.2 * var(--u)) rgba(0, 0, 0, .53); --ring: 3; }

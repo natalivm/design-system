@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533"},
   "_collections": {"Home/Color": "VariableCollectionId:31502:1015", "Events and Leaderboard/Color": "VariableCollectionId:31665:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Events screen": "31671:2612", "Leaderboard screen": "31671:2842", "Leaderboard screen - full length": "31689:2505"},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Events screen": "31671:2612", "Leaderboard screen": "31671:2842"},
   "variables": {
     "home/text/ink": {"hex": "#171b20", "css": "--h-ink"},
     "home/text/title": {"hex": "#053183", "css": "--h-title"},
