@@ -331,7 +331,7 @@ button { font-family: var(--font); }
   </aside>
 </div>
 
-<script>/* Shared by the five prototypes: autoplay, the tap marker, coin flights, counting, overlays and fitting the
+<script>/* Shared by the three prototypes and the web-app page (tools/src/webapp.html): autoplay, the tap marker, coin flights, counting, overlays and fitting the
    phone to the window. Source: tools/src/kit.js, copied into each prototype by tools/build.py. */
 var KIT = (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -382,8 +382,12 @@ var KIT = (function () {
   }
   K.sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   K.scale = function () { var s = $("screen"); return s.getBoundingClientRect().width / s.offsetWidth; };
+  // A control can also be inside a frame on the screen (the web-app page frames the real app, tools/src/webapp.html): its rect is in
+  // the frame's own pixels, which are the screen's, so it is moved by where the frame sits and not scaled.
+  function frameOf(el) { var w = el.ownerDocument.defaultView; return w && w !== window ? w.frameElement : null; }
   K.local = function (el) {
-    var sr = $("screen").getBoundingClientRect(), k = K.scale(), r = el.getBoundingClientRect();
+    var sr = $("screen").getBoundingClientRect(), k = K.scale(), r = el.getBoundingClientRect(), f = frameOf(el);
+    if (f) { var fr = f.getBoundingClientRect(); return { x: (fr.left - sr.left) / k + r.left, y: (fr.top - sr.top) / k + r.top, w: r.width, h: r.height }; }
     return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k };
   };
 
@@ -398,9 +402,9 @@ var KIT = (function () {
 
   // Scroll any scrolling area inside the phone so the control is visible.
   function reveal(el) {
-    var scr = $("screen"), p = el.parentElement, k = K.scale();
+    var scr = $("screen"), p = el.parentElement, k = frameOf(el) ? 1 : K.scale(), view = el.ownerDocument.defaultView;
     for (; p && p !== scr; p = p.parentElement) {
-      if (!/(auto|scroll)/.test(getComputedStyle(p).overflowY) || p.scrollHeight <= p.clientHeight) continue;
+      if (!/(auto|scroll)/.test(view.getComputedStyle(p).overflowY) || p.scrollHeight <= p.clientHeight) continue;
       var r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
       if (r.top < pr.top) p.scrollTop -= (pr.top - r.top) / k + 16;
       else if (r.bottom > pr.bottom) p.scrollTop += (r.bottom - pr.bottom) / k + 16;
@@ -409,7 +413,7 @@ var KIT = (function () {
   // Put the tap marker on the control and the ring around it. Measured again before the press, so controls
   // that are still sliding in are ringed where they end up.
   function place(el) {
-    var tap = $("tap"), ring = $("ring"), r = K.local(el), pad = 5, rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+    var tap = $("tap"), ring = $("ring"), r = K.local(el), pad = 5, rad = parseFloat(el.ownerDocument.defaultView.getComputedStyle(el).borderTopLeftRadius) || 12;
     tap.style.left = (r.x + r.w / 2) + "px"; tap.style.top = (r.y + r.h / 2) + "px";
     ring.style.left = (r.x - pad) + "px"; ring.style.top = (r.y - pad) + "px";
     ring.style.width = (r.w + pad * 2) + "px"; ring.style.height = (r.h + pad * 2) + "px";
