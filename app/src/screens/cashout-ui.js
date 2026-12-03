@@ -16,7 +16,7 @@ const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circ
 const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
 
 // the state, redrawn on every change. It also redraws once when it starts listening: a change made between the first draw and then (the
-// state viewer opening a state as the app starts) would otherwise be missed.
+// website opening a scenario as the app starts) would otherwise be missed.
 export function useCashout() {
   const [, tick] = useState(0);
   useEffect(() => { const f = () => tick((n) => n + 1); const off = cashout.subscribe(f); f(); return off; }, []);

@@ -13,6 +13,9 @@ tools/src/components.css             ->   design-system/components/onboarding.{j
 tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
+tools/src/webapp.html,
+design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in the prototypes' phone, with a flow's
+                                          scenarios beside it (the Onboarding and Cash out entries of the website's Prototypes tab)
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
                                           (the onboarding and the cash out are no longer prototypes: they are flows, see design-system/*-flow.json)
@@ -20,8 +23,7 @@ tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
 design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
-design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift,
-                                          and both flows on the States page in website/index.html (with website/states/ for the Figma frames)
+design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -37,7 +39,8 @@ MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'i
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
              'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift',
-             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
+             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html',
+             'prototype/webapp-prototype.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
 
 
 def registry():
@@ -60,16 +63,18 @@ def registry():
 
 
 def check_website_sections():
-    """Every prototype in the list needs its section on the website's Prototypes page, and every section needs an entry in the list."""
+    """Every prototype in the list, and every flow the web app runs (FLOW_FILES), needs its section on the website's Prototypes page, and
+    every section needs an entry in one of them."""
     page = read(P('website', 'index.html'))
     found = {m.group(1): m.group(2) for m in re.finditer(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)}
-    want = {p['page']: 'prototype/' + p['dist'] for p in registry()}
+    want = {n: 'prototype/webapp.html?flow=' + n for n in FLOW_FILES}
+    want.update({p['page']: 'prototype/' + p['dist'] for p in registry()})
     for pg, src in want.items():
         if found.get(pg) != src:
-            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s (tools/prototypes.json lists it). Add the section.' % (pg, src))
+            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s. Add the section.' % (pg, src))
     for pg in found:
         if pg not in want:
-            sys.exit('website/index.html has a Prototypes section "%s" that tools/prototypes.json does not list. Add it there.' % pg)
+            sys.exit('website/index.html has a Prototypes section "%s" that neither tools/prototypes.json nor FLOW_FILES lists. Add it there.' % pg)
 
 
 def uri(path):
@@ -422,6 +427,21 @@ def prototypes():
         prototype(p['source'], p['generated'], p['assets'], {k: P('tools', 'assets', v) for k, v in p.get('extraAssets', {}).items()})
 
 
+def webapp_page():
+    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in the prototypes' phone, with "Start from" beside it,
+    for each flow in FLOW_FILES (?flow=onboarding, ?flow=cashout). The flows' names, sentences and scenarios come from their files, so a
+    scenario added there is on the page with the next build. It is not in tools/prototypes.json, which also lists what the app offers."""
+    flows = []
+    for n in FLOW_FILES:
+        f = json.load(open(P('design-system', '%s-flow.json' % n), encoding='utf-8'))
+        flows.append({'id': f['id'], 'name': f['name'], 'summary': f['summary'],
+                      'scenarios': [{'id': k, 'name': sc['name']} for k, sc in f['scenarios'].items()]})
+    h = read(P('tools', 'src', 'webapp.html')).replace('{{tokens_css}}', tokens_vars()).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
+    assert h.count('/*@flows*/[]') == 1, 'tools/src/webapp.html: the /*@flows*/[] placeholder must appear once'
+    h = h.replace('/*@flows*/[]', json.dumps(flows, ensure_ascii=True).replace('</', '<\\/'))
+    write(P('prototype', 'webapp-prototype.html'), html_document(fill(h, {})))
+
+
 # ---------- previews ----------
 WEIGHT_NAME = {400: 'Regular 400', 500: 'Medium 500', 600: 'SemiBold 600', 700: 'Bold 700', 800: 'ExtraBold 800'}
 
@@ -472,42 +492,40 @@ def home_page():
     page = inline(page, 'onboarding.js', read(P('design-system', 'components', 'onboarding.js')))
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
-    # the States page: each flow's states (design-system/<name>-flow.json) with their Figma images (website/states/)
-    page = inline(page, 'states.json', '  var STATES = ' + states_json() + ';')
     write(P('website', 'index.html'), page)
 
 
 def site():
-    """dist/: the home page at the root, the States page's Figma frames under states/, the four prototypes under prototype/ (and a page that sends a retired one's old link to its flow) and the installable
-    app's manifest, icons and service worker, as GitHub Pages serves them."""
+    """dist/: the home page at the root, the prototypes and the web-app page under prototype/ (and a page for each retired prototype's old
+    link, sending it to its flow there), the installable app's manifest, icons and service worker, and the web app under app/, as GitHub
+    Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
-    if os.path.isdir(P('website', 'states')):   # the States page's Figma frames
-        shutil.copytree(P('website', 'states'), os.path.join(out, 'states'))
     for p in registry():
         shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
+    shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))
     site_install(out)
     retired(out)
     build_app(out)
 
 
-# prototypes that became flows: their old page in dist/prototype/, and where it goes now (the flow on the States page). The cash out was the
-# site's first prototype, so its page was prototype/index.html.
-RETIRED = {'onboarding.html': '../index.html?flow=onboarding#states', 'index.html': '../index.html?flow=cashout#states'}
+# prototypes that became flows of the web app: their old page in dist/prototype/, and where it goes now (the flow's entry on the Prototypes
+# tab, the web app with its scenarios). The cash out was the site's first prototype, so its page was prototype/index.html.
+RETIRED = {'onboarding.html': '../index.html#onboarding', 'index.html': '../index.html#cashout'}
 
 
 def retired(out):
     """dist/prototype/<page> for each prototype that became a flow (RETIRED). Slack messages, Figma links and home-screen shortcuts still
-    point at the old page, so it is a page that sends them on to the flow on the States page. Written after site_install, so the service
-    worker does not keep it for offline use."""
+    point at the old page, so it is a page that sends them on to the flow's entry on the Prototypes tab. Written after site_install, so the
+    service worker does not keep it for offline use."""
     for name, target in RETIRED.items():
         with open(os.path.join(out, 'prototype', name), 'w', encoding='utf-8', newline='\n') as f:
             f.write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n'
                     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                     '<meta http-equiv="refresh" content="0; url=%(t)s"><script>location.replace("%(t)s");</script></head>\n'
-                    '<body><p>This prototype is now the <a href="%(t)s">States page</a>.</p></body></html>\n' % {'t': target})
+                    '<body><p>This prototype is now <a href="%(t)s">the web app, on the Prototypes tab</a>.</p></body></html>\n' % {'t': target})
 
 
 def site_install(out):
@@ -596,7 +614,7 @@ def build_app(out):
     write(os.path.join(dst, 'sw.js'), sw)
 
 # ---------- the flows: design-system/<name>-flow.json ----------
-FLOW_FILES = ['onboarding', 'cashout']   # design-system/<name>-flow.json: the flows the website's States page shows
+FLOW_FILES = ['onboarding', 'cashout']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
 FLOW_KINDS = {'onboarding': ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push'),
               'cashout': ('home', 'sheet', 'history')}
 FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
@@ -606,7 +624,7 @@ FLOW_VARS = {'onboarding': ('time', 'bonus', 'minutes'),   # {time} is the app's
 
 def flow_load(name='onboarding'):
     """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
-    states (unique ids, a kind, a Figma node, the exported image of that frame, where they go, the native file and symbol they name) and
+    states (unique ids, a kind, a Figma node, where they go, the native file and symbol they name) and
     its phases (every state once). What only one flow has is checked by its own function below. Everything the web app and the native app
     have to agree on is in the file; the layout is not."""
     W = 'design-system/%s-flow.json' % name
@@ -624,15 +642,11 @@ def flow_load(name='onboarding'):
         if not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667' % (where, x['figma']))
         for nx in x['next']:
             if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
-        if not os.path.isfile(P('website', 'states', f['id'], x['id'] + '.webp')):
-            bad('%s: no image website/states/%s/%s.webp (the Figma frame %s, exported)' % (where, f['id'], x['id'], x['figma']))
-        x['nativePath'] = None
         if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
             fname, _, sym = x['native'].partition(' · ')
             found = [os.path.relpath(os.path.join(d, fn), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(P('ios', 'Cashout', 'Sources')) for fn in fs if fn == fname]
             if len(found) != 1: bad('%s: native "%s" is in %d places under ios/Cashout/Sources, it should be in one' % (where, fname, len(found)))
             if sym and not re.search(r'\b%s\b' % re.escape(sym.split('.')[-1]), read(P(found[0]))): bad('%s: %s has no "%s" any more' % (where, found[0], sym))
-            x['nativePath'] = found[0]
     placed = [i for ph in f['phases'] for i in ph['states']]
     if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
 
@@ -883,14 +897,8 @@ def cashout_flow():
     write(P('ios', 'Cashout', 'Sources', 'CashoutFlow.swift'), '\n'.join(out))
 
 
-def states_json():
-    """The States page's data: every flow in FLOW_FILES, checked by flow_load (its states, native files and Figma images)."""
-    flows = [flow_load(n) for n in FLOW_FILES]
-    return json.dumps({'flows': flows}, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
-
-
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page(); check_website_sections()
+    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); webapp_page(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 
@@ -904,4 +912,4 @@ if __name__ == '__main__':
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, %d prototypes, previews, website/index.html' % len(registry()) + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, %d prototypes, the web-app page, previews, website/index.html' % len(registry()) + (', dist/' if '--site' in args else ''))

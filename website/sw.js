@@ -6,9 +6,10 @@
    - The pages of the app are fetched from the network first, and the answer is kept. With no network, or none within
      four seconds, the kept copy is used. So an update shows on the next launch, and an old copy is only ever a fallback.
    - A prototype is kept the first time it is opened. When the app is installed the page also asks for the rest to be kept
-     ("warm"), so all five work offline; a visitor to the site in a browser tab only downloads what they open.
+     ("warm"), so they work offline; a visitor to the site in a browser tab only downloads what they open.
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
-   - Everything else (the States page's images, the scripts of the full site) goes straight to the network: this is the phone app. */
+   - Everything else (the web app the onboarding and the cash out frame, the scripts of the full site) goes straight to the network:
+     this is the phone app. */
 var VERSION = "dev";                    // stamped
 var PROTOTYPES = ["prototype/boost.html", "prototype/referral.html", "prototype/survey.html"];   // stamped: the prototype pages, as paths from this file
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";

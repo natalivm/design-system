@@ -93,7 +93,7 @@ rfRefresh();
 // A player of a week who comes back (the choice is kept) or opens a link straight onto one of the pages has the program running
 if (player.scenario === "week" && !referral.on) referral.start("invite");
 
-if (!embed) startUpdates(nav);   // in the state viewer an update must not reload the frame
+if (!embed) startUpdates(nav);   // framed by the website, an update must not reload the frame
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
 // animation has had its time the splash fades out and Home's parts rise in (#app.launched). A slow start only shortens the wait.
@@ -105,9 +105,10 @@ setTimeout(() => {
   const splash = document.getElementById("splash");
   if (splash) { splash.classList.add("gone"); setTimeout(() => splash.remove(), 450); }
 }, Math.max(0, SPLASH_MS - (performance.now() - since)));
-// opened by the website's state viewer: at that state of the flow. The onboarding is a first-time player's; the cash-out is shown on the
-// Home of a player of a week, with no onboarding over it.
+// framed by the website's web-app prototype (core/embed.js): at a scenario or a state of the flow, on the Home. The onboarding is a
+// first-time player's; the cash-out is shown on the Home of a player of a week, with no onboarding over it.
+const homeFirst = () => { if (nav.path !== "/") nav.replace("/"); };
 if (embed) startEmbed({
-  onboarding: { machine: onboarding, setup: () => player.set("first") },
-  cashout: { machine: cashout, setup: () => { player.set("week"); onboarding.stop(); } },
+  onboarding: { machine: onboarding, setup: () => { player.set("first"); homeFirst(); } },
+  cashout: { machine: cashout, setup: () => { player.set("week"); onboarding.stop(); homeFirst(); } },
 });
