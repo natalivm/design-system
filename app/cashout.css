@@ -1,0 +1,23 @@
+/* The cash-out over the Home (screens/cashout-ui.js). The sheet, its hero, the info row, the red message, the buttons and the History list
+   are the design system's components: their styles are components.css (the co-* classes of design-system/components/bundle.css, copied in
+   by tools/build.py). This file is only what is around them: the layer, drawn at 393 px like the Figma components and scaled to this
+   screen; the dim behind the sheet; the slide; and the Home's Cash out button at $0.00. Nothing here changes a component: where the
+   component code and Figma differed, the components were brought to Figma. */
+.cox { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; z-index: 72; overflow: hidden; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.cox button { font-family: inherit; }
+.cox-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--duration-base) linear; }
+.cox.on .cox-scrim { opacity: 1; }
+/* the sheet hugs what it holds and sits at the bottom, as in Figma */
+.cox-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 40px); overflow-y: auto; transform: translateY(100%); transition: transform var(--duration-slow) var(--easing-smooth); }
+.cox.on .cox-sheet { transform: none; }
+.cox-body { display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* the Home's Cash out button with nothing to cash out: grey, as in Figma (C2) */
+.hm-cash.zero .bg { visibility: hidden; }
+.hm-cash.zero::before { content: ""; position: absolute; inset: 0; border-radius: calc(46 * var(--u)); background: #dfe3ea; box-shadow: 0 calc(4 * var(--u)) calc(6.2 * var(--u)) rgba(31, 36, 97, .46); }
+.hm-cash.zero .t { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cox-sheet { transition: opacity var(--duration-base) linear; transform: none; opacity: 0; }
+  .cox.on .cox-sheet { opacity: 1; }
+}

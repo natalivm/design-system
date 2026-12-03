@@ -1,27 +1,6 @@
 {
   "prototypes": [
     {
-      "id": "cashout",
-      "name": "Cash out",
-      "description": "Home, the cash-out sheet, History, cashing out, success and the wait timer.",
-      "page": "prototype",
-      "source": "proto.html",
-      "generated": "cashout-prototype.html",
-      "dist": "index.html",
-      "assets": "prototype",
-      "extraAssets": { "star": "icons/coin.svg", "tip": "icons/tip96.png" }
-    },
-    {
-      "id": "onboarding",
-      "name": "Onboarding",
-      "description": "A new player's first session: coach marks, the welcome reward and coins flying into the balance.",
-      "page": "onboarding",
-      "source": "onboarding.html",
-      "generated": "onboarding-prototype.html",
-      "dist": "onboarding.html",
-      "assets": "onboarding"
-    },
-    {
       "id": "boost",
       "name": "2x coins",
       "description": "Double coins for 24 hours: the offer, the home banner, the live timer, progress and time over.",

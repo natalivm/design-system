@@ -11,17 +11,21 @@ ios/Cashout/
   Info.plist                font registration, portrait only
   Sources/
     DesignTokens.swift      generated from design-system/tokens.json
+    OnboardingFlow.swift    generated from design-system/onboarding-flow.json (the onboarding's copy, amounts and missions)
+    CashoutFlow.swift       generated from design-system/cashout-flow.json (the cash-out sheet's words, History, the players)
     Components/             AdTag, TimePill, FlipTimer, Bokeh, PopupScaffold,
                             EventBanner, MissionRow, MissionCard, CoachMark
     Screens/                BoostPopup, RewardCard, OnboardingStep,
-                            CashoutSheet, CashoutHistory, CashoutSuccess
+                            CashoutSheet (with CashoutHistory)
     CashoutApp.swift        a gallery of all twenty screens, with a running clock
 ```
 
-`Assets.xcassets` and `DesignTokens.swift` are **generated** by `python3 tools/build.py`.
+`Assets.xcassets`, `DesignTokens.swift`, `OnboardingFlow.swift` and `CashoutFlow.swift` are **generated** by `python3 tools/build.py`.
 Edit `design-system/tokens.json` or the art in `tools/assets`, run the build, and they follow.
 `tools/build.py --check` fails if someone changes a token without rebuilding.
 The hand-written part of the Swift file lives in `tools/src/DesignTokens.swift`.
+`OnboardingFlow.swift` holds the onboarding's words and numbers (`OnboardingFlow.missions`, `.Terms`, `.Trust`, `.Popups`, `.Hints`, ...), the same ones the web app reads from `design-system/onboarding-flow.json`; OnboardingStep, MissionCard, CoachMark and RewardCard draw from it, so change a word in the flow file and run the build, not the view.
+`CashoutFlow.swift` does the same for the cash-out (`CashoutFlow.Sheets`, `.History`, `.Scenarios`, `money(_:)`, `clock(_:)`), from `design-system/cashout-flow.json`; CashoutSheet and CashoutHistory draw from it.
 The build also stops if a Swift file names an image the catalog does not have, because `Image("x")`
 draws nothing, with no error, when there is no such imageset. A file name that exists in two folders of
 `tools/assets` is prefixed with its folder, so the art called `fox` is `onboarding-fox` and `survey-fox`.
@@ -60,8 +64,11 @@ tap the screen to come back. On the two Active states the clock counts for real.
 
 `PopupScaffold` is the frame all four pop-ups share — the scrim that closes on a tap, the 345x544
 card on its 26pt corner, the gold coins over the top edge, the dismiss link below. `CashoutSheet`
-is one sheet with five states rather than five screens, because that is what it is: the hero says
-where you stand, the info row says what happens next, and the actions never move between states.
+is one sheet with six states rather than six screens, because that is what it is: the hero says
+where you stand (the amount, or the clock while the stars convert), the info row says what happens next, the red
+message says you are at the cap, and the actions never move between states. It is drawn as the Figma page
+"Home - Cash out" draws it: it hugs what it holds and sits on the bottom (the gallery puts it over the dimmed Home),
+the grabber inside it, 24 between its parts; the success sheet is one of its states, not a screen of its own.
 `MissionRow` has three states and `RewardCard` three tones, for the same reason.
 
 Control heights come from the tokens: every primary button is `Size.controlHeight`, so one number

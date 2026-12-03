@@ -12,7 +12,8 @@ const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";"); 
 /* ---------- the top: coins, the convert timer and Cash out, over the grey bar ----------
    `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
    the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
-export function TopStrip({ coins, cash, onCash, still, mark }) {
+// zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2)
+export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
   const Cash = still ? "div" : "button";
   return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
     <div class="hm-strip">
@@ -26,7 +27,7 @@ export function TopStrip({ coins, cash, onCash, still, mark }) {
       <img class="f" data-fly=${still ? null : "balance"} style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
       <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
       <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
-      <${Cash} class="hm-btn hm-cash" data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
+      <${Cash} class=${"hm-btn hm-cash" + (zero ? " zero" : "")} data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
         <img class="bg" src=${A("top-cash.svg")} alt="" />
         <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
         <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>

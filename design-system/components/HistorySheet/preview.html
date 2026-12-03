@@ -1,0 +1,12 @@
+<!-- @dsCard group="Cashout" height=420 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.Cashout, h = React.createElement, D = C.Demo, Copy = C.Copy;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',null,h('div',{className:'co-grid',style:{flexWrap:'nowrap',overflowX:'auto'}},h(D,{caption:"History"},h('div',{style:{zoom:0.55,width:393}},h(C.HistorySheet))),h(D,{caption:"After a payout"},h('div',{style:{zoom:0.55,width:393}},h(C.HistorySheet,{paid:2.81})))),h('div',{className:'co-codes'},h(Copy,{label:'SwiftUI',code:"CashoutHistory(paid: lastPayout) { showHistory = false }"}),h(Copy,{label:'Figma',inline:true,code:"HistorySheet"}))));
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@
 
    What only the screen can do (where something is on the page, flying coins to a place) is set with referral.hooks, as the onboarding's is. */
 import { toast } from "../ui/toast.js";
+import { cashout } from "./cashout.js";
 
 export const MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
 export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
@@ -101,8 +102,9 @@ export const SCENARIOS = [
   { id: "many", label: "Many friends", at: "/", ch: 3 },
   { id: "welcome", label: "Welcome bonus", at: "/", ch: 7 },
 ];
-// the balances are the Home's own for a player of a week (5.900.378 coins, $99.99)
-const START_COINS = 5900378, START_CASH = 99.99;
+// the coins are the Home's own for a player of a week (5.900.378). The cash is not kept here: there is one wallet, the cash-out's
+// (core/cashout.js), which the Home's Cash out shows; a claim adds to it (recapGo).
+const START_COINS = 5900378;
 
 let S = null;                       // this run
 let runs = 0, pushT = 0, sharing = false;   // sharing: the phone's share menu is open
@@ -118,7 +120,7 @@ export const hooks = { rect: () => null, flyTo: () => Promise.resolve() };
 function fresh(scn) {
   const at = SCENARIOS.find((x) => x.id === scn) || SCENARIOS[0];
   const s = {
-    id: ++runs, scn, coins: START_COINS, cash: START_CASH, redeemed: false, me: null, friends: [], hubTab: "hub",
+    id: ++runs, scn, coins: START_COINS, redeemed: false, me: null, friends: [], hubTab: "hub",
     field: "", err: "", checking: false, linked: false, notice: false, fresh: false, did: {}, busy: false, nextN: 1, ch: at.ch,
     share: false, info: false, won: null, recap: null, cf: null, claim: null, push: null,
   };
@@ -132,7 +134,7 @@ function fresh(scn) {
     person({ n: 4, age: 42, earned: 15.4, days: 31, played: true, done: [true, true, true, true, true, true, true] }),
     person({ n: 5, age: 21, earned: 0.6, days: 0, played: true, inactive: 14 }),
   ];
-  if (scn === "many") { s.cash += 20; s.coins += 325000; }
+  if (scn === "many") s.coins += 325000;
   if (scn === "reward" || scn === "push") s.coins += 75000;
   if (scn === "welcome") { s.redeemed = true; s.me = person({ earned: 2.1, days: 2, played: true }); s.coins += 250000; }
   s.nextN = s.friends.length + 1;
@@ -254,7 +256,7 @@ export const referral = {
   async recapGo(from) {
     const s = S; if (!s || s.busy || !s.recap) return;
     s.busy = true;
-    const amt = s.claim.amount, was = s.cash;
+    const amt = s.claim.amount, was = cashout.state.balance;
     s.recap = null; emit();
     await sleep(reduce() ? 40 : 300);
     if (!alive(s)) return;
@@ -263,7 +265,7 @@ export const referral = {
     if (!alive(s)) return;
     await hooks.flyTo(from, '[data-rf="cfCash"]', 8, CASH);
     if (!alive(s)) return;
-    s.cash = round2(s.cash + amt); s.cf.cash = s.cash; s.cf.plus = true; s.busy = false; emit();
+    cashout.credit(amt); s.cf.cash = cashout.state.balance; s.cf.plus = true; s.busy = false; emit();
   },
   cfDone() { const s = S; if (!s || s.busy || !s.cf) return; s.cf = null; emit(); },
   /** a welcome gift: the coins fly to the balance on the page and it counts up */

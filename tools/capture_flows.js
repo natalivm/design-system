@@ -1,7 +1,7 @@
 /* Captures every screen of the Flows page from the real prototypes.
 
      node tools/capture_flows.js            all flows
-     node tools/capture_flows.js cashout    only the flow(s) named
+     node tools/capture_flows.js boost      only the flow(s) named
 
    Needs Playwright with Chromium (npm i playwright) and Python with Pillow. For each screen it drives
    the prototype in prototype/*.html to that state, saves website/flows/<flow>/<NN>-<slug>.webp (393 x 852
@@ -35,62 +35,6 @@ const TYPE = c => ['js', `(function(){var i=document.querySelector('#code');i.va
 const SIM = a => ['click', `.sim[data-a="${a}"]`];
 
 const FLOWS = [
-  {
-    id: 'cashout', feature: 'Cash out', title: 'Cash out', prototype: 'cashout-prototype.html',
-    blurb: 'From the green Cash out button on Home to the money on its way, then the wait for the next round of stars.',
-    screens: [
-      { name: 'Home', note: 'The Cash out button in the strip shows what is ready to take.', scenario: 'earned', do: [['wait', 1200]] },
-      { name: 'Cash-out sheet', note: 'The amount, the fee line and the two ways out.', do: [['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'History', note: 'Every payout so far, one tap from the sheet.', do: [['click', '#openHistory'], ['wait', 900]] },
-      { name: 'Success', note: 'Money is on the way. Done returns to Home.', do: [['click', '#histBack'], ['wait', 900], ['click', '#cashOut'], ['wait', 4200]] },
-      { name: 'Home, paid out', note: 'The strip reads $0.00 until more stars are earned.', do: [['click', '#successDone'], ['wait', 1600]] },
-      { name: 'Wait timer', note: 'Reopening the sheet shows when the next stars convert.', do: [['click', '#stripCash'], ['wait', 1200]] }
-    ]
-  },
-  {
-    id: 'cashout-states', feature: 'Cash out', title: 'Cash out · other states', prototype: 'cashout-prototype.html',
-    blurb: 'What the sheet says when there is nothing to take yet.',
-    screens: [
-      { name: 'Nothing earned', note: 'Oh no! A way back to the games.', scenario: 'empty', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'Waiting for stars', note: 'Stars are not money yet; a timer says when they convert.', scenario: 'waiting', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] },
-      { name: 'Balance limit', note: 'Cash out is paused until the balance drops under the limit.', scenario: 'limit', do: [['wait', 1000], ['click', '#stripCash'], ['wait', 1200]] }
-    ]
-  },
-  {
-    id: 'onboarding', feature: 'Onboarding', title: 'Onboarding · first session', prototype: 'onboarding-prototype.html',
-    blurb: "A new player's first minutes: terms, three coach marks, the first task and its welcome reward.",
-    screens: [
-      { name: 'Terms and conditions', note: 'Shown once, before anything else.', scenario: 'first', do: [['wait', 1800]] },
-      { name: 'Trusted by 10M+ users', note: 'Reviews and payout methods, with a way to skip.', do: [['click', '#termsOk'], ['wait', 1300]] },
-      { name: 'Coach mark 1', note: 'Collect game coins.', do: [['click', '#trustOk'], ['wait', 1600]] },
-      { name: 'Coach mark 2', note: 'Coins turn into money.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'Coach mark 3', note: 'Complete tasks to earn big.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'First task', note: 'The hand points at the reward to claim.', do: [['click', '#dim'], ['wait', 1400]] },
-      { name: 'Welcome reward', note: '+1,000 coins for the first claim.', do: [['click', '#btn0'], ['wait', 1800]] }
-    ]
-  },
-  {
-    id: 'onboarding-missions', feature: 'Onboarding', title: 'Onboarding · missions and rewards', prototype: 'onboarding-prototype.html',
-    blurb: 'Playing the next tasks, claiming each reward, the missions-complete card and the 2x coins offer.',
-    screens: [
-      { name: 'Second task', note: 'The next task is lit; the hand points at Go.', scenario: 'progress', do: [['wait', 2200]] },
-      { name: 'Task in progress', note: 'The bar fills while the player plays.', do: [['click', '#btn1'], ['wait', 1200]] },
-      { name: 'Ready to claim', note: 'The row turns green when the level is won.', do: [['until', "/Claim/.test(document.querySelector('#btn1').textContent)"], ['wait', 600]] },
-      { name: 'Third task', note: 'The first level is claimed; Kitchen Ninja is next.', do: [['click', '#btn1'], ['wait', 3200]] },
-      { name: 'Last claim', note: 'Kitchen Ninja is done; one tap to claim.', do: [['click', '#btn2'], ['until', "/Claim/.test(document.querySelector('#btn2').textContent)"], ['wait', 600]] },
-      { name: 'Missions complete', note: 'Congrats, with a watch-an-ad way to double it.', do: [['click', '#btn2'], ['until', "document.querySelector('#congrats').classList.contains('on')"], ['wait', 1600]] },
-      { name: '2x coins offer', note: 'Offered once the bonus has landed.', do: [['click', '#congratsOk'], ['until', "document.querySelector('#boost').classList.contains('on')"], ['wait', 1600]] },
-      { name: 'Boost active', note: 'The missions card shows 2x and a 15-minute clock.', do: [['click', '#boostOk'], ['wait', 2600]] }
-    ]
-  },
-  {
-    id: 'onboarding-push', feature: 'Onboarding', title: 'Onboarding · returning by notification', prototype: 'onboarding-prototype.html',
-    blurb: 'A player who left mid-way comes back from a push notification.',
-    screens: [
-      { name: 'Push notification', note: 'Progress, in the notification itself.', scenario: 'push', do: [['wait', 2200]] },
-      { name: 'Back in the app', note: 'The tap lands on the next task.', do: [['click', '#push'], ['wait', 2600]] }
-    ]
-  },
   {
     id: 'boost', feature: '2x coins', title: '2x coins', prototype: 'boost-prototype.html',
     blurb: 'Double coins for 24 hours: the offer, an ad to start, the live timer on Home and the progress so far.',

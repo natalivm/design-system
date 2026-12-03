@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// The cash-out sheet, in the states the prototype runs. One sheet: the hero says where you
-/// stand, the info row says what happens next, and the actions stay in the same place throughout
-/// so the button never moves between states.
+/// The cash-out sheet, as the Figma page "Home - Cash out" draws it (frames S1 to S5 and D1). One sheet that hugs what it holds and
+/// sits on the bottom of the screen: the grabber, the hero (the amount, or the clock while the stars convert), the info row, the red
+/// message at the cap, and the two buttons. Its words and numbers are CashoutFlow (generated from design-system/cashout-flow.json, the
+/// same ones the web app reads); this file is only how it looks.
 struct CashoutSheet: View {
     enum State: String, CaseIterable, Identifiable {
-        case earned, empty, limit, loading, pending
+        case earned, empty, limit, loading, pending, success
         var id: String { rawValue }
 
         var label: String {
@@ -15,72 +16,55 @@ struct CashoutSheet: View {
             case .limit: "At the cap"
             case .loading: "Cashing out"
             case .pending: "Converting"
+            case .success: "Cash out successful"
             }
         }
 
-        var eyebrow: String {
+        /// The flow's sheet for this state: at the cap and while cashing out it is the earned one.
+        var sheet: CashoutFlow.Sheet {
             switch self {
-            case .empty: "Oh no!"
-            case .pending: "Your stars convert in"
-            case .earned, .limit, .loading: "Well done!"
+            case .earned, .limit, .loading: CashoutFlow.Sheets.earned
+            case .empty: CashoutFlow.Sheets.empty
+            case .pending: CashoutFlow.Sheets.pending
+            case .success: CashoutFlow.Sheets.success
             }
         }
 
-        var amount: String {
+        /// The flow's player for this state, as the Figma frame shows it.
+        var scenario: CashoutFlow.Scenario {
             switch self {
-            case .empty: "$0.00"
-            case .pending: "3:14:03"       // counting, so it reads as a clock
-            case .earned, .limit, .loading: "$0.32"
+            case .earned, .loading: CashoutFlow.Scenarios.earned
+            case .limit: CashoutFlow.Scenarios.limit
+            case .empty: CashoutFlow.Scenarios.empty
+            case .pending, .success: CashoutFlow.Scenarios.waiting
             }
         }
-
-        var sub: String? {
-            switch self {
-            case .empty: "Play more to earn your first reward."
-            case .pending: nil
-            case .earned, .limit, .loading: "Earned and ready to cash out."
-            }
-        }
-
-        var note: String {
-            self == .limit
-                ? "You’ve reached the maximum balance. Cash out to keep earning."
-                : "Your stars turn into rewards in 3h 45m. The more stars, the higher the reward."
-        }
-
-        var primary: String {
-            switch self {
-            case .empty, .pending: "Play games"
-            case .loading: "Cashing out…"
-            case .earned, .limit: "Cash out"
-            }
-        }
-
-        var secondary: String {
-            switch self {
-            case .empty, .pending: "Back to home"
-            case .earned, .limit, .loading: "Keep playing"
-            }
-        }
-
-        var showsHistory: Bool { self != .empty }
     }
 
     let state: State
+    /// The amount to show; nil shows the scenario's (the payout just made on the success sheet).
+    var amount: Double? = nil
+    /// The converting sheet's clock, in seconds; nil shows the scenario's.
+    var secondsLeft: Int? = nil
+    /// The Home's Convert in, as the info row says it.
+    var convert: String = "3h 45m"
     var onPrimary: () -> Void = {}
     var onSecondary: () -> Void = {}
     var onHistory: () -> Void = {}
 
+    private var sheet: CashoutFlow.Sheet { state.sheet }
+    private var cashing: Bool { state == .loading }
+
     var body: some View {
-        VStack(spacing: 16) {
-            hero
-            InfoRow(text: state.note)
-            Spacer(minLength: 0)
-            VStack(spacing: 4) {
+        SheetBody {
+            if sheet.showsClock { countdown } else { hero }
+            if sheet.showsInfo { InfoRow(convert: convert) }
+            if state == .limit { LimitMessage() }
+            VStack(spacing: 8) {
                 Button(action: onPrimary) {
                     HStack(spacing: 8) {
-                        if state == .loading { ProgressView().tint(.white) }
-                        Text(state.primary)
+                        if cashing { ProgressView().tint(Color.onAccent) }
+                        Text(cashing ? CashoutFlow.cashing : sheet.primary)
                     }
                     .font(.ds(.headline))
                     .foregroundStyle(Color.onAccent)
@@ -89,71 +73,118 @@ struct CashoutSheet: View {
                     .background(Color.blue500, in: Capsule())
                 }
                 .buttonStyle(.plain)
-                .disabled(state == .loading)
+                .disabled(cashing)   // stays solid, as Figma draws it (S3)
 
-                Button(state.secondary, action: onSecondary)
+                Button(sheet.secondary, action: onSecondary)
                     .font(.ds(.headline))
                     .foregroundStyle(Color.link)
-                    .frame(maxWidth: .infinity, minHeight: Size.hitTarget)
+                    .frame(minHeight: Size.hitTarget)
+                    .padding(.horizontal, 20)
                     .buttonStyle(.plain)
+                    .disabled(cashing)
             }
-        }
-        .padding(.top, 52)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 34)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Color.surface)
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32, style: .continuous))
-        .overlay(alignment: .top) {
-            Capsule()
-                .fill(Color.ink.opacity(0.22))
-                .frame(width: 36, height: 5)
-                .padding(.top, 6)
         }
     }
 
+    /// AmountHero: the reward gradient, or navy when there is nothing to cash out.
     private var hero: some View {
-        VStack(spacing: 8) {
-            Text(state.eyebrow)
+        let money = state == .success ? (amount ?? state.scenario.paid ?? 0) : (amount ?? state.scenario.balance)
+        return VStack(spacing: 8) {
+            Text(sheet.eyebrow)
                 .font(.ds(.callout))
-            Text(state.amount)
+            Text(CashoutFlow.money(money))
                 .font(.ds(.amount))
-                .monospacedDigit()
+                .tracking(-0.5)
                 .contentTransition(.numericText())
-            if let sub = state.sub {
+            if let sub = sheet.sub {
                 Text(sub)
                     .font(.ds(.subheadline))
-                    .opacity(0.92)
+                    .opacity(0.9)
             }
-            if state.showsHistory {
+            if sheet.showsHistory {
                 Button(action: onHistory) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 4) {
                         Image("history")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 16, height: 16)
-                        Text("History")
+                        Text(CashoutFlow.historyPill)
                     }
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.ds(.caption))
                     .frame(height: Size.pillHeight)
-                    .padding(.horizontal, 14)
-                    .background(Color.green700, in: Capsule())
+                    .padding(.horizontal, 12)
+                    .background(Color.white.opacity(0.2), in: Capsule())
+                    .frame(minHeight: Size.hitTarget)   // a 44 pt target around the 32 pt pill
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .padding(.top, 2)
+                .disabled(cashing)
+                .padding(.vertical, -6)   // the extra target does not push the hero apart: the pill sits 8 under the subtitle
             }
         }
         .foregroundStyle(Color.onAccent)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 30)
+        .padding(.vertical, 24)
         .padding(.horizontal, 20)
-        .background(.reward, in: RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
+        .background(heroFill, in: RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
+    }
+
+    private var heroFill: AnyShapeStyle {
+        state == .empty ? AnyShapeStyle(Color.navy900) : AnyShapeStyle(LinearGradient.reward)
+    }
+
+    /// Countdown: the converting sheet's clock, in the Large Title style.
+    private var countdown: some View {
+        let left = secondsLeft ?? state.scenario.wait
+        return VStack(spacing: 8) {
+            Text(sheet.eyebrow)
+                .font(.ds(.subheadline))
+                .opacity(0.85)   // as Figma's Countdown card sets its caption
+            Text(CashoutFlow.clock(left))
+                .font(.ds(.largeTitle))
+                .monospacedDigit()   // it ticks: the digits keep their places
+                .contentTransition(.numericText(countsDown: true))
+        }
+        .foregroundStyle(Color.onAccent)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 24)
+        .padding(.horizontal, 20)
+        .background(Color.navy900, in: RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }
 
+/// The white sheet the cash-out is drawn on: top corners of 32, the grabber inside it, 24 between its parts, and 32 under the last one.
+struct SheetBody<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Capsule()
+                .fill(Color.grabber)
+                .frame(width: 36, height: 5)
+                .accessibilityHidden(true)
+            content
+        }
+        .padding(.top, 5)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 32)
+        .frame(maxWidth: .infinity)
+        .background(Color.surface)
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32, style: .continuous))
+    }
+}
+
+/// InfoRow: the bulb, and when the stars next turn into rewards (the time in bold).
 struct InfoRow: View {
-    let text: String
+    var convert: String = "3h 45m"
+
+    private var text: AttributedString {
+        var a = AttributedString(CashoutFlow.info(convert: convert))
+        if let r = a.range(of: convert + ".") { a[r].font = .ds(.subheadline).bold() }
+        return a
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -161,11 +192,12 @@ struct InfoRow: View {
                 .fill(Color.green700)
                 .frame(width: Size.iconTile, height: Size.iconTile)
                 .overlay {
-                    Image("icons-coin")
+                    Image("tip-bulb")   // Figma's Icon/Tip
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 22, height: 22)
+                        .frame(width: 18, height: 28.2)
                 }
+                .accessibilityHidden(true)
             Text(text)
                 .font(.ds(.subheadline))
                 .foregroundStyle(Color.ink)
@@ -177,122 +209,93 @@ struct InfoRow: View {
     }
 }
 
-/// What the sheet shows behind the History pill.
+/// The red message at the cap.
+struct LimitMessage: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "exclamationmark.circle")
+                .font(.system(size: 17, weight: .medium))
+                .frame(width: 20, height: 20)
+                .accessibilityHidden(true)
+            Text(CashoutFlow.limit)
+                .font(.ds(.subheadline))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .foregroundStyle(Color.danger)
+        .padding(.vertical, 12)
+        .padding(.horizontal, 16)
+        .background(Color.dangerSurface, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// What the sheet shows behind the History pill (Figma H1, and H2 after a payout): HistoryHeader over HistoryList.
 struct CashoutHistory: View {
-    struct Entry: Identifiable {
-        let id = UUID()
-        let date: String
-        let status: String
-        let amount: String
-        var tint: Color {
-            switch status {
-            case "Paid": .success
-            case "Failed": .danger
-            default: .inkSecondary
-            }
+    /// The payout just made, shown first as Today, Pending.
+    var paid: Double? = nil
+    var onBack: () -> Void = {}
+
+    private var rows: [CashoutFlow.History.Entry] {
+        (paid.map { [CashoutFlow.History.Entry(date: CashoutFlow.History.today, status: "pending", amount: $0)] } ?? []) + CashoutFlow.History.entries
+    }
+
+    private func tint(_ status: String) -> Color {
+        switch status {
+        case "paid": .success
+        case "failed": .danger
+        default: .inkSecondary
         }
     }
 
-    var entries: [Entry] = [
-        .init(date: "April 26", status: "Paid", amount: "$1.30"),
-        .init(date: "April 3", status: "Paid", amount: "$0.32"),
-        .init(date: "March 22", status: "Pending", amount: "$0.86"),
-        .init(date: "March 14", status: "Failed", amount: "$1.12")
-    ]
-    var onBack: () -> Void = {}
-
     var body: some View {
-        VStack(spacing: 16) {
+        SheetBody {
             ZStack {
-                Text("History").font(.ds(.headline).weight(.bold)).foregroundStyle(Color.ink)
+                Text(CashoutFlow.History.title)
+                    .font(.ds(.headline).weight(.bold))
+                    .foregroundStyle(Color.ink)
+                    .accessibilityAddTraits(.isHeader)
                 HStack {
-                    Button("Back", action: onBack)
-                        .font(.system(size: 13, weight: .semibold))
+                    Button(CashoutFlow.History.back, action: onBack)
+                        .font(.ds(.caption))
                         .foregroundStyle(Color.ink)
                         .frame(height: Size.pillHeight)
                         .padding(.horizontal, 14)
                         .background(Color.surfaceGrouped, in: Capsule())
+                        .frame(minHeight: Size.hitTarget)
+                        .contentShape(Rectangle())
                         .buttonStyle(.plain)
                     Spacer()
                 }
             }
-            .frame(minHeight: Size.hitTarget)
+            .frame(height: Size.hitTarget)
 
             VStack(spacing: 0) {
-                ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
-                    HStack {
+                ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                    if index > 0 {
+                        Rectangle().fill(Color.separator).frame(height: 1).padding(.leading, 16)
+                    }
+                    HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(entry.date).font(.ds(.subheadline)).foregroundStyle(Color.ink)
-                            Text(entry.status).font(.ds(.caption)).foregroundStyle(entry.tint)
+                            Text(row.date).font(.ds(.headline)).foregroundStyle(Color.ink)
+                            Text(CashoutFlow.History.label(row.status)).font(.ds(.footnote)).foregroundStyle(tint(row.status))
                         }
-                        Spacer()
-                        Text(entry.amount)
+                        Spacer(minLength: 0)
+                        Text(CashoutFlow.money(row.amount))
                             .font(.ds(.headline))
-                            .monospacedDigit()
                             .foregroundStyle(Color.ink)
                     }
                     .padding(.vertical, 12)
-                    if index < entries.count - 1 {
-                        Rectangle().fill(Color.separator).frame(height: 1)
-                    }
+                    .padding(.horizontal, 16)
+                    .accessibilityElement(children: .combine)
                 }
             }
-            .padding(.horizontal, 16)
             .background(Color.surfaceGrouped, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-
-            Spacer(minLength: 0)
-        }
-        .padding(.top, 52)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 34)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Color.surface)
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32, style: .continuous))
-    }
-}
-
-/// The end of the flow: the money is on its way.
-struct CashoutSuccess: View {
-    var amount: String = "$2.81"
-    var onDone: () -> Void = {}
-
-    var body: some View {
-        ZStack {
-            Color(red: 0.26, green: 0.26, blue: 0.26).ignoresSafeArea()
-            VStack(spacing: 0) {
-                Image("success-art")
-                    .resizable()
-                    .scaledToFit()
-                    .accessibilityLabel("The fox relaxing on a beach")
-                VStack(spacing: 14) {
-                    Text("Cash out successful!")
-                        .font(.ds(.title2))
-                        .foregroundStyle(Color.green700)
-                        .multilineTextAlignment(.center)
-                    Text("Your \(amount) is on the way.")
-                        .font(.ds(.subheadline))
-                        .foregroundStyle(Color.ink)
-                    Button("Done", action: onDone)
-                        .font(.ds(.headline))
-                        .foregroundStyle(Color.onAccent)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: Size.controlHeight)
-                        .background(Color.blue500, in: Capsule())
-                        .buttonStyle(.plain)
-                }
-                .padding(.top, 8)
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
-                .background(Color.surface)
-                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: Radius.xl,
-                                                  bottomTrailingRadius: Radius.xl, style: .continuous))
-                .padding(.horizontal, 22)
-            }
         }
     }
 }
 
-#Preview("Earned") { CashoutSheet(state: .earned) }
-#Preview("Converting") { CashoutSheet(state: .pending) }
-#Preview("History") { CashoutHistory() }
-#Preview("Success") { CashoutSuccess() }
+#Preview("Earned") { VStack { Spacer(); CashoutSheet(state: .earned) }.background(Color.scrim).ignoresSafeArea(edges: .bottom) }
+#Preview("At the cap") { VStack { Spacer(); CashoutSheet(state: .limit) }.background(Color.scrim).ignoresSafeArea(edges: .bottom) }
+#Preview("Converting") { VStack { Spacer(); CashoutSheet(state: .pending) }.background(Color.scrim).ignoresSafeArea(edges: .bottom) }
+#Preview("Success") { VStack { Spacer(); CashoutSheet(state: .success) }.background(Color.scrim).ignoresSafeArea(edges: .bottom) }
+#Preview("History") { VStack { Spacer(); CashoutHistory(paid: 2.81) }.background(Color.scrim).ignoresSafeArea(edges: .bottom) }

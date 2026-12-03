@@ -1,4 +1,5 @@
-/** BestPlay design system components. Web previews of SwiftUI views; props mirror the Swift initializers.
+/** BestPlay design system components. Web previews of SwiftUI views; props mirror the Swift initializers. The cash-out components
+ *  say the words of design-system/cashout-flow.json, which the build puts into bundle.js.
  *  bundle.js and onboarding.js are plain scripts (not modules): load React 18 first, then they add
  *  every component to `window.Cashout`. */
 import type { CSSProperties, ReactNode } from "react";
@@ -7,9 +8,12 @@ export interface ButtonProps {
   /** filled = the one primary action; plain = text-only secondary action. */
   variant?: "filled" | "plain";
   fullWidth?: boolean;
+  /** Fades it (Figma State=Disabled). */
   disabled?: boolean;
-  /** Shows a spinner and disables the button. */
+  /** Shows a spinner and stops it answering; it stays solid (Figma State=Loading). */
   loading?: boolean;
+  /** Stops it answering but keeps its look: the sheet's other controls while it cashes out (Figma S3). */
+  inactive?: boolean;
   loadingLabel?: string;
   onClick?: () => void;
   className?: string;
@@ -37,6 +41,8 @@ export interface PillProps {
   /** Translucent white fill for use on the green hero. */
   glass?: boolean;
   icon?: string;
+  /** Stops it answering but keeps its look. */
+  inactive?: boolean;
   onClick?: () => void;
   children?: ReactNode;
 }
@@ -68,6 +74,24 @@ export interface HistoryListProps {
   locale?: string;
 }
 
+export interface HistoryHeaderProps {
+  /** The Back button's label; the flow's ("Back") when left out. */
+  back?: string;
+  onBack?: () => void;
+  /** The title; the flow's ("History") when left out. */
+  children?: ReactNode;
+}
+
+export interface HistorySheetProps {
+  /** The rows; the flow's history when left out. */
+  items?: HistoryItem[];
+  /** The payout just made, put on top as Today, Pending. */
+  paid?: number;
+  currency?: string;
+  locale?: string;
+  onBack?: () => void;
+}
+
 export interface StatTileProps {
   label: string;
   value: string;
@@ -93,11 +117,16 @@ export interface CashoutSheetProps {
   locale?: string;
   /** Seconds left on the pending countdown. */
   seconds?: number;
-  /** Seconds until conversion, for InfoRow. Ignored in `pending`, which shows only the countdown. */
+  /** Seconds until conversion, for InfoRow (every state but success). */
   secondsLeft?: number;
   live?: boolean;
+  /** Cashing out (S3): the primary spins and stays solid; the secondary and the History pill stop answering. */
   loading?: boolean;
+  /** At the cap (S2): the red message above the buttons. */
   limitReached?: boolean;
+  onPrimary?: () => void;
+  onSecondary?: () => void;
+  onHistory?: () => void;
 }
 
 /* ---------- onboarding ---------- */
@@ -203,6 +232,8 @@ export interface CashoutComponents {
   InfoRow: C<InfoRowProps>;
   Countdown: C<CountdownProps>;
   HistoryList: C<HistoryListProps>;
+  HistoryHeader: C<HistoryHeaderProps>;
+  HistorySheet: C<HistorySheetProps>;
   StatTile: C<StatTileProps>;
   InlineMessage: C<InlineMessageProps>;
   TabBar: C<TabBarProps>;

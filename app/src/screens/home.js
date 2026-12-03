@@ -1,8 +1,9 @@
 /* The Home, from the Figma design: coins, the convert timer and Cash out on top; the event, today's goal, the three tiles, the ad and the
    games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the parts that scroll.
 
-   What opens what: Cash out opens the Cash out prototype and today's goal ("Double Your Coins") the 2x coins one; the rest says what is
-   coming next (ui/toast.js) until its screen is built.
+   What opens what: Cash out opens the cash-out sheet over this Home (core/cashout.js, screens/cashout-ui.js: the Figma page "Home - Cash
+   out"), and its amount is the cash-out's balance, grey at $0.00; today's goal ("Double Your Coins") opens the 2x coins prototype; the
+   rest says what is coming next (ui/toast.js) until its screen is built.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
    its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
@@ -11,6 +12,7 @@
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
+import { embed } from "../core/embed.js";
 import { money } from "../core/onboarding.js";
 import { usd } from "../core/referral.js";
 import { press } from "../ui/kit.js";
@@ -18,9 +20,12 @@ import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
+import { cashout, cash } from "../core/cashout.js";
+import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
 
 const A = (f) => "assets/home/" + f;
+const ONBOARDING_CASH = 5.37;   // what a first-time player's Cash out button shows (the Figma page "Home - Onboarding")
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
 let asked = false;
 
@@ -76,20 +81,22 @@ function useBalance(to, run) {
 
 export function Home({ nav }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
-  const [sheet, setSheet] = useState(() => { if (!openedOnHome || asked) return ""; asked = true; return "in"; });
+  const [sheet, setSheet] = useState(() => { if (embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
   const scroller = useRef(null);
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
   const go = (path) => () => nav.go(path);
-  // the balances: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own numbers and
-  // count up as coins land); neither running, the design's
-  const ob = useOnboarding(), rf = useReferral();
+  // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
+  // number and count up as coins land). Cash: one wallet, the cash-out's (core/cashout.js), which the Cash out sheet pays out and the
+  // Referral's claims add to; a first-time player's button shows the onboarding's amount, and the sheet says the same.
+  const ob = useOnboarding(), rf = useReferral(), co = useCashout();
   const own = ob ? ob.coins : rf ? rf.coins : null;
   const shown = useBalance(own, ob ? ob.id : rf ? rf.id : 0);
-  const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", cash = ob ? "$5.37" : rf ? usd(rf.cash) : "$99.99";
+  const balance = ob ? ONBOARDING_CASH : co.balance;
+  const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", amount = cash(balance);
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${cash} onCash=${go("/prototypes/cashout/manual")} />
+    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open(ob ? ONBOARDING_CASH : null)} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${soon("Events")} onInfo=${soon("Event rules")} />
@@ -112,6 +119,7 @@ export function Home({ nav }) {
     </nav>
 
     <${OnboardingLayer} scroller=${scroller} />
+    <${CashoutLayer} />
     ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}
   </section>`;
 }

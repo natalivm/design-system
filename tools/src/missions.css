@@ -1,0 +1,51 @@
+/* ---------- MissionCard ---------- */
+.mc-wrap { padding: 8px 7px 0; }
+.mc { position: relative; border-radius: 16px; background: linear-gradient(180deg, var(--mission-top) 24%, var(--mission-bottom)); box-shadow: 0 2px 4px rgba(0,0,0,.4); color: #fff; }
+.mc-head { position: relative; height: 112px; border-radius: 16px 16px 0 0; }
+.mc-fox { position: absolute; left: 2px; top: -6px; width: 128px; pointer-events: none; }
+.mc-timer { position: absolute; left: 50%; top: 10px; margin-left: -34px; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 12px 0 2px; border-radius: 999px; background: var(--chip-dark, rgba(0,0,0,.55)); color: var(--gold); font-size: 15px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mc-timer img { width: 22px; height: 22px; }
+.mc-title { position: absolute; left: 132px; right: 12px; top: 44px; text-align: center; font-size: 17px; line-height: 22px; font-weight: 700; text-shadow: 0 2px 0 rgba(20,0,60,.45); }
+.mc-dots { position: absolute; left: 132px; right: 12px; top: 74px; display: flex; justify-content: center; gap: 8px; }
+.mc-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--mint); box-sizing: border-box; display: grid; place-items: center; transition: background .3s, transform .4s var(--bouncy); }
+.mc-dot svg { width: 14px; height: 14px; opacity: 0; transform: scale(.3); transition: opacity .2s, transform .35s var(--bouncy); }
+.mc-dot.done { background: var(--green-700); border-color: #fff; transform: scale(1.08); }
+.mc-dot.done svg { opacity: 1; transform: none; }
+.mc-toggle { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.mc-toggle i { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 17px solid #fff; transition: transform .3s var(--smooth); }
+.mc.collapsed .mc-toggle i { transform: rotate(180deg); }
+.mc-rows { display: grid; gap: 8px; padding: 4px 12px 12px; overflow: hidden; transition: max-height .45s var(--smooth), opacity .3s, padding .45s var(--smooth), visibility 0s; max-height: 240px; }
+/* visibility flips only once the collapse has finished (the .45s delay on its transition), so the rows still animate closed, and the hidden buttons leave the tab order */
+.mc.collapsed .mc-rows { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, .45s; }
+.mc-done { display: none; position: absolute; left: 132px; right: 12px; top: 72px; justify-content: center; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 700; }
+.mc-done img { width: 22px; }
+.mc.finished .mc-dots { display: none; } .mc.finished .mc-done { display: flex; }
+
+/* ---------- MissionRow ---------- */
+.mr { position: relative; display: flex; align-items: center; height: 52px; border-radius: 12px; background: var(--row); color: var(--ink); box-shadow: 0 2px 2px rgba(0,0,0,.45); overflow: hidden; transition: background .3s, box-shadow .3s; }
+.mr-coin { flex: none; width: 69px; height: 100%; background: var(--row-coin); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 700; }
+.mr-coin img { width: 20px; height: 20px; }
+.mr-main { flex: 1; min-width: 0; padding: 0 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.mr-title { font-size: 13px; line-height: 18px; font-weight: 600; }
+.mr-title b { font-weight: 800; }
+.mr-bar { height: 16px; border-radius: 999px; background: var(--navy-900); position: relative; overflow: hidden; display: none; }
+.mr-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mint); border-radius: 999px; transition: width .35s var(--smooth); }
+.mr-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #fff; text-shadow: 0 1px 1px rgba(0,7,72,.8); }
+.mr.progress .mr-bar { display: block; }
+.mr.progress { height: auto; min-height: 52px; align-items: stretch; }
+.mr.progress .mr-main { padding-block: 5px; }
+.mr.progress .mr-coin { height: auto; }
+.mr.progress > :not(.mr-coin):not(.mr-main) { align-self: center; }
+.mr-btn { flex: none; position: relative; margin-right: 8px; min-width: 76px; height: 32px; padding: 0 16px; border: 0; border-radius: 999px; font: 700 15px/20px var(--font); cursor: pointer; background: var(--blue-500); color: var(--on-accent); transition: transform .15s var(--snappy), opacity .15s; }
+.mr-btn::after { content: ""; position: absolute; inset: -6px -4px; }
+.mr-btn:active { transform: scale(.95); opacity: .8; }
+.mr-btn:disabled { cursor: default; }
+.mr.claim .mr-btn { background: var(--claim-b); color: var(--claim-ink); animation: ob-pulse 1.2s var(--smooth) infinite; }
+@keyframes ob-pulse { 50% { box-shadow: 0 0 0 6px rgba(11,221,102,.28); } }
+.mr.progress .mr-btn { opacity: .45; }
+.mr.claimed { background: var(--green-700); color: #fff; box-shadow: inset 0 0 0 2px var(--mint); }
+.mr.claimed .mr-coin { background: rgba(0,0,0,.18); opacity: .7; }
+.mr.claimed .mr-btn { background: none; color: #fff; animation: none; padding: 0 6px; }
+.mc-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.mr-btn:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+
