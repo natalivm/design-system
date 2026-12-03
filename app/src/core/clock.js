@@ -1,4 +1,4 @@
-/* The countdowns on the Home. An active timer (less than a day left) is written the same way everywhere, hours:minutes:seconds, 22:20:15,
+/* The countdowns on the Home, Events and the Leaderboard. An active timer (less than a day left) is written the same way everywhere, hours:minutes:seconds, 22:20:15,
    and counts down while the app is open; one that counts in days ("3d 8h" on the missions card) is plain text and does not move.
 
    They all start when the app opens, from the sample times of the design (the text in the Figma components), and run while it is open: going
@@ -12,6 +12,8 @@ export const START = {
   convert: 3 * 3600 + 45 * 60,        // "Convert in" in the top bar (design: 3h 45m)
   event: 22 * 3600 + 30 * 60,         // "Starts in" on the event banner (design: 22h:30m)
   goal: 4 * 3600 + 15 * 60 + 25,      // today's goal (design: 04:15:25)
+  july: 4 * 3600 + 15 * 60 + 25,      // the July event on Events, running now (design: 04:15:25)
+  tournament: 22 * 3600 + 15 * 60 + 22,   // the weekly tournament on the Leaderboard (design: 22:15:22)
 };
 const t0 = Date.now();
 

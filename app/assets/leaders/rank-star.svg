@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="136.595" height="134.62" viewBox="0 0 136.595 134.62" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Star 4" filter="url(#filter0_d_0_77)">
+<use xlink:href="#stroke0_0_77" fill="#EE9827"/>
+<mask id="stroke1_0_77" fill="white">
+<use xlink:href="#stroke0_0_77"/>
+</mask>
+<path d="M68.2973 0.3L85.5433 18.9169L110.721 15.7411L111.966 41.088L133.295 54.8392L117.955 75.056L125.455 99.3L100.709 104.927L90.8706 128.32L68.2973 116.724L45.724 128.32L35.8854 104.927L11.1396 99.3L18.6394 75.056L3.3 54.8392L24.6288 41.088L25.8733 15.7411L51.0513 18.9169L68.2973 0.3Z" stroke-width="6" stroke="#572D07" mask="url(#stroke1_0_77)"/>
+<path d="M68.2973 0.3L85.5433 18.9169L110.721 15.7411L111.966 41.088L133.295 54.8392L117.955 75.056L125.455 99.3L100.709 104.927L90.8706 128.32L68.2973 116.724L45.724 128.32L35.8854 104.927L11.1396 99.3L18.6394 75.056L3.3 54.8392L24.6288 41.088L25.8733 15.7411L51.0513 18.9169L68.2973 0.3Z" stroke-width="6" stroke="url(#paint0_linear_0_77)" mask="url(#stroke1_0_77)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_77" x="0" y="0" width="136.595" height="134.62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="1.65"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.77 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_77"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_77" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_77" x1="68.2973" y1="0.3" x2="68.2973" y2="132.3" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC527"/>
+<stop offset="1" stop-color="#B85E04"/>
+</linearGradient>
+<path id="stroke0_0_77" d="M68.2973 0.3L85.5433 18.9169L110.721 15.7411L111.966 41.088L133.295 54.8392L117.955 75.056L125.455 99.3L100.709 104.927L90.8706 128.32L68.2973 116.724L45.724 128.32L35.8854 104.927L11.1396 99.3L18.6394 75.056L3.3 54.8392L24.6288 41.088L25.8733 15.7411L51.0513 18.9169L68.2973 0.3Z"/>
+</defs>
+</svg>

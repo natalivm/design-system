@@ -36,18 +36,20 @@ export function TopStrip({ coins, cash, onCash, still, mark }) {
 }
 
 /* ---------- the event banner ---------- */
-export function Banner({ onOpen, onInfo }) {
+// The same banner is the August card on Events (screens/events.js): a change here shows in both. There it is `plain`: the art without the
+// chip, the dots and the "i", because the card says when it starts in its own row above.
+export function Banner({ onOpen, onInfo, plain }) {
   const left = useRemaining("event", 60);   // the label is kept to the minute; the chip counts the seconds
-  return html`<div class="hm-sec hm-banner">
+  return html`<div class=${"hm-sec hm-banner" + (plain ? " plain" : "")}>
     <button class="hm-btn hit" aria-label=${`The $4,000 Treasure Trove. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="fill" src=${A("banner-bg.webp")} alt="" />
       <img class="f" style="--x:20.4;--y:39.1;--w:469;--h:230.5" src=${A("banner-title.webp")} alt="" />
-      <span class="pill"></span>
+      ${!plain && html`<span class="pill"></span>
       <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:38">Starts in</span>
       <span class="t r chip tick" style="--x:0;--y:289;--w:442;--fs:40"><${Countdown} id="event" /></span>
-      <span class="dots"><i></i><i></i><i></i><i></i></span>
+      <span class="dots"><i></i><i></i><i></i><i></i></span>`}
     </button>
-    <button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>
+    ${!plain && html`<button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>`}
   </div>`;
 }
 
