@@ -27,7 +27,7 @@ export function useOnboarding() {
   useEffect(() => {
     const f = () => tick((n) => n + 1);
     const off = onboarding.subscribe(f);
-    if (onboarding.state) f();   // a run that began before this was listening (the state viewer opens the app in the middle of one)
+    if (onboarding.state) f();   // a run that began before this was listening (the website opens the app in the middle of one)
     return off;
   }, []);
   return onboarding.state;

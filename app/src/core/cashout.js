@@ -5,7 +5,7 @@
    is what happens, in what order.
 
    There is always a run, so the Home always has a balance to show. It starts as the "earned" scenario; the debug dashboard ("Cash out",
-   main.js) and the website's state viewer (show) start another.
+   main.js) and the website's web-app prototype (core/embed.js) start another.
 
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
    waitEnds: when the stars have converted again, after a payout (a time, 0 when not waiting)

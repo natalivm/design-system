@@ -354,8 +354,7 @@ export const FLOW = {
      "to": "N2",
      "via": "Accept"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Screens/OnboardingStep.swift"
+   ]
   },
   {
    "id": "N2",
@@ -372,8 +371,7 @@ export const FLOW = {
      "to": "H1",
      "via": "Continue or Skip"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Screens/OnboardingStep.swift"
+   ]
   },
   {
    "id": "H1",
@@ -390,8 +388,7 @@ export const FLOW = {
      "to": "H2",
      "via": "tap anywhere"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "H2",
@@ -408,8 +405,7 @@ export const FLOW = {
      "to": "H3",
      "via": "tap anywhere"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "H3",
@@ -426,8 +422,7 @@ export const FLOW = {
      "to": "H4",
      "via": "tap anywhere"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "H4",
@@ -444,8 +439,7 @@ export const FLOW = {
      "to": "R1",
      "via": "Claim"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "R1",
@@ -462,8 +456,7 @@ export const FLOW = {
      "to": "R2",
      "via": "Awesome!"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Screens/RewardCard.swift"
+   ]
   },
   {
    "id": "R2",
@@ -490,8 +483,7 @@ export const FLOW = {
      "to": "M8",
      "via": "after the third claim"
     }
-   ],
-   "nativePath": null
+   ]
   },
   {
    "id": "H5",
@@ -508,8 +500,7 @@ export const FLOW = {
      "to": "M3",
      "via": "Go"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M1",
@@ -525,8 +516,7 @@ export const FLOW = {
     "go"
    ],
    "done": 0,
-   "next": [],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   "next": []
   },
   {
    "id": "M2",
@@ -542,8 +532,7 @@ export const FLOW = {
     "go"
    ],
    "done": 1,
-   "next": [],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   "next": []
   },
   {
    "id": "M3",
@@ -564,8 +553,7 @@ export const FLOW = {
      "to": "M4",
      "via": "level won"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M4",
@@ -586,8 +574,7 @@ export const FLOW = {
      "to": "M5",
      "via": "Claim"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M5",
@@ -608,8 +595,7 @@ export const FLOW = {
      "to": "M6",
      "via": "Go"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M6",
@@ -630,8 +616,7 @@ export const FLOW = {
      "to": "M7",
      "via": "10 levels played"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M7",
@@ -652,8 +637,7 @@ export const FLOW = {
      "to": "M8",
      "via": "Claim"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "M8",
@@ -674,8 +658,7 @@ export const FLOW = {
      "to": "F1",
      "via": "after a short pause"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Components/Missions.swift"
+   ]
   },
   {
    "id": "F1",
@@ -692,8 +675,7 @@ export const FLOW = {
      "to": "F2",
      "via": "Get double (video) or Claim"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Screens/RewardCard.swift"
+   ]
   },
   {
    "id": "F2",
@@ -710,8 +692,7 @@ export const FLOW = {
      "to": "F3",
      "via": "Boost now (video) or Skip"
     }
-   ],
-   "nativePath": "ios/Cashout/Sources/Screens/RewardCard.swift"
+   ]
   },
   {
    "id": "F3",
@@ -726,8 +707,7 @@ export const FLOW = {
     "bonus": true,
     "collapsed": true
    },
-   "next": [],
-   "nativePath": null
+   "next": []
   },
   {
    "id": "P1",
@@ -746,8 +726,7 @@ export const FLOW = {
      "to": "H5",
      "via": "tap the notification"
     }
-   ],
-   "nativePath": null
+   ]
   },
   {
    "id": "H6",
@@ -758,8 +737,7 @@ export const FLOW = {
    "native": null,
    "web": false,
    "note": "Designed, not in the app (Q1 on the Figma page).",
-   "next": [],
-   "nativePath": null
+   "next": []
   }
  ]
 };

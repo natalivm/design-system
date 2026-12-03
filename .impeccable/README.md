@@ -45,8 +45,8 @@ python3 -m http.server 4177 --directory dist
 .claude/skills/impeccable/scripts/impeccable detect --no-advisory http://localhost:4177/
 ```
 
-Scan each route separately (`#overview`, `#flows`, `#states`, `#boost`, `#motion`, `#writing`; `#foundations`
-and `#components` are parked and have no route, see the main README) and the three prototypes under
+Scan each route separately (`#overview`, `#onboarding`, `#boost`; `#foundations`
+and `#components` are parked and have no route, see the main README) and the pages under
 `/prototype/`. The detector does not follow hash routes' content into iframes, so
-`/prototype/boost.html`, `survey.html` and `referral.html` need their own scans (and
-`/app/index.html?flow=onboarding&state=H3` and `?flow=cashout&state=S1`, the live app the States tab frames).
+`/prototype/boost.html`, `survey.html`, `referral.html` and `webapp.html?flow=onboarding` need their own scans (and
+`/app/index.html?flow=onboarding&scenario=first` and `?flow=cashout&scenario=earned`, the live app the web-app page frames).

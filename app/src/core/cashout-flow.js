@@ -184,7 +184,6 @@ export const FLOW = {
      "via": "Cash out, at the cap"
     }
    ],
-   "nativePath": null,
    "key": "home:money"
   },
   {
@@ -209,7 +208,6 @@ export const FLOW = {
      "via": "Cash out, before any payout"
     }
    ],
-   "nativePath": null,
    "key": "home:zero"
   },
   {
@@ -238,7 +236,6 @@ export const FLOW = {
      "via": "Keep playing"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "sheet:earned"
   },
   {
@@ -267,7 +264,6 @@ export const FLOW = {
      "via": "Keep playing"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "sheet:limit"
   },
   {
@@ -289,7 +285,6 @@ export const FLOW = {
      "via": "payout confirmed"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "sheet:cashing"
   },
   {
@@ -310,7 +305,6 @@ export const FLOW = {
      "via": "Back to home"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "sheet:empty"
   },
   {
@@ -331,7 +325,6 @@ export const FLOW = {
      "via": "Back to home"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "sheet:pending"
   },
   {
@@ -352,7 +345,6 @@ export const FLOW = {
      "via": "Back"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "history:none"
   },
   {
@@ -374,7 +366,6 @@ export const FLOW = {
      "via": "Back"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "history:paid"
   },
   {
@@ -395,7 +386,6 @@ export const FLOW = {
      "via": "Done or Back to home"
     }
    ],
-   "nativePath": "ios/Cashout/Sources/Screens/CashoutSheet.swift",
    "key": "success"
   }
  ]

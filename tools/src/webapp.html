@@ -1,0 +1,120 @@
+<title>Web App Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>{{tokens_css}}</style>
+<style>
+/* A flow of the real web app (app/), in a phone, with its scenarios beside it: the onboarding and the cash out, which were prototypes
+   before they were built in the app. Opened as webapp.html?flow=onboarding or ?flow=cashout. The phone and the panel are the prototypes'
+   own (tools/src/boost.html, survey.html, referral.html); inside the phone is the app itself, framed at the scenario that is picked
+   (app/index.html?flow=&scenario=, see app/src/core/embed.js), so what plays here is what ships. "Start from" restarts the app at another
+   scenario without a reload. The scenarios and their names are the flow's (design-system/<flow>-flow.json). */
+:root {
+  --page: #075c46; --panel: rgba(255,255,255,.055); --text: #ffffff; --muted: rgba(255,255,255,.78); --line: rgba(255,255,255,.2);
+  --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button { font-family: var(--font); }
+.page { min-height: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: flex-start;
+  padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* panel */
+.panel { width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
+.panel .group { display: flex; flex-direction: column; }
+.panel .group:first-child { padding: 22px 22px 20px; }
+.panel h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.2px; }
+.panel h1::before { content: "Web app"; display: block; margin-bottom: 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.panel .about { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.panel .label { padding: 0 22px 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.chips { counter-reset: sc; border-top: 1px solid var(--line); }
+.chip { counter-increment: sc; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 0 22px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); font: 500 15px/20px var(--font); text-align: left; cursor: pointer; transition: color .15s, background .15s; }
+.chip::before { content: counter(sc, decimal-leading-zero); font: 500 11px/14px var(--mono); letter-spacing: .08em; color: var(--muted); }
+.chip::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: #0bdd66; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.chip:hover { color: var(--text); background: rgba(255,255,255,.03); }
+.chip[aria-pressed="true"] { background: rgba(255,255,255,.05); color: #fff; font-weight: 600; }
+.chip[aria-pressed="true"]::before { color: #fff; }
+.chip[aria-pressed="true"]::after { opacity: 1; transform: none; }
+.chip:focus-visible, .reset:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.reset { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 8px 22px 14px; border: 0; background: none; cursor: pointer; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+.reset::before { content: "\21BA"; font: 400 15px/1 var(--font); }
+.reset:hover { color: #fff; }
+
+/* device */
+.device-wrap { flex: none; }
+.device { position: relative; width: 417px; height: 876px; border-radius: 64px; background: #0c0d10; padding: 12px; box-sizing: border-box; box-shadow: 0 0 0 2px #2a2c31, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(20,100,255,.14); transform-origin: top left; }
+.screen { position: relative; width: 393px; height: 852px; border-radius: 52px; overflow: hidden; background: #f2f2f2; isolation: isolate; }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f2f2f2; }
+.statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 85; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; box-sizing: border-box; font: 600 16px/20px var(--font); color: #000; pointer-events: none; }
+.statusbar svg { display: block; }
+.home-indicator { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; z-index: 95; pointer-events: none; }
+</style>
+
+<div class="page">
+  <div class="device-wrap" id="deviceWrap">
+    <div class="device" id="device">
+      <div class="screen" id="screen">
+        <iframe id="app" title="The web app"></iframe>
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <svg width="76" height="13" viewBox="0 0 76 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M33 2.6c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 33 .9c-2.9 0-5.5 1.1-7.4 3l1.2 1.2A8.7 8.7 0 0 1 33 2.6Zm0 3.4c1.5 0 2.8.6 3.8 1.5L38 6.3a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Zm0 3.4c.6 0 1.1.2 1.5.6L33 11.5 31.5 10c.4-.4.9-.6 1.5-.6Z"/><rect x="48.5" y="1" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.5" y="3" width="19" height="7" rx="2"/><rect x="73" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="group">
+      <h1 id="title"></h1>
+      <p class="about" id="about"></p>
+    </div>
+    <div class="group">
+      <span class="label">Start from</span>
+      <div class="chips" id="scenarios"></div>
+    </div>
+    <button class="reset" id="reset">Reset</button>
+  </aside>
+</div>
+
+<script>{{kit_js}}</script>
+<script>
+(function () {
+  /* the flows the app runs, from design-system/<flow>-flow.json (tools/build.py puts them here): id, name, what it is, its scenarios */
+  var FLOWS = /*@flows*/[];
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var flow = FLOWS.filter(function (f) { return f.id === q.get("flow"); })[0] || FLOWS[0];
+  var frame = $("app"), ready = false, current = flow.scenarios[0].id;
+
+  document.title = flow.name + " Web App";
+  $("title").textContent = flow.name;
+  $("about").textContent = flow.summary;
+  var chips = flow.scenarios.map(function (sc) {
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = sc.name; b.setAttribute("data-s", sc.id);
+    b.onclick = function () { start(sc.id); };
+    $("scenarios").appendChild(b);
+    return b;
+  });
+  function mark() { chips.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === current)); }); }
+  // a scenario starts in the app as its debug menu starts it: on the Home, from the beginning
+  function start(id) {
+    current = id; mark();
+    if (ready) frame.contentWindow.postMessage({ type: "flow-start", scenario: id }, "*");
+  }
+  $("reset").onclick = function () { start(current); };
+  addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === "flow-ready") ready = true;
+  });
+  // the app, at the first scenario. It keeps the top 54 pt clear, as under a real iPhone's status bar: the one drawn over it here, or in
+  // phone mode (no drawn status bar) the phone's own, which sits over the top of the screen as it does over the other prototypes.
+  frame.src = "../app/index.html?flow=" + encodeURIComponent(flow.id) + "&scenario=" + encodeURIComponent(current) + "&top=54";
+  mark();
+  if (KIT.phone) KIT.debug();   // on a phone the panel is a menu behind an "i", as in the other prototypes
+  KIT.fit();
+})();
+</script>
