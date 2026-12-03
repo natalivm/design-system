@@ -22,7 +22,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Home/Game card - <game>` (seven: Domino Legends, Yatzy, Water Sort Puzzle, Spades Stars, Domino Legends 2, Ball Sort Puzzle, Yatzy 2) | `Games()` and `GAMES`; `.game`, `.lb` (the speed label is a library instance: Hyper, Fast or Slow; the amount is its text) |
 | `Home/Offer wall` | `Offer()`; `.hm-offer` (a local copy of the library `offerwall`) |
 | `Tab bar` (set: `Current` = Home, Events, Leaderboard) | `TabBar` in `app/src/ui/tab-bar.js` (`on`); `.hm-tabs`, `.tab` in `app/home.css` |
-| `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (one line of `Title` per item of `lines`); `.head-title` in `app/events.css` |
+| `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (one line of `Title` per item of `lines`); `.head-title` in `app/events.css`. In SwiftUI: `ScreenTitle` in `ios/Cashout/Sources/Components/ScreenTitle.swift` |
 | `Band` (`Text`, `Show text`) | `Band` in `app/src/ui/screen-head.js`; `.band` |
 | `Events/Month row` (`Month`, `When`, `Clock`) | `Row()` in `app/src/screens/events.js`; `.ev-row` |
 | `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art`. August holds the Home/Event banner instance |
