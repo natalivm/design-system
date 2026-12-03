@@ -16,8 +16,8 @@
    - My referrals sorts ready to claim first, then in progress, done, and inactive last;
    - a broken streak starts again from day 1; "too old" stands in for the not-eligible rule;
    - cash goes to the Money Balance the moment it is claimed, as in the source prototype's copy;
-   - Back is a labelled text button in the thumb zone at the bottom, under the main button (a wide white button when the
-     page has none), not a chevron in the top-left corner a thumb can't reach on a tall phone. The left-edge swipe still goes back.
+   - Back is a round translucent arrow in the top-left corner of the header, the twin of the info button in the top-right one (both
+     44pt: the least a thumb should be asked to hit). The left-edge swipe also goes back.
    Styled from the design system: colours, radii, type and the Popup frame come from tokens.css and popup.css; the
    few values below are measured from the Home art and are not tokens yet. */
 :root {
@@ -144,19 +144,21 @@ button, input { font-family: var(--font); }
 /* the header is the Quick Survey sheet's: blue-500 with the white pattern, art poking out */
 .rf-head { position: relative; flex: none; height: 168px; box-sizing: border-box; padding: 58px 20px 0; background: var(--blue-500) url({{head}}) center/cover; color: var(--on-accent); overflow: hidden; }
 .rf-head.compact { height: 172px; }
-.rf-info, .rf-bal { position: absolute; top: 54px; z-index: 3; }
-.rf-info { display: grid; place-items: center; width: var(--hit-target); height: var(--hit-target); border: 0; border-radius: 50%; background: none; cursor: pointer; }
-.rf-info { right: 8px; background: rgba(0,0,0,.28); }
-.rf-info svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.rf-info:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-/* Back: a labelled button at the bottom, in reach of a thumb. Under the main button it is a 44pt text button; with no main
-   button it is a full-width white button. Both sit 34pt up, clear of the home indicator. */
-.rf-back { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 34px; z-index: 7; height: var(--hit-target); display: flex; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--link); font: var(--f-headline); cursor: pointer; }
-.rf-back svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.rf-back.wide { height: var(--control-height); border-radius: 999px; background: var(--surface); border: 1.5px solid var(--separator); }
-.rf-back:active { opacity: .6; }
-.rf-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; border-radius: 12px; }
-.rf-back.wide:focus-visible { border-radius: 999px; }
+.rf-back, .rf-info, .rf-bal { position: absolute; top: 42px; z-index: 3; }
+/* Back and the info button are twins, one in each top corner: a 44pt touch target (the least a thumb should be asked to hit) with a 36pt round,
+   translucent glass circle and a white arrow or "i" in it, 8pt from the edge. The dark glass keeps the white glyph readable on the blue
+   pattern (well over the 3:1 a control needs). They sit high enough that the glass clears the title under it. Pressed they darken and
+   give a little; on a mouse they darken on hover; the keyboard gets a white ring around the glass, not around the invisible target. */
+.rf-back, .rf-info { display: grid; place-items: center; width: var(--hit-target); height: var(--hit-target); padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s var(--snappy); }
+.rf-back::before, .rf-info::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(0,0,0,.28); transition: background .15s var(--smooth), box-shadow .15s var(--smooth); }
+.rf-back { left: 8px; } .rf-info { right: 8px; }
+.rf-back svg, .rf-info svg { position: relative; width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.rf-back svg { transform: translateX(-1px); }   /* an arrow's weight sits toward its tail: nudged toward its point it looks centred */
+.rf-back:active, .rf-info:active { transform: scale(.94); }
+.rf-back:active::before, .rf-info:active::before { background: rgba(0,0,0,.42); }
+@media (hover: hover) { .rf-back:hover::before, .rf-info:hover::before { background: rgba(0,0,0,.4); } }
+.rf-back:focus-visible, .rf-info:focus-visible { outline: 0; }
+.rf-back:focus-visible::before, .rf-info:focus-visible::before { box-shadow: 0 0 0 2px #fff; }
 .rf-head .tx { position: absolute; left: 24px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
 .rf-head .k { font: var(--f-sub); font-weight: 700; }
 .rf-head .big { display: flex; align-items: center; gap: 8px; }
@@ -164,10 +166,9 @@ button, input { font-family: var(--font); }
 .rf-head .pf { font: var(--f-caption); font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 15px; text-transform: uppercase; }
 .rf-head h1 { margin: 0; font: var(--f-title1); font-size: 30px; line-height: 32px; }
 .rf-head > img { position: absolute; right: -6px; bottom: -4px; width: 176px; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.rf-bal { color: var(--on-accent); right: 14px; top: 62px; display: flex; align-items: center; gap: 5px; height: var(--pill-height); padding: 0 10px 0 12px; border-radius: 999px; background: rgba(0,0,0,.28); font: var(--f-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rf-bal { color: var(--on-accent); right: 14px; top: 48px; display: flex; align-items: center; gap: 5px; height: var(--pill-height); padding: 0 10px 0 12px; border-radius: 999px; background: rgba(0,0,0,.28); font: var(--f-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
 .rf-bal img { position: static; width: 18px; height: 18px; }
-.rf-scroll { position: absolute; left: 0; right: 0; top: 168px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 0 var(--space-4) 180px; }
-.rf-scroll.low { padding-bottom: 130px; }
+.rf-scroll { position: absolute; left: 0; right: 0; top: 168px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 0 var(--space-4) 130px; }
 .rf-head.compact + .rf-scroll { top: 172px; }
 .rf-scroll::-webkit-scrollbar { display: none; }
 .rf-tabs { display: flex; gap: 4px; margin: 14px 0; padding: 4px; border-radius: 999px; background: var(--separator); }
@@ -177,10 +178,10 @@ button, input { font-family: var(--font); }
 .rf-tab .pip { position: absolute; top: 6px; right: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink-ink); box-shadow: 0 0 0 2px var(--separator); }
 .rf-tab[aria-selected="true"] .pip { box-shadow: 0 0 0 2px var(--surface); }
 /* the app's primary button: a 62pt blue capsule, as on the cash-out sheet */
-.rf-cta { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 84px; z-index: 6; height: var(--control-height); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: var(--f-headline); cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.rf-cta { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 34px; z-index: 6; height: var(--control-height); border: 0; border-radius: 999px; background: var(--blue-500); color: var(--on-accent); font: var(--f-headline); cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
 .rf-cta:active { transform: scale(.98); opacity: .7; }
 .rf-cta:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
-.rf-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 178px; z-index: 5; pointer-events: none; background: linear-gradient(to top, var(--surface-grouped) 55%, transparent); }
+.rf-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; z-index: 5; pointer-events: none; background: linear-gradient(to top, var(--surface-grouped) 55%, transparent); }
 
 /* the hub card is the AmountHero: money is green */
 .hub { position: relative; overflow: hidden; border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5) var(--space-5); text-align: center; color: var(--on-accent); background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
@@ -679,11 +680,9 @@ button, input { font-family: var(--font); }
   /* ---------- the page head shared by the referral pages ---------- */
   function head(kind) {
     var tx = kind === "hub" ? '<h1>Referral<br>program</h1>' : '<span class="k">Invite a friend, get</span><span class="big"><span class="amt">$20</span><span class="pf">per<br>friend</span></span>';
-    return '<header class="rf-head' + (kind === "hub" ? "" : " compact") + '">' +
+    return '<header class="rf-head' + (kind === "hub" ? "" : " compact") + '"><button class="rf-back" data-a="back" aria-label="Back">' + ICON.back + '</button>' +
       '<button class="rf-info" data-a="info" aria-label="How it works">' + ICON.info + '</button><div class="tx">' + tx + '</div><img src="' + A.duo + '" alt=""></header>';
   }
-  // Back sits at the bottom of the page: under the main button, or on its own as a wide button when the page has none
-  function backBtn(wide) { return '<button class="rf-back' + (wide ? " wide" : "") + '" data-a="back" aria-label="Back">' + ICON.back + 'Back</button>'; }
   function tabs(sel) {
     var pip = S.friends.some(function (f) { return readyOf(f, FR).length; }) ? '<span class="pip" aria-label="Reward ready"></span>' : "";
     return '<div class="rf-tabs" role="tablist" aria-label="Referral program"><button class="rf-tab" role="tab" id="tabInvite" data-a="tab" data-t="hub" aria-selected="' + (sel === "hub") + '">Invite Friends</button>' +
@@ -719,7 +718,7 @@ button, input { font-family: var(--font); }
       h += refsBody();
     }
     h += "</div>";
-    h += '<div class="rf-fade"></div><button class="rf-cta" id="cta" data-a="' + (inv ? "share" : "tab") + '" data-t="hub">' + (inv ? "Share your code" : "Invite Friends") + "</button>" + backBtn(false);
+    h += '<div class="rf-fade"></div><button class="rf-cta" id="cta" data-a="' + (inv ? "share" : "tab") + '" data-t="hub">' + (inv ? "Share your code" : "Invite Friends") + "</button>";
     draw("hub", "hubScroll", inv ? "hub" : "friends", h);
     var inp = $("code");
     if (inp) {
@@ -780,7 +779,7 @@ button, input { font-family: var(--font); }
   }
   function renderPass() {
     var f = S.friends.filter(function (x) { return x.n === S.passN; })[0]; if (!f) return;
-    var i = nextTarget(f, FR), all = nDone(f) === 7, h = head("pass") + '<div class="rf-scroll low" id="passScroll">';
+    var i = nextTarget(f, FR), all = nDone(f) === 7, h = head("pass") + '<div class="rf-scroll" id="passScroll">';
     h += '<div class="card" style="margin-top:14px"><div class="who"><span class="av">' + f.n + '</span><div class="nm"><b>Friend #' + f.n + '</b><small>' + (f.inactive ? "Inactive for " + f.inactive + " days" : "Joined with your code " + ago(f.age)) + '</small></div><div class="upto">Earn up to<b>$20</b></div></div>';
     if (all) {
       h += '<div class="info"><span class="tile"><img src="' + A.coin + '" alt=""></span><div><b>All 7 milestones done.</b> $20 earned from Friend #' + f.n + '.</div></div>';
@@ -790,14 +789,13 @@ button, input { font-family: var(--font); }
       h += '<div class="prog"><small>Your friend earned since joining</small><b class="v">' + money(f.earned) + '</b><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><p>' + sub + '</p><em>Only money earned after joining counts</em></div>';
     }
     h += '</div><h3 class="h2">Your rewards</h3>' + rows(f, FR, "friend") + streakNote(f) + '<p class="foot">Cash rewards go straight to your Money Balance.</p></div>';
-    h += '<div class="rf-fade" style="height:128px"></div>' + backBtn(true);
     draw("pass", "passScroll", "f" + f.n, h);
   }
 
   /* ---------- Welcome bonus (invited friend) ---------- */
   function renderWelcome() {
     var p = S.me, i = nextTarget(p, ME), all = nDone(p) === 7;
-    var h = head("pass").replace('</header>', '<div class="rf-bal" id="welBal" style="left:20px;right:auto;top:62px"><span id="welCoins">' + nf.format(S.coins) + '</span><img src="' + A.coin + '" alt="coins"></div></header>').replace('<button class="rf-info"', '<button class="rf-info" style="display:none"') + '<div class="rf-scroll" id="welScroll">';
+    var h = head("pass").replace('</header>', '<div class="rf-bal" id="welBal" style="left:56px;right:auto;top:48px"><span id="welCoins">' + nf.format(S.coins) + '</span><img src="' + A.coin + '" alt="coins"></div></header>').replace('<button class="rf-info"', '<button class="rf-info" style="display:none"') + '<div class="rf-scroll" id="welScroll">';
     h += '<div class="card" style="margin-top:14px"><div class="wb"><span class="ic">' + ICON.gift + '</span><b>Your welcome bonus</b><span class="n">' + nDone(p) + '/7 claimed</span></div>';
     if (all) {
       h += '<div class="info"><span class="tile"><img src="' + A.coin + '" alt=""></span><div><b>All 7 rewards claimed.</b> 2,000,000 coins are in your balance.</div></div>';
@@ -806,7 +804,7 @@ button, input { font-family: var(--font); }
       h += '<div class="prog"><small>Earned since you joined</small><b class="v">' + money(p.earned) + '</b><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><p>' + (readyOf(p, ME).length ? "A reward is ready. Claim it below!" : p.earned < to ? money(to - p.earned) + " to go until $" + to : "Dollar target reached. Keep the streak going.") + '</p><em>Only money earned after you used the code counts</em></div>';
     }
     h += '</div><h3 class="h2">Your rewards</h3>' + rows(p, ME, "me") + streakNote(p) + '<p class="foot">Every reward you collect also pays the friend who invited you.</p></div>';
-    h += '<div class="rf-fade"></div><button class="rf-cta" id="playNow" data-a="play">Play now</button>' + backBtn(false);
+    h += '<div class="rf-fade"></div><button class="rf-cta" id="playNow" data-a="play">Play now</button>';
     draw("welcome", "welScroll", "w", h);
   }
 
@@ -819,6 +817,7 @@ button, input { font-family: var(--font); }
       el.classList.toggle("under", at > -1 && at === top - 1);
     });
     S.route = S.stack[top];
+    KIT.chrome({ back: S.route !== "home" });   // the pages after Home draw their own Back: the host hides its own
     $("statusbar").classList.toggle("dark", S.route === "home" && $("homeScroll").scrollTop > 140);
   }
   function render() {

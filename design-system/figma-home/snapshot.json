@@ -30,7 +30,7 @@
   "components": {
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "Home() header in app/src/screens/home.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
+      "code": "TopStrip() in app/src/screens/home-cards.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
       "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:home/surface/bar #f2f2f2", "stroke": "", "weight": 1.9, "radius": 46, "box": [0, 22, 1038, 170]},

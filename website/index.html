@@ -1500,6 +1500,9 @@ details.db-det summary:focus-visible { outline: 2px solid var(--site-fg); outlin
 .m-back { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0 4px 4px 0; border: 0; background: none; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .m-back::before { content: ""; position: absolute; top: 5px; left: 5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .m-back:active::before { background: rgba(0, 0, 0, .62); }
+.m-back { transition: opacity .2s ease; }
+/* a prototype with a Back of its own in this corner is the one Back (tools/src/kit.js, K.chrome): this one steps aside */
+.m-back.away { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
 .m-back:focus-visible { outline: none; }
 .m-back:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
 .m-back svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -2359,7 +2362,11 @@ Last review    [date]</pre>
     if (focus) back.focus({ preventScroll: true });
   }
   // Removing the frame ends the prototype, so an Auto run stops with it.
-  function clear() { if (frame) { frame.remove(); frame = null; } }
+  function clear() { if (frame) { frame.remove(); frame = null; } back.classList.remove("away"); }
+  // a prototype that draws its own Back says so (K.chrome in tools/src/kit.js): this one steps aside while it does
+  window.addEventListener("message", function (e) {
+    if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data && e.data.kit === "chrome") back.classList.toggle("away", !!e.data.back);
+  });
   function close() {
     if (!shown) return;
     var key = shown; shown = "";

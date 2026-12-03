@@ -626,6 +626,13 @@ var KIT = (function () {
     new MutationObserver(K.post).observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden", "disabled"], characterData: true });
     post(true);
   };
+  /* A prototype that draws its own Back (a round arrow in its top-left corner) says so to whatever frames it, so the host does not draw a
+     second Back over it: { kit: "chrome", back: true } up while its own Back is showing, false when it is not. The app (screens/player.js)
+     and the website's phone player fade theirs out while it is true. Only inside a frame, same origin. */
+  K.chrome = function (o) {
+    if (window.parent === window) return;
+    try { window.parent.postMessage({ kit: "chrome", back: !!(o && o.back) }, location.origin); } catch (e) {}
+  };
   // A prototype with a story says what to try next: the line goes at the top of the menu with the button for it, and a dot on
   // the "i" says there is something to try. text "" removes it. Only on a phone, where the menu is how those buttons are reached.
   K.suggest = function (text, label, run) {

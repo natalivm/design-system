@@ -11,7 +11,7 @@ The Home screen exists in Figma as **components**, and the screen itself is buil
 
 | Component | In the app |
 |---|---|
-| `Home/Top strip` | the header in `Home()`, `app/src/screens/home.js`; `.hm-head`, `.hm-strip`, `.hm-cash` |
+| `Home/Top strip` | `TopStrip()`, `app/src/screens/home-cards.js` (the Home's header, and the still copy the referral's "cash lands" popup shows); `.hm-head`, `.hm-strip`, `.hm-cash` |
 | `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` |
 | `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` |
 | `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()`; `.hm-tile` |

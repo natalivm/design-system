@@ -9,6 +9,32 @@ const A = (f) => "assets/home/" + f;
 const u = (n) => `calc(${n} * var(--u))`;
 const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";");   // pos({ left: 7, width: 324 }) -> left:calc(7 * var(--u));...
 
+/* ---------- the top: coins, the convert timer and Cash out, over the grey bar ----------
+   `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
+   the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
+export function TopStrip({ coins, cash, onCash, still, mark }) {
+  const Cash = still ? "div" : "button";
+  return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
+    <div class="hm-strip">
+      ${!still && html`<${Fragment}>
+        <span class="f" data-coach="coins" style="--x:6;--y:28;--w:330;--h:188;pointer-events:none"></span>
+        <span class="f" data-coach="convert" style="--x:392;--y:-12;--w:674;--h:230;pointer-events:none"></span>
+      </${Fragment}>`}
+      <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
+      <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
+      <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
+      <img class="f" data-fly=${still ? null : "balance"} style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
+      <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
+      <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
+      <${Cash} class="hm-btn hm-cash" data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
+        <img class="bg" src=${A("top-cash.svg")} alt="" />
+        <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
+        <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
+      </${Cash}>
+    </div>
+  </header>`;
+}
+
 /* ---------- the event banner ---------- */
 export function Banner({ onOpen, onInfo }) {
   const left = useRemaining("event", 60);   // the label is kept to the minute; the chip counts the seconds
