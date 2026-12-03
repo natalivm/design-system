@@ -14,10 +14,10 @@ ios/Cashout/
     OnboardingFlow.swift    generated from design-system/onboarding-flow.json (the onboarding's copy, amounts and missions)
     CashoutFlow.swift       generated from design-system/cashout-flow.json (the cash-out sheet's words, History, the players)
     Components/             AdTag, TimePill, FlipTimer, Bokeh, PopupScaffold,
-                            EventBanner, MissionRow, MissionCard, CoachMark
+                            EventBanner, MissionRow, MissionCard, CoachMark, ScreenTitle
     Screens/                BoostPopup, RewardCard, OnboardingStep,
                             CashoutSheet (with CashoutHistory)
-    CashoutApp.swift        a gallery of all twenty screens, with a running clock
+    CashoutApp.swift        a gallery of all twenty-two screens, with a running clock
 ```
 
 `Assets.xcassets`, `DesignTokens.swift`, `OnboardingFlow.swift` and `CashoutFlow.swift` are **generated** by `python3 tools/build.py`.
@@ -32,11 +32,13 @@ draws nothing, with no error, when there is no such imageset. A file name that e
 
 ## Before it builds
 
-**Fonts.** The repo has no font binaries — the prototypes pull Plus Jakarta Sans and Nunito
-from Google at runtime, which an app cannot do. Both are SIL OFL, so download them, drop the
+**Fonts.** The repo has no font binaries — the prototypes pull Plus Jakarta Sans, Nunito and Baloo 2
+from Google at runtime, which an app cannot do. All three are SIL OFL, so download them, drop the
 `.ttf` files next to `Info.plist`, and keep the licence file alongside. The names in
 `UIAppFonts` must match the files, and `DSTextStyle.family` must match the fonts' PostScript
-names — that enum is the one place to fix it if they differ.
+names — that enum is the one place to fix it if they differ. Baloo 2 is only the big titles of Events
+and the Leaderboard (`ScreenTitle`): take the static `Baloo2-ExtraBold.ttf` from the font's `static`
+folder, whose PostScript name is `Baloo2-ExtraBold`; without it the title falls back to the system font.
 
 **Art.** Nothing we have reaches 3x; see `tools/audit-assets.md`. Everything is declared at 2x,
 which is the closest honest declaration, so it will look slightly soft on a current iPhone until
@@ -70,6 +72,9 @@ message says you are at the cap, and the actions never move between states. It i
 "Home - Cash out" draws it: it hugs what it holds and sits on the bottom (the gallery puts it over the dimmed Home),
 the grabber inside it, 24 between its parts; the success sheet is one of its states, not a screen of its own.
 `MissionRow` has three states and `RewardCard` three tones, for the same reason.
+`ScreenTitle` is the big title of Events and the Leaderboard, as the web app draws it (`app/src/ui/screen-head.js`):
+real text in Baloo 2, white, with the gradient outline outside the letters and the hard shadow under them; SwiftUI
+has no text outline, so the outline is the letters drawn sixteen times round a small circle with the gradient through them.
 
 Control heights come from the tokens: every primary button is `Size.controlHeight`, so one number
 moves them all. Type and spacing only partly do. Most text uses the ramp (`.font(.ds(...))`), but

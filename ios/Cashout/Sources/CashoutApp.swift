@@ -22,6 +22,7 @@ struct Gallery: View {
         case missionCard, coachMark
         case terms, trustedBy
         case cashEarned, cashEmpty, cashLimit, cashLoading, cashPending, cashHistory, cashSuccess
+        case titleEvents, titleLeaderboard
 
         var id: String { rawValue }
 
@@ -31,6 +32,8 @@ struct Gallery: View {
                 "2x coins"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark, .terms, .trustedBy:
                 "Onboarding"
+            case .titleEvents, .titleLeaderboard:
+                "Events and Leaderboard"
             default:
                 "Cash out"
             }
@@ -58,6 +61,8 @@ struct Gallery: View {
             case .cashPending: "Sheet · Converting"
             case .cashHistory: "History"
             case .cashSuccess: "Sheet · Cash out successful"
+            case .titleEvents: "Title · Exclusive Events"
+            case .titleLeaderboard: "Title · Weekly Tournament"
             }
         }
 
@@ -67,7 +72,7 @@ struct Gallery: View {
             case .boostOffer, .boostActive, .boostProgress, .boostTimeOver, .bannerActive: "body"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark: "below"
             case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory, .cashSuccess: "prototype-home-body"
-            case .bannerOffer, .terms, .trustedBy: nil
+            case .bannerOffer, .terms, .trustedBy, .titleEvents, .titleLeaderboard: nil
             }
         }
     }
@@ -75,7 +80,7 @@ struct Gallery: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(["Cash out", "Onboarding", "2x coins"], id: \.self) { group in
+                ForEach(["Cash out", "Onboarding", "2x coins", "Events and Leaderboard"], id: \.self) { group in
                     Section(group) {
                         ForEach(Screen.allCases.filter { $0.group == group }) { screen in
                             Button(screen.title) { open = screen }
@@ -140,7 +145,33 @@ struct Gallery: View {
         case .cashPending: sheet(.pending)
         case .cashHistory: overHome(CashoutHistory(onBack: { open = nil }))
         case .cashSuccess: sheet(.success)
+
+        case .titleEvents:
+            VStack { header("events-header", width: 1074, title: ["Exclusive", "Events"], at: CGPoint(x: 53, y: 222), lineHeight: 1.03); Spacer() }
+                .ignoresSafeArea(edges: .top)
+        case .titleLeaderboard:
+            VStack { header("leaderboard-header", width: 1080, title: ["Weekly", "Tournament"], at: CGPoint(x: 52, y: 222), lineHeight: 0.99); Spacer() }
+                .ignoresSafeArea(edges: .top)
         }
+    }
+
+    /// A header picture with its title where the Figma frame puts it (`at`, in Figma pixels, is the letters' top left; the
+    /// title's outline reaches 5 pixels past them). The frame is `width` Figma pixels wide and the picture 434 tall.
+    private func header(_ picture: String, width: CGFloat, title: [String], at: CGPoint, lineHeight: CGFloat) -> some View {
+        GeometryReader { g in
+            let u = g.size.width / width
+            ZStack(alignment: .topLeading) {
+                Image(picture)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: g.size.width, height: 434 * u)
+                    .clipped()
+                    .accessibilityHidden(true)
+                ScreenTitle(lines: title, lineHeight: lineHeight, unit: u)
+                    .offset(x: (at.x - 5) * u, y: (at.y - 5) * u)
+            }
+        }
+        .aspectRatio(width / 434, contentMode: .fit)
     }
 
     private func sheet(_ state: CashoutSheet.State) -> some View { overHome(CashoutSheet(state: state)) }
