@@ -7,6 +7,8 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer, debug } from "./core/debug.js";
 import { SCENARIOS, player, startAs } from "./core/player.js";
 import { onboarding } from "./core/onboarding.js";
+import { cashout } from "./core/cashout.js";
+import { FLOW as CASHOUT } from "./core/cashout-flow.js";
 import { embed, startEmbed } from "./core/embed.js";
 import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
@@ -32,6 +34,13 @@ const ob = (label, scenario) => ({ label, pick: onboarding.on && onboarding.stat
 const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete")] });
 onboardingGroup();
 onboarding.subscribe(onboardingGroup);
+
+// where the cash-out starts from: the flow's scenarios (design-system/cashout-flow.json), each on the Home with its balance
+const cashGroup = () => debug.set("cashout", { title: "Cash out", scope: ["/"], items: Object.entries(CASHOUT.scenarios).map(([id, sc]) => ({
+  label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); if (nav.path !== "/") nav.go("/"); } })) });
+cashGroup();
+cashout.subscribe(cashGroup);
+
 if (!embed) startUpdates(nav);   // in the state viewer an update must not reload the frame
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
@@ -44,4 +53,9 @@ setTimeout(() => {
   const splash = document.getElementById("splash");
   if (splash) { splash.classList.add("gone"); setTimeout(() => splash.remove(), 450); }
 }, Math.max(0, SPLASH_MS - (performance.now() - since)));
-if (embed) startEmbed(onboarding, player);   // opened by the website's state viewer: at that state of the flow
+// opened by the website's state viewer: at that state of the flow. The onboarding is a first-time player's; the cash-out is shown on the
+// Home of a player of a week, with no onboarding over it.
+if (embed) startEmbed({
+  onboarding: { machine: onboarding, setup: () => player.set("first") },
+  cashout: { machine: cashout, setup: () => { player.set("week"); onboarding.stop(); } },
+});

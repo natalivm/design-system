@@ -1020,6 +1020,8 @@ main { padding-top: 28px; }
 }
 
 /* ---------- States page: every state of a flow in Figma, in the web app and in the native app. Drawn from STATES (the script at the end of the page). ---------- */
+.st-flows { margin: 18px 0 12px; }
+.st-sum { margin: 0 0 8px; max-width: 70ch; font-size: 15px; line-height: 1.5; color: var(--site-muted); text-wrap: pretty; }
 .st-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
 .st-list { position: sticky; top: calc(var(--bar-h, 66px) + 24px); max-height: calc(100vh - var(--bar-h, 66px) - 48px); max-height: calc(100dvh - var(--bar-h, 66px) - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--site-line) transparent; display: flex; flex-direction: column; gap: 16px; padding-right: 6px; }
 .st-phase { margin: 0 0 2px; font: 500 11px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--site-spark); }
@@ -1998,7 +2000,9 @@ details.db-det summary:focus-visible { outline: 2px solid var(--site-fg); outlin
 <section class="page" data-page="states" data-label="States" hidden>
   <div class="page-head">
     <h1 id="st-title">Every state, live.</h1>
-    <p class="lede" id="st-lede">Each state of the flow in Figma, in the web app and in the native app, side by side. The web app is the real one: play it, and the list follows.</p>
+    <p class="lede" id="st-lede">Each state of a flow in Figma, in the web app and in the native app, side by side. The web app is the real one: play it, and the list follows.</p>
+    <div class="seg st-flows" id="st-flows" role="group" aria-label="Flow"><span>Flow</span></div>
+    <p class="st-sum" id="st-sum"></p>
     <p class="st-links" id="st-page"></p>
   </div>
   <div class="st-layout">
@@ -4488,18 +4492,16 @@ Last review    [date]</pre>
 <script>
 (function () {
 /* @gen states.json */
-  var STATES = {"flows":[{"version":1,"id":"onboarding","name":"Onboarding","summary":"A new player's first session: the terms, the coach marks, the welcome reward and coins flying into the balance, then the three missions and the 2x coins offer.","about":"The onboarding flow, once. Copy, amounts, the missions, the hints, the popups, the full screens, the scenarios and the order of the states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each platform; this file is what the two have to agree on. In a string, *words* are emphasised and **words** are bold; {time} is filled in by the app. The build fills in the amounts: the reward popup pays the first mission, the congrats popup pays bonus.coins, and {bonus} and {minutes} in the copy are bonus.coins and boost.minutes.","figma":{"fileKey":"xx3Wl01iiG5MWSoqtC0vz8","file":"test","page":"Home - Onboarding","pageNode":"27975:368"},"card":{"chip":"3d 8h","title":["Complete the","missions"],"titleProgress":["Fast track to","max earnings!"],"complete":"Missions complete","boost":"2x coins \u00b7 {time}"},"missions":[{"id":"welcome","title":"Collect the welcome bonus","coins":1000,"total":0,"fly":12},{"id":"level","title":"Win 1 regular level","coins":1000,"total":1,"fly":12,"toast":"Playing Water Sort\u2026"},{"id":"ninja","title":"Play **10 levels** in **Kitchen Ninja**","coins":1500,"total":10,"fly":16,"toast":"Playing Kitchen Ninja\u2026"}],"bonus":{"coins":1500,"fly":{"single":20,"double":28}},"boost":{"minutes":15},"toasts":{"missionDone":"Mission done. Claim your coins!","boostOn":"2x coins for 15 minutes","boostOff":"2x coins has ended","allDone":"All missions complete"},"scenarios":{"first":{"name":"First launch","coins":236378,"missions":["claim","go","go"],"start":{"step":"terms"}},"progress":{"name":"Second task","coins":237378,"missions":["claimed","go","go"],"start":{"step":"second","delay":1200}},"push":{"name":"Push notification","coins":237378,"missions":["claimed","go","go"],"start":{"push":true,"delay":1200}},"complete":{"name":"All missions done","coins":239878,"missions":["claimed","claimed","claimed"],"start":{"popup":"congrats","delay":900}}},"screens":{"terms":{"title":"Terms and conditions","body":"To continue playing, confirm that you agree to our Terms of Service and have read our Privacy Policy.","links":["Terms of Service","Privacy Policy"],"primary":"Accept"},"trust":{"title":["Trusted by","10M+ users"],"ratings":[{"source":"Google reviews","score":"4.6","note":"Based on 123 reviews"},{"source":"Trustpilot","score":"4.8 / 5","note":"Based on 456 reviews"}],"reviewsTitle":"Don\u2019t believe us? Check our reviews","reviews":[{"meta":"Player review \u00b7 placed 2 days ago","body":"Cashed out twice already. Took about a day both times, no fuss."},{"meta":"Player review \u00b7 placed a week ago","body":"The missions make it worth opening every day."}],"cashOuts":{"title":"Cash outs with","items":["PayPal","Amazon"],"more":"and many more!"},"primary":"Continue","skip":"Skip"}},"hints":{"hint0":{"say":["Collect *game coins!*"],"target":["coins"],"hand":"coins","next":true},"hint1":{"say":["In *{time}* your coins","turn into **money**"],"target":["convert"],"hand":"convert","next":true},"hint2":{"say":["Complete your *tasks*","to earn **big!**"],"target":["missions"],"hand":"row2","next":true},"first":{"say":["First task:","claim your reward!"],"target":["row0"],"hand":"btn0","next":false},"second":{"say":["Now start your","second task!"],"target":["row1"],"hand":"btn1","next":false}},"popups":{"reward":{"label":"Welcome reward","title":"Welcome reward!","subtitle":null,"amount":{"prefix":"+","value":1000},"text":"Start playing to earn even more!","action":"Awesome!","ad":false,"dismiss":null},"congrats":{"label":"Missions complete","title":"Congrats!","subtitle":"Missions complete!","amount":{"x2":true,"value":1500},"text":null,"action":"Get double","ad":true,"dismiss":"Claim 1,500"},"boost":{"label":"2x boost","title":"Congrats!","subtitle":"Get a 2x coins boost","amount":null,"text":"2x coins \u00b7 15 min","action":"Boost now","ad":true,"dismiss":"Skip"}},"push":{"app":"BestPlay","when":"now","text":"Fast track to max earnings! 1 of 3 done, keep going."},"video":{"title":"Rewarded video","note":"Your reward unlocks when it ends"},"phases":[{"id":"screens","name":"Before the Home","states":["N1","N2"]},{"id":"coach","name":"Coach marks","states":["H1","H2","H3","H4"]},{"id":"welcome","name":"Welcome reward","states":["R1","R2"]},{"id":"second","name":"Second task","states":["H5","P1"]},{"id":"card","name":"The missions card, step by step","states":["M1","M2","M3","M4","M5","M6","M7","M8"]},{"id":"done","name":"All done","states":["F1","F2","F3"]},{"id":"unbuilt","name":"Designed, not built","states":["H6"]}],"states":[{"id":"N1","name":"Terms and conditions","kind":"screen","what":"The first screen of all. The player has to accept the terms before anything else.","figma":"28227:9343","native":"OnboardingStep.swift \u00b7 Step.terms","web":true,"step":"terms","card":"M1","next":[{"to":"N2","via":"Accept"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"N2","name":"Trusted by 10M+ users","kind":"screen","what":"Proof that other people use the app: ratings, two player reviews and how they cash out. Continue and Skip both go on.","figma":"28227:11566","native":"OnboardingStep.swift \u00b7 Step.trustedBy","web":true,"step":"trust","card":"M1","next":[{"to":"H1","via":"Continue or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"H1","name":"Hint \u00b7 coins","kind":"coach","what":"The Home appears dimmed with the coins lit. Tap anywhere to go on.","figma":"31599:1667","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint0","card":"M1","next":[{"to":"H2","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H2","name":"Hint \u00b7 cash-out timer","kind":"coach","what":"The cash-out timer is lit, and its live time is in the sentence: this is when the coins turn into money.","figma":"31599:2990","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint1","card":"M1","next":[{"to":"H3","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H3","name":"Hint \u00b7 tasks","kind":"coach","what":"The missions card is lit: three tasks to earn big.","figma":"31599:4387","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint2","card":"M1","next":[{"to":"H4","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H4","name":"First task","kind":"coach","what":"Only the first task's Claim button works, and the hand points at it.","figma":"31599:5929","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"first","card":"M1","next":[{"to":"R1","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"R1","name":"Welcome reward","kind":"popup","what":"Claiming the welcome bonus opens the welcome reward. Awesome! collects it.","figma":"31599:12100","native":"RewardCard.swift \u00b7 Tone.welcome","web":true,"popup":"reward","card":"M1","next":[{"to":"R2","via":"Awesome!"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"R2","name":"Coins fly to the balance","kind":"motion","what":"No screen of its own: the coins fly from the popup to the balance, which counts up. Every claim ends this way, with more coins for bigger rewards.","figma":"31599:23899","native":null,"web":true,"card":"M1","show":{"play":"rewardOk"},"next":[{"to":"H5","via":"after the first claim"},{"to":"M5","via":"after the second claim"},{"to":"M8","via":"after the third claim"}],"nativePath":null},{"id":"H5","name":"Second task","kind":"coach","what":"The second task is lit and the hand points at Go. The dim fades after a moment but the hand stays.","figma":"31599:7555","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"second","card":"M2","next":[{"to":"M3","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M1","name":"First launch","kind":"card","what":"First launch: the welcome bonus is ready to claim, the other two have not started. The title says Complete the missions.","figma":"31571:1721","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claim","go","go"],"done":0,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M2","name":"Welcome bonus claimed","kind":"card","what":"The welcome bonus is claimed (1 of 3) and the title changes to Fast track to max earnings!","figma":"31571:1783","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","go","go"],"done":1,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M3","name":"Playing the second task","kind":"card","what":"Go is pressed on the second task: its bar fills and the button is off while the level plays.","figma":"31571:1836","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","progress","go"],"done":1,"next":[{"to":"M4","via":"level won"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M4","name":"Second task ready","kind":"card","what":"The level is won. The second task has turned into Claim and a toast says Mission done.","figma":"31571:1892","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claim","go"],"done":1,"next":[{"to":"M5","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M5","name":"Second task claimed","kind":"card","what":"The second task is claimed (2 of 3). The third is next.","figma":"31571:1936","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","go"],"done":2,"next":[{"to":"M6","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M6","name":"Playing the third task","kind":"card","what":"Go is pressed on the third task: its bar counts the ten levels.","figma":"31571:1989","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","progress"],"done":2,"next":[{"to":"M7","via":"10 levels played"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M7","name":"Third task ready","kind":"card","what":"Ten levels played: the third task is ready to claim.","figma":"31571:2054","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claim"],"done":2,"next":[{"to":"M8","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M8","name":"All three claimed","kind":"card","what":"All three claimed (3 of 3). After a short pause the congrats popup opens.","figma":"31571:2116","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claimed"],"done":3,"next":[{"to":"F1","via":"after a short pause"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"F1","name":"Missions complete","kind":"popup","what":"Missions complete. Get double plays a rewarded video for 2x the bonus; Claim takes the plain bonus.","figma":"31599:13672","native":"RewardCard.swift \u00b7 Tone.congrats","web":true,"popup":"congrats","card":"M8","next":[{"to":"F2","via":"Get double (video) or Claim"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F2","name":"2x boost offer","kind":"popup","what":"A 2x coins boost for 15 minutes, again for a rewarded video. Skip declines it.","figma":"31599:15245","native":"RewardCard.swift \u00b7 Tone.boost","web":true,"popup":"boost","card":"M8","next":[{"to":"F3","via":"Boost now (video) or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F3","name":"Home \u00b7 missions complete","kind":"home","what":"Back on the Home with the card shut to one line saying Missions complete, and a 2x clock on it if the boost was taken.","figma":"31599:16818","native":null,"web":true,"card":"M8","show":{"bonus":true,"collapsed":true},"next":[],"nativePath":null},{"id":"P1","name":"Notification for a returning player","kind":"push","what":"A player who left after the first task gets a notification. Tapping it lands on the second task.","figma":"31576:1711","native":null,"web":true,"card":"M2","show":{"push":true},"next":[{"to":"H5","via":"tap the notification"}],"nativePath":null},{"id":"H6","name":"Reach your target","kind":"coach","what":"Designed in Figma but in neither app: a hint about reaching your target (open question Q1 on the Figma page).","figma":"31599:9185","native":null,"web":false,"note":"Designed, not in the app (Q1 on the Figma page).","next":[],"nativePath":null}]}]};
+  var STATES = {"flows":[{"version":1,"id":"onboarding","name":"Onboarding","summary":"A new player's first session: the terms, the coach marks, the welcome reward and coins flying into the balance, then the three missions and the 2x coins offer.","about":"The onboarding flow, once. Copy, amounts, the missions, the hints, the popups, the full screens, the scenarios and the order of the states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each platform; this file is what the two have to agree on. In a string, *words* are emphasised and **words** are bold; {time} is filled in by the app. The build fills in the amounts: the reward popup pays the first mission, the congrats popup pays bonus.coins, and {bonus} and {minutes} in the copy are bonus.coins and boost.minutes.","figma":{"fileKey":"xx3Wl01iiG5MWSoqtC0vz8","file":"test","page":"Home - Onboarding","pageNode":"27975:368"},"card":{"chip":"3d 8h","title":["Complete the","missions"],"titleProgress":["Fast track to","max earnings!"],"complete":"Missions complete","boost":"2x coins \u00b7 {time}"},"missions":[{"id":"welcome","title":"Collect the welcome bonus","coins":1000,"total":0,"fly":12},{"id":"level","title":"Win 1 regular level","coins":1000,"total":1,"fly":12,"toast":"Playing Water Sort\u2026"},{"id":"ninja","title":"Play **10 levels** in **Kitchen Ninja**","coins":1500,"total":10,"fly":16,"toast":"Playing Kitchen Ninja\u2026"}],"bonus":{"coins":1500,"fly":{"single":20,"double":28}},"boost":{"minutes":15},"toasts":{"missionDone":"Mission done. Claim your coins!","boostOn":"2x coins for 15 minutes","boostOff":"2x coins has ended","allDone":"All missions complete"},"scenarios":{"first":{"name":"First launch","coins":236378,"missions":["claim","go","go"],"start":{"step":"terms"}},"progress":{"name":"Second task","coins":237378,"missions":["claimed","go","go"],"start":{"step":"second","delay":1200}},"push":{"name":"Push notification","coins":237378,"missions":["claimed","go","go"],"start":{"push":true,"delay":1200}},"complete":{"name":"All missions done","coins":239878,"missions":["claimed","claimed","claimed"],"start":{"popup":"congrats","delay":900}}},"screens":{"terms":{"title":"Terms and conditions","body":"To continue playing, confirm that you agree to our Terms of Service and have read our Privacy Policy.","links":["Terms of Service","Privacy Policy"],"primary":"Accept"},"trust":{"title":["Trusted by","10M+ users"],"ratings":[{"source":"Google reviews","score":"4.6","note":"Based on 123 reviews"},{"source":"Trustpilot","score":"4.8 / 5","note":"Based on 456 reviews"}],"reviewsTitle":"Don\u2019t believe us? Check our reviews","reviews":[{"meta":"Player review \u00b7 placed 2 days ago","body":"Cashed out twice already. Took about a day both times, no fuss."},{"meta":"Player review \u00b7 placed a week ago","body":"The missions make it worth opening every day."}],"cashOuts":{"title":"Cash outs with","items":["PayPal","Amazon"],"more":"and many more!"},"primary":"Continue","skip":"Skip"}},"hints":{"hint0":{"say":["Collect *game coins!*"],"target":["coins"],"hand":"coins","next":true},"hint1":{"say":["In *{time}* your coins","turn into **money**"],"target":["convert"],"hand":"convert","next":true},"hint2":{"say":["Complete your *tasks*","to earn **big!**"],"target":["missions"],"hand":"row2","next":true},"first":{"say":["First task:","claim your reward!"],"target":["row0"],"hand":"btn0","next":false},"second":{"say":["Now start your","second task!"],"target":["row1"],"hand":"btn1","next":false}},"popups":{"reward":{"label":"Welcome reward","title":"Welcome reward!","subtitle":null,"amount":{"prefix":"+","value":1000},"text":"Start playing to earn even more!","action":"Awesome!","ad":false,"dismiss":null},"congrats":{"label":"Missions complete","title":"Congrats!","subtitle":"Missions complete!","amount":{"x2":true,"value":1500},"text":null,"action":"Get double","ad":true,"dismiss":"Claim 1,500"},"boost":{"label":"2x boost","title":"Congrats!","subtitle":"Get a 2x coins boost","amount":null,"text":"2x coins \u00b7 15 min","action":"Boost now","ad":true,"dismiss":"Skip"}},"push":{"app":"BestPlay","when":"now","text":"Fast track to max earnings! 1 of 3 done, keep going."},"video":{"title":"Rewarded video","note":"Your reward unlocks when it ends"},"phases":[{"id":"screens","name":"Before the Home","states":["N1","N2"]},{"id":"coach","name":"Coach marks","states":["H1","H2","H3","H4"]},{"id":"welcome","name":"Welcome reward","states":["R1","R2"]},{"id":"second","name":"Second task","states":["H5","P1"]},{"id":"card","name":"The missions card, step by step","states":["M1","M2","M3","M4","M5","M6","M7","M8"]},{"id":"done","name":"All done","states":["F1","F2","F3"]},{"id":"unbuilt","name":"Designed, not built","states":["H6"]}],"states":[{"id":"N1","name":"Terms and conditions","kind":"screen","what":"The first screen of all. The player has to accept the terms before anything else.","figma":"28227:9343","native":"OnboardingStep.swift \u00b7 Step.terms","web":true,"step":"terms","card":"M1","next":[{"to":"N2","via":"Accept"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"N2","name":"Trusted by 10M+ users","kind":"screen","what":"Proof that other people use the app: ratings, two player reviews and how they cash out. Continue and Skip both go on.","figma":"28227:11566","native":"OnboardingStep.swift \u00b7 Step.trustedBy","web":true,"step":"trust","card":"M1","next":[{"to":"H1","via":"Continue or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/OnboardingStep.swift"},{"id":"H1","name":"Hint \u00b7 coins","kind":"coach","what":"The Home appears dimmed with the coins lit. Tap anywhere to go on.","figma":"31599:1667","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint0","card":"M1","next":[{"to":"H2","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H2","name":"Hint \u00b7 cash-out timer","kind":"coach","what":"The cash-out timer is lit, and its live time is in the sentence: this is when the coins turn into money.","figma":"31599:2990","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint1","card":"M1","next":[{"to":"H3","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H3","name":"Hint \u00b7 tasks","kind":"coach","what":"The missions card is lit: three tasks to earn big.","figma":"31599:4387","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"hint2","card":"M1","next":[{"to":"H4","via":"tap anywhere"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"H4","name":"First task","kind":"coach","what":"Only the first task's Claim button works, and the hand points at it.","figma":"31599:5929","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"first","card":"M1","next":[{"to":"R1","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"R1","name":"Welcome reward","kind":"popup","what":"Claiming the welcome bonus opens the welcome reward. Awesome! collects it.","figma":"31599:12100","native":"RewardCard.swift \u00b7 Tone.welcome","web":true,"popup":"reward","card":"M1","next":[{"to":"R2","via":"Awesome!"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"R2","name":"Coins fly to the balance","kind":"motion","what":"No screen of its own: the coins fly from the popup to the balance, which counts up. Every claim ends this way, with more coins for bigger rewards.","figma":"31599:23899","native":null,"web":true,"card":"M1","show":{"play":"rewardOk"},"next":[{"to":"H5","via":"after the first claim"},{"to":"M5","via":"after the second claim"},{"to":"M8","via":"after the third claim"}],"nativePath":null},{"id":"H5","name":"Second task","kind":"coach","what":"The second task is lit and the hand points at Go. The dim fades after a moment but the hand stays.","figma":"31599:7555","native":"Missions.swift \u00b7 CoachMark","web":true,"hint":"second","card":"M2","next":[{"to":"M3","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M1","name":"First launch","kind":"card","what":"First launch: the welcome bonus is ready to claim, the other two have not started. The title says Complete the missions.","figma":"31571:1721","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claim","go","go"],"done":0,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M2","name":"Welcome bonus claimed","kind":"card","what":"The welcome bonus is claimed (1 of 3) and the title changes to Fast track to max earnings!","figma":"31571:1783","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","go","go"],"done":1,"next":[],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M3","name":"Playing the second task","kind":"card","what":"Go is pressed on the second task: its bar fills and the button is off while the level plays.","figma":"31571:1836","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","progress","go"],"done":1,"next":[{"to":"M4","via":"level won"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M4","name":"Second task ready","kind":"card","what":"The level is won. The second task has turned into Claim and a toast says Mission done.","figma":"31571:1892","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claim","go"],"done":1,"next":[{"to":"M5","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M5","name":"Second task claimed","kind":"card","what":"The second task is claimed (2 of 3). The third is next.","figma":"31571:1936","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","go"],"done":2,"next":[{"to":"M6","via":"Go"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M6","name":"Playing the third task","kind":"card","what":"Go is pressed on the third task: its bar counts the ten levels.","figma":"31571:1989","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","progress"],"done":2,"next":[{"to":"M7","via":"10 levels played"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M7","name":"Third task ready","kind":"card","what":"Ten levels played: the third task is ready to claim.","figma":"31571:2054","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claim"],"done":2,"next":[{"to":"M8","via":"Claim"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"M8","name":"All three claimed","kind":"card","what":"All three claimed (3 of 3). After a short pause the congrats popup opens.","figma":"31571:2116","native":"Missions.swift \u00b7 MissionCard","web":true,"missions":["claimed","claimed","claimed"],"done":3,"next":[{"to":"F1","via":"after a short pause"}],"nativePath":"ios/Cashout/Sources/Components/Missions.swift"},{"id":"F1","name":"Missions complete","kind":"popup","what":"Missions complete. Get double plays a rewarded video for 2x the bonus; Claim takes the plain bonus.","figma":"31599:13672","native":"RewardCard.swift \u00b7 Tone.congrats","web":true,"popup":"congrats","card":"M8","next":[{"to":"F2","via":"Get double (video) or Claim"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F2","name":"2x boost offer","kind":"popup","what":"A 2x coins boost for 15 minutes, again for a rewarded video. Skip declines it.","figma":"31599:15245","native":"RewardCard.swift \u00b7 Tone.boost","web":true,"popup":"boost","card":"M8","next":[{"to":"F3","via":"Boost now (video) or Skip"}],"nativePath":"ios/Cashout/Sources/Screens/RewardCard.swift"},{"id":"F3","name":"Home \u00b7 missions complete","kind":"home","what":"Back on the Home with the card shut to one line saying Missions complete, and a 2x clock on it if the boost was taken.","figma":"31599:16818","native":null,"web":true,"card":"M8","show":{"bonus":true,"collapsed":true},"next":[],"nativePath":null},{"id":"P1","name":"Notification for a returning player","kind":"push","what":"A player who left after the first task gets a notification. Tapping it lands on the second task.","figma":"31576:1711","native":null,"web":true,"card":"M2","show":{"push":true},"next":[{"to":"H5","via":"tap the notification"}],"nativePath":null},{"id":"H6","name":"Reach your target","kind":"coach","what":"Designed in Figma but in neither app: a hint about reaching your target (open question Q1 on the Figma page).","figma":"31599:9185","native":null,"web":false,"note":"Designed, not in the app (Q1 on the Figma page).","next":[],"nativePath":null}]},{"version":1,"id":"cashout","name":"Cash out","summary":"Turning rewards into money: the Cash out button on the Home, one sheet that says where the player stands, the History of payouts, and the sheet that says the money is on its way.","about":"The cash-out flow, once. Copy, amounts, the history rows, the timers, the scenarios and the order of the states, as the Figma page Home - Cash out draws them (the page is the source of truth: change a frame there, then here). tools/build.py turns it into app/src/core/cashout-flow.js (the web app) and ios/Cashout/Sources/CashoutFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each platform; this file is what the two have to agree on. In a string, **words** are bold. {amount} is the balance as money ($2.81), {convert} the Home's Convert in time as a phrase (3h 45m) and {wait} the clock until the stars have converted (3:14:03); the apps fill them in. Amounts are dollars, timers seconds.","figma":{"fileKey":"xx3Wl01iiG5MWSoqtC0vz8","file":"test","page":"Home - Cash out","pageNode":"31627:821"},"currency":"USD","sheets":{"earned":{"eyebrow":"Well done!","amount":"{amount}","sub":"Earned and ready to cash out.","history":true,"info":true,"primary":"Cash out","secondary":"Keep playing"},"empty":{"eyebrow":"Oh no!","amount":"{amount}","sub":"Play more to earn your first reward.","history":false,"info":true,"primary":"Play games","secondary":"Back to home"},"pending":{"eyebrow":"Your stars convert in","amount":"{wait}","sub":null,"history":false,"info":true,"primary":"Play games","secondary":"Back to home"},"success":{"eyebrow":"Cash out successful","amount":"{amount}","sub":"Your money is on the way.","history":false,"info":false,"primary":"Done","secondary":"Back to home"}},"cashing":"Cashing out\u2026","historyPill":"History","info":"Your stars turn into rewards in **{convert}.** The more stars, the higher the reward.","limit":"You\u2019ve reached the maximum balance. Cash out to keep earning.","history":{"title":"History","back":"Back","today":"Today","status":{"paid":"Paid","pending":"Pending","failed":"Failed"},"entries":[{"date":"April 26","status":"paid","amount":1.3},{"date":"April 3","status":"paid","amount":0.32},{"date":"March 22","status":"pending","amount":0.86},{"date":"March 14","status":"failed","amount":1.12}]},"timers":{"wait":14400,"payoutMs":1200},"toasts":{"games":"Games open in the full app","cashedOut":"Balance cashed out. Tap Cash out to see the timer"},"scenarios":{"earned":{"name":"Money to cash out","balance":2.81,"limit":false,"wait":0,"paid":null},"limit":{"name":"At the cap","balance":2.81,"limit":true,"wait":0,"paid":null},"empty":{"name":"Nothing earned yet","balance":0,"limit":false,"wait":0,"paid":null},"waiting":{"name":"Just cashed out","balance":0,"limit":false,"wait":11643,"paid":2.81}},"phases":[{"id":"home","name":"On the Home","states":["C1","C2"]},{"id":"sheet","name":"The sheet","states":["S1","S2","S3","S4","S5"]},{"id":"history","name":"History","states":["H1","H2"]},{"id":"done","name":"Done","states":["D1"]}],"states":[{"id":"C1","name":"Home \u00b7 money to cash out","kind":"home","what":"The Cash out button on the Home's top strip shows the money there is to cash out, in green. Tapping it opens the sheet.","figma":"31630:857","native":null,"web":true,"at":{"scenario":"earned","view":"home"},"next":[{"to":"S1","via":"Cash out"},{"to":"S2","via":"Cash out, at the cap"}],"nativePath":null,"key":"home:money"},{"id":"C2","name":"Home \u00b7 nothing to cash out","kind":"home","what":"At $0.00 the Cash out button turns grey, but it still opens the sheet: before the first reward, and right after a payout.","figma":"31630:2998","native":null,"web":true,"at":{"scenario":"waiting","view":"home"},"next":[{"to":"S5","via":"Cash out, after a payout"},{"to":"S4","via":"Cash out, before any payout"}],"nativePath":null,"key":"home:zero"},{"id":"S1","name":"Money to cash out","kind":"sheet","what":"The sheet comes up over the dimmed Home: the amount, the History pill, when the stars next turn into rewards, then Cash out and Keep playing.","figma":"31630:1304","native":"CashoutSheet.swift \u00b7 State.earned","web":true,"at":{"scenario":"earned","view":"sheet"},"next":[{"to":"S3","via":"Cash out"},{"to":"H1","via":"History"},{"to":"C1","via":"Keep playing"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"sheet:earned"},{"id":"S2","name":"At the cap","kind":"sheet","what":"The balance has reached the maximum: the same sheet, with a red message above the buttons saying to cash out to keep earning.","figma":"31630:1553","native":"CashoutSheet.swift \u00b7 State.limit","web":true,"at":{"scenario":"limit","view":"sheet"},"next":[{"to":"S3","via":"Cash out"},{"to":"H1","via":"History"},{"to":"C1","via":"Keep playing"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"sheet:limit"},{"id":"S3","name":"Cashing out","kind":"sheet","what":"From the tap on Cash out until the payout is confirmed, about a second: the button spins and cannot be tapped again.","figma":"31630:1802","native":"CashoutSheet.swift \u00b7 State.loading","web":true,"at":{"scenario":"earned","view":"sheet","cashing":true},"next":[{"to":"D1","via":"payout confirmed"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"sheet:cashing"},{"id":"S4","name":"Nothing earned yet","kind":"sheet","what":"$0.00 and no payout yet: the sheet says to play more to earn the first reward. No History pill.","figma":"31630:2053","native":"CashoutSheet.swift \u00b7 State.empty","web":true,"at":{"scenario":"empty","view":"sheet"},"next":[{"to":"C2","via":"Back to home"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"sheet:empty"},{"id":"S5","name":"Stars converting","kind":"sheet","what":"Right after a payout: a clock counts down, every second, until the stars have turned into the next reward.","figma":"31630:2288","native":"CashoutSheet.swift \u00b7 State.pending","web":true,"at":{"scenario":"waiting","view":"sheet"},"next":[{"to":"C2","via":"Back to home"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"sheet:pending"},{"id":"H1","name":"History","kind":"history","what":"The History pill turns the sheet into the list of payouts: date, status (Paid, Pending, Failed) and amount. Back returns to the sheet.","figma":"31630:2522","native":"CashoutSheet.swift \u00b7 CashoutHistory","web":true,"at":{"scenario":"earned","view":"history"},"next":[{"to":"S1","via":"Back"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"history:none"},{"id":"H2","name":"History \u00b7 after a payout","kind":"history","what":"The payout just made is on top of the list, still pending. The converting sheet (S5) has no History pill, so nothing leads here yet.","figma":"31635:3165","native":"CashoutSheet.swift \u00b7 CashoutHistory","web":true,"at":{"scenario":"waiting","view":"history"},"note":"Nothing leads here: the converting sheet has no History pill (Q4 on the Figma page).","next":[{"to":"S5","via":"Back"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"history:paid"},{"id":"D1","name":"Cash out successful","kind":"sheet","what":"The payout went through: the sheet says the money is on its way. Done and Back to home both close it, and the Home shows $0.00.","figma":"31630:2768","native":"CashoutSheet.swift \u00b7 State.success","web":true,"at":{"scenario":"waiting","view":"success"},"next":[{"to":"C2","via":"Done or Back to home"}],"nativePath":"ios/Cashout/Sources/Screens/CashoutSheet.swift","key":"success"}]}]};
 /* @end states.json */
-  /* The States page. Everything on it is drawn from STATES: the flow files (design-system/*-flow.json) as tools/build.py checked them.
-     The web app is the real app in a frame (app/index.html?flow=&state=): picking a state sends it there without a reload (a message,
-     core/embed.js in the app), and it says which state the player has reached, so the list follows what is played. */
+  /* The States page. Everything on it is drawn from STATES: the flow files (design-system/*-flow.json) as tools/build.py checked them,
+     one flow at a time (the switch at the top; ?flow= in the address). The web app is the real app in a frame (app/index.html?flow=&state=):
+     picking a state sends it there without a reload (a message, core/embed.js in the app), and it says which state the player has reached,
+     so the list follows what is played. */
   var root = document.querySelector('[data-page="states"]');
   if (!root || !STATES.flows.length) return;
-  var flow = STATES.flows[0];
-  var byId = {}, order = [], cameFrom = {};
-  flow.states.forEach(function (x) { byId[x.id] = x; });
-  flow.phases.forEach(function (ph) { ph.states.forEach(function (id) { order.push(id); }); });
-  flow.states.forEach(function (x) { x.next.forEach(function (n) { (cameFrom[n.to] = cameFrom[n.to] || []).push({ from: x.id, via: n.via }); }); });
+  var flows = {}; STATES.flows.forEach(function (f) { flows[f.id] = f; });
+  var flow, byId, order, cameFrom;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
@@ -4509,39 +4511,76 @@ Last review    [date]</pre>
   var WHAT = { coins: "the coin balance", convert: "the cash-out timer", missions: "the missions card", row0: "the first task", row1: "the second task", row2: "the third task",
                btn0: "the first task's Claim button", btn1: "the second task's Go button" };
   var STATUS = { claim: "Claim", go: "Go", progress: "playing", claimed: "Claimed" };
-  var KIND = { screen: "Full screen", coach: "Coach mark", popup: "Popup", motion: "Motion", card: "Missions card", home: "Home", push: "Notification" };
+  var KIND = { screen: "Full screen", coach: "Coach mark", popup: "Popup", motion: "Motion", card: "Missions card", home: "Home", push: "Notification", sheet: "Sheet", history: "History" };
 
   /* ---------- what a state says, from the flow's own copy ---------- */
+  var SAYS = {
+    onboarding: function (x, row) {
+      if (x.step === "terms") {
+        var t = flow.screens.terms; row("Title", t.title); row("Text", t.body); row("Button", t.primary);
+      } else if (x.step === "trust") {
+        var r = flow.screens.trust;
+        row("Title", r.title.join("\n")); row("Ratings", r.ratings.map(function (q) { return q.source + " " + q.score + ", " + q.note; }).join("\n"));
+        row("Reviews", r.reviews.map(function (q) { return q.meta + ": " + q.body; }).join("\n")); row("Cash outs", r.cashOuts.title + " " + r.cashOuts.items.join(", ") + ", " + r.cashOuts.more);
+        row("Buttons", r.primary + " and " + r.skip);
+      } else if (x.hint) {
+        var h = flow.hints[x.hint];
+        row("Line", plain(h.say)); row("Lit", h.target.map(function (n) { return WHAT[n] || n; }).join(", ")); row("Hand on", WHAT[h.hand] || h.hand);
+        row("Goes on with", h.next ? "a tap anywhere" : "the button the hand points at");
+      } else if (x.popup) {
+        var p = flow.popups[x.popup], a = p.amount;
+        row("Title", p.title); row("Subtitle", p.subtitle); row("Amount", a ? (a.prefix || "") + nf.format(a.value) + (a.x2 ? "  ×2" : "") : null); row("Text", p.text);
+        row("Button", p.action + (p.ad ? "  (with the watch-an-ad chip)" : "")); row("Other way out", p.dismiss);
+      } else if (x.kind === "card") {
+        row("Title", plain(x.done ? flow.card.titleProgress : flow.card.title)); row("Time left", flow.card.chip); row("Done", x.done + " of " + x.missions.length);
+        x.missions.forEach(function (st, i) { var m = flow.missions[i]; row("Task " + (i + 1), plain(m.title) + " · " + nf.format(m.coins) + " · " + STATUS[st]); });
+      } else if (x.kind === "motion") {
+        row("Coins", flow.missions.map(function (m, i) { return (i + 1) + ": " + m.fly; }).join(", ") + ", bonus " + flow.bonus.fly.single + " (" + flow.bonus.fly.double + " doubled)");
+        row("Then", "the balance counts up to the new total");
+      } else if (x.kind === "home") {
+        row("Card says", flow.card.complete); row("With the boost", flow.card.boost.replace("{time}", flow.boost.minutes + ":00")); row("Toast", flow.toasts.allDone + " (if the boost was skipped)");
+      } else if (x.kind === "push") {
+        row("App", flow.push.app + ", " + flow.push.when); row("Text", flow.push.text);
+      }
+    },
+    // the cash-out: the state's scenario says the money, its view which part (the Home, the sheet, History, the success sheet)
+    cashout: function (x, row) {
+      var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: flow.currency }), sc = flow.scenarios[x.at.scenario];
+      var two = function (n) { return (n < 10 ? "0" : "") + n; };
+      var clock = function (s) { return Math.floor(s / 3600) + ":" + two(Math.floor(s % 3600 / 60)) + ":" + two(s % 60); };
+      row("Player", sc.name);
+      if (x.kind === "home") {
+        row("Cash out button", usd.format(sc.balance) + (sc.balance > 0 ? "" : ", grey")); row("Convert in", "the live timer");
+      } else if (x.kind === "history") {
+        var h = flow.history, rows = (sc.paid ? [{ date: h.today, status: "pending", amount: sc.paid }] : []).concat(h.entries);
+        row("Title", h.title); row("Button", h.back);
+        row("Rows", rows.map(function (r) { return r.date + " · " + h.status[r.status] + " · " + usd.format(r.amount); }).join("\n"));
+      } else {
+        var key = x.at.view === "success" ? "success" : sc.balance > 0 ? "earned" : sc.wait > 0 ? "pending" : "empty", s = flow.sheets[key];
+        row(key === "pending" ? "Caption" : "Eyebrow", s.eyebrow);
+        if (key === "pending") row("Clock", clock(sc.wait) + ", counting down"); else row("Amount", usd.format(key === "success" ? sc.paid : sc.balance));
+        row("Subtitle", s.sub);
+        if (s.history) row("Pill", flow.historyPill);
+        if (s.info) row("Info", plain(flow.info).replace("{convert}", "[time to convert]"));
+        if (sc.limit && key !== "success") row("Message", flow.limit + "  (red)");
+        row("Buttons", (x.at.cashing ? flow.cashing + " (spinning)" : s.primary) + " and " + s.secondary);
+      }
+    },
+  };
   function says(x) {
     var rows = [], row = function (k, v) { if (v != null && v !== "") rows.push([k, v]); };
-    if (x.step === "terms") {
-      var t = flow.screens.terms; row("Title", t.title); row("Text", t.body); row("Button", t.primary);
-    } else if (x.step === "trust") {
-      var r = flow.screens.trust;
-      row("Title", r.title.join("\n")); row("Ratings", r.ratings.map(function (q) { return q.source + " " + q.score + ", " + q.note; }).join("\n"));
-      row("Reviews", r.reviews.map(function (q) { return q.meta + ": " + q.body; }).join("\n")); row("Cash outs", r.cashOuts.title + " " + r.cashOuts.items.join(", ") + ", " + r.cashOuts.more);
-      row("Buttons", r.primary + " and " + r.skip);
-    } else if (x.hint) {
-      var h = flow.hints[x.hint];
-      row("Line", plain(h.say)); row("Lit", h.target.map(function (n) { return WHAT[n] || n; }).join(", ")); row("Hand on", WHAT[h.hand] || h.hand);
-      row("Goes on with", h.next ? "a tap anywhere" : "the button the hand points at");
-    } else if (x.popup) {
-      var p = flow.popups[x.popup], a = p.amount;
-      row("Title", p.title); row("Subtitle", p.subtitle); row("Amount", a ? (a.prefix || "") + nf.format(a.value) + (a.x2 ? "  ×2" : "") : null); row("Text", p.text);
-      row("Button", p.action + (p.ad ? "  (with the watch-an-ad chip)" : "")); row("Other way out", p.dismiss);
-    } else if (x.kind === "card") {
-      row("Title", plain(x.done ? flow.card.titleProgress : flow.card.title)); row("Time left", flow.card.chip); row("Done", x.done + " of " + x.missions.length);
-      x.missions.forEach(function (st, i) { var m = flow.missions[i]; row("Task " + (i + 1), plain(m.title) + " · " + nf.format(m.coins) + " · " + STATUS[st]); });
-    } else if (x.kind === "motion") {
-      row("Coins", flow.missions.map(function (m, i) { return (i + 1) + ": " + m.fly; }).join(", ") + ", bonus " + flow.bonus.fly.single + " (" + flow.bonus.fly.double + " doubled)");
-      row("Then", "the balance counts up to the new total");
-    } else if (x.kind === "home") {
-      row("Card says", flow.card.complete); row("With the boost", flow.card.boost.replace("{time}", flow.boost.minutes + ":00")); row("Toast", flow.toasts.allDone + " (if the boost was skipped)");
-    } else if (x.kind === "push") {
-      row("App", flow.push.app + ", " + flow.push.when); row("Text", flow.push.text);
-    }
+    (SAYS[flow.id] || function () {})(x, row);
     return rows;
   }
+
+  /* ---------- the switch between flows ---------- */
+  var switcher = document.getElementById("st-flows"), flowBtns = {};
+  STATES.flows.forEach(function (f) {
+    var b = el("button", null, f.name); b.type = "button";
+    b.addEventListener("click", function () { if (f !== flow) { useFlow(f); select(order[0]); } });
+    flowBtns[f.id] = b; switcher.appendChild(b);
+  });
+  if (STATES.flows.length < 2) switcher.hidden = true;
 
   /* ---------- the list ---------- */
   var list = document.getElementById("st-list"), buttons = {};
@@ -4551,27 +4590,34 @@ Last review    [date]</pre>
     s.appendChild(el("span", "vh", "In " + have.filter(function (h) { return h[1]; }).map(function (h) { return h[0]; }).join(", ") + "; not in " + (have.filter(function (h) { return !h[1]; }).map(function (h) { return h[0]; }).join(", ") || "none")));
     return s;
   }
-  flow.phases.forEach(function (ph) {
-    var box = el("div"), ul = el("ul");
-    box.appendChild(el("h3", "st-phase", ph.name));
-    ph.states.forEach(function (id) {
-      var x = byId[id], li = el("li"), b = el("button");
-      b.type = "button"; b.setAttribute("aria-current", "false");
-      add(b, el("i", null, id), el("span", "nm", x.name), pips(x));
-      b.addEventListener("click", function () { select(id); });
-      buttons[id] = b; li.appendChild(b); ul.appendChild(li);
+  function drawList() {
+    list.textContent = ""; buttons = {};
+    list.setAttribute("aria-label", flow.name + " states");
+    flow.phases.forEach(function (ph) {
+      var box = el("div"), ul = el("ul");
+      box.appendChild(el("h3", "st-phase", ph.name));
+      ph.states.forEach(function (id) {
+        var x = byId[id], li = el("li"), b = el("button");
+        b.type = "button"; b.setAttribute("aria-current", "false");
+        add(b, el("i", null, id), el("span", "nm", x.name), pips(x));
+        b.addEventListener("click", function () { select(id); });
+        buttons[id] = b; li.appendChild(b); ul.appendChild(li);
+      });
+      box.appendChild(ul); list.appendChild(box);
     });
-    box.appendChild(ul); list.appendChild(box);
-  });
-  list.appendChild(el("p", "st-legend", "Dots: Figma · web app · native app. Filled means it is there."));
+    list.appendChild(el("p", "st-legend", "Dots: Figma · web app · native app. Filled means it is there."));
+  }
 
   /* ---------- the detail ---------- */
   var main = document.getElementById("st-main");
-  var count = function (f) { return flow.states.filter(f).length; }, total = flow.states.length;
   var cover = el("ul", "st-cover");
-  [["Figma", total], ["Web app", count(function (x) { return x.web; })], ["Native app", count(function (x) { return !!x.native; })]].forEach(function (c) {
-    var li = el("li"); add(li, el("b", null, c[1] + "/" + total), document.createTextNode(c[0])); cover.appendChild(li);
-  });
+  function drawCover() {
+    var count = function (f) { return flow.states.filter(f).length; }, total = flow.states.length;
+    cover.textContent = "";
+    [["Figma", total], ["Web app", count(function (x) { return x.web; })], ["Native app", count(function (x) { return !!x.native; })]].forEach(function (c) {
+      var li = el("li"); add(li, el("b", null, c[1] + "/" + total), document.createTextNode(c[0])); cover.appendChild(li);
+    });
+  }
   var detail = el("article", "panel st-detail");
   add(main, cover, detail);
 
@@ -4604,7 +4650,6 @@ Last review    [date]</pre>
   add(colSays, el("h3", null, "What it says"), saysList); add(colGo, el("h3", null, "Where it goes"), goList);
   add(cols, colSays, colGo);
   var src = el("p", "st-src");
-  src.innerHTML = "These states, their words and their numbers are <code>design-system/" + flow.id + "-flow.json</code>. Change one there and run <code>python3 tools/build.py</code>: the web app and the native app follow, and the build checks the Figma frames, the images and the native files it names.";
   add(detail, top, views, cols, src);
 
   /* ---------- the live app ---------- */
@@ -4642,11 +4687,28 @@ Last review    [date]</pre>
     if (e.data.type === "flow-state" && e.data.flow === flow.id) { appState = e.data.state; showNow(); }
   });
 
+  /* ---------- one flow on the page ---------- */
+  var pageLinks = document.getElementById("st-page"), sum = document.getElementById("st-sum");
+  function useFlow(f) {
+    flow = f; byId = {}; order = []; cameFrom = {};
+    flow.states.forEach(function (x) { byId[x.id] = x; });
+    flow.phases.forEach(function (ph) { ph.states.forEach(function (id) { order.push(id); }); });
+    flow.states.forEach(function (x) { x.next.forEach(function (n) { (cameFrom[n.to] = cameFrom[n.to] || []).push({ from: x.id, via: n.via }); }); });
+    Object.keys(flowBtns).forEach(function (id) { flowBtns[id].setAttribute("aria-pressed", id === flow.id ? "true" : "false"); });
+    if (frame) { frame.remove(); frame = null; }   // the other flow's app: the next state picked opens this flow's
+    ready = false; pending = null; appState = null; cur = null;
+    sum.textContent = flow.summary;
+    pageLinks.textContent = "";
+    var pageA = el("a", null, "Open the " + flow.name.toLowerCase() + " page in Figma ↗");   // the whole page, not one frame
+    pageA.href = "https://www.figma.com/design/" + flow.figma.fileKey + "/" + flow.figma.file + "?node-id=" + flow.figma.pageNode.replace(":", "-"); pageA.target = "_blank"; pageA.rel = "noopener";
+    pageLinks.appendChild(pageA);
+    src.innerHTML = "These states, their words and their numbers are <code>design-system/" + flow.id + "-flow.json</code>. Change one there and run <code>python3 tools/build.py</code>: the web app and the native app follow, and the build checks the Figma frames, the images and the native files it names.";
+    drawList(); drawCover();
+  }
+
   /* ---------- picking a state ---------- */
   var figmaUrl = function (x) { return "https://www.figma.com/design/" + flow.figma.fileKey + "/" + flow.figma.file + "?node-id=" + x.figma.replace(":", "-"); };
-  var pageA = el("a", null, "Open the " + flow.name.toLowerCase() + " page in Figma ↗");   // the whole page, not one frame
-  pageA.href = "https://www.figma.com/design/" + flow.figma.fileKey + "/" + flow.figma.file + "?node-id=" + flow.figma.pageNode.replace(":", "-"); pageA.target = "_blank"; pageA.rel = "noopener";
-  add(document.getElementById("st-page"), pageA);
+  var swiftFile = function () { return flow.id.charAt(0).toUpperCase() + flow.id.slice(1) + "Flow.swift"; };   // OnboardingFlow.swift, CashoutFlow.swift
   var REPO = "https://github.com/natalivm/design-system/blob/main/";
   function select(id, how) {
     var x = byId[id], fromApp = how === "app", quiet = how === "quiet"; if (!x) return;
@@ -4664,11 +4726,11 @@ Last review    [date]</pre>
     liveEmpty.textContent = ""; add(liveEmpty, el("b", null, "Not in the web app"), document.createTextNode(x.note || "Designed in Figma, not built here yet."));
     if (x.native) {
       natCode.textContent = x.native;
-      natText.textContent = "Its words come from OnboardingFlow.swift, generated from the flow file, so they match the web app.";
+      natText.textContent = "Its words come from " + swiftFile() + ", generated from the flow file, so they match the web app.";
       natA.href = REPO + x.nativePath; natLinks.hidden = false;
     } else {
       natCode.textContent = "Not in the native app yet";
-      natText.textContent = x.kind === "motion" || x.kind === "home" || x.kind === "push" ? "No native screen for this one yet." : "Not built in the native app yet.";
+      natText.textContent = x.kind === "home" ? "The native app has no Home yet." : x.kind === "motion" || x.kind === "push" ? "No native screen for this one yet." : "Not built in the native app yet.";
       natLinks.hidden = true;
     }
     natNote.textContent = x.native ? "A SwiftUI view: there is no picture of it here, open the file." : "";
@@ -4685,14 +4747,15 @@ Last review    [date]</pre>
     (cameFrom[id] || []).forEach(function (c) { link("←", c.from, c.via); });
     if (!fromApp) loadApp(id); else { liveEmpty.hidden = true; }
     showNow();
-    if (!quiet) try { var q = new URLSearchParams(location.search); q.set("state", id); history.replaceState(null, "", "?" + q.toString() + location.hash); } catch (e) {}   // a link to this state
+    if (!quiet) try { var q = new URLSearchParams(location.search); q.set("flow", flow.id); q.set("state", id); history.replaceState(null, "", "?" + q.toString() + location.hash); } catch (e) {}   // a link to this state
   }
   function go(d) { var i = order.indexOf(cur) + d; if (i >= 0 && i < order.length) select(order[i]); }
   document.addEventListener("keydown", function (e) {
     if (root.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test((document.activeElement || {}).tagName || "")) return;
     if (e.key === "ArrowRight") { go(1); e.preventDefault(); } else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
   });
-  var wanted = new URLSearchParams(location.search).get("state");
+  var q0 = new URLSearchParams(location.search), wanted = q0.get("state");
+  useFlow(flows[q0.get("flow")] || STATES.flows[0]);
   select(byId[wanted] ? wanted : order[0], "quiet");
 })();
 </script>

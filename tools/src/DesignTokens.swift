@@ -10,10 +10,12 @@ extension Color {
 }
 
 extension ShapeStyle where Self == LinearGradient {
-    /// AmountHero fill: green-700 at the top-right corner into green-800, as on the web hero. White is
-    /// 5.33:1 to 6.79:1 on it, so it carries the eyebrow and subtitle (16pt and 15pt) as well as the amount.
+    /// AmountHero fill: green-700 into green-800 by 55%, at 196 degrees, as the web hero (linear-gradient(196deg, ...)) and the
+    /// Figma component draw it; the points are those of that angle on the 361 x 205 hero. White is 5.33:1 to 6.79:1 on it, so it
+    /// carries the eyebrow and subtitle (16pt and 15pt) as well as the amount.
     static var reward: LinearGradient {
-        LinearGradient(colors: [.green700, .green800], startPoint: .topTrailing, endPoint: .bottom)
+        LinearGradient(stops: [.init(color: .green700, location: 0), .init(color: .green800, location: 0.55)],
+                       startPoint: UnitPoint(x: 0.61, y: -0.19), endPoint: UnitPoint(x: 0.39, y: 1.19))
     }
 }
 

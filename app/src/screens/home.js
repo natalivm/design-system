@@ -1,8 +1,9 @@
 /* The Home, from the Figma design: coins, the convert timer and Cash out on top; the event, today's goal, the three tiles, the ad and the
    games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the parts that scroll.
 
-   What opens what: Cash out opens the Cash out prototype and today's goal ("Double Your Coins") the 2x coins one; the rest says what is
-   coming next (ui/toast.js) until its screen is built.
+   What opens what: Cash out opens the cash-out sheet over this Home (core/cashout.js, screens/cashout-ui.js: the Figma page "Home - Cash
+   out"), and its amount is the cash-out's balance, grey at $0.00; today's goal ("Double Your Coins") opens the 2x coins prototype; the
+   rest says what is coming next (ui/toast.js) until its screen is built.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
    its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
@@ -19,8 +20,11 @@ import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
+import { cashout, cash } from "../core/cashout.js";
+import { CashoutLayer, useCashout } from "./cashout-ui.js";
 
 const A = (f) => "assets/home/" + f;
+const ONBOARDING_CASH = 5.37;   // what a first-time player's Cash out button shows (the Figma page "Home - Onboarding")
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
 let asked = false;
 
@@ -83,7 +87,9 @@ export function Home({ nav }) {
   const go = (path) => () => nav.go(path);
   const ob = useOnboarding();
   const shown = useBalance(ob ? ob.coins : null, ob ? ob.id : 0);
-  const coins = ob ? money(shown == null ? ob.coins : shown) : "5.900.378", cash = ob ? "$5.37" : "$99.99";
+  const co = useCashout();
+  const balance = ob ? ONBOARDING_CASH : co.balance;
+  const coins = ob ? money(shown == null ? ob.coins : shown) : "5.900.378", amount = cash(balance);
 
   return html`<section class="screen home">
     <header class="hm-head">
@@ -96,10 +102,10 @@ export function Home({ nav }) {
         <img class="f" data-fly="balance" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
         <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
         <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
-        <button class="hm-btn hm-cash" aria-label=${"Cash out " + cash} onClick=${press(go("/prototypes/cashout/manual"))}>
+        <button class=${"hm-btn hm-cash" + (balance > 0 ? "" : " zero")} aria-label=${"Cash out " + amount} onClick=${press(() => cashout.open(ob ? ONBOARDING_CASH : null))}>
           <img class="bg" src=${A("top-cash.svg")} alt="" />
           <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
-          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
+          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${amount}</span>
         </button>
       </div>
     </header>
@@ -124,6 +130,7 @@ export function Home({ nav }) {
     </nav>
 
     <${OnboardingLayer} scroller=${scroller} />
+    <${CashoutLayer} />
     ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}
   </section>`;
 }
