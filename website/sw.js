@@ -8,7 +8,7 @@
    - A prototype is kept the first time it is opened. When the app is installed the page also asks for the rest to be kept
      ("warm"), so all five work offline; a visitor to the site in a browser tab only downloads what they open.
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
-   - Everything else (the Flows images, the scripts of the full site) goes straight to the network: this is the phone app. */
+   - Everything else (the States page's images, the scripts of the full site) goes straight to the network: this is the phone app. */
 var VERSION = "dev";                    // stamped
 var PROTOTYPES = ["prototype/boost.html", "prototype/referral.html", "prototype/survey.html"];   // stamped: the prototype pages, as paths from this file
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";

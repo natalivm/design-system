@@ -42,7 +42,7 @@ GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift
 
 def registry():
     """tools/prototypes.json: the one list of the prototypes. It drives the generated pages, dist/prototype/, the app's Prototypes
-    screen (and its offline file list and home-screen shortcuts) and the Flows capture, so a new prototype is one entry here plus its
+    screen (and its offline file list and home-screen shortcuts), so a new prototype is one entry here plus its
     source in tools/src/ and its section on the website's Prototypes page (the build says if that is missing)."""
     with open(P('tools', 'prototypes.json'), encoding='utf-8') as f:
         items = json.load(f)['prototypes']
@@ -461,42 +461,6 @@ def inline(page, name, text, where='website/index.html'):
     return page[:a] + text.rstrip('\n') + '\n' + page[b:]
 
 
-def figma_map_json():
-    """The Dashboard tab's data: what was measured in the Figma file (figma/pages-snapshot.json) joined to what is proposed for each
-    page (figma/file-map.json). A page in the snapshot with no entry in the map shows as "Needs triage", so a new page cannot go unnoticed."""
-    snap = json.load(open(P('figma', 'pages-snapshot.json'), encoding='utf-8'))
-    dec = json.load(open(P('figma', 'file-map.json'), encoding='utf-8'))
-    statuses = {s['id'] for s in dec['statuses']}; areas = {a['id'] for a in dec['areas']}
-    ids = {p['id'] for p in snap['pages']}
-    for pid, d in dec['pages'].items():
-        where = 'figma/file-map.json, page %s' % pid
-        if pid not in ids: print('note: %s is not in figma/pages-snapshot.json (a deleted page?). It is left out.' % where)
-        if d.get('status') not in statuses: sys.exit('%s: status "%s" is not one of %s.' % (where, d.get('status'), sorted(statuses)))
-        if d.get('area') not in areas: sys.exit('%s: area "%s" is not one of %s.' % (where, d.get('area'), sorted(areas)))
-        if d.get('sure') not in ('high', 'medium', 'low'): sys.exit('%s: "sure" must be high, medium or low.' % where)
-        if d.get('into') and d['into'] not in dec['pages']: sys.exit('%s: "into" names %s, which is not in the map.' % (where, d['into']))
-    pages = []
-    for p in snap['pages']:
-        d = dec['pages'].get(p['id'])
-        if d is None:
-            print('note: new page "%s" (%s) has no entry in figma/file-map.json yet. It shows as Needs triage.' % (p['name'], p['id']))
-            d = {'name': p['name'], 'area': 'system', 'status': 'triage', 'sure': 'low', 'why': 'New since the last review. Decide what it is.'}
-        pages.append(dict(p, to=d))
-    out = {k: snap[k] for k in ('file', 'name', 'taken', 'devStatusSet', 'deletedPages')}
-    out.update(about=dec.get('about', ''), statuses=dec['statuses'], areas=dec['areas'], pages=pages)
-    # what changed: the snapshot log (tools/figma_changes.py) and the comment history (tools/figma_activity.py). Both are optional.
-    log = P('figma', 'changes.json')
-    if os.path.exists(log):
-        ch = json.load(open(log, encoding='utf-8'))
-        out['changes'] = {k: ch[k] for k in ('baseline', 'checked', 'entries')}   # "last" is the comparison fingerprint, not for the page
-        if ch['checked'] != snap['taken']: print('note: figma/changes.json was last run on %s but the snapshot is from %s. Run python3 tools/figma_changes.py.' % (ch['checked'], snap['taken']))
-    act = P('figma', 'comments-activity.json')
-    if os.path.exists(act):
-        out['activity'] = json.load(open(act, encoding='utf-8'))
-        if out['activity']['asOf'] != snap['taken']: print('note: figma/comments-activity.json is as of %s but the snapshot is from %s.' % (out['activity']['asOf'], snap['taken']))
-    return json.dumps(out, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
-
-
 def home_page():
     page = read(P('website', 'index.html'))
     page = inline(page, 'tokens.css', read(P('design-system', 'tokens.css')))
@@ -508,26 +472,20 @@ def home_page():
     page = inline(page, 'onboarding.js', read(P('design-system', 'components', 'onboarding.js')))
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
-    # the Flows page: the screens and their notes, written by tools/capture_flows.js (empty until it has run)
-    fl = P('website', 'flows', 'flows.json')
-    page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
-    # the Dashboard tab: the Figma file's pages (figma/pages-snapshot.json) and what is proposed for each (figma/file-map.json)
-    page = inline(page, 'figma-map.json', '  var FIGMA_MAP = ' + figma_map_json() + ';')
     # the States page: each flow's states (design-system/<name>-flow.json) with their Figma images (website/states/)
     page = inline(page, 'states.json', '  var STATES = ' + states_json() + ';')
     write(P('website', 'index.html'), page)
 
 
 def site():
-    """dist/: the home page at the root, the Flows screens under flows/, the States page's Figma frames under states/, the four prototypes under prototype/ (and a page that sends a retired one's old link to its flow) and the installable
+    """dist/: the home page at the root, the States page's Figma frames under states/, the four prototypes under prototype/ (and a page that sends a retired one's old link to its flow) and the installable
     app's manifest, icons and service worker, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
-    for folder in ('flows', 'states'):   # the Flows screens and the States page's Figma frames
-        if os.path.isdir(P('website', folder)):
-            shutil.copytree(P('website', folder), os.path.join(out, folder))
+    if os.path.isdir(P('website', 'states')):   # the States page's Figma frames
+        shutil.copytree(P('website', 'states'), os.path.join(out, 'states'))
     for p in registry():
         shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
     site_install(out)
