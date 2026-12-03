@@ -1,10 +1,17 @@
 /* The Leaderboard (screens/leaders.js). Sized like Events (events.css, which also has the title, the band and the entrance): Figma pixels
-   times --u, 1080 wide. The header and the band stay; the list scrolls under them and under your row, which is pinned over the tabs. */
+   times --u, 1080 wide. The header and the band stay; the list scrolls under them and under your row, which is pinned over the tabs.
+   The colours are the Figma variables "Events and Leaderboard/Color" (leaderboard/gold is --ld-gold). */
+
+.screen.ld {
+  --ld-timer: #086ff6; --ld-pill: #f2f2f2; --ld-pill-text: #171b20; --ld-name: #11478d; --ld-you-score: #f9fffe;
+  --ld-gold: #f6c810; --ld-gold-edge: #ffed26; --ld-silver: #bce8e7; --ld-silver-edge: #befaff; --ld-bronze: #faa83e; --ld-bronze-edge: #f7c63d;
+  --ld-plain: #f5f4f4; --ld-plain-edge: #dfe5f2; --ld-you: #77c826; --ld-you-edge: #73ff54;
+}
 
 .ld-head { position: relative; flex: none; height: calc(643 * var(--u)); }
-.ld-medals { border-radius: calc(43.5 * var(--u)); background: #f2f2f2; color: #171b20; font-weight: 700; }
+.ld-medals { border-radius: calc(43.5 * var(--u)); background: var(--ld-pill); color: var(--ld-pill-text); font-weight: 700; }
 .ld-medals img { filter: drop-shadow(0 calc(2 * var(--u)) calc(1.8 * var(--u)) rgba(0, 0, 0, .77)); }
-.ld-timer { border-radius: calc(82.2 * var(--u)); background: #086ff6; color: #fff; }
+.ld-timer { border-radius: calc(82.2 * var(--u)); background: var(--ld-timer); color: #fff; }
 .ld-mult { font-weight: 500; line-height: 1.4; }
 .ld-mult b { font-weight: 700; font-size: calc(62 * var(--u)); }
 
@@ -14,11 +21,11 @@
 
 /* a row (Figma "Leaderboard row"): its colour, the ring inside its edge and its shadow, by kind */
 .ld-row { position: relative; flex: none; width: calc(1018 * var(--u)); height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--edge), 0 calc(4 * var(--u)) calc(9.2 * var(--u)) rgba(0, 0, 0, .53); --ring: 3; }
-.ld-row.gold { --bg: #f6c810; --edge: #ffed26; }
-.ld-row.silver { --bg: #bce8e7; --edge: #befaff; }
-.ld-row.bronze { --bg: #faa83e; --edge: #f7c63d; }
-.ld-row.plain { --bg: #f5f4f4; --edge: #dfe5f2; --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(52, 64, 124, .53); }
-.ld-row.you { --bg: #77c826; --edge: #73ff54; --ring: 4; width: 100%; height: 100%; }
+.ld-row.gold { --bg: var(--ld-gold); --edge: var(--ld-gold-edge); }
+.ld-row.silver { --bg: var(--ld-silver); --edge: var(--ld-silver-edge); }
+.ld-row.bronze { --bg: var(--ld-bronze); --edge: var(--ld-bronze-edge); }
+.ld-row.plain { --bg: var(--ld-plain); --edge: var(--ld-plain-edge); --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(52, 64, 124, .53); }
+.ld-row.you { --bg: var(--ld-you); --edge: var(--ld-you-edge); --ring: 4; width: 100%; height: 100%; }
 
 .ld-row .els { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(47 * var(--u)); padding: 0 calc(34 * var(--u)); }
 .ld-row.you .els { top: calc(50% - .5 * var(--u)); }
@@ -27,10 +34,10 @@
 .ld-row .who { flex: none; display: flex; align-items: center; gap: calc(25 * var(--u)); width: calc(441 * var(--u)); }
 .ld-row .ava { flex: none; box-sizing: border-box; width: calc(131 * var(--u)); height: calc(131 * var(--u)); border-radius: 50%; border: calc(6 * var(--u)) solid #dbdcef; background: linear-gradient(#8fbcc8, #5487de); overflow: hidden; }
 .ld-row .ava img { width: 100%; height: 100%; }
-.ld-row .name { flex: none; width: calc(395 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 500; color: #11478d; white-space: nowrap; }
+.ld-row .name { flex: none; width: calc(395 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 500; color: var(--ld-name); white-space: nowrap; }
 .ld-row.you .name { font-size: calc(40 * var(--u)); font-weight: 800; color: #fff; }
 .ld-row .score { flex: none; display: flex; align-items: center; gap: calc(15 * var(--u)); }
 .ld-row .medal { position: relative; flex: none; width: calc(93 * var(--u)); height: calc(93 * var(--u)); }
 .ld-row .medal img { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(94 * var(--u)); height: calc(94 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4.7 * var(--u)) #000); }
-.ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 800; color: #11478d; }
-.ld-row.you .score b { color: #f9fffe; }
+.ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 800; color: var(--ld-name); }
+.ld-row.you .score b { color: var(--ld-you-score); }

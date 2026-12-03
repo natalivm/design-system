@@ -15,18 +15,18 @@ import { Banner } from "./home-cards.js";
 
 const A = (f) => "assets/events/" + f;
 
-// the row over a card: the calendar, the month (placed where the design has each one) and, on the right, when
-function Row({ month, mx, children }) {
+// the row over a card (Figma "Events/Month row"): the calendar, the month and, on the right, when
+function Row({ month, children }) {
   return html`<div class="ev-row">
     <img class="f" style="--x:0;--y:0;--w:76;--h:76" src=${A("calendar.png")} alt="" />
-    <h2 class="t" style=${`--x:${mx};--y:13;--w:400;--fs:48`}>${month}</h2>
+    <h2 class="t" style="--x:86;--y:13;--w:400;--fs:48">${month}</h2>
     ${children}
   </div>`;
 }
 
 function August() {
   return html`<section class="ev-card">
-    <${Row} month="August" mx=${86}><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
+    <${Row} month="August"><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
     <${Banner} plain onOpen=${soon("The $4,000 Treasure Trove")} />
   </section>`;
 }
@@ -34,7 +34,7 @@ function August() {
 function July() {
   const left = useRemaining("july", 60);
   return html`<section class="ev-card">
-    <${Row} month="July" mx=${79}>
+    <${Row} month="July">
       <${ClockIcon} cls="f" style="--x:729;--y:19;--w:62;--h:62" />
       <p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48"><${Countdown} id="july" /></p>
     <//>
@@ -49,7 +49,7 @@ function July() {
 
 function June() {
   return html`<section class="ev-card">
-    <${Row} month="Jun" mx=${85}><p class="t r" style="--x:0;--y:18;--w:1004;--fs:48">Coming soon</p><//>
+    <${Row} month="Jun"><p class="t r" style="--x:0;--y:18;--w:1004;--fs:48">Coming soon</p><//>
     <div class="ev-art soon">
       <img class="f" style="--x:247;--y:162;--w:85;--h:85" src=${A("hourglass.svg")} alt="" />
       <span class="t mid" style="--x:379;--y:180;--w:376;--h:50;--fs:52">Coming soon...</span>

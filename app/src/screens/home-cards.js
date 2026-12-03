@@ -9,7 +9,7 @@ const A = (f) => "assets/home/" + f;
 const u = (n) => `calc(${n} * var(--u))`;
 const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";");   // pos({ left: 7, width: 324 }) -> left:calc(7 * var(--u));...
 
-/* ---------- the top: coins, the convert timer and Cash out, over the grey bar ----------
+/* ---------- the top: coins, the convert timer and Cash out, over the bar ----------
    `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
    the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
 // zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2)
@@ -138,7 +138,7 @@ const RECENT = ["Solitaire", "Water Sort", "Block Puzzle", "Word Search"];
 export function Recent({ onOpen }) {
   return html`<div class="hm-sec hm-rec">
     <img class="f" style="--x:0;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(40) + ";letter-spacing:" + u(1.2)}>Keep Playing</h2>
+    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(42) + ";letter-spacing:" + u(1.26)}>Keep Playing</h2>
     ${RECENT.map((name, i) => html`<button class="hm-btn tile" key=${name} style=${pos({ left: 3.75 + 255 * i })} aria-label=${"Play " + name} onClick=${press(() => onOpen(name))}>
       <img class="fill" src=${A(`recent-${i + 1}.webp`)} alt="" />
     </button>`)}
@@ -205,8 +205,8 @@ const GAME_TOPS = [105, 664, 1223, 1782, 2347, 2906, 3465];   // y of each card 
 
 export function Games({ onOpen }) {
   return html`<div class="hm-sec hm-games" style=${"height:" + u(3985)}>
-    <img class="f" style="--x:225.5;--y:0;--w:58;--h:58.7" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 302.5, top: 2 }) + ";font-size:" + u(50) + ";letter-spacing:" + u(2) + ";--ttl:#3144a2"}>Browse New Games</h2>
+    <img class="f" style="--x:33;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
+    <h2 class="hm-title" style=${pos({ left: 110, top: 2 }) + ";font-size:" + u(42) + ";letter-spacing:" + u(1.26)}>Browse New Games</h2>
     ${GAMES.map((g, i) => html`<button class="hm-btn game" key=${i} style=${pos({ top: GAME_TOPS[i] })} aria-label=${`${g.name}. ${g.speed} payouts, ${g.paid} paid now.`} onClick=${press(() => onOpen(g.name))}>
       <img class="fill" src=${A(`game-${g.art}.webp`)} alt="" />
       ${g.logo && html`<img class="f" style="--x:19;--y:31;--w:415;--h:275" src=${A("logo-bsp.webp")} alt="" />`}

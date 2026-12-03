@@ -1,26 +1,32 @@
-/* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home components as the designer left them.
-   It returns { variables, components }, the same shape as snapshot.json, so the two can be compared with
+/* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events and Leaderboard components as the
+   designer left them. It returns { variables, components }, the same shape as snapshot.json, so the two can be compared with
    `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
-   SECTION is the "Home components" section on the page "home"; PAGE is that page. */
-const PAGE = '31477:3594', SECTION = '31505:1610', COLLECTION = 'VariableCollectionId:31502:1015';
+   SECTIONS are "Home components" and "Events and Leaderboard components" on the page PAGE; COLLECTIONS are "Home/Color" and
+   "Events and Leaderboard/Color". A component set (Tab bar, Events/Card, Leaderboard/Row) is read variant by variant, as
+   "<set> / <variant>". */
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533'];
+const COLLECTIONS = ['VariableCollectionId:31502:1015', 'VariableCollectionId:31665:621'];
 const page = await figma.getNodeByIdAsync(PAGE);
 await figma.setCurrentPageAsync(page);
-const section = await figma.getNodeByIdAsync(SECTION);
 const hex = (c, o) => '#' + [c.r, c.g, c.b].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('') + (o !== undefined && o < 1 ? '@' + Math.round(o * 100) : '');
 const r1 = (v) => Math.round(v * 10) / 10;
 
 // variables: Figma name -> value and the CSS custom property it is written as
-const coll = await figma.variables.getVariableCollectionByIdAsync(COLLECTION);
 const names = new Map(), variables = {};
-for (const id of coll.variableIds) {
-  const v = await figma.variables.getVariableByIdAsync(id);
-  names.set(v.id, v.name);
-  const val = v.valuesByMode[coll.modes[0].modeId];
-  variables[v.name] = { hex: hex(val), css: ((v.codeSyntax && v.codeSyntax.WEB) || '').replace(/^var\((.*)\)$/, '$1') };
+for (const cid of COLLECTIONS) {
+  const coll = await figma.variables.getVariableCollectionByIdAsync(cid);
+  for (const id of coll.variableIds) {
+    const v = await figma.variables.getVariableByIdAsync(id);
+    names.set(v.id, v.name);
+    const val = v.valuesByMode[coll.modes[0].modeId];
+    variables[v.name] = { hex: hex(val), css: ((v.codeSyntax && v.codeSyntax.WEB) || '').replace(/^var\((.*)\)$/, '$1') };
+  }
 }
 const paintStr = (p, bound) => {
   if (p.visible === false) return null;
-  const b = bound && bound.id && names.get(bound.id);
+  // the paint's own binding first: a node's boundVariables.fills does not always line up with its paints
+  const own = p.boundVariables && p.boundVariables.color;
+  const b = (own && names.get(own.id)) || (bound && bound.id && names.get(bound.id));
   if (p.type === 'SOLID') return (b ? 'var:' + b + ' ' : '') + hex(p.color, p.opacity ?? 1);
   if (p.type.startsWith('GRADIENT')) return p.type.replace('GRADIENT_', 'G') + '[' + p.gradientStops.map(s => hex(s.color, s.color.a) + ' ' + r1(s.position * 100)).join(', ') + ']';
   if (p.type === 'IMAGE') return 'IMG';
@@ -29,19 +35,17 @@ const paintStr = (p, bound) => {
 const paints = (n, which) => {
   const arr = n[which]; if (arr === figma.mixed) return 'mixed'; if (!arr || !arr.length) return '';
   const bv = (n.boundVariables && n.boundVariables[which]) || [];
-  return arr.map((p, i) => paintStr(p, bv[i])).filter(Boolean).join(' + ');
+  return arr.map((p, i) => paintStr(p, arr.length === 1 ? bv[0] : null)).filter(Boolean).join(' + ');
 };
 const visible = (n, root) => { for (let x = n; x && x !== root; x = x.parent) if (x.visible === false) return false; return true; };
 const out = {};
-for (const comp of section.children) {
-  if (comp.type !== 'COMPONENT') continue;
+const read = (comp, name, defs) => {
   const abs = comp.absoluteBoundingBox;
   const rel = (n) => { const b = n.absoluteBoundingBox; return b ? [r1(b.x - abs.x), r1(b.y - abs.y), r1(b.width), r1(b.height)] : null; };
   const props = {};
-  const defs = comp.componentPropertyDefinitions;
-  for (const k of Object.keys(defs)) props[k.replace(/#[^#]+$/, '')] = defs[k].defaultValue;
+  for (const k of Object.keys(defs)) if (defs[k].type !== 'VARIANT') props[k.replace(/#[^#]+$/, '')] = defs[k].defaultValue;
   const layers = [];
-  for (const n of comp.findAll(x => x.type === 'TEXT' || x.type === 'RECTANGLE' || x.type === 'ELLIPSE' || x.type === 'INSTANCE')) {
+  for (const n of comp.findAll(x => x.type === 'TEXT' || x.type === 'RECTANGLE' || x.type === 'ELLIPSE' || x.type === 'INSTANCE' || x.type === 'VECTOR')) {
     if (!visible(n, comp)) continue;
     const g = rel(n); if (!g) continue;
     if (n.type === 'TEXT') {
@@ -54,9 +58,17 @@ for (const comp of section.children) {
     } else {
       if (g[2] < 12) continue;
       const fill = paints(n, 'fills'); if (fill === 'IMG') continue;
+      if (n.type === 'VECTOR' && !(fill + paints(n, 'strokes')).includes('var:')) continue;   // a vector only when it wears a variable
       layers.push({ k: 'shape', name: n.name, fill, stroke: paints(n, 'strokes'), weight: n.strokes && n.strokes.length ? n.strokeWeight : 0, radius: n.cornerRadius === figma.mixed ? 'mixed' : n.cornerRadius, box: g });
     }
   }
-  out[comp.name] = { id: comp.id, size: [r1(comp.width), r1(comp.height)], props, layers };
+  out[name] = { id: comp.id, size: [r1(comp.width), r1(comp.height)], props, layers };
+};
+for (const sid of SECTIONS) {
+  const section = await figma.getNodeByIdAsync(sid);
+  for (const node of section.children) {
+    if (node.type === 'COMPONENT') read(node, node.name, node.componentPropertyDefinitions);
+    else if (node.type === 'COMPONENT_SET') for (const v of node.children) read(v, node.name + ' / ' + v.name, node.componentPropertyDefinitions);
+  }
 }
 return { variables, components: out };
