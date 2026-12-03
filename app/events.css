@@ -35,25 +35,13 @@
 .band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: #fff; }
 .band .t { line-height: 1.4; }
 
-/* ---------- the entrance, once, from the Figma timeline (2 s). Everything waits, at its start, until the screen is in place (.go) ---------- */
-.fig .in-left { animation: fig-from-left .205s cubic-bezier(.47, 1.66, .47, 1) .252s both paused; }
-.fig .in-right { animation: fig-from-right var(--t) cubic-bezier(.47, 1.66, .47, 1) var(--d) both paused, fig-show 1ms var(--d) both paused; }
-.fig .rise { animation: fig-rise var(--t) var(--e) var(--d) both paused, fig-squash .354s linear var(--s) both paused; }
-.fig .pop { animation: fig-pop .343s cubic-bezier(.47, 1.66, .47, 1) 1.595s both paused; }
-.fig .after { animation: fig-show 1ms 1.595s both paused; }
-.fig.go .in-left, .fig.go .in-right, .fig.go .rise, .fig.go .pop, .fig.go .after { animation-play-state: running; }
-@media (prefers-reduced-motion: reduce) { .fig .in-left, .fig .in-right, .fig .rise, .fig .pop, .fig .after { animation: none; } }
-@keyframes fig-from-left { from { translate: calc(-1128 * var(--u)) 0; } }
-@keyframes fig-from-right { from { translate: calc(var(--dx) * var(--u)) 0; } }
-@keyframes fig-show { from { visibility: hidden; } }
-@keyframes fig-rise { from { translate: 0 calc(1640 * var(--u)); } }
-@keyframes fig-squash {
-  0% { scale: .9 1.34; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  18.64% { scale: 1.16 .52; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  46.95% { scale: .91 1.13; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  100% { scale: 1 1; }
-}
-@keyframes fig-pop { from { scale: 0; } }
+/* ---------- the entrance, once, when the screen is in place (.go): the cards come up a little and fade in, one after another (--i is a
+   card's place in the line, 60 ms apart), on a soft ease-out with no overshoot. The header, the band and what sits on it stay still. Not at
+   all with reduced motion. ---------- */
+.fig .enter { animation: fig-enter .6s cubic-bezier(.22, 1, .36, 1) calc(.05s + var(--i, 0) * .06s) both paused; }
+.fig.go .enter { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .fig .enter { animation: none; } }
+@keyframes fig-enter { from { opacity: 0; translate: 0 calc(56 * var(--u)); } }
 
 /* ---------- Events ---------- */
 .ev-head { position: relative; flex: none; height: calc(553 * var(--u)); }

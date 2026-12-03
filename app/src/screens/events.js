@@ -4,7 +4,7 @@
 
    August is the Home's event banner itself (home-cards.js, Banner): a change to the banner shows here too. It counts to the same start as
    the Home's ("event" in core/clock.js), July runs its own countdown, June is coming soon. A card says what is coming next until its event
-   is built. The band slides in once, when the screen is in place, as in the Figma prototype; not at all with reduced motion. */
+   is built. When the screen is in place the three cards come up and fade in, one after another (events.css); the band stays still. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
@@ -25,7 +25,7 @@ function Row({ month, children }) {
 }
 
 function August() {
-  return html`<section class="ev-card">
+  return html`<section class="ev-card enter" style="--i:0">
     <${Row} month="August"><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
     <${Banner} plain onOpen=${soon("The $4,000 Treasure Trove")} />
   </section>`;
@@ -33,7 +33,7 @@ function August() {
 
 function July() {
   const left = useRemaining("july", 60);
-  return html`<section class="ev-card">
+  return html`<section class="ev-card enter" style="--i:1">
     <${Row} month="July">
       <${ClockIcon} cls="f" style="--x:729;--y:19;--w:62;--h:62" />
       <p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48"><${Countdown} id="july" /></p>
@@ -48,7 +48,7 @@ function July() {
 }
 
 function June() {
-  return html`<section class="ev-card">
+  return html`<section class="ev-card enter" style="--i:2">
     <${Row} month="Jun"><p class="t r" style="--x:0;--y:18;--w:1004;--fs:48">Coming soon</p><//>
     <div class="ev-art soon">
       <img class="f" style="--x:247;--y:162;--w:85;--h:85" src=${A("hourglass.svg")} alt="" />
