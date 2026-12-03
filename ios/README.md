@@ -11,6 +11,7 @@ ios/Cashout/
   Info.plist                font registration, portrait only
   Sources/
     DesignTokens.swift      generated from design-system/tokens.json
+    OnboardingFlow.swift    generated from design-system/onboarding-flow.json (the onboarding's copy, amounts and missions)
     Components/             AdTag, TimePill, FlipTimer, Bokeh, PopupScaffold,
                             EventBanner, MissionRow, MissionCard, CoachMark
     Screens/                BoostPopup, RewardCard, OnboardingStep,
@@ -18,10 +19,11 @@ ios/Cashout/
     CashoutApp.swift        a gallery of all twenty screens, with a running clock
 ```
 
-`Assets.xcassets` and `DesignTokens.swift` are **generated** by `python3 tools/build.py`.
+`Assets.xcassets`, `DesignTokens.swift` and `OnboardingFlow.swift` are **generated** by `python3 tools/build.py`.
 Edit `design-system/tokens.json` or the art in `tools/assets`, run the build, and they follow.
 `tools/build.py --check` fails if someone changes a token without rebuilding.
 The hand-written part of the Swift file lives in `tools/src/DesignTokens.swift`.
+`OnboardingFlow.swift` holds the onboarding's words and numbers (`OnboardingFlow.missions`, `.Terms`, `.Trust`, `.Popups`, `.Hints`, ...), the same ones the web app reads from `design-system/onboarding-flow.json`; OnboardingStep, MissionCard, CoachMark and RewardCard draw from it, so change a word in the flow file and run the build, not the view.
 The build also stops if a Swift file names an image the catalog does not have, because `Image("x")`
 draws nothing, with no error, when there is no such imageset. A file name that exists in two folders of
 `tools/assets` is prefixed with its folder, so the art called `fox` is `onboarding-fox` and `survey-fox`.

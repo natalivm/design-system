@@ -126,8 +126,8 @@ struct Gallery: View {
         case .missionCard:
             MissionCard().padding(.horizontal, 7)
         case .coachMark:
-            CoachMark(caption: AttributedString("First task:\nclaim your reward!"), onContinue: { open = nil }) {
-                MissionRow(reward: "1,000", task: "Collect the welcome bonus", status: .claim)
+            CoachMark(caption: AttributedString(OnboardingFlow.Hints.first), onContinue: { open = nil }) {
+                MissionRow(reward: OnboardingFlow.missions[0].reward, task: OnboardingFlow.missions[0].title, status: .claim)
             }
 
         case .terms: OnboardingStep(step: .terms)

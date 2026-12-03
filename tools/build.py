@@ -18,6 +18,7 @@ tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
+design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -32,7 +33,7 @@ def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
-             'design-system/components/Typography/preview.html', 'website/index.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
+             'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift', 'website/index.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
 
 
 def registry():
@@ -623,9 +624,146 @@ def build_app(out):
             sys.exit('app/sw.js has lost its `var %s = ...` line: tools/build.py fills it in.' % name)
     write(os.path.join(dst, 'sw.js'), sw)
 
+# ---------- the onboarding flow ----------
+FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
+FLOW_KINDS = ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push')
+FLOW_VARS = ('time', 'bonus', 'minutes')   # {time} is the app's (a live countdown); the build fills the other two
+
+
+def flow_load():
+    """design-system/onboarding-flow.json, checked, with what the build can work out filled in: the amounts the two reward popups pay,
+    and {bonus} and {minutes} in the copy. Everything the web app and the native app have to agree on is in it; the layout is not."""
+    f = json.load(open(P('design-system', 'onboarding-flow.json'), encoding='utf-8'))
+    W = 'design-system/onboarding-flow.json'
+    def bad(msg): sys.exit('%s: %s' % (W, msg))
+
+    n = len(f['missions'])
+    for k, sc in f['scenarios'].items():
+        if len(sc['missions']) != n: bad('scenario "%s" has %d mission states, there are %d missions' % (k, len(sc['missions']), n))
+        for st in sc['missions']:
+            if st not in FLOW_STATUSES: bad('scenario "%s": "%s" is not one of %s' % (k, st, ', '.join(FLOW_STATUSES)))
+        go = sc['start']   # the state machine (app/src/core/onboarding.js) knows these four ways to begin
+        if not (go.get('step') in ('terms', 'second') or go.get('popup') == 'congrats' or go.get('push')):
+            bad('scenario "%s": start must be a step "terms" or "second", a popup "congrats", or a push' % k)
+        if go.get('step') != 'terms' and not go.get('delay'): bad('scenario "%s": start needs a delay in ms' % k)
+    for i, m in enumerate(f['missions']):
+        if m['total'] < 0 or m['coins'] <= 0: bad('mission %d: coins must be above 0 and total 0 or more' % i)
+    for k, h in f['hints'].items():
+        if not h['say'] or not h['target'] or not h['hand']: bad('hint "%s" needs say, target and hand' % k)
+    ids = [x['id'] for x in f['states']]
+    if len(set(ids)) != len(ids): bad('state ids are not unique: %s' % sorted({i for i in ids if ids.count(i) > 1}))
+    byid = {x['id']: x for x in f['states']}
+    for x in f['states']:
+        where = 'state %s' % x['id']
+        if x['kind'] not in FLOW_KINDS: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(FLOW_KINDS)))
+        if not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667' % (where, x['figma']))
+        if x.get('hint') and x['hint'] not in f['hints']: bad('%s: hint "%s" does not exist' % (where, x['hint']))
+        if x.get('popup') and x['popup'] not in f['popups']: bad('%s: popup "%s" does not exist' % (where, x['popup']))
+        if x.get('card') and byid.get(x['card'], {}).get('kind') != 'card': bad('%s: card "%s" is not a card state' % (where, x['card']))
+        if x['kind'] == 'card' and (len(x['missions']) != n or any(st not in FLOW_STATUSES for st in x['missions'])):
+            bad('%s: needs %d mission states from %s' % (where, n, ', '.join(FLOW_STATUSES)))
+        for nx in x['next']:
+            if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
+
+    f['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
+    f['popups']['congrats']['amount']['value'] = f['bonus']['coins']
+    fills = {'bonus': '{:,}'.format(f['bonus']['coins']), 'minutes': str(f['boost']['minutes'])}
+    def fill(v, path):
+        if isinstance(v, str):
+            for k, x in fills.items(): v = v.replace('{%s}' % k, x)
+            for name in re.findall(r'\{(\w+)\}', v):
+                if name not in FLOW_VARS: bad('%s: {%s} is not one of %s' % (path, name, ', '.join('{%s}' % k for k in FLOW_VARS)))
+            return v
+        if isinstance(v, list): return [fill(x, path) for x in v]
+        if isinstance(v, dict): return {k: x if k == 'about' else fill(x, '%s.%s' % (path, k)) for k, x in v.items()}   # 'about' explains the {braces}
+        return v
+    return fill(f, 'flow')
+
+
+def _plain(v):
+    """A flow string for the native app: no emphasis marks, and a list of lines joined by \\n."""
+    return re.sub(r'\*{1,2}([^*]+)\*{1,2}', r'\1', '\n'.join(v) if isinstance(v, list) else v)
+
+
+def _swift_str(v):
+    """A Swift string literal; {time} becomes an interpolation of a parameter called time."""
+    assert not re.search(r'[\x00-\x09\x0b-\x1f\\]', v), 'onboarding-flow.json: a control character or backslash in %r' % v
+    return json.dumps(v, ensure_ascii=False).replace('{time}', '\\(time)')
+
+
+def _swift_text(name, v, doc=None):
+    v = _plain(v)
+    head = '/// %s\n' % doc if doc else ''
+    if '{time}' in v:
+        return '%sstatic func %s(time: String) -> String { %s }' % (head, name, _swift_str(v))
+    return '%sstatic let %s = %s' % (head, name, _swift_str(v))
+
+
+def onboarding_flow():
+    f = flow_load()
+    note = 'generated by tools/build.py from design-system/onboarding-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
+
+    write(P('app', 'src', 'core', 'onboarding-flow.js'),
+          '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
+          % (note, json.dumps(f, indent=1, ensure_ascii=False)))
+
+    I = '    '
+    out = ['// ' + note, '', 'import Foundation', '',
+           '/// The onboarding\'s words and numbers, the same ones the web app reads (app/src/core/onboarding-flow.js).', 'enum OnboardingFlow {']
+    out += [I + 'struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }',
+            I + 'static let missions: [Mission] = [']
+    for m in f['missions']:
+        out.append(I * 2 + 'Mission(title: %s, reward: "%s", coins: %d, total: %d),' % (_swift_str(_plain(m['title'])), '{:,}'.format(m['coins']), m['coins'], m['total']))
+    out += [I + ']', I + 'static let bonusCoins = %d' % f['bonus']['coins'], I + 'static let boostMinutes = %d' % f['boost']['minutes'], '']
+
+    c = f['card']
+    out += [I + 'enum Card {'] + [I * 2 + x for x in (
+        _swift_text('chip', c['chip']), _swift_text('titleStart', ' '.join(c['title'])), _swift_text('titleProgress', ' '.join(c['titleProgress'])),
+        _swift_text('complete', c['complete']), _swift_text('boost', c['boost']))] + [I + '}', '']
+
+    t = f['screens']['terms']
+    out += [I + 'enum Terms {']
+    out += [I * 2 + _swift_text('title', t['title']), I * 2 + _swift_text('body', t['body']),
+            I * 2 + 'static let links = [%s]' % ', '.join(_swift_str(x) for x in t['links']), I * 2 + _swift_text('primary', t['primary']), I + '}', '']
+
+    r = f['screens']['trust']
+    out += [I + 'enum Trust {',
+            I * 2 + 'struct Rating { let source: String; let score: String; let note: String }',
+            I * 2 + 'struct Review { let meta: String; let body: String }',
+            I * 2 + _swift_text('title', r['title']),
+            I * 2 + 'static let ratings = [']
+    out += [I * 3 + 'Rating(source: %s, score: %s, note: %s),' % (_swift_str(x['source']), _swift_str(x['score']), _swift_str(x['note'])) for x in r['ratings']]
+    out += [I * 2 + ']', I * 2 + _swift_text('reviewsTitle', r['reviewsTitle']), I * 2 + 'static let reviews = [']
+    out += [I * 3 + 'Review(meta: %s, body: %s),' % (_swift_str(x['meta']), _swift_str(x['body'])) for x in r['reviews']]
+    out += [I * 2 + ']', I * 2 + _swift_text('cashOutsTitle', r['cashOuts']['title']),
+            I * 2 + 'static let cashOuts = [%s]' % ', '.join(_swift_str(x) for x in r['cashOuts']['items']),
+            I * 2 + _swift_text('cashOutsMore', r['cashOuts']['more']), I * 2 + _swift_text('primary', r['primary']), I * 2 + _swift_text('skip', r['skip']), I + '}', '']
+
+    out += [I + 'struct Popup { let label: String; let title: String; let subtitle: String?; let amount: String?; let text: String?; let action: String; let showsAd: Bool; let dismiss: String? }',
+            I + 'enum Popups {']
+    opt = lambda v: 'nil' if v is None else _swift_str(v)
+    for k, p in f['popups'].items():
+        a = p['amount']
+        amount = None if a is None else a.get('prefix', '') + '{:,}'.format(a['value'])
+        out.append(I * 2 + 'static let %s = Popup(label: %s, title: %s, subtitle: %s, amount: %s, text: %s, action: %s, showsAd: %s, dismiss: %s)'
+                   % (k, _swift_str(p['label']), _swift_str(p['title']), opt(p['subtitle']), opt(amount), opt(p['text']), _swift_str(p['action']),
+                      'true' if p['ad'] else 'false', opt(p['dismiss'])))
+    out += [I + '}', '']
+
+    out += [I + '/// The coach marks\' lines; \\n is where the line breaks.', I + 'enum Hints {']
+    out += [I * 2 + _swift_text(k, h['say']) for k, h in f['hints'].items()]
+    out += [I + '}', '']
+
+    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in f['toasts'].items()] + [I + '}', '']
+    pu = f['push']
+    out += [I + 'enum Push {', I * 2 + _swift_text('app', pu['app']), I * 2 + _swift_text('when', pu['when']), I * 2 + _swift_text('text', pu['text']), I + '}', '']
+    v = f['video']
+    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']), I + '}', '}', '']
+    write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
+
 
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page(); check_website_sections()
+    tokens_css(); design_tokens_swift(); onboarding_flow(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 

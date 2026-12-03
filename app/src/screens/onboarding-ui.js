@@ -1,9 +1,11 @@
 /* What the onboarding looks like on the real Home (the logic is core/onboarding.js): the missions card that sits above the Tasks and Money
    Safe tiles for a first-time player, in the Home's own shapes (Figma pixels, home.css); and a layer over the Home with the prototype's own
    overlays: the terms and trust screens, the coach marks, the reward popups, the rewarded video and the notification. Those use the
-   prototype's markup and styles (onboarding.css), drawn at its 393 px size and scaled to this screen. */
+   prototype's markup and styles (onboarding.css), drawn at its 393 px size and scaled to this screen. What they say is not written here:
+   it is FLOW (design-system/onboarding-flow.json, shared with the native app); this file is how it looks. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { onboarding, hooks, MISSIONS, BONUS } from "../core/onboarding.js";
+import { onboarding, hooks, MISSIONS, rich } from "../core/onboarding.js";
+import { FLOW } from "../core/onboarding-flow.js";
 import { hms, hm, remaining } from "../core/clock.js";
 import { press } from "../ui/kit.js";
 import { rectOf, fly } from "../ui/fly.js";
@@ -16,6 +18,8 @@ const A = (f) => "assets/onboarding/" + f;
 const H = (f) => "assets/home/" + f;
 const nf = new Intl.NumberFormat("en-US");
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** a flow string as markup: *em* and **strong** (the missions card's bold is a <b>), and \n or a list of lines as <br /> */
+const say = (v, strong = "strong") => (Array.isArray(v) ? v : [v]).flatMap((line, i) => [i ? html`<br />` : null, ...rich(line).map(([t, k]) => (k === "em" ? html`<em>${t}</em>` : k ? html`<${strong}>${t}</${strong}>` : t))]);
 const CHECK = html`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.8 10.5 11.5 4" /></svg>`;
 
 export function useOnboarding() {
@@ -29,20 +33,20 @@ export function MissionCard() {
   const s = useOnboarding();
   if (!s) return null;
   const done = s.m.filter((x) => x === "claimed").length;
-  const title = done ? ["Fast track to", "max earnings!"] : ["Complete the", "missions"];
+  const title = done ? FLOW.card.titleProgress : FLOW.card.title;
   const clock = hms(s.left);
   return html`<section class=${"hm-sec hm-ob" + (s.collapsed ? " shut" : "") + (s.boosted ? " boosted" : "") + (s.bonus ? " finished" : "")} data-coach="missions" aria-label="Missions">
     <div class="hd">
       <img class="fox" src=${A("fox.webp")} alt="" />
-      <span class="timer"><img src=${A("clock.svg")} alt="" />3d 8h</span>
+      <span class="timer"><img src=${A("clock.svg")} alt="" />${FLOW.card.chip}</span>
       <h3 class="head" aria-label=${title.join(" ")}>
         <span class="t ttl out" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
         <span class="t ttl cy" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
         <span class="t ttl wh" style="--x:244;--y:49;--fs:54">${title[0]}<br />${title[1]}</span>
       </h3>
       <span class="dots" aria-label=${done + " of 3 missions done"}>${[0, 1, 2].map((i) => html`<i class=${i < done ? "on" : ""} key=${i}>${CHECK}</i>`)}</span>
-      <span class="all"><img src=${H("coin.webp")} alt="" />Missions complete</span>
-      <span class="boost">2x coins · ${clock}</span>
+      <span class="all"><img src=${H("coin.webp")} alt="" />${FLOW.card.complete}</span>
+      <span class="boost">${FLOW.card.boost.replace("{time}", clock)}</span>
       <button class="tog" aria-label="Show or hide the missions" aria-expanded=${!s.collapsed} onClick=${press(() => onboarding.toggle())}><i></i></button>
     </div>
     <div class="rows">${MISSIONS.map((m, i) => {
@@ -92,52 +96,52 @@ export function OnboardingLayer({ scroller }) {
 
 function Push() {
   const on = useOn();
-  return html`<button class=${"push" + (on ? " on" : "")} aria-label="Notification: Fast track to max earnings" onClick=${press(() => onboarding.openPush())}>
+  const { app, when, text } = FLOW.push;
+  return html`<button class=${"push" + (on ? " on" : "")} aria-label=${"Notification: " + text} onClick=${press(() => onboarding.openPush())}>
     <span class="push-icon"><img src=${A("fox.webp")} alt="" /></span>
-    <span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p>Fast track to max earnings! 1 of 3 done, keep going.</p><span class="push-dots"><i class="done"></i><i></i><i></i></span></span>
+    <span class="push-main"><span class="push-top">${app}<span>${when}</span></span><p>${text}</p><span class="push-dots"><i class="done"></i><i></i><i></i></span></span>
   </button>`;
 }
 
+// the body of the terms with its links picked out: "…our Terms of Service and…" -> text, <span>Terms of Service</span>, text
+function withLinks(body, links) {
+  return body.split(new RegExp("(" + links.join("|") + ")")).map((t) => (links.includes(t) ? html`<span>${t}</span>` : t));
+}
+
 function Terms() {
-  const on = useOn();
-  return html`<div class=${"full" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label="Terms and conditions">
+  const on = useOn(), t = FLOW.screens.terms;
+  return html`<div class=${"full" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${t.title}>
     <div class="terms-body">
       <img src=${A("handshake.webp")} alt="" />
-      <h2>Terms and conditions</h2>
-      <p>To continue playing, confirm that you agree to our <span>Terms of Service</span> and have read our <span>Privacy Policy</span>.</p>
+      <h2>${t.title}</h2>
+      <p>${withLinks(t.body, t.links)}</p>
     </div>
-    <div class="full-foot solo"><button class="primary" onClick=${press(() => onboarding.acceptTerms())}>Accept</button></div>
+    <div class="full-foot solo"><button class="primary" onClick=${press(() => onboarding.acceptTerms())}>${t.primary}</button></div>
   </div>`;
 }
 
 function Trust() {
-  const on = useOn();
+  const on = useOn(), t = FLOW.screens.trust, co = t.cashOuts;
   const stars = html`<span class="stars" aria-hidden="true">★★★★★</span>`;
   return html`<div class=${"full" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label="Trusted by players">
     <div class="trust-top">
-      <h2>Trusted by<br />10M+ users</h2>
-      <div class="trust-row">
-        <div class="trust-card"><small>Google reviews</small><b>4.6</b>${stars}<small>Based on 123 reviews</small></div>
-        <div class="trust-card"><small>Trustpilot</small><b>4.8 / 5</b>${stars}<small>Based on 456 reviews</small></div>
-      </div>
-      <h3>Don’t believe us? Check our reviews</h3>
-      <div class="trust-row"><div class="trust-card wide"><small>Player review · placeholder</small>${stars}<p>A real, verified player review goes here, with the reviewer’s permission.</p></div></div>
-      <h3>Cash outs with</h3>
-      <div class="trust-row"><div class="trust-card pay"><b>PayPal</b></div><div class="trust-card pay"><b>Amazon</b></div></div>
-      <span class="more">and many more!</span>
+      <h2>${say(t.title)}</h2>
+      <div class="trust-row">${t.ratings.map((r) => html`<div class="trust-card" key=${r.source}><small>${r.source}</small><b>${r.score}</b>${stars}<small>${r.note}</small></div>`)}</div>
+      <h3>${t.reviewsTitle}</h3>
+      <div class="trust-row">${t.reviews.map((r) => html`<div class="trust-card wide" key=${r.meta}><small>${r.meta}</small>${stars}<p>${r.body}</p></div>`)}</div>
+      <h3>${co.title}</h3>
+      <div class="trust-row">${co.items.map((n) => html`<div class="trust-card pay" key=${n}><b>${n}</b></div>`)}</div>
+      <span class="more">${co.more}</span>
     </div>
-    <div class="full-foot"><button class="primary" onClick=${press(() => onboarding.continueTrust())}>Continue</button><button class="plain" onClick=${press(() => onboarding.continueTrust())}>Skip</button></div>
+    <div class="full-foot"><button class="primary" onClick=${press(() => onboarding.continueTrust())}>${t.primary}</button><button class="plain" onClick=${press(() => onboarding.continueTrust())}>${t.skip}</button></div>
   </div>`;
 }
 
 /* ---------- the coach marks: what to look at lit, a hand on what to press, a line of text ---------- */
-const COACH = {
-  hint0: { say: html`Collect <em>game coins!</em>`, target: ["coins"], hand: "coins", next: true },
-  hint1: { say: () => html`In <em>${hm(remaining("convert"))}</em> your coins<br />turn into <strong>money</strong>`, target: ["convert"], hand: "convert", next: true },
-  hint2: { say: html`Complete your <em>tasks</em><br />to earn <strong>big!</strong>`, target: ["missions"], hand: "row2", next: true },
-  first: { say: html`First task:<br />claim your reward!`, target: ["row0"], hand: "btn0", next: false },
-  second: { say: html`Now start your<br />second task!`, target: ["row1"], hand: "btn1", next: false },
-};
+const COACH = Object.fromEntries(Object.entries(FLOW.hints).map(([step, h]) => [step, {
+  say: () => say(h.say.map((line) => line.replace("{time}", hm(remaining("convert"))))),   // "In 3h 44m your coins" counts down with the Home's timer
+  target: h.target, hand: h.hand, next: h.next,
+}]));
 
 function Coach({ s, scroller, g: canvas }) {
   const c = COACH[s.step] || null;
@@ -186,7 +190,7 @@ function Coach({ s, scroller, g: canvas }) {
           <div class="ob-block" onClick=${away} style=${at(0, hole.y, hole.x, hole.h)}></div>
           <div class="ob-block" onClick=${away} style=${at(hole.x + hole.w, hole.y, W - hole.x - hole.w, hole.h)}></div>
         </${Fragment}>`)}
-    ${s.dim && html`<div class=${"coach" + (on ? " on" : "")} role="status" style=${below ? `top:${hole.y + hole.h + 78}px` : `top:${Math.max(hole.y - 78 - 68, 60)}px`}>${typeof c.say === "function" ? c.say() : c.say}</div>`}
+    ${s.dim && html`<div class=${"coach" + (on ? " on" : "")} role="status" style=${below ? `top:${hole.y + hole.h + 78}px` : `top:${Math.max(hole.y - 78 - 68, 60)}px`}>${c.say()}</div>`}
     <img class=${"hand" + (on ? " on" : "")} src=${A("hand.webp")} alt="" style=${`left:${hand.x}px;top:${hand.y}px`} />
   </${Fragment}>`;
 }
@@ -220,7 +224,7 @@ function PopupHost({ s }) {
 const TINT = { reward: [1.0, 0.82, 0.18], congrats: [1.0, 0.78, 0.30], boost: [1.0, 0.62, 0.22] };
 
 function Popup({ s, kind, live }) {
-  const on = useOn() && live, reward = useCountUp(1000), glow = useRef(null), alive = useRef(live);
+  const on = useOn() && live, reward = useCountUp(FLOW.popups.reward.amount.value), glow = useRef(null), alive = useRef(live);
   alive.current = on;
   useEffect(() => {   // the rays and the motes under and over the coins
     if (!glow.current) return;
@@ -229,33 +233,32 @@ function Popup({ s, kind, live }) {
     return () => gl.destroy();
   }, [kind]);
   const AD = html`<span class="pp-adtag" role="img" aria-label="Watch ad" title="Watch ad"></span>`;
+  const C = FLOW.popups[kind];   // the words; what the buttons do is below
   const P = {
-    reward: { title: "Welcome reward!", pile: "rewardPile", main: () => onboarding.rewardOk(), back: () => onboarding.rewardOk() },
-    congrats: { title: "Congrats!", pile: "congratsPile", main: () => onboarding.finish(2), back: () => onboarding.finish(1) },
-    boost: { title: "Congrats!", pile: "boostPile", main: () => onboarding.boost(true), back: () => onboarding.boost(false) },
+    reward: { pile: "rewardPile", main: () => onboarding.rewardOk(), back: () => onboarding.rewardOk() },
+    congrats: { pile: "congratsPile", main: () => onboarding.finish(2), back: () => onboarding.finish(1) },
+    boost: { pile: "boostPile", main: () => onboarding.boost(true), back: () => onboarding.boost(false) },
   }[kind];
-  return html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${P.title} onClick=${(e) => { if (e.target === e.currentTarget && live && !s.busy) P.back(); }}>
+  return html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${C.title} onClick=${(e) => { if (e.target === e.currentTarget && live && !s.busy) P.back(); }}>
     <div class="pp ob-pop" data-size="hero" data-card="dark">
       <div class="pp-over"><img class="bx-coins" src=${A("topcoins.webp")} alt="" /></div>
       <div class="pp-card"><div class="pp-body">
-        <h2 class="pp-title">${P.title}</h2>
-        ${kind === "congrats" && html`<p class="pp-text">Missions complete!</p>`}
-        ${kind === "boost" && html`<p class="pp-text">Get a 2x coins boost</p>`}
+        <h2 class="pp-title">${C.title}</h2>
+        ${C.subtitle && html`<p class="pp-text">${C.subtitle}</p>`}
         <div class="pile" data-fly=${P.pile}><span class="glow" ref=${glow}></span><img src=${A("pile.webp")} alt="" /></div>
-        ${kind === "reward" && html`<div class="pp-amount">+${nf.format(reward)}</div><p class="pp-text">Start playing to earn even more!</p>`}
-        ${kind === "congrats" && html`<div class="amount-row"><div class="pp-amount">${nf.format(BONUS)}</div><span class="x2" aria-label="times two">x2</span></div>`}
-        ${kind === "boost" && html`<div class="boost-row">2x coins · 15 min</div>`}
-        <button class="pp-btn" data-tone=${kind === "boost" ? "offer" : "claim"} disabled=${s.busy} onClick=${press(P.main)}>${kind === "reward" ? "Awesome!" : kind === "congrats" ? "Get double" : "Boost now"}${kind === "reward" ? null : AD}</button>
+        ${kind === "reward" && html`<div class="pp-amount">${C.amount.prefix}${nf.format(reward)}</div><p class="pp-text">${C.text}</p>`}
+        ${kind === "congrats" && html`<div class="amount-row"><div class="pp-amount">${nf.format(C.amount.value)}</div><span class="x2" aria-label="times two">x2</span></div>`}
+        ${kind === "boost" && html`<div class="boost-row">${C.text}</div>`}
+        <button class="pp-btn" data-tone=${kind === "boost" ? "offer" : "claim"} disabled=${s.busy} onClick=${press(P.main)}>${C.action}${C.ad ? AD : null}</button>
       </div></div>
     </div>
-    ${kind === "congrats" && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(() => onboarding.finish(1))}>Claim ${nf.format(BONUS)}</button>`}
-    ${kind === "boost" && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(() => onboarding.boost(false))}>Skip</button>`}
+    ${C.dismiss && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(P.back)}>${C.dismiss}</button>`}
   </div>`;
 }
 
 function Ad() {
   const on = useOn();
-  return html`<div class=${"ad" + (on ? " on" : "")} role="status"><b>Rewarded video</b><div class="ad-bar"><i></i></div><small>Your reward unlocks when it ends</small></div>`;
+  return html`<div class=${"ad" + (on ? " on" : "")} role="status"><b>${FLOW.video.title}</b><div class="ad-bar"><i></i></div><small>${FLOW.video.note}</small></div>`;
 }
 
 function Fragment({ children }) { return children; }

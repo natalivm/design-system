@@ -11,15 +11,22 @@
    m[i]:    "claim" | "go" | "progress" | "claimed"      each of the three missions
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
 import { toast } from "../ui/toast.js";
+import { FLOW } from "./onboarding-flow.js";
 
+/* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which the native app reads too, and
+   tools/build.py copies into onboarding-flow.js. Change the flow there. This file is what happens, in what order. */
 const nf = new Intl.NumberFormat("de-DE");   // the Home writes its balance with dots
 export const money = (n) => nf.format(n);
-export const MISSIONS = [
-  { title: [["Collect the welcome bonus"]], coins: 1000, total: 0 },
-  { title: [["Win 1 regular level"]], coins: 1000, total: 1 },
-  { title: [["Play "], ["10 levels", 1], [" in "], ["Kitchen Ninja", 1]], coins: 1500, total: 10 },   // [text, bold]
-];
-export const BONUS = 1500;
+
+/** a flow string with its emphasis: "Play **10 levels** in *Kitchen Ninja*" is [["Play "], ["10 levels", "strong"], [" in "], ["Kitchen Ninja", "em"]] */
+export function rich(str) {
+  return str.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map((t) =>
+    t.startsWith("**") ? [t.slice(2, -2), "strong"] : t.startsWith("*") ? [t.slice(1, -1), "em"] : [t]);
+}
+
+export const MISSIONS = FLOW.missions.map((m) => ({ ...m, title: rich(m.title) }));
+export const BONUS = FLOW.bonus.coins;
+const BOOST_SECONDS = FLOW.boost.minutes * 60;
 
 let S = null;                       // this run
 let runs = 0;
@@ -32,12 +39,12 @@ const alive = (s) => S === s;
 export const hooks = { rect: () => null, fly: () => Promise.resolve() };
 
 function fresh(scenario) {
-  const early = scenario === "first", mid = scenario === "progress" || scenario === "push";
+  const sc = FLOW.scenarios[scenario];
+  if (!sc) throw new Error(`onboarding: no scenario "${scenario}" in onboarding-flow.json`);
   return {
-    id: ++runs, scenario, coins: early ? 236378 : mid ? 237378 : 239878,
-    m: early ? ["claim", "go", "go"] : mid ? ["claimed", "go", "go"] : ["claimed", "claimed", "claimed"],
-    p: [0, 0, 0], step: null, dim: true, popup: null, ad: false, busy: false, push: false,
-    bonus: false, boosted: false, left: 900, collapsed: false, timer: 0,
+    id: ++runs, scenario, coins: sc.coins, m: [...sc.missions],
+    p: sc.missions.map(() => 0), step: null, dim: true, popup: null, ad: false, busy: false, push: false,
+    bonus: false, boosted: false, left: BOOST_SECONDS, collapsed: false, timer: 0,
   };
 }
 
@@ -55,7 +62,7 @@ async function flyCoins(s, from, n, add) {
 
 async function claimRow(s, i, from) {
   s.busy = true; emit();
-  await flyCoins(s, from, i === 2 ? 16 : 12, MISSIONS[i].coins);
+  await flyCoins(s, from, MISSIONS[i].fly, MISSIONS[i].coins);
   if (!alive(s)) return;
   s.m[i] = "claimed"; s.busy = false; emit();
   if (s.m.every((x) => x === "claimed")) { await sleep(700); if (alive(s)) showCongrats(s); }
@@ -68,7 +75,7 @@ function play(s, i) {
     n++; s.p[i] = n; emit();
     if (n >= total) {
       clearInterval(iv);
-      setTimeout(() => { if (alive(s) && s.m[i] === "progress") { s.m[i] = "claim"; toast("Mission done. Claim your coins!"); emit(); } }, 450);
+      setTimeout(() => { if (alive(s) && s.m[i] === "progress") { s.m[i] = "claim"; toast(FLOW.toasts.missionDone); emit(); } }, 450);
     }
   }, total > 1 ? 190 : 900);
 }
@@ -85,11 +92,11 @@ export const onboarding = {
 
   start(scenario = "first") {
     onboarding.stop();
-    const s = (S = fresh(scenario));
-    if (scenario === "first") s.step = "terms";
-    else if (scenario === "complete") sleep(900).then(() => { if (alive(s)) showCongrats(s); });
-    else if (scenario === "push") sleep(1200).then(() => { if (alive(s)) { s.push = true; emit(); } });   // a player who left comes back by the notification
-    else sleep(1200).then(() => { if (alive(s) && s.m[1] === "go") focusSecond(s); });
+    const s = (S = fresh(scenario)), go = FLOW.scenarios[scenario].start;   // how it begins is in the flow: a full screen, a popup, the notification or the second task
+    if (go.step === "terms") s.step = "terms";
+    else if (go.popup === "congrats") sleep(go.delay).then(() => { if (alive(s)) showCongrats(s); });
+    else if (go.push) sleep(go.delay).then(() => { if (alive(s)) { s.push = true; emit(); } });   // a player who left comes back by the notification
+    else sleep(go.delay).then(() => { if (alive(s) && s.m[1] === "go") focusSecond(s); });
     emit();
   },
   stop() {
@@ -133,7 +140,7 @@ export const onboarding = {
       await claimRow(s, i, hooks.rect(`[data-fly="btn${i}"]`));
     } else if (st === "go") {
       uncoach(s); s.m[i] = "progress"; emit();
-      toast(i === 1 ? "Playing Water Sort…" : "Playing Kitchen Ninja…");
+      toast(MISSIONS[i].toast);
       play(s, i);
     }
   },
@@ -155,7 +162,7 @@ export const onboarding = {
     if (!alive(s)) return;
     const from = hooks.rect('[data-fly="congratsPile"]');
     s.popup = null; emit();
-    await flyCoins(s, from, mult === 2 ? 28 : 20, BONUS * mult);
+    await flyCoins(s, from, mult === 2 ? FLOW.bonus.fly.double : FLOW.bonus.fly.single, BONUS * mult);
     if (!alive(s)) return;
     s.busy = false; s.bonus = true; s.collapsed = true; emit();
     await sleep(500);
@@ -168,15 +175,15 @@ export const onboarding = {
     if (!alive(s)) return;
     s.busy = false; s.popup = null;
     if (taken) {
-      s.boosted = true; s.left = 900; toast("2x coins for 15 minutes");
+      s.boosted = true; s.left = BOOST_SECONDS; toast(FLOW.toasts.boostOn);
       clearInterval(s.timer);
       s.timer = setInterval(() => {
         if (!alive(s)) { clearInterval(s.timer); return; }
         s.left = Math.max(0, s.left - 1);
-        if (!s.left) { clearInterval(s.timer); s.boosted = false; toast("2x coins has ended"); }
+        if (!s.left) { clearInterval(s.timer); s.boosted = false; toast(FLOW.toasts.boostOff); }
         emit();
       }, 1000);
-    } else toast("All missions complete");
+    } else toast(FLOW.toasts.allDone);
     emit();
   },
 };

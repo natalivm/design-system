@@ -77,10 +77,12 @@ struct MissionRow: View {
 }
 
 /// The card the rows live on: the event art, the time left, and how far along you are.
+/// The missions and the words are OnboardingFlow's; `states` is where each of the three is (the flow's M1 to M8).
 struct MissionCard: View {
-    var timeLeft: String = "3d 8h"
+    var timeLeft: String = OnboardingFlow.Card.chip
     var done: Int = 1
-    var total: Int = 3
+    var total: Int = OnboardingFlow.missions.count
+    var states: [MissionRow.Status] = [.claimed, .claim, .go]
 
     var body: some View {
         VStack(spacing: 10) {
@@ -107,7 +109,7 @@ struct MissionCard: View {
                     .padding(.horizontal, 12)
                     .background(Color.chipDark, in: Capsule())
 
-                    Text("Fast track to max earnings!")
+                    Text(done == 0 ? OnboardingFlow.Card.titleStart : OnboardingFlow.Card.titleProgress)
                         .font(.system(size: 17, weight: .heavy))
                         .foregroundStyle(Color.onAccent)
 
@@ -135,9 +137,9 @@ struct MissionCard: View {
             .padding(.horizontal, 16)
 
             VStack(spacing: 8) {
-                MissionRow(reward: "1,000", task: "Collect the welcome bonus", status: .claimed)
-                MissionRow(reward: "1,000", task: "Win 1 regular level", status: .claim)
-                MissionRow(reward: "1,500", task: "Play 10 levels in Kitchen Ninja", status: .go)
+                ForEach(Array(OnboardingFlow.missions.enumerated()), id: \.offset) { i, mission in
+                    MissionRow(reward: mission.reward, task: mission.title, status: i < states.count ? states[i] : .go)
+                }
             }
             .padding(.horizontal, 10)
             .padding(.bottom, 10)
@@ -185,7 +187,7 @@ struct CoachMark<Target: View>: View {
 }
 
 #Preview("Coach mark") {
-    CoachMark(caption: AttributedString("First task:\nclaim your reward!")) {
-        MissionRow(reward: "1,000", task: "Collect the welcome bonus", status: .claim)
+    CoachMark(caption: AttributedString(OnboardingFlow.Hints.first)) {
+        MissionRow(reward: OnboardingFlow.missions[0].reward, task: OnboardingFlow.missions[0].title, status: .claim)
     }
 }
