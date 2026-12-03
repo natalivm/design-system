@@ -1,8 +1,7 @@
 /* What the cash-out looks like on the real Home (the logic is core/cashout.js): the sheet over the dimmed Home, the History in it, and the
-   success sheet. They are the design system's components (design-system/components, the co-* classes in components.css, which the build
-   copies in from bundle.css), the same ones the Figma page "Home - Cash out" is drawn from, at their 393 px size and scaled to this screen,
-   with nothing changed: where the code and Figma differed, the components were brought to Figma. What they say is not written here: it is
-   FLOW (design-system/cashout-flow.json, shared with the native app and the components); this file is how it is put together. */
+   success sheet. They are the Figma page "Home - Cash out"'s components (the co-* classes, in app/cashout.css), at their 393 px size and
+   scaled to this screen. What they say is not written here: it is FLOW (design-system/cashout-flow.json, shared with the native app); this
+   file is how it is put together. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
 import { FLOW } from "../core/cashout-flow.js";

@@ -1,8 +1,94 @@
-/* The cash-out over the Home (screens/cashout-ui.js). The sheet, its hero, the info row, the red message, the buttons and the History list
-   are the design system's components: their styles are components.css (the co-* classes of design-system/components/bundle.css, copied in
-   by tools/build.py). This file is only what is around them: the layer, drawn at 393 px like the Figma components and scaled to this
-   screen; the dim behind the sheet; the slide; and the Home's Cash out button at $0.00. Nothing here changes a component: where the
-   component code and Figma differed, the components were brought to Figma. */
+/* The cash-out over the Home (screens/cashout-ui.js), as the Figma page "Home - Cash out" draws it. This file is the cash-out's whole look in
+   the web app, and the app's own: when a cash-out component changes in Figma (the page's section "5 · Components"), change it here and in
+   ios/Cashout/Sources/Screens/CashoutSheet.swift, and nowhere else.
+
+   The co-* rules started as a copy of the design system's component code (design-system/components/bundle.css, which the website shows);
+   that code is not followed any more and does not need to change with Figma. Then what is around the components: the layer, drawn at 393 px
+   like the Figma components and scaled to this screen; the dim behind the sheet; the slide; and the Home's Cash out button at $0.00. */
+
+/* ---------- the components ---------- */
+/* Button */
+.co-btn { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-target); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--link); -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--easing-snappy), transform var(--duration-fast) var(--easing-snappy); }
+.co-btn-filled { height: var(--control-height); background: var(--blue-500); color: var(--on-accent); }
+.co-btn-full { width: 100%; }
+.co-btn:active:not(:disabled):not([aria-disabled="true"]) { opacity: 0.7; transform: scale(0.98); }
+.co-btn:disabled { cursor: default; opacity: 0.4; }
+/* Loading stays solid (Figma: Button State=Loading); only Disabled fades. While a sheet is cashing out, its other controls stop answering
+   but keep their look (Figma S3: Plain, Default): they are aria-disabled, not disabled. */
+.co-btn[aria-busy="true"] { opacity: 1; }
+.co-btn[aria-disabled="true"], .co-pill[aria-disabled="true"] { cursor: default; }
+.co-btn:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+.co-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: co-spin 0.8s linear infinite; }
+@keyframes co-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .co-spinner { animation-duration: 2.4s; } .co-btn { transition: none; } }
+
+/* AmountHero */
+.co-hero { border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5); color: var(--on-accent); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+/* green-700 to green-800, not green-400 to green-500: the old ramp ran 2.1:1 to 3.6:1 against white,
+   so the eyebrow, the subtitle and the History pill all failed AA on their own card. */
+.co-hero-earned, .co-hero-success { background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
+.co-hero-empty { background: var(--navy-900); }
+.co-hero-eyebrow { font-size: 16px; line-height: 21px; font-weight: 500; }
+/* proportional figures, as Figma sets the amount: it does not tick, so it has no digits to keep in place */
+.co-hero-amount { font-size: 54px; line-height: 60px; font-weight: 800; letter-spacing: -0.5px; }
+.co-hero-sub { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.9; }
+
+/* Pill */
+.co-pill { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-1); height: var(--pill-height); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 0; background: var(--green-700); color: var(--on-accent); cursor: pointer; position: relative; }
+.co-pill::after { content: ""; position: absolute; inset: -6px -4px; }
+.co-pill img { width: 16px; height: 16px; }
+.co-pill-glass { background: rgba(255,255,255,0.2); }
+.co-pill:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+
+/* InfoRow */
+.co-info { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-info); color: var(--ink); }
+.co-info-tile { flex: none; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--green-700); display: grid; place-items: center; overflow: hidden; }
+.co-info-tile img { width: 18px; height: 28.2px; object-fit: contain; }   /* Figma's Icon/Tip */
+.co-info-text { font-size: 15px; line-height: 20px; font-weight: 500; min-width: 0; }
+.co-info-text b { font-weight: 700; }
+
+/* Countdown */
+.co-count { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+/* the card's clock is the Large Title style (Nunito 34/41 ExtraBold) and keeps tabular digits so they do not shift as they tick */
+.co-count-value { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 800; }
+.co-count-card { flex-direction: column; background: var(--navy-900); color: var(--on-accent); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5); width: 100%; box-sizing: border-box; }
+.co-count-caption { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.85; }
+
+/* HistoryList */
+.co-list { background: var(--surface-grouped); color: var(--ink); border-radius: var(--radius-lg); overflow: hidden; }
+.co-list-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--hit-target); padding: var(--space-3) var(--space-4); position: relative; }
+.co-list-row + .co-list-row { padding-top: 13px; }   /* in Figma each row after the first carries its 1 pt separator */
+.co-list-row + .co-list-row::before { content: ""; position: absolute; top: 0; left: var(--space-4); right: 0; height: 1px; background: var(--separator); transform: scaleY(0.5); transform-origin: top; }
+.co-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.co-list-title { font-size: 17px; line-height: 22px; font-weight: 600; }
+.co-list-meta { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-secondary); }
+.co-list-meta.is-success { color: var(--success); }
+.co-list-meta.is-pending { color: var(--ink-secondary); }
+.co-list-meta.is-failed { color: var(--danger); }
+.co-list-amount { font-size: 17px; line-height: 22px; font-weight: 600; }
+
+/* HistoryHeader: Back on the left, the title in the middle */
+.co-hh { position: relative; height: var(--hit-target); display: flex; align-items: center; justify-content: center; }
+.co-hh-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.co-back { position: absolute; left: 0; top: 6px; height: var(--pill-height); padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer; }
+.co-back::after { content: ""; position: absolute; inset: -6px -4px; }   /* a 44 pt target */
+.co-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+
+/* InlineMessage */
+.co-msg { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: 15px; line-height: 20px; font-weight: 500; }
+.co-msg-danger { background: var(--danger-surface); color: var(--danger); }
+.co-msg svg { flex: none; width: 20px; height: 20px; margin-top: 0; }
+
+/* CashoutSheet */
+.co-sheet { width: 393px; max-width: 100%; box-sizing: border-box; background: var(--surface); color: var(--ink); border-radius: 32px 32px 0 0; padding: 5px var(--space-4) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+.co-grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--grabber); align-self: center; }
+.co-sheet-actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+
+/* the sheet's content fades in when it changes (sheet, History, success) */
+.co-anim-fade { animation: co-fade-in var(--duration-base) var(--easing-smooth) both; }
+@keyframes co-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- around them ---------- */
 .cox { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; z-index: 72; overflow: hidden; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .cox button { font-family: inherit; }
 .cox-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--duration-base) linear; }

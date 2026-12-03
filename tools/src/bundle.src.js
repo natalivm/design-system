@@ -3,9 +3,85 @@
   if (!window.React) return; // the React scripts did not load: define nothing, so a page's other scripts keep running
   var React = window.React, h = React.createElement;
   var ASSET = { history: "__HISTORY__", star: "__STAR__", tip: "__TIP__" };
-  /* The cash-out's words, from design-system/cashout-flow.json (tools/build.py puts them here): the same ones the Figma page
-     "Home - Cash out", the web app and the native app say. Change them there, not here. */
-  var FLOW = /*@flow*/{};
+  /* The cash-out's words, as design-system/cashout-flow.json had them when this code was detached from the flow (December 2026). The
+     website's cash-out components are a record and are not kept in step with Figma any more: the cash out lives in Figma (page "Home -
+     Cash out"), the web app (app/cashout.css, screens/cashout-ui.js) and the native app (CashoutSheet.swift), which read the flow file. */
+  var FLOW = {
+    "sheets": {
+      "earned": {
+        "eyebrow": "Well done!",
+        "amount": "{amount}",
+        "sub": "Earned and ready to cash out.",
+        "history": true,
+        "info": true,
+        "primary": "Cash out",
+        "secondary": "Keep playing"
+      },
+      "empty": {
+        "eyebrow": "Oh no!",
+        "amount": "{amount}",
+        "sub": "Play more to earn your first reward.",
+        "history": false,
+        "info": true,
+        "primary": "Play games",
+        "secondary": "Back to home"
+      },
+      "pending": {
+        "eyebrow": "Your stars convert in",
+        "amount": "{wait}",
+        "sub": null,
+        "history": false,
+        "info": true,
+        "primary": "Play games",
+        "secondary": "Back to home"
+      },
+      "success": {
+        "eyebrow": "Cash out successful",
+        "amount": "{amount}",
+        "sub": "Your money is on the way.",
+        "history": false,
+        "info": false,
+        "primary": "Done",
+        "secondary": "Back to home"
+      }
+    },
+    "cashing": "Cashing out…",
+    "historyPill": "History",
+    "info": "Your stars turn into rewards in **{convert}.** The more stars, the higher the reward.",
+    "limit": "You’ve reached the maximum balance. Cash out to keep earning.",
+    "history": {
+      "title": "History",
+      "back": "Back",
+      "today": "Today",
+      "status": {
+        "paid": "Paid",
+        "pending": "Pending",
+        "failed": "Failed"
+      },
+      "entries": [
+        {
+          "date": "April 26",
+          "status": "paid",
+          "amount": 1.3
+        },
+        {
+          "date": "April 3",
+          "status": "paid",
+          "amount": 0.32
+        },
+        {
+          "date": "March 22",
+          "status": "pending",
+          "amount": 0.86
+        },
+        {
+          "date": "March 14",
+          "status": "failed",
+          "amount": 1.12
+        }
+      ]
+    }
+  };
   function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
   // a flow string with **bold** parts, as elements
   function rich(str) { return String(str).split("**").map(function (t, i) { return i % 2 ? h("b", { key: i }, t) : t; }); }
