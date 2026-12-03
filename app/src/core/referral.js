@@ -18,6 +18,7 @@ import { toast } from "../ui/toast.js";
 export const MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
 export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
 export const SHARE = "Join me on BestPlay with my code " + MY_CODE + " and get 200K coins to start!";
+export const SHARE_TITLE = "BestPlay invite";
 export const COIN = "assets/home/coin.webp", CASH = "assets/home/cash.webp";
 
 export const nf = new Intl.NumberFormat("en-US");
@@ -104,7 +105,7 @@ export const SCENARIOS = [
 const START_COINS = 5900378, START_CASH = 99.99;
 
 let S = null;                       // this run
-let runs = 0, pushT = 0;
+let runs = 0, pushT = 0, sharing = false;   // sharing: the phone's share menu is open
 const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -283,6 +284,23 @@ export const referral = {
     s.did.copy = true;
     try { if (navigator.clipboard) navigator.clipboard.writeText(MY_CODE).catch(() => {}); } catch (e) {}
     toast("Code copied: " + MY_CODE);
+  },
+  /** "Share your code": the phone's own share menu (Android's, iOS's: the browser's Web Share API) with the message and the link. Where the browser
+      has none, or will not open it, the app's own sheet (openShare). It has to be called straight from the tap: a browser opens its menu only for one. */
+  async share() {
+    const s = S; if (!s || sharing) return;
+    const data = { title: SHARE_TITLE, text: SHARE, url: LINK };
+    let can = false;
+    try { can = typeof navigator.share === "function" && (typeof navigator.canShare !== "function" || navigator.canShare(data)); } catch (e) {}
+    if (!can) { referral.openShare(); return; }
+    sharing = true;
+    try {
+      await navigator.share(data);                 // it settles when an app was chosen
+      if (alive(s)) { s.did.share = true; emit(); }
+    } catch (e) {
+      // a menu closed without a choice is an answer, not a problem; if the browser would not open it, the app's own sheet is there
+      if (alive(s) && !(e && (e.name === "AbortError" || e.name === "InvalidStateError"))) referral.openShare();
+    } finally { sharing = false; }
   },
   openShare() { if (S) { S.share = true; emit(); } },
   closeShare() { if (S && S.share) { S.share = false; emit(); } },

@@ -1,11 +1,11 @@
 /* What the referral program looks like in the app (the logic is core/referral.js, a small state machine; these only draw what it says and
    call its actions): the invite banner on the Home, the three pages (the invite hub with My referrals, a friend's page, the welcome bonus)
-   and the layer over everything with the share sheet, the popups and the notification. It is the Referral prototype's own design
+   and the layer over everything with the share sheet (only where the browser has no share menu of its own), the popups and the notification. It is the Referral prototype's own design
    (tools/src/referral.html) built from the design system's tokens, at real size: the pages are fluid like any native screen, the banner
    is Home-shaped (sizes are Figma pixels, home.css) and the popups are the design system's Popup (the rules in app/referral.css are
    popup.css with `.rfx ` in front). referral.css has all the styles. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { referral, hooks, FR, ME, MY_CODE, LINK, SHARE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
+import { referral, hooks, FR, ME, MY_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
 import { money } from "../core/onboarding.js";
 import { player } from "../core/player.js";
 import { press, BackIcon } from "../ui/kit.js";
@@ -135,7 +135,7 @@ export function ReferralHub({ nav }) {
       ${inv ? html`<${Invite} s=${s} nav=${nav} />` : html`<${Refs} s=${s} nav=${nav} />`}
     </div>
     <div class="rf-fade"></div>
-    <button class="rf-cta" onClick=${press(() => (inv ? referral.openShare() : referral.setTab("hub")))}>${inv ? "Share your code" : "Invite Friends"}</button>
+    <button class="rf-cta" onClick=${press(() => (inv ? referral.share() : referral.setTab("hub")))}>${inv ? "Share your code" : "Invite Friends"}</button>
   </section>`;
 }
 
@@ -319,7 +319,8 @@ function useFocus(on) {
   return ref;
 }
 
-// the system's own app colours: this is the iOS share sheet, not a BestPlay screen
+// The app's own share sheet, for a browser that has no share menu of its own (a phone opens its own, see referral.share()). Its apps wear the
+// system's colours: it stands in for the system's sheet, it is not a BestPlay screen.
 const G = {
   msg: html`<path d="M20 11.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.4L5 19.5l1.2-3.3C4.9 15 4 13.4 4 11.5 4 7.9 7.6 5 12 5s8 2.9 8 6.5Z" />`,
   tel: html`<path d="M6.5 4h3L11 8l-2 1.2a11 11 0 0 0 5.8 5.8L16 13l4 1.5v3A2.5 2.5 0 0 1 17.5 20 13.5 13.5 0 0 1 4 6.5 2.5 2.5 0 0 1 6.5 4Z" />`,
@@ -336,7 +337,7 @@ function ShareSheet({ s }) {
     <div class="rf-sheet" role="dialog" aria-modal="true" aria-label="Share your code" tabindex="-1" ref=${ref}>
       <span class="grab" aria-hidden="true"></span>
       <h2>Share your code</h2>
-      <div class="sharecard"><b>BestPlay invite</b><p>${SHARE}<br /><u>${LINK}</u></p></div>
+      <div class="sharecard"><b>${SHARE_TITLE}</b><p>${SHARE}<br /><u>${LINK}</u></p></div>
       <div class="apps">${APPS.map(([name, color, g]) => html`<button class="app" key=${name} onClick=${press(() => referral.sendTo(name))}><i style=${"background:" + color}><svg viewBox="0 0 24 24" aria-hidden="true">${G[g]}</svg></i>${name}</button>`)}</div>
       <div class="acts2">
         <button class="act" onClick=${press(() => referral.copyMessage())}>Copy message${I.copy}</button>
