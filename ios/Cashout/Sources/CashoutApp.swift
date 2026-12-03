@@ -57,7 +57,7 @@ struct Gallery: View {
             case .cashLoading: "Sheet · Cashing out"
             case .cashPending: "Sheet · Converting"
             case .cashHistory: "History"
-            case .cashSuccess: "Cash out successful"
+            case .cashSuccess: "Sheet · Cash out successful"
             }
         }
 
@@ -66,8 +66,8 @@ struct Gallery: View {
             switch self {
             case .boostOffer, .boostActive, .boostProgress, .boostTimeOver, .bannerActive: "body"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark: "below"
-            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory: "prototype-home-body"
-            case .bannerOffer, .terms, .trustedBy, .cashSuccess: nil
+            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory, .cashSuccess: "prototype-home-body"
+            case .bannerOffer, .terms, .trustedBy: nil
             }
         }
     }
@@ -126,8 +126,8 @@ struct Gallery: View {
         case .missionCard:
             MissionCard().padding(.horizontal, 7)
         case .coachMark:
-            CoachMark(caption: AttributedString("First task:\nclaim your reward!"), onContinue: { open = nil }) {
-                MissionRow(reward: "1,000", task: "Collect the welcome bonus", status: .claim)
+            CoachMark(caption: AttributedString(OnboardingFlow.Hints.first), onContinue: { open = nil }) {
+                MissionRow(reward: OnboardingFlow.missions[0].reward, task: OnboardingFlow.missions[0].title, status: .claim)
             }
 
         case .terms: OnboardingStep(step: .terms)
@@ -138,15 +138,20 @@ struct Gallery: View {
         case .cashLimit: sheet(.limit)
         case .cashLoading: sheet(.loading)
         case .cashPending: sheet(.pending)
-        case .cashHistory:
-            VStack { Spacer(minLength: 232); CashoutHistory(onBack: { open = nil }) }.ignoresSafeArea()
-        case .cashSuccess: CashoutSuccess(onDone: { open = nil })
+        case .cashHistory: overHome(CashoutHistory(onBack: { open = nil }))
+        case .cashSuccess: sheet(.success)
         }
     }
 
-    /// The sheet starts 232 down, as it does in the prototype.
-    private func sheet(_ state: CashoutSheet.State) -> some View {
-        VStack { Spacer(minLength: 232); CashoutSheet(state: state) }.ignoresSafeArea()
+    private func sheet(_ state: CashoutSheet.State) -> some View { overHome(CashoutSheet(state: state)) }
+
+    /// As the Figma page "Home - Cash out" draws it: the Home dimmed, and the sheet on the bottom, as tall as what it holds.
+    private func overHome(_ content: some View) -> some View {
+        ZStack(alignment: .bottom) {
+            Color.scrim.ignoresSafeArea()
+            content
+        }
+        .ignoresSafeArea(edges: .bottom)
     }
 
     /// 86_399 -> "235959", the six digits the flip clock takes.

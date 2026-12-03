@@ -6,18 +6,24 @@
 
 Sources                                   Generated
 design-system/tokens.json            ->   design-system/tokens.css
-tools/src/bundle.src.js + icons      ->   design-system/components/bundle.js
+tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the website's components; the cash-out ones are a record,
+                                          detached from the flow: the cash out is kept in Figma, app/cashout.css and the native app)
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
-tools/src/proto.html                 ->   prototype/cashout-prototype.html
-tools/src/onboarding.html            ->   prototype/onboarding-prototype.html
 tools/src/boost.html                 ->   prototype/boost-prototype.html
 tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
+tools/src/webapp.html,
+design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in the prototypes' phone, with a flow's
+                                          scenarios beside it (the Onboarding and Cash out entries of the website's Prototypes tab)
 tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
+tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
+                                          (the onboarding and the cash out are no longer prototypes: they are flows, see design-system/*-flow.json)
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
+design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
+design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -32,12 +38,14 @@ def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
-             'design-system/components/Typography/preview.html', 'website/index.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
+             'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift',
+             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html',
+             'prototype/webapp-prototype.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
 
 
 def registry():
     """tools/prototypes.json: the one list of the prototypes. It drives the generated pages, dist/prototype/, the app's Prototypes
-    screen (and its offline file list and home-screen shortcuts) and the Flows capture, so a new prototype is one entry here plus its
+    screen (and its offline file list and home-screen shortcuts), so a new prototype is one entry here plus its
     source in tools/src/ and its section on the website's Prototypes page (the build says if that is missing)."""
     with open(P('tools', 'prototypes.json'), encoding='utf-8') as f:
         items = json.load(f)['prototypes']
@@ -55,16 +63,18 @@ def registry():
 
 
 def check_website_sections():
-    """Every prototype in the list needs its section on the website's Prototypes page, and every section needs an entry in the list."""
+    """Every prototype in the list, and every flow the web app runs (FLOW_FILES), needs its section on the website's Prototypes page, and
+    every section needs an entry in one of them."""
     page = read(P('website', 'index.html'))
     found = {m.group(1): m.group(2) for m in re.finditer(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)}
-    want = {p['page']: 'prototype/' + p['dist'] for p in registry()}
+    want = {n: 'prototype/webapp.html?flow=' + n for n in FLOW_FILES}
+    want.update({p['page']: 'prototype/' + p['dist'] for p in registry()})
     for pg, src in want.items():
         if found.get(pg) != src:
-            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s (tools/prototypes.json lists it). Add the section.' % (pg, src))
+            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s. Add the section.' % (pg, src))
     for pg in found:
         if pg not in want:
-            sys.exit('website/index.html has a Prototypes section "%s" that tools/prototypes.json does not list. Add it there.' % pg)
+            sys.exit('website/index.html has a Prototypes section "%s" that neither tools/prototypes.json nor FLOW_FILES lists. Add it there.' % pg)
 
 
 def uri(path):
@@ -338,26 +348,16 @@ def check_swift_images(images, stale):
 # ---------- components ----------
 def bundle_js():
     icons = P('tools', 'assets', 'icons')
-    js = fill(read(P('tools', 'src', 'bundle.src.js')), {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
-                                                        'TIP': os.path.join(icons, 'tip96.png')}, '__%s__')
+    js = read(P('tools', 'src', 'bundle.src.js'))
+    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
+                   'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'bundle.js'), js)
 
 
-def onboarding_block(pattern, start, end):
-    """re.search in tools/src/onboarding.html for the text between two marker comments; if one was edited away, name it."""
-    text = read(P('tools', 'src', 'onboarding.html'))
-    m = re.search(pattern, text, re.S)
-    if m is None:
-        gone = [k for k in (start, end) if k not in text]
-        raise ValueError('tools/src/onboarding.html: marker %s not found (tools/build.py copies the block from %s to %s into design-system/components/)'
-                         % (' and '.join(gone) if gone else '%s after %s' % (end, start), start, end))
-    return m
-
-
 def mission_css():
-    return onboarding_block(r'/\* ---------- MissionCard ---------- \*/.*?(?=/\* ---------- CoachMark ---------- \*/)',
-                            '/* ---------- MissionCard ---------- */', '/* ---------- CoachMark ---------- */').group(0)
+    """The mission rows' CSS (tools/src/missions.css): the design-system components take it, and the app's onboarding.css has its own copy."""
+    return read(P('tools', 'src', 'missions.css'))
 
 
 def boost_css():
@@ -366,20 +366,21 @@ def boost_css():
 
 
 def glow_js():
-    return onboarding_block(r'/\* glow:start \*/(.*?)/\* glow:end \*/', '/* glow:start */', '/* glow:end */').group(1)
+    """The God rays and light motes (tools/src/glow.js), as the components draw them; app/src/ui/glow.js is the app's copy."""
+    return read(P('tools', 'src', 'glow.js'))
 
 
 def components():
     ob, bo = P('tools', 'assets', 'onboarding'), P('tools', 'assets', 'boost')
     js = read(P('tools', 'src', 'onboarding-components.src.js'))
-    js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the prototype (tools/src/onboarding.html). */' + glow_js())
+    js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the app (tools/src/glow.js). */' + glow_js())
     js = fill(js, {'COIN': os.path.join(ob, 'coin.svg'), 'FOX': os.path.join(ob, 'fox.png'), 'HAND': os.path.join(ob, 'hand.png'),
                    'PILE': os.path.join(ob, 'pile.png'), 'CLOCK': os.path.join(ob, 'clock.svg'),
                    'LOGO': os.path.join(bo, 'logo.png'), 'TOPCOINS': os.path.join(bo, 'topcoins.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'onboarding.js'), js)
     css = read(P('tools', 'src', 'components.css'))
-    for name, text in (('mission rows from tools/src/onboarding.html', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css'))),
+    for name, text in (('mission rows from tools/src/missions.css', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css'))),
                        ('2x coins from tools/src/boost.html', boost_css())):
         marker = '/* @include %s */\n' % name
         assert css.count(marker) == 1, marker
@@ -411,13 +412,6 @@ def prototype(src, out, assets, extra=None):
 
 def assets_map(folder):
     return {
-        'prototype': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'pattern': 'pattern.png',
-                      'success_art': 'success-art.jpg', 'cash': 'cash.png', 'wallet': 'wallet.png', 'fox_briefcase': 'fox-briefcase.png',
-                      'fox_think': 'fox-think.png', 'fox_thumb': 'fox-thumb.png', 'timer': 'timer.png', 'games': 'games.png',
-                      'coin': 'coin.svg', 'arrow': 'arrow.svg'},
-        'onboarding': {'banner': 'banner.jpg', 'below': 'below.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png', 'hand': 'hand.png',
-                       'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg', 'handshake': 'handshake.png',
-                       'topcoins': '../boost/topcoins.png'},
         'boost': {'banner': 'banner.jpg', 'body': 'body.jpg', 'tabbar': 'tabbar.jpg', 'logo': 'logo.png', 'topcoins': 'topcoins.png',
                   'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg'},
         'survey': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png',
@@ -431,6 +425,21 @@ def assets_map(folder):
 def prototypes():
     for p in registry():
         prototype(p['source'], p['generated'], p['assets'], {k: P('tools', 'assets', v) for k, v in p.get('extraAssets', {}).items()})
+
+
+def webapp_page():
+    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in the prototypes' phone, with "Start from" beside it,
+    for each flow in FLOW_FILES (?flow=onboarding, ?flow=cashout). The flows' names, sentences and scenarios come from their files, so a
+    scenario added there is on the page with the next build. It is not in tools/prototypes.json, which also lists what the app offers."""
+    flows = []
+    for n in FLOW_FILES:
+        f = json.load(open(P('design-system', '%s-flow.json' % n), encoding='utf-8'))
+        flows.append({'id': f['id'], 'name': f['name'], 'summary': f['summary'],
+                      'scenarios': [{'id': k, 'name': sc['name']} for k, sc in f['scenarios'].items()]})
+    h = read(P('tools', 'src', 'webapp.html')).replace('{{tokens_css}}', tokens_vars()).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
+    assert h.count('/*@flows*/[]') == 1, 'tools/src/webapp.html: the /*@flows*/[] placeholder must appear once'
+    h = h.replace('/*@flows*/[]', json.dumps(flows, ensure_ascii=True).replace('</', '<\\/'))
+    write(P('prototype', 'webapp-prototype.html'), html_document(fill(h, {})))
 
 
 # ---------- previews ----------
@@ -472,42 +481,6 @@ def inline(page, name, text, where='website/index.html'):
     return page[:a] + text.rstrip('\n') + '\n' + page[b:]
 
 
-def figma_map_json():
-    """The Dashboard tab's data: what was measured in the Figma file (figma/pages-snapshot.json) joined to what is proposed for each
-    page (figma/file-map.json). A page in the snapshot with no entry in the map shows as "Needs triage", so a new page cannot go unnoticed."""
-    snap = json.load(open(P('figma', 'pages-snapshot.json'), encoding='utf-8'))
-    dec = json.load(open(P('figma', 'file-map.json'), encoding='utf-8'))
-    statuses = {s['id'] for s in dec['statuses']}; areas = {a['id'] for a in dec['areas']}
-    ids = {p['id'] for p in snap['pages']}
-    for pid, d in dec['pages'].items():
-        where = 'figma/file-map.json, page %s' % pid
-        if pid not in ids: print('note: %s is not in figma/pages-snapshot.json (a deleted page?). It is left out.' % where)
-        if d.get('status') not in statuses: sys.exit('%s: status "%s" is not one of %s.' % (where, d.get('status'), sorted(statuses)))
-        if d.get('area') not in areas: sys.exit('%s: area "%s" is not one of %s.' % (where, d.get('area'), sorted(areas)))
-        if d.get('sure') not in ('high', 'medium', 'low'): sys.exit('%s: "sure" must be high, medium or low.' % where)
-        if d.get('into') and d['into'] not in dec['pages']: sys.exit('%s: "into" names %s, which is not in the map.' % (where, d['into']))
-    pages = []
-    for p in snap['pages']:
-        d = dec['pages'].get(p['id'])
-        if d is None:
-            print('note: new page "%s" (%s) has no entry in figma/file-map.json yet. It shows as Needs triage.' % (p['name'], p['id']))
-            d = {'name': p['name'], 'area': 'system', 'status': 'triage', 'sure': 'low', 'why': 'New since the last review. Decide what it is.'}
-        pages.append(dict(p, to=d))
-    out = {k: snap[k] for k in ('file', 'name', 'taken', 'devStatusSet', 'deletedPages')}
-    out.update(about=dec.get('about', ''), statuses=dec['statuses'], areas=dec['areas'], pages=pages)
-    # what changed: the snapshot log (tools/figma_changes.py) and the comment history (tools/figma_activity.py). Both are optional.
-    log = P('figma', 'changes.json')
-    if os.path.exists(log):
-        ch = json.load(open(log, encoding='utf-8'))
-        out['changes'] = {k: ch[k] for k in ('baseline', 'checked', 'entries')}   # "last" is the comparison fingerprint, not for the page
-        if ch['checked'] != snap['taken']: print('note: figma/changes.json was last run on %s but the snapshot is from %s. Run python3 tools/figma_changes.py.' % (ch['checked'], snap['taken']))
-    act = P('figma', 'comments-activity.json')
-    if os.path.exists(act):
-        out['activity'] = json.load(open(act, encoding='utf-8'))
-        if out['activity']['asOf'] != snap['taken']: print('note: figma/comments-activity.json is as of %s but the snapshot is from %s.' % (out['activity']['asOf'], snap['taken']))
-    return json.dumps(out, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
-
-
 def home_page():
     page = read(P('website', 'index.html'))
     page = inline(page, 'tokens.css', read(P('design-system', 'tokens.css')))
@@ -519,27 +492,40 @@ def home_page():
     page = inline(page, 'onboarding.js', read(P('design-system', 'components', 'onboarding.js')))
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
-    # the Flows page: the screens and their notes, written by tools/capture_flows.js (empty until it has run)
-    fl = P('website', 'flows', 'flows.json')
-    page = inline(page, 'flows.json', '  var FLOWS = ' + (json.dumps(json.load(open(fl, encoding='utf-8'))) if os.path.exists(fl) else '{"flows": []}') + ';')
-    # the Dashboard tab: the Figma file's pages (figma/pages-snapshot.json) and what is proposed for each (figma/file-map.json)
-    page = inline(page, 'figma-map.json', '  var FIGMA_MAP = ' + figma_map_json() + ';')
     write(P('website', 'index.html'), page)
 
 
 def site():
-    """dist/: the home page at the root, the Flows screens under flows/, the five prototypes under prototype/ and the installable
-    app's manifest, icons and service worker, as GitHub Pages serves them."""
+    """dist/: the home page at the root, the prototypes and the web-app page under prototype/ (and a page for each retired prototype's old
+    link, sending it to its flow there), the installable app's manifest, icons and service worker, and the web app under app/, as GitHub
+    Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
-    if os.path.isdir(P('website', 'flows')):
-        shutil.copytree(P('website', 'flows'), os.path.join(out, 'flows'))
     for p in registry():
         shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
+    shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))
     site_install(out)
+    retired(out)
     build_app(out)
+
+
+# prototypes that became flows of the web app: their old page in dist/prototype/, and where it goes now (the flow's entry on the Prototypes
+# tab, the web app with its scenarios). The cash out was the site's first prototype, so its page was prototype/index.html.
+RETIRED = {'onboarding.html': '../index.html#onboarding', 'index.html': '../index.html#cashout'}
+
+
+def retired(out):
+    """dist/prototype/<page> for each prototype that became a flow (RETIRED). Slack messages, Figma links and home-screen shortcuts still
+    point at the old page, so it is a page that sends them on to the flow's entry on the Prototypes tab. Written after site_install, so the
+    service worker does not keep it for offline use."""
+    for name, target in RETIRED.items():
+        with open(os.path.join(out, 'prototype', name), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n'
+                    '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                    '<meta http-equiv="refresh" content="0; url=%(t)s"><script>location.replace("%(t)s");</script></head>\n'
+                    '<body><p>This prototype is now <a href="%(t)s">the web app, on the Prototypes tab</a>.</p></body></html>\n' % {'t': target})
 
 
 def site_install(out):
@@ -593,6 +579,10 @@ def build_app(out):
     dst = os.path.join(out, 'app')
     shutil.copytree(P('app'), dst, ignore=shutil.ignore_patterns('*.md'))
     shutil.copyfile(P('design-system', 'tokens.css'), os.path.join(dst, 'tokens.css'))
+    os.makedirs(os.path.join(dst, 'assets', 'cashout'))
+    # the History pill's icon (as bundle.js has it) and the info row's bulb (Figma's Icon/Tip, 18 x 28.2 pt, exported at 4x)
+    for src, name in (('history.svg', 'history.svg'), ('tip-bulb.png', 'tip.png')):
+        shutil.copyfile(P('tools', 'assets', 'icons', src), os.path.join(dst, 'assets', 'cashout', name))
     protos = registry()
     os.makedirs(os.path.join(dst, 'p'))
     for p in protos:
@@ -623,9 +613,292 @@ def build_app(out):
             sys.exit('app/sw.js has lost its `var %s = ...` line: tools/build.py fills it in.' % name)
     write(os.path.join(dst, 'sw.js'), sw)
 
+# ---------- the flows: design-system/<name>-flow.json ----------
+FLOW_FILES = ['onboarding', 'cashout']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
+FLOW_KINDS = {'onboarding': ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push'),
+              'cashout': ('home', 'sheet', 'history')}
+FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
+FLOW_VARS = {'onboarding': ('time', 'bonus', 'minutes'),   # {time} is the app's (a live countdown); the build fills the other two
+             'cashout': ('amount', 'convert', 'wait')}     # all three are the app's: the balance, the Home's Convert in time, the clock
+
+
+def flow_load(name='onboarding'):
+    """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
+    states (unique ids, a kind, a Figma node, where they go, the native file and symbol they name) and
+    its phases (every state once). What only one flow has is checked by its own function below. Everything the web app and the native app
+    have to agree on is in the file; the layout is not."""
+    W = 'design-system/%s-flow.json' % name
+    f = json.load(open(P(W), encoding='utf-8'))
+    def bad(msg): sys.exit('%s: %s' % (W, msg))
+    if f['id'] != name: bad('id is "%s", the file name says "%s"' % (f['id'], name))
+    kinds = FLOW_KINDS[name]
+
+    ids = [x['id'] for x in f['states']]
+    if len(set(ids)) != len(ids): bad('state ids are not unique: %s' % sorted({i for i in ids if ids.count(i) > 1}))
+    byid = {x['id']: x for x in f['states']}
+    for x in f['states']:
+        where = 'state %s' % x['id']
+        if x['kind'] not in kinds: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(kinds)))
+        if not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667' % (where, x['figma']))
+        for nx in x['next']:
+            if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
+        if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
+            fname, _, sym = x['native'].partition(' · ')
+            found = [os.path.relpath(os.path.join(d, fn), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(P('ios', 'Cashout', 'Sources')) for fn in fs if fn == fname]
+            if len(found) != 1: bad('%s: native "%s" is in %d places under ios/Cashout/Sources, it should be in one' % (where, fname, len(found)))
+            if sym and not re.search(r'\b%s\b' % re.escape(sym.split('.')[-1]), read(P(found[0]))): bad('%s: %s has no "%s" any more' % (where, found[0], sym))
+    placed = [i for ph in f['phases'] for i in ph['states']]
+    if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
+
+    f = {'onboarding': _onboarding_checks, 'cashout': _cashout_checks}[name](f, bad, byid)
+    def fill(v, path):   # what is left in {braces} has to be one the apps fill in
+        if isinstance(v, str):
+            for var in re.findall(r'\{(\w+)\}', v):
+                if var not in FLOW_VARS[name]: bad('%s: {%s} is not one of %s' % (path, var, ', '.join('{%s}' % k for k in FLOW_VARS[name])))
+            return v
+        if isinstance(v, list): return [fill(x, path) for x in v]
+        if isinstance(v, dict): return {k: x if k == 'about' else fill(x, '%s.%s' % (path, k)) for k, x in v.items()}   # 'about' explains the {braces}
+        return v
+    return fill(f, 'flow')
+
+
+def _onboarding_checks(f, bad, byid):
+    """The onboarding's own: the missions in each scenario and card state, the hints and popups the states name, and the amounts the two
+    reward popups pay, with {bonus} and {minutes} filled in."""
+    n = len(f['missions'])
+    for k, sc in f['scenarios'].items():
+        if len(sc['missions']) != n: bad('scenario "%s" has %d mission states, there are %d missions' % (k, len(sc['missions']), n))
+        for st in sc['missions']:
+            if st not in FLOW_STATUSES: bad('scenario "%s": "%s" is not one of %s' % (k, st, ', '.join(FLOW_STATUSES)))
+        go = sc['start']   # the state machine (app/src/core/onboarding.js) knows these four ways to begin
+        if not (go.get('step') in ('terms', 'second') or go.get('popup') == 'congrats' or go.get('push')):
+            bad('scenario "%s": start must be a step "terms" or "second", a popup "congrats", or a push' % k)
+        if go.get('step') != 'terms' and not go.get('delay'): bad('scenario "%s": start needs a delay in ms' % k)
+    for i, m in enumerate(f['missions']):
+        if m['total'] < 0 or m['coins'] <= 0: bad('mission %d: coins must be above 0 and total 0 or more' % i)
+    for k, h in f['hints'].items():
+        if not h['say'] or not h['target'] or not h['hand']: bad('hint "%s" needs say, target and hand' % k)
+    for x in f['states']:
+        where = 'state %s' % x['id']
+        if x.get('hint') and x['hint'] not in f['hints']: bad('%s: hint "%s" does not exist' % (where, x['hint']))
+        if x.get('popup') and x['popup'] not in f['popups']: bad('%s: popup "%s" does not exist' % (where, x['popup']))
+        if x.get('card') and byid.get(x['card'], {}).get('kind') != 'card': bad('%s: card "%s" is not a card state' % (where, x['card']))
+        if x['kind'] == 'card' and (len(x['missions']) != n or any(st not in FLOW_STATUSES for st in x['missions'])):
+            bad('%s: needs %d mission states from %s' % (where, n, ', '.join(FLOW_STATUSES)))
+        extra = x.get('show', {})
+        if set(extra) - {'bonus', 'collapsed', 'push', 'play'}: bad('%s: show has %s; the app knows bonus, collapsed, push and play' % (where, sorted(set(extra) - {'bonus', 'collapsed', 'push', 'play'})))
+        if extra.get('play') not in (None, 'rewardOk'): bad('%s: show.play "%s" is not one the app can play (rewardOk)' % (where, extra['play']))
+        if x['web'] and x['kind'] != 'card' and x.get('card') not in byid:
+            bad('%s: it is in the web app, so it needs a "card": the card state (M1 to M8) the missions card shows while it is up' % where)
+
+    f['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
+    f['popups']['congrats']['amount']['value'] = f['bonus']['coins']
+    fills = {'bonus': '{:,}'.format(f['bonus']['coins']), 'minutes': str(f['boost']['minutes'])}
+    def fill(v):
+        if isinstance(v, str):
+            for k, x in fills.items(): v = v.replace('{%s}' % k, x)
+            return v
+        if isinstance(v, list): return [fill(x) for x in v]
+        if isinstance(v, dict): return {k: x if k == 'about' else fill(x) for k, x in v.items()}
+        return v
+    return fill(f)
+
+
+CASHOUT_SHEETS = ('earned', 'empty', 'pending', 'success')
+CASHOUT_VIEWS = ('home', 'sheet', 'history', 'success')
+
+
+def cashout_key(at, sc):
+    """Which state a moment of the cash-out flow is, as a short key. The web app (app/src/core/cashout.js, key()) works it out the same
+    way from where the player is, so it can say which state that is; here every state has to have a key of its own."""
+    v = at['view']
+    if v == 'home': return 'home:' + ('money' if sc['balance'] > 0 else 'zero')
+    if v == 'success': return 'success'
+    if v == 'history': return 'history:' + ('paid' if sc['paid'] else 'none')
+    if at.get('cashing'): return 'sheet:cashing'
+    mode = ('limit' if sc['limit'] else 'earned') if sc['balance'] > 0 else 'pending' if sc['wait'] > 0 else 'empty'
+    return 'sheet:' + mode
+
+
+def _cashout_checks(f, bad, byid):
+    """The cash-out's own: its scenarios, the four sheets, the history rows, and where each state is (a scenario and a view), which has
+    to say which state it is without doubt, since the app goes the other way, from where the player is to the state."""
+    for k, sc in f['scenarios'].items():
+        where = 'scenario "%s"' % k
+        if not sc.get('name'): bad('%s needs a name' % where)
+        if sc['balance'] < 0 or sc['wait'] < 0: bad('%s: balance and wait are 0 or more' % where)
+        if not isinstance(sc['limit'], bool): bad('%s: limit is true or false' % where)
+        if sc['limit'] and not sc['balance']: bad('%s: at the cap with nothing to cash out' % where)
+        if sc['paid'] is not None and sc['paid'] <= 0: bad('%s: paid is null or the amount of the payout just made' % where)
+        if sc['wait'] > f['timers']['wait']: bad('%s: wait is longer than timers.wait (%d s)' % (where, f['timers']['wait']))
+    if tuple(f['sheets']) != CASHOUT_SHEETS: bad('sheets must be %s, in that order' % ', '.join(CASHOUT_SHEETS))
+    for k, sh in f['sheets'].items():
+        for field in ('eyebrow', 'amount', 'primary', 'secondary'):
+            if not sh.get(field): bad('sheets.%s needs %s' % (k, field))
+        if sh['amount'] not in ('{amount}', '{wait}'): bad('sheets.%s: amount is {amount} or {wait}' % k)
+    for i, e in enumerate(f['history']['entries']):
+        if e['status'] not in f['history']['status']: bad('history entry %d: status "%s" is not one of %s' % (i, e['status'], ', '.join(f['history']['status'])))
+        if e['amount'] <= 0: bad('history entry %d: amount must be above 0' % i)
+    if 'pending' not in f['history']['status']: bad('history.status needs "pending": the payout just made is pending')
+    keys = {}
+    for x in f['states']:
+        where = 'state %s' % x['id']
+        at = x['at']
+        if at.get('scenario') not in f['scenarios']: bad('%s: at.scenario "%s" is not a scenario' % (where, at.get('scenario')))
+        if at.get('view') not in CASHOUT_VIEWS: bad('%s: at.view is one of %s' % (where, ', '.join(CASHOUT_VIEWS)))
+        want = {'home': 'home', 'sheet': 'sheet', 'success': 'sheet', 'history': 'history'}[at['view']]
+        if x['kind'] != want: bad('%s: a %s view is kind "%s"' % (where, at['view'], want))
+        sc = f['scenarios'][at['scenario']]
+        if at.get('cashing') and (at['view'] != 'sheet' or not sc['balance']): bad('%s: cashing out is on the sheet, with money to cash out' % where)
+        if at['view'] == 'success' and not sc['paid']: bad('%s: the success sheet needs a scenario with a payout (paid)' % where)
+        k = cashout_key(at, sc)
+        if k in keys: bad('%s and %s are the same moment (%s): the app could not tell which one it is in' % (keys[k], x['id'], k))
+        keys[k] = x['id']; x['key'] = k
+    return f
+
+
+def _plain(v):
+    """A flow string for the native app: no emphasis marks, and a list of lines joined by \\n."""
+    return re.sub(r'\*{1,2}([^*]+)\*{1,2}', r'\1', '\n'.join(v) if isinstance(v, list) else v)
+
+
+def _swift_str(v):
+    """A Swift string literal; a {name} the app fills in becomes an interpolation of a parameter of that name."""
+    assert not re.search(r'[\x00-\x09\x0b-\x1f\\]', v), 'a flow file has a control character or backslash in %r' % v
+    return re.sub(r'\{(\w+)\}', r'\\(\1)', json.dumps(v, ensure_ascii=False))
+
+
+def _swift_text(name, v, doc=None):
+    v = _plain(v)
+    head = '/// %s\n' % doc if doc else ''
+    params = re.findall(r'\{(\w+)\}', v)
+    if params:
+        return '%sstatic func %s(%s) -> String { %s }' % (head, name, ', '.join('%s: String' % p for p in dict.fromkeys(params)), _swift_str(v))
+    return '%sstatic let %s = %s' % (head, name, _swift_str(v))
+
+
+def onboarding_flow():
+    f = flow_load('onboarding')
+    note = 'generated by tools/build.py from design-system/onboarding-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
+
+    write(P('app', 'src', 'core', 'onboarding-flow.js'),
+          '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
+          % (note, json.dumps(f, indent=1, ensure_ascii=False)))
+
+    I = '    '
+    out = ['// ' + note, '', 'import Foundation', '',
+           '/// The onboarding\'s words and numbers, the same ones the web app reads (app/src/core/onboarding-flow.js).', 'enum OnboardingFlow {']
+    out += [I + 'struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }',
+            I + 'static let missions: [Mission] = [']
+    for m in f['missions']:
+        out.append(I * 2 + 'Mission(title: %s, reward: "%s", coins: %d, total: %d),' % (_swift_str(_plain(m['title'])), '{:,}'.format(m['coins']), m['coins'], m['total']))
+    out += [I + ']', I + 'static let bonusCoins = %d' % f['bonus']['coins'], I + 'static let boostMinutes = %d' % f['boost']['minutes'], '']
+
+    c = f['card']
+    out += [I + 'enum Card {'] + [I * 2 + x for x in (
+        _swift_text('chip', c['chip']), _swift_text('titleStart', ' '.join(c['title'])), _swift_text('titleProgress', ' '.join(c['titleProgress'])),
+        _swift_text('complete', c['complete']), _swift_text('boost', c['boost']))] + [I + '}', '']
+
+    t = f['screens']['terms']
+    out += [I + 'enum Terms {']
+    out += [I * 2 + _swift_text('title', t['title']), I * 2 + _swift_text('body', t['body']),
+            I * 2 + 'static let links = [%s]' % ', '.join(_swift_str(x) for x in t['links']), I * 2 + _swift_text('primary', t['primary']), I + '}', '']
+
+    r = f['screens']['trust']
+    out += [I + 'enum Trust {',
+            I * 2 + 'struct Rating { let source: String; let score: String; let note: String }',
+            I * 2 + 'struct Review { let meta: String; let body: String }',
+            I * 2 + _swift_text('title', r['title']),
+            I * 2 + 'static let ratings = [']
+    out += [I * 3 + 'Rating(source: %s, score: %s, note: %s),' % (_swift_str(x['source']), _swift_str(x['score']), _swift_str(x['note'])) for x in r['ratings']]
+    out += [I * 2 + ']', I * 2 + _swift_text('reviewsTitle', r['reviewsTitle']), I * 2 + 'static let reviews = [']
+    out += [I * 3 + 'Review(meta: %s, body: %s),' % (_swift_str(x['meta']), _swift_str(x['body'])) for x in r['reviews']]
+    out += [I * 2 + ']', I * 2 + _swift_text('cashOutsTitle', r['cashOuts']['title']),
+            I * 2 + 'static let cashOuts = [%s]' % ', '.join(_swift_str(x) for x in r['cashOuts']['items']),
+            I * 2 + _swift_text('cashOutsMore', r['cashOuts']['more']), I * 2 + _swift_text('primary', r['primary']), I * 2 + _swift_text('skip', r['skip']), I + '}', '']
+
+    out += [I + 'struct Popup { let label: String; let title: String; let subtitle: String?; let amount: String?; let text: String?; let action: String; let showsAd: Bool; let dismiss: String? }',
+            I + 'enum Popups {']
+    opt = lambda v: 'nil' if v is None else _swift_str(v)
+    for k, p in f['popups'].items():
+        a = p['amount']
+        amount = None if a is None else a.get('prefix', '') + '{:,}'.format(a['value'])
+        out.append(I * 2 + 'static let %s = Popup(label: %s, title: %s, subtitle: %s, amount: %s, text: %s, action: %s, showsAd: %s, dismiss: %s)'
+                   % (k, _swift_str(p['label']), _swift_str(p['title']), opt(p['subtitle']), opt(amount), opt(p['text']), _swift_str(p['action']),
+                      'true' if p['ad'] else 'false', opt(p['dismiss'])))
+    out += [I + '}', '']
+
+    out += [I + '/// The coach marks\' lines; \\n is where the line breaks.', I + 'enum Hints {']
+    out += [I * 2 + _swift_text(k, h['say']) for k, h in f['hints'].items()]
+    out += [I + '}', '']
+
+    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in f['toasts'].items()] + [I + '}', '']
+    pu = f['push']
+    out += [I + 'enum Push {', I * 2 + _swift_text('app', pu['app']), I * 2 + _swift_text('when', pu['when']), I * 2 + _swift_text('text', pu['text']), I + '}', '']
+    v = f['video']
+    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']), I + '}', '}', '']
+    write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
+
+
+def cashout_flow():
+    f = flow_load('cashout')
+    note = 'generated by tools/build.py from design-system/cashout-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
+
+    write(P('app', 'src', 'core', 'cashout-flow.js'),
+          '/* The cash-out flow: its copy, amounts, history, timers, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
+          % (note, json.dumps(f, indent=1, ensure_ascii=False)))
+
+    I = '    '
+    opt = lambda v: 'nil' if v is None else _swift_str(_plain(v))
+    num = lambda v: repr(float(v))
+    txt = lambda ind, name, v, doc: [ind + '/// ' + doc, ind + _swift_text(name, v)]   # a line with its comment, both indented
+    out = ['// ' + note, '', 'import Foundation', '',
+           '/// The cash-out\'s words and numbers, the same ones the web app reads (app/src/core/cashout-flow.js). The Figma page',
+           '/// "%s" draws every state; this is what the screens say in them.' % f['figma']['page'], 'enum CashoutFlow {']
+    out += [I + '/// What one sheet says. The amount is money, or the clock (3:14:03) when showsClock.',
+            I + 'struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }',
+            I + 'enum Sheets {']
+    for k, sh in f['sheets'].items():
+        out.append(I * 2 + 'static let %s = Sheet(eyebrow: %s, sub: %s, primary: %s, secondary: %s, showsHistory: %s, showsInfo: %s, showsClock: %s)'
+                   % (k, _swift_str(sh['eyebrow']), opt(sh['sub']), _swift_str(sh['primary']), _swift_str(sh['secondary']),
+                      'true' if sh['history'] else 'false', 'true' if sh['info'] else 'false', 'true' if sh['amount'] == '{wait}' else 'false'))
+    out += [I + '}'] + txt(I, 'cashing', f['cashing'], 'The Cash out button while the payout is on its way.') + [I + _swift_text('historyPill', f['historyPill'])]
+    out += txt(I, 'info', f['info'], 'The info row; convert is the Home\'s Convert in time as a phrase, "3h 45m".') + txt(I, 'limit', f['limit'], 'The red message at the cap.') + ['']
+    h = f['history']
+    out += [I + 'enum History {',
+            I * 2 + 'struct Entry { let date: String; let status: String; let amount: Double }',
+            I * 2 + _swift_text('title', h['title']), I * 2 + _swift_text('back', h['back'])] + txt(I * 2, 'today', h['today'], 'The date of the payout just made.') + [
+            I * 2 + '/// "paid" -> "Paid"',
+            I * 2 + 'static func label(_ status: String) -> String {',
+            I * 3 + 'switch status {']
+    out += [I * 3 + 'case %s: %s' % (_swift_str(k), _swift_str(v)) for k, v in h['status'].items()]
+    out += [I * 3 + 'default: status', I * 3 + '}', I * 2 + '}',
+            I * 2 + 'static let entries: [Entry] = [']
+    out += [I * 3 + 'Entry(date: %s, status: %s, amount: %s),' % (_swift_str(e['date']), _swift_str(e['status']), num(e['amount'])) for e in h['entries']]
+    out += [I * 2 + ']', I + '}', '']
+    out += [I + '/// After a payout, the stars take this long to convert again (seconds).', I + 'static let waitSeconds = %d' % f['timers']['wait'],
+            I + '/// How long the payout takes to be confirmed (seconds).', I + 'static let payoutSeconds = %s' % repr(f['timers']['payoutMs'] / 1000), '']
+    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in f['toasts'].items()] + [I + '}', '']
+    out += [I + '/// Where a player can start: the balance, at the cap or not, the clock left, and the payout just made.',
+            I + 'struct Scenario { let name: String; let balance: Double; let atCap: Bool; let wait: Int; let paid: Double? }',
+            I + 'enum Scenarios {']
+    for k, sc in f['scenarios'].items():
+        out.append(I * 2 + 'static let %s = Scenario(name: %s, balance: %s, atCap: %s, wait: %d, paid: %s)'
+                   % (k, _swift_str(sc['name']), num(sc['balance']), 'true' if sc['limit'] else 'false', sc['wait'], 'nil' if sc['paid'] is None else num(sc['paid'])))
+    out += [I + '}', '',
+            I + '/// 2.81 -> "$2.81"',
+            I + 'static func money(_ amount: Double) -> String { amount.formatted(.currency(code: %s)) }' % _swift_str(f['currency']),
+            I + '/// 11643 -> "3:14:03", the clock on the converting sheet',
+            I + 'static func clock(_ seconds: Int) -> String {',
+            I * 2 + 'let s = max(0, seconds)',
+            I * 2 + 'return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s % 3600 / 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)',
+            I + '}',
+            '}', '']
+    write(P('ios', 'Cashout', 'Sources', 'CashoutFlow.swift'), '\n'.join(out))
+
 
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); previews(); home_page(); check_website_sections()
+    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); webapp_page(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 
@@ -639,4 +912,4 @@ if __name__ == '__main__':
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, 5 prototypes, previews, website/index.html' + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, %d prototypes, the web-app page, previews, website/index.html' % len(registry()) + (', dist/' if '--site' in args else ''))

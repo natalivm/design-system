@@ -1,5 +1,5 @@
 /* The glow under the coins in the reward popups: god rays (a WebGL shader) below them and light motes (another) above, drawn in two
-   canvases added to a host element. It is the prototype's own code (tools/src/onboarding.html, between "glow:start" and "glow:end"),
+   canvases added to a host element. It is the onboarding prototype's code (kept in tools/src/glow.js, which the design-system components draw too),
    taken as it is so the popups look the same; the only change is that both canvases go into the host with appendChild (the stacking is
    in CSS, onboarding.css). makeGlow(host, isActive, [r, g, b]) gives { start(), destroy() }; destroy it when the popup goes. */
 var RAYS_FRAG = [

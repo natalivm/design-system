@@ -3,6 +3,8 @@ import SwiftUI
 /// The two full-screen steps before the game: the terms, then the proof.
 /// Both end in a footer whose primary sits at the same height — a footer with no link under the
 /// button reserves the room one would take, rather than dropping 48pt lower.
+/// The words are not written here: they are OnboardingFlow (generated from design-system/onboarding-flow.json,
+/// which the web app reads too). This file is how they look.
 struct OnboardingStep: View {
     enum Step: String, CaseIterable, Identifiable {
         case terms, trustedBy
@@ -32,7 +34,7 @@ struct OnboardingStep: View {
                 .scaledToFit()
                 .frame(width: 200)
                 .accessibilityHidden(true)
-            Text("Terms and conditions")
+            Text(OnboardingFlow.Terms.title)
                 .font(.ds(.title1))
                 .foregroundStyle(Color.ink)
             Text(termsCopy)
@@ -45,8 +47,8 @@ struct OnboardingStep: View {
     }
 
     private var termsCopy: AttributedString {
-        var s = AttributedString("To continue playing, confirm that you agree to our Terms of Service and have read our Privacy Policy.")
-        for phrase in ["Terms of Service", "Privacy Policy"] {
+        var s = AttributedString(OnboardingFlow.Terms.body)
+        for phrase in OnboardingFlow.Terms.links {
             if let r = s.range(of: phrase) {
                 s[r].foregroundColor = .link
                 s[r].font = .ds(.body).weight(.semibold)
@@ -57,25 +59,27 @@ struct OnboardingStep: View {
 
     private var trusted: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Trusted by\n10M+ users")
+            Text(OnboardingFlow.Trust.title)
                 .font(.ds(.title1))
                 .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
 
             HStack(spacing: 12) {
-                ratingCard(source: "Google reviews", score: "4.6", note: "Based on 123 reviews")
-                ratingCard(source: "Trustpilot", score: "4.8 / 5", note: "Based on 456 reviews")
+                ForEach(OnboardingFlow.Trust.ratings, id: \.source) { r in
+                    ratingCard(source: r.source, score: r.score, note: r.note)
+                }
             }
 
-            Text("Don’t believe us? Check our reviews")
+            Text(OnboardingFlow.Trust.reviewsTitle)
                 .font(.ds(.headline))
                 .foregroundStyle(Color.ink)
                 .frame(maxWidth: .infinity)
 
             VStack(spacing: 12) {
-                review("Player review · placed 2 days ago", "Cashed out twice already. Took about a day both times, no fuss.")
-                review("Player review · placed a week ago", "The missions make it worth opening every day.")
+                ForEach(OnboardingFlow.Trust.reviews, id: \.meta) { r in
+                    review(r.meta, r.body)
+                }
             }
             Spacer(minLength: 0)
         }
@@ -110,7 +114,7 @@ struct OnboardingStep: View {
 
     private var footer: some View {
         VStack(spacing: 4) {
-            Button(step == .terms ? "Accept" : "Continue", action: onPrimary)
+            Button(step == .terms ? OnboardingFlow.Terms.primary : OnboardingFlow.Trust.primary, action: onPrimary)
                 .font(.ds(.headline))
                 .foregroundStyle(Color.onAccent)
                 .frame(maxWidth: .infinity)
@@ -119,7 +123,7 @@ struct OnboardingStep: View {
                 .buttonStyle(.plain)
 
             if step == .trustedBy {
-                Button("Skip", action: onSkip)
+                Button(OnboardingFlow.Trust.skip, action: onSkip)
                     .font(.ds(.headline))
                     .foregroundStyle(Color.link)
                     .frame(maxWidth: .infinity, minHeight: Size.hitTarget)

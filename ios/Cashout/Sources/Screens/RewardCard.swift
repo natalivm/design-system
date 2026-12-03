@@ -7,39 +7,24 @@ struct RewardCard: View {
         case welcome, congrats, boost
         var id: String { rawValue }
 
-        var label: String {
+        /// The words, the amount and the buttons' labels are OnboardingFlow's (the flow calls the welcome one "reward").
+        private var copy: OnboardingFlow.Popup {
             switch self {
-            case .welcome: "Welcome reward"
-            case .congrats: "Missions complete"
-            case .boost: "2x boost"
+            case .welcome: OnboardingFlow.Popups.reward
+            case .congrats: OnboardingFlow.Popups.congrats
+            case .boost: OnboardingFlow.Popups.boost
             }
         }
 
-        var title: String {
-            switch self {
-            case .welcome: "Welcome reward!"
-            case .congrats, .boost: "Congrats!"
-            }
-        }
-
-        var subtitle: String? {
-            switch self {
-            case .welcome: nil
-            case .congrats: "Missions complete!"
-            case .boost: "Get a 2x coins boost"
-            }
-        }
-
-        var action: String {
-            switch self {
-            case .welcome: "Awesome!"
-            case .congrats: "Get double"
-            case .boost: "Boost now"
-            }
-        }
+        var label: String { copy.label }
+        var title: String { copy.title }
+        var subtitle: String? { copy.subtitle }
+        var amount: String? { copy.amount }
+        var text: String? { copy.text }
+        var action: String { copy.action }
 
         /// Only the two that pay out in ad views carry the chip.
-        var showsAd: Bool { self != .welcome }
+        var showsAd: Bool { copy.showsAd }
 
         var buttonTone: Color {
             switch self {
@@ -48,13 +33,7 @@ struct RewardCard: View {
             }
         }
 
-        var dismiss: String? {
-            switch self {
-            case .welcome: nil
-            case .congrats: "Claim 1,500"
-            case .boost: "Skip"
-            }
-        }
+        var dismiss: String? { copy.dismiss }
     }
 
     let tone: Tone
@@ -84,22 +63,22 @@ struct RewardCard: View {
 
                     switch tone {
                     case .welcome:
-                        Text("+1,000")
+                        Text(tone.amount ?? "")
                             .font(.ds(.amount))
                             .monospacedDigit()
                             .foregroundStyle(Color.onAccent)
-                        Text("Start playing to earn even more!")
+                        Text(tone.text ?? "")
                             .font(.ds(.popupBody))
                             .foregroundStyle(Color.onAccent)
                             .multilineTextAlignment(.center)
                             .padding(.top, 8)
                     case .congrats:
-                        Text("1,500")
+                        Text(tone.amount ?? "")
                             .font(.ds(.amount))
                             .monospacedDigit()
                             .foregroundStyle(Color.onAccent)
                     case .boost:
-                        Text("2x coins · 15 min")
+                        Text(tone.text ?? "")
                             .font(.ds(.buttonLarge))
                             .foregroundStyle(Color.gold400)
                     }

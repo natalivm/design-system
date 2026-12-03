@@ -39,7 +39,7 @@
       h("div", { className: "ob-coach-text" }, props.children));
   }
 
-  /* God rays and light motes: shared with the prototype (tools/src/onboarding.html). */
+  /* God rays and light motes: shared with the app (tools/src/glow.js). */
   var RAYS_FRAG = [
     "precision mediump float;",
     "uniform vec2 uRes; uniform float uTime; uniform vec3 uTint;",

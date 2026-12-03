@@ -3,7 +3,7 @@
 .ob { --mission-top: var(--violet-500); --mission-bottom: var(--indigo-800); --row: #eff4fe; --row-coin: var(--sky-200); --gold: var(--gold-400);
   --mint: var(--mint-400); --claim-b: var(--claim-fill); --ink: #02266e; --font: var(--font-sans);
   --snappy: var(--easing-snappy); --smooth: var(--easing-smooth); --bouncy: var(--easing-bouncy); font-family: var(--font-sans); }
-/* @include mission rows from tools/src/onboarding.html */
+/* @include mission rows from tools/src/missions.css */
 
 /* ---------- CoachMark ---------- */
 .ob-coach { background: var(--scrim-strong, rgba(8,10,28,.84)); border-radius: 24px; padding: 24px 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 44px; color: #fff; }
