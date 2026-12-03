@@ -7,8 +7,10 @@
      startAs(nav, "first")        choose and go where that player begins
 
    Where a scenario begins is the one place to change as the real screens arrive: a first-time player begins on the Home with the
-   onboarding (core/onboarding.js: terms, coach marks, the missions card), a player of a week on the Home with none of it. */
+   onboarding (core/onboarding.js: terms, coach marks, the missions card), a player of a week on the Home with none of it, and with the
+   referral program (core/referral.js: the invite banner on the Home and its pages). */
 import { onboarding } from "./onboarding.js";
+import { referral } from "./referral.js";
 
 const KEY = "bestplay.player";
 
@@ -35,6 +37,7 @@ export const player = {
 
 export function startAs(nav, id) {
   player.set(id);
-  if (id === "first") onboarding.start("first"); else onboarding.stop();   // the onboarding is on the Home, for a first-time player only
+  if (id === "first") { onboarding.start("first"); referral.stop(); }       // the onboarding is on the Home, for a first-time player only
+  else { onboarding.stop(); referral.start("invite"); }                    // the referral program is for a player of a week
   if (nav.path !== "/") nav.go("/");
 }

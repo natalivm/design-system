@@ -10,14 +10,15 @@
    The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { Countdown } from "../core/clock.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { money } from "../core/onboarding.js";
+import { usd } from "../core/referral.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
-import { Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
+import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
+import { InviteBanner, useReferral } from "./referral-ui.js";
 
 const A = (f) => "assets/home/" + f;
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
@@ -80,32 +81,20 @@ export function Home({ nav }) {
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
   const go = (path) => () => nav.go(path);
-  const ob = useOnboarding();
-  const shown = useBalance(ob ? ob.coins : null, ob ? ob.id : 0);
-  const coins = ob ? money(shown == null ? ob.coins : shown) : "5.900.378", cash = ob ? "$5.37" : "$99.99";
+  // the balances: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own numbers and
+  // count up as coins land); neither running, the design's
+  const ob = useOnboarding(), rf = useReferral();
+  const own = ob ? ob.coins : rf ? rf.coins : null;
+  const shown = useBalance(own, ob ? ob.id : rf ? rf.id : 0);
+  const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", cash = ob ? "$5.37" : rf ? usd(rf.cash) : "$99.99";
 
   return html`<section class="screen home">
-    <header class="hm-head">
-      <div class="hm-strip">
-        <span class="f" data-coach="coins" style="--x:6;--y:28;--w:330;--h:188;pointer-events:none"></span>
-        <span class="f" data-coach="convert" style="--x:392;--y:-12;--w:674;--h:230;pointer-events:none"></span>
-        <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
-        <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
-        <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
-        <img class="f" data-fly="balance" style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
-        <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
-        <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
-        <button class="hm-btn hm-cash" aria-label=${"Cash out " + cash} onClick=${press(go("/prototypes/cashout/manual"))}>
-          <img class="bg" src=${A("top-cash.svg")} alt="" />
-          <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
-          <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
-        </button>
-      </div>
-    </header>
+    <${TopStrip} coins=${coins} cash=${cash} onCash=${go("/prototypes/cashout/manual")} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${soon("Events")} onInfo=${soon("Event rules")} />
       <${Goal} onOpen=${go("/prototypes/boost/manual")} />
+      <${InviteBanner} nav=${nav} />
       <${MissionCard} />
       <${Missions} onTasks=${soon("Tasks")} onSafe=${soon("Money Safe")} onSpin=${soon("Roulette")} />
       <${Ad} onOpen=${soon("Watch a video")} />
