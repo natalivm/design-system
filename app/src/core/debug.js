@@ -3,7 +3,7 @@
 
      - the top screen's own groups (Home: the two players to Start from), shown only while that screen is on top
      - the open feature's groups (Referral: friend joins, a week passes...; Cash out: its own), and "Suggested next" when it has one
-     - the App section, always: the build, Check for updates, Reload
+     - the App section, always: which build is running
 
    A screen puts its own actions in, and takes them out when it goes:
 
@@ -19,7 +19,6 @@
    An item's run() is called and the menu shuts, so what it did can be seen. */
 import { html, useState, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../registry.js";
-import { updates } from "./update.js";
 
 const groups = new Map(), subs = new Set();
 let next = null, feature = null, open = false;
@@ -42,16 +41,11 @@ function useDebug() {
 
 const icon = (cls, d) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path d=${d} /></svg>`;
 
+// which build is running (the app updates itself, see core/update.js: there is nothing to press)
 function AppSection() {
-  const [status, setStatus] = useState("");
-  const check = async () => { setStatus("Checking…"); setStatus(await updates.check()); };
   return html`<section class="dbg-sec">
     <h2>App</h2>
-    <p class="note">Build ${build.id}${build.date ? " · " + build.date : ""}${status ? " — " + status : ""}</p>
-    <div class="dbg-row">
-      <button class="dbg-b" onClick=${check}>Check for updates</button>
-      <button class="dbg-b" onClick=${() => location.reload()}>Reload</button>
-    </div>
+    <p class="note">Build ${build.id}${build.date ? " · " + build.date : ""}</p>
   </section>`;
 }
 
