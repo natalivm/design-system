@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" width="99.4219" height="71.126" viewBox="0 0 99.4219 71.126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 1000005821" filter="url(#filter0_d_0_58)">
+<g id="Subtract">
+<use xlink:href="#stroke0_0_58" fill="white"/>
+<mask id="stroke1_0_58" maskUnits="userSpaceOnUse" x="-0.28906" y="-0.28906" width="100" height="67" fill="black">
+<rect fill="white" x="-0.28906" y="-0.28906" width="100" height="67"/>
+<use xlink:href="#stroke0_0_58"/>
+</mask>
+<path d="M82.7109 1.71094C90.9951 1.71102 97.7109 8.42672 97.7109 16.7109V49.2822C97.7109 57.5665 90.9951 64.2822 82.7109 64.2822H16.7109C8.42671 64.2822 1.71094 57.5665 1.71094 49.2822V16.7109C1.71094 8.4267 8.42672 1.71099 16.7109 1.71094H82.7109Z" stroke-width="3.42188" stroke="#4B5D66" mask="url(#stroke1_0_58)"/>
+</g>
+<path id="Polygon 1" d="M66.9448 26.6422C69.8244 28.6884 69.8244 32.9641 66.9448 35.0103L47.5756 48.7737C44.1771 51.1887 39.4697 48.7588 39.4697 44.5897L39.4697 17.0628C39.4697 12.8936 44.1771 10.4638 47.5756 12.8787L66.9448 26.6422Z" fill="#141413"/>
+</g>
+<defs>
+<filter id="filter0_d_0_58" x="0" y="0" width="99.4219" height="71.126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.13282"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.33 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_58"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_58" result="shape"/>
+</filter>
+<path id="stroke0_0_58" d="M82.7109 1.71094C90.9951 1.71102 97.7109 8.42672 97.7109 16.7109V49.2822C97.7109 57.5665 90.9951 64.2821 82.7109 64.2822H16.7109C8.42671 64.2822 1.71094 57.5665 1.71094 49.2822V16.7109C1.71094 8.4267 8.42672 1.71099 16.7109 1.71094H82.7109Z"/>
+</defs>
+</svg>

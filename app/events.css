@@ -44,14 +44,60 @@
 @keyframes fig-enter { from { opacity: 0; translate: 0 calc(56 * var(--u)); } }
 
 /* ---------- Events ---------- */
-.ev-head { position: relative; flex: none; height: calc(553 * var(--u)); }
+.ev-head { position: relative; flex: none; height: calc(553 * var(--u)); }   /* the picture is 507 tall, the page shows under it */
 .ev-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: calc(23 * var(--u)); padding: calc(42 * var(--u)) 0; }
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }
-.ev-card .hm-banner { margin: 0 auto; }   /* the Home's banner, as it is there */
-.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); }
-.ev-bar { position: absolute; left: 0; top: calc(287 * var(--u)); width: calc(569 * var(--u)); height: calc(107 * var(--u)); border-radius: 0 calc(38 * var(--u)) calc(38 * var(--u)) 0; background: rgba(106, 20, 218, .67); }
-.ev-bar-text { color: #fff; font-weight: 700; line-height: 1.05; }
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: #fff; }
+.ev-art .t { font-weight: 500; }
+
+/* August, the Treasure Trove (Figma "The $4,000 Treasure Trove 1" is a picture under a radial gradient that covers it: the gradient is all
+   that shows) */
+.ev-art.aug { background: radial-gradient(calc(760.6 * var(--u)) calc(422 * var(--u)) at calc(548 * var(--u)) calc(207.5 * var(--u)), #35af64, #1e9264 50%, #087564); }
+.ev-box-shadow { border-radius: 50%; background: #0a705c; }
+.ev-shade, .ev-more { filter: drop-shadow(0 calc(2.2 * var(--u)) calc(4.34 * var(--u)) rgba(0, 0, 0, .39)); }
+.ev-more { white-space: pre; }
+.ev-track { border-radius: calc(34 * var(--u)); background: #0a5345; }
+.ev-fill { border-radius: calc(34 * var(--u)); background: #6bfaff; }
+/* white with a 3 px #0a5345 outline outside the letters (a stroke twice as wide, drawn under the fill) */
+.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) #0a5345; paint-order: stroke fill; }
+
+/* July, the Lucky Draw */
+.ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, #a640fc, #8826f0 50%, #6b0ce5); }
+.ev-line { line-height: 1.05; }
+.ev-x2 { border-radius: calc(72 * var(--u)); background: #440792; }
+.ev-art .ev-x2-text { font-weight: 700; color: #fcfcfe; letter-spacing: calc(-.62 * var(--u)); }
+
+/* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
+   The mystery box hops now and then: a crouch, up, down with a squash, a little bounce, then still for a while; its shadow shrinks and
+   fades while it is up. The Lucky Draw tickets float up and down, tilting a little. Both keep Figma's place, size and turn (the box is
+   turned 5.25 degrees), the motion is on top. */
+.ev-box { rotate: -5.25deg; }   /* the turn, about the middle as in Figma; the hop is on the picture inside, from its bottom */
+.ev-box > img { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.fig.go .ev-box > img { animation: ev-hop 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
+.fig.go .ev-box-shadow { animation: ev-hop-shadow 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
+@keyframes ev-hop {
+  0%, 58%, 100% { translate: 0 0; scale: 1 1; }
+  64% { translate: 0 0; scale: 1.05 .94; }
+  74% { translate: 0 calc(-34 * var(--u)); scale: .97 1.04; }
+  83% { translate: 0 0; scale: 1.06 .93; }
+  89% { translate: 0 calc(-9 * var(--u)); scale: .99 1.01; }
+  95% { translate: 0 0; scale: 1.01 .99; }
+}
+@keyframes ev-hop-shadow {
+  0%, 58%, 64%, 83%, 95%, 100% { scale: 1; opacity: 1; }
+  74% { scale: .8; opacity: .7; }
+  89% { scale: .95; opacity: .92; }
+}
+.ev-tickets { transform-origin: 50% 60%; }
+.fig.go .ev-tickets { animation: ev-float 3.2s ease-in-out .9s infinite; }
+@keyframes ev-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 calc(-12 * var(--u)); rotate: -2.5deg; }
+  60% { translate: 0 calc(-4 * var(--u)); rotate: 1.5deg; }
+}
+@media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets { animation: none; } }
+
 .ev-art.soon { background: var(--ev-soon); color: #fff; }
 .ev-art.soon .t { font-weight: 400; line-height: calc(50 * var(--u)); }

@@ -15,19 +15,25 @@ import { startUpdates } from "./core/update.js";
 import { Home } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
+import { Trove } from "./screens/trove.js";
+import { Tasks, Safe } from "./screens/tasks.js";
 import { onboardingStory } from "./screens/onboarding-ui.js";
 import { cashoutStory } from "./screens/cashout-ui.js";
 import { Player } from "./screens/player.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer } from "./screens/referral-ui.js";
 
-// Events and the Leaderboard open over the Home (its tabs and its event banner), so back from either is the Home.
+// Events and the Leaderboard open over the Home (its tabs and its event banner), so back from either is the Home; the Treasure Trove
+// opens over Events (its August card). Tasks and the Money Safe open over the Home, from its tiles.
 // A prototype opens full screen at /prototypes/<id>/auto or /manual (a link, a home-screen shortcut, or a button on a real screen later).
 // There is no list of them: they are reached from the screens that lead to them. The referral program's pages are stacked as they are
 // reached: Home, the invite hub, then a friend's page or the welcome bonus.
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
+  { pattern: "/events/trove", screen: Trove },
   { pattern: "/leaders", screen: Leaders },
+  { pattern: "/tasks", screen: Tasks },
+  { pattern: "/safe", screen: Safe },
   { pattern: "/referral", screen: ReferralHub },
   { pattern: "/referral/friend/:n", screen: ReferralPass },
   { pattern: "/referral/welcome", screen: ReferralWelcome },

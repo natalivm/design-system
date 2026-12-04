@@ -409,7 +409,7 @@
     },
     "Events/Card / Month=August": {
       "id": "31670:2536", "size": [1038, 520],
-      "code": "August() in app/src/screens/events.js: Row and the Home's Banner with plain (no chip, dots or i); counts down from START.event in app/src/core/clock.js",
+      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug, frame new events 31699:119704), which opens screens/trove.js; counts down from START.event in app/src/core/clock.js",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Events/Month row", "main": "Events/Month row", "props": {"When": "Starts in 22:30:00", "Clock": false, "Month": "August"}, "box": [0, 0, 1038, 105]},
@@ -424,7 +424,7 @@
     },
     "Events/Card / Month=July": {
       "id": "31670:2566", "size": [1038, 520],
-      "code": "July() in app/src/screens/events.js; .ev-art, .ev-bar in app/events.css (--ev-card); art app/assets/events/card-july*.webp; counts down from START.july",
+      "code": "July() in app/src/screens/events.js; .ev-art.jul in app/events.css; art app/assets/events/jul-*.{svg,webp}; counts down from START.july",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Events/Month row", "main": "Events/Month row", "props": {"When": "04:15:25", "Clock": true, "Month": "July"}, "box": [0, 0, 1038, 105]},

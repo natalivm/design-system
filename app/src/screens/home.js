@@ -96,7 +96,7 @@ export function Home({ nav }) {
       <${Goal} onOpen=${go("/prototypes/boost/manual")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} onTasks=${soon("Tasks")} onSafe=${soon("Money Safe")} onSpin=${soon("Roulette")} />
+      <${Missions} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
       <${Ad} onOpen=${soon("Watch a video")} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />

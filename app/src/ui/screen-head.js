@@ -1,6 +1,6 @@
-/* What the tops of Events and the Leaderboard share (Figma: "Screen title", "Band" and the clock of "Timer"): the big title, the blue band
-   under the header picture, and the clock icon. Sized in Figma pixels with --u, as the screens are
-   (events.css has their styles).
+/* What the tops of Events, the Leaderboard, Tasks and the Money Safe share (Figma: "Screen title", "Band" and the clock of "Timer"): the big
+   title, the band under the header picture (blue, or the screen's --s-band), and the clock icon. Sized in Figma pixels with --u, as the
+   screens are (events.css has their styles).
 
    The title is real text, not a picture: Baloo 2, white, with Figma's 5 px outside stroke (a gradient #253db5 to #09e2fa with 20% black
    over it) and a hard shadow 4 px down in #0c23cf. The stroke is the text's own outline, painted twice as wide and half hidden under the
