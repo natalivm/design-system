@@ -5,7 +5,7 @@
 
    August is the $4,000 Treasure Trove: its card opens the event's page (screens/trove.js); it counts to the same start as the Home's
    event banner ("event" in core/clock.js). July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
-   August card hops now and then and the Lucky Draw tickets float (events.css). When the screen is in place the three cards come up and
+   August card hops now and then; the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered } from "../ui/kit.js";
@@ -60,7 +60,7 @@ function July() {
       <img class="f" style="--x:431.3;--y:91.6;--w:500;--h:69" src=${A("jul-title.svg")} alt="" />
       <span class="t c ev-line" style="--x:413;--y:198;--w:533;--fs:48">Win real rewards!</span>
       <span class="t c ev-line" style="--x:407;--y:267;--w:533;--fs:48">Get more tickets</span>
-      <img class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320" src=${A("jul-tickets.webp")} alt="" />
+      <span class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320"><img src=${A("jul-tickets.webp")} alt="" /><i class="ev-shine"></i></span>
       <span class="f ev-x2" style="--x:142;--y:288;--w:199;--h:91"></span>
       <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:60">x2</span>
       <${Chevron} style="--x:925;--y:299;--w:80;--h:80" />

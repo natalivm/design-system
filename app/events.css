@@ -71,8 +71,9 @@
 
 /* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
    The mystery box hops now and then: a crouch, up, down with a squash, a little bounce, then still for a while; its shadow shrinks and
-   fades while it is up. The Lucky Draw tickets float up and down, tilting a little. Both keep Figma's place, size and turn (the box is
-   turned 5.25 degrees), the motion is on top. */
+   fades while it is up. The Lucky Draw tickets are drawn every few seconds: a crouch, a jump with a full flip, a landing with a squash
+   and a wobble; as they land the x2 pops, and a shine runs over the tickets (a light band, cut to their shape by their own picture).
+   Both keep Figma's place, size and turn (the box is turned 5.25 degrees), the motion is on top. */
 .ev-box { rotate: -5.25deg; }   /* the turn, about the middle as in Figma; the hop is on the picture inside, from its bottom */
 .ev-box > img { width: 100%; height: 100%; transform-origin: 50% 100%; }
 .fig.go .ev-box > img { animation: ev-hop 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
@@ -90,14 +91,40 @@
   74% { scale: .8; opacity: .7; }
   89% { scale: .95; opacity: .92; }
 }
-.ev-tickets { transform-origin: 50% 60%; }
-.fig.go .ev-tickets { animation: ev-float 3.2s ease-in-out .9s infinite; }
-@keyframes ev-float {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  30% { translate: 0 calc(-12 * var(--u)); rotate: -2.5deg; }
-  60% { translate: 0 calc(-4 * var(--u)); rotate: 1.5deg; }
+.ev-tickets { transform-origin: 50% 75%; }
+.ev-tickets > img, .ev-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ev-shine {
+  -webkit-mask: url(assets/events/jul-tickets.webp) center / 100% 100% no-repeat; mask: url(assets/events/jul-tickets.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(110deg, transparent 42%, var(--p-alpha-white-40) 47%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 53%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  opacity: 0;
 }
-@media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets { animation: none; } }
+.fig.go .ev-tickets { animation: ev-draw 3.6s linear .9s infinite; }
+.fig.go .ev-shine { animation: ev-shine 3.6s linear .9s infinite; }
+.fig.go .ev-x2, .fig.go .ev-x2-text { animation: ev-x2-pop 3.6s linear .9s infinite; }
+.ev-x2 { transform-origin: 50% 50%; }
+.ev-x2-text { transform-origin: 50% calc(45.5 * var(--u)); }
+@keyframes ev-draw {
+  0%, 40% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: ease-in-out; }
+  47% { translate: 0 calc(10 * var(--u)); scale: 1.05 .94; rotate: 2deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  59% { translate: 0 calc(-52 * var(--u)); scale: .97 1.04; rotate: -4deg; transform: perspective(calc(1400 * var(--u))) rotateY(180deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  70% { translate: 0 0; scale: 1.08 .91; rotate: -2deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  76% { translate: 0 calc(-12 * var(--u)); scale: .98 1.03; rotate: 2.5deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-in; }
+  82% { translate: 0 0; scale: 1.03 .97; rotate: -1deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  88%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); }
+}
+@keyframes ev-shine {
+  0%, 74% { opacity: 0; background-position: 100% 0; }
+  76% { opacity: 1; background-position: 100% 0; }
+  92% { opacity: 1; background-position: 0 0; }
+  94%, 100% { opacity: 0; background-position: 0 0; }
+}
+@keyframes ev-x2-pop {
+  0%, 68%, 86%, 100% { scale: 1; }
+  73% { scale: 1.22; animation-timing-function: ease-out; }
+  79% { scale: .94; }
+  83% { scale: 1.04; }
+}
+@media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
 .ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
 .ev-art.soon .t { font-weight: 400; line-height: calc(50 * var(--u)); }

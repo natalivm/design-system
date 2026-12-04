@@ -7,7 +7,7 @@
    the video mark), "Play games to get more emeralds" over the blue band of the $4000 and the crystal ball, then Browse Games: the Home's
    games (home-cards.js) in their emerald version, a dark bar at the foot with 3, 2 or 1 emeralds for how fast the game earns. Last,
    "See previous rewards". trove.css says how it is sized (Figma pixels, 1080 wide). When the page is in place the box drops in and
-   bounces (trove.css); the top stays still. Opening the box, the games and the previous rewards are not built yet. */
+   bounces, then rattles and hops with a glow every few seconds (trove.css); the top stays still. Opening the box, the games and the previous rewards are not built yet. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, BackButton } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
