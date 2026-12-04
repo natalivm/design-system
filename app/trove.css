@@ -1,0 +1,60 @@
+/* The Treasure Trove's first page (screens/trove.js). Sizes are Figma pixels times --u, one Figma pixel at the width the screen has (the
+   frame is 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The top (the banner, the timer, the emeralds) stays
+   where it is; the page under it scrolls: the Emerald Box, the band of the $4000 and the games. */
+.screen.tt { --u: calc(100cqw / 1080); background: #eaf7fa; color: #fff; }
+.tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(768 * var(--u)); pointer-events: none; }
+.tt-head .t { font-weight: 700; }
+.tt-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
+.tt-page .t { font-weight: 700; }
+.tt .tt-p { white-space: normal; color: #4a5c98; }
+.tt-page .tt-h { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: #0a7439; }
+.tt-n { color: #1a3190; }
+.tt-shadow { border-radius: 50%; background: #aac3c8; }
+.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: #77c826; color: #fff; }
+.tt-more { color: #095584; letter-spacing: calc(-.48 * var(--u)); }
+.tt-boost { background: #0b7abf; }
+.tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
+.tt-page .tt-browse { font-weight: 600; color: #000; letter-spacing: calc(1.35 * var(--u)); }
+
+/* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
+.tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, .4); color: #fff; }
+.tt-game > .fill { object-fit: cover; }
+.tt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(112 * var(--u)); background: linear-gradient(90deg, rgba(0, 5, 53, .9) 50%, rgba(0, 5, 53, .31)); }
+
+/* See previous rewards: a blue pill with the chest of rewards tipped a little, and an arrow */
+.tt-prev { position: absolute; border-radius: calc(107 * var(--u)); background: #1464fd; color: #fff; }
+.tt-prev .t { font-style: italic; }
+.tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
+
+.tt-timer { border-radius: calc(82.2 * var(--u)); background: #eaf7fa; color: #0a5345; }
+.tt-timer .t { font-weight: 500; }
+.tt-track { border-radius: calc(36 * var(--u)); background: #0a5345; }
+.tt-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: #6bfaff; }
+/* white with a 3 px #0a5345 outline outside the letters and a small shadow under them */
+.tt-count { white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) #0a5345; paint-order: stroke fill; filter: drop-shadow(0 calc(2 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, .25)); }
+
+/* ---------- the entrance, once, when the page is in place (.go); none with reduced motion ----------
+   The box drops in from above and bounces to rest, squashing a little each time it lands, and its shadow grows as it comes down. The
+   top stays still, as on Events and the Leaderboard: Figma's timer sliding in from the right is left out. */
+.tt-box, .tt-shadow { animation-play-state: paused; }
+.tt.go .tt-box, .tt.go .tt-shadow { animation-play-state: running; }
+.tt-box { transform-origin: 50% 100%; animation: tt-drop 1.1s linear .1s both; }
+.tt-shadow { animation: tt-drop-shadow 1.1s linear .1s both; }
+@keyframes tt-drop {
+  0% { translate: 0 calc(-520 * var(--u)); scale: .92 1.06; opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  8% { opacity: 1; }
+  36% { translate: 0 0; scale: 1.12 .86; animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  56% { translate: 0 calc(-120 * var(--u)); scale: .97 1.04; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  72% { translate: 0 0; scale: 1.06 .93; animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  84% { translate: 0 calc(-30 * var(--u)); scale: 1 1; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  93% { translate: 0 0; scale: 1.02 .98; animation-timing-function: ease-out; }
+  100% { translate: 0 0; scale: 1 1; opacity: 1; }
+}
+@keyframes tt-drop-shadow {
+  0% { scale: .3; opacity: 0; }
+  36%, 72%, 93%, 100% { scale: 1; opacity: 1; }
+  56% { scale: .75; opacity: .7; }
+  84% { scale: .92; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow { animation: none; } }
