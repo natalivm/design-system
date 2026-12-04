@@ -49,3 +49,11 @@
 .tk-dot.done { animation: tk-tick .3s ease-out both; }
 @keyframes tk-tick { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tk-track i, .tk-safe-fill { transition: none; } .tk-tick, .tk-dot.done { animation: none; } }
+
+/* ---------- the safe (its own picture over the header, its place filled in behind it): once the screen is in place it lands with a
+   little squash, then gives a wiggle every few seconds, turning on its feet (under the band). Still with reduced motion. */
+.tk-safe-pic { transform-origin: 50% 100%; animation: tk-land .55s cubic-bezier(.3, 0, .3, 1) .05s both, tk-wiggle 2.6s ease-in-out 1s infinite; animation-play-state: paused; }
+.tk.go .tk-safe-pic { animation-play-state: running; }
+@keyframes tk-land { 0% { transform: scale(1.07, .93); } 40% { transform: scale(.97, 1.04); } 70% { transform: scale(1.015, .985); } 100% { transform: none; } }
+@keyframes tk-wiggle { 0%, 26%, 100% { transform: none; } 5% { transform: rotate(-3.5deg); } 10% { transform: rotate(3.5deg); } 15% { transform: rotate(-2.5deg); } 20% { transform: rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .tk-safe-pic { animation: none; } }

@@ -1,6 +1,6 @@
 /* The $4,000 Treasure Trove, the event's first page, from the Figma design (file "test", page "Home · Components and screen", section
    "Events, Treasure Trove, Tasks and Money Safe components": Trove/Header, Trove/Emerald Box, Trove/Boost, Trove/Game card, Trove/See previous
-   rewards; screens "Treasure Trove screen" 31712:2758 and "- full length" 31712:2567, from the designer's frame "treasure trove"). It opens from the Home's event banner and from the August card on Events; back is where it came from.
+   rewards; screens "Treasure Trove screen" 31712:2758 and "- full length" 31712:2567, from the designer's frame "treasure trove"). It opens from the Home's event banner and from the August card on Events; Back, in the top-left corner, is where it came from.
 
    At the top, over everything, the forest with the pot of gold and the title (one picture), the event's countdown in a light pill and
    "Your Emeralds" with the bar. Under them the page scrolls: the Emerald Box (the mystery box, how many are open, what it is and Open with
@@ -9,7 +9,7 @@
    "See previous rewards". trove.css says how it is sized (Figma pixels, 1080 wide). When the page is in place the box drops in and
    bounces (trove.css); the top stays still. Opening the box, the games and the previous rewards are not built yet. */
 import { html, useRef } from "../../vendor/htm-preact.js";
-import { press, useEntered } from "../ui/kit.js";
+import { press, useEntered, BackButton } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
@@ -37,7 +37,7 @@ function GameCard({ g, i, onOpen }) {
   </button>`;
 }
 
-export function Trove() {
+export function Trove({ nav }) {
   const root = useRef(null);
   const ready = useEntered(root);
   const left = useRemaining("event", 60);
@@ -83,5 +83,6 @@ export function Trove() {
       <span class="t c tt-count" style="--x:414;--y:647.7;--w:253.9;--fs:40" aria-label="1000 of 2000 emeralds">1000 /  2000</span>
       <img class="f" style="--x:80;--y:602;--w:164;--h:138" src=${A("emerald.webp")} alt="" />
     </div>
+    <${BackButton} nav=${nav} />
   </section>`;
 }

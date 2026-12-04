@@ -1,12 +1,14 @@
 /* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
-   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header, Money Safe/Header; a screen per state in the section of
-   screens next to it, from the designer's frames "tasks" and "money safe"). Both open from their tiles on the Home; back is the Home.
+   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money Safe/Header with
+   its Gem bar (Gems 5-10); a screen per state in the section of screens next to it, from the designer's frames "tasks" and "money
+   safe"). Both open from their tiles on the Home; Back, in the top-left corner, is the Home.
 
    They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
    the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts
    levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots, with +300k for all of them; the Money Safe pays
    gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). When the screen is in place the cards
-   come up and fade in one after another, as on Events; the header and the band stay still.
+   come up and fade in one after another, as on Events; the header and the band stay still, but for the Money Safe's safe (its own
+   picture, cut out of the header's): it lands with a little squash, then wiggles every few seconds (tasks.css).
 
    The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). The design has
    only the first one, so the rest are filled in here: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
@@ -14,7 +16,7 @@
    is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
    jumps to any of them (main.js). */
 import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
-import { press, useEntered } from "../ui/kit.js";
+import { press, useEntered, BackButton } from "../ui/kit.js";
 import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
 
@@ -97,7 +99,7 @@ function Card({ t, i, kind }) {
   </section>`;
 }
 
-function TaskList({ kind, children }) {
+function TaskList({ kind, nav, children }) {
   const s = SCREENS[kind];
   const root = useRef(null);
   const ready = useEntered(root);
@@ -111,12 +113,13 @@ function TaskList({ kind, children }) {
     <div class="tk-list" style=${`--first:${s.first}`}>
       ${s.list.map((t, i) => html`<${Card} t=${t} i=${i} kind=${kind} />`)}
     </div>
+    <${BackButton} nav=${nav} />
   </section>`;
 }
 
-export function Tasks() {
+export function Tasks({ nav }) {
   useProgress();
-  return html`<${TaskList} kind="tasks">
+  return html`<${TaskList} kind="tasks" nav=${nav}>
     <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
     <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:62">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
@@ -132,10 +135,11 @@ export function Tasks() {
   <//>`;
 }
 
-export function Safe() {
+export function Safe({ nav }) {
   useProgress();
   const gems = progress.gems();   // the bar: 209 wide at 5 of 10 (the design), 364 at 10, under the gem at 0
-  return html`<${TaskList} kind="safe">
+  return html`<${TaskList} kind="safe" nav=${nav}>
+    <img class="f tk-safe-pic" style="--x:612;--y:129;--w:309;--h:344" src=${A("safe.webp")} alt="" />
     <${Band}>
       <p class="t" style="--x:75;--y:16;--w:439;--fs:52">${gems === GEMS ? "Safe is ready" : "Open a safe"}</p>
       <p class="t c tk-of" style="--x:442;--y:16;--w:200;--fs:52">${gems}/10</p>

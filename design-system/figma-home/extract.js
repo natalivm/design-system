@@ -3,7 +3,7 @@
    `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components" on
    the page PAGE; COLLECTIONS are "Home/Color" and "Events and Leaderboard/Color". A component set (Tab bar, Events/Card,
-   Leaderboard/Row, Trove/Game card, Tasks/Task card, Tasks/Header, Money Safe/Header) is read variant by variant, as "<set> / <variant>". */
+   Leaderboard/Row, Trove/Game card, Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as "<set> / <variant>". */
 const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405'];
 const COLLECTIONS = ['VariableCollectionId:31502:1015', 'VariableCollectionId:31665:621'];
 const page = await figma.getNodeByIdAsync(PAGE);

@@ -718,192 +718,98 @@
         {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 92.88875579833984, "fill": "#412d00", "box": [746, 49, 37, 93]}
       ]
     },
-    "Tasks/Header / Done=1": {
-      "id": "31713:2975", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Done = progress.dots()); .tk-pill, .tk-dot, .tk-tick in app/tasks.css",
-      "props": {},
+    "Tasks/Header": {
+      "id": "31719:4127", "size": [1080, 551],
+      "code": "Tasks() in app/src/screens/tasks.js (Task 1-5 on = progress.dots(); Label 'All tasks done' at 5); .tk-pill, .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
+      "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "#054ee9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
         {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #076ef5", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Finish all tasks", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
+        {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
+        {"k": "shape", "name": "Dot", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
+        {"k": "shape", "name": "Done fill", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
         {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 62, "fill": "#171b20", "box": [661, 313, 203, 78]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#ea7e00", "box": [916.4, 295, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#fff503", "box": [914.5, 295, 35.8, 105.1]},
         {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [72, 311, 490, 81]}
       ]
     },
-    "Tasks/Header / Done=2": {
-      "id": "31713:3033", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Done = progress.dots()); .tk-pill, .tk-dot, .tk-tick in app/tasks.css",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "bg_body", "fill": "#054ee9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #076ef5", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Finish all tasks", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 62, "fill": "#171b20", "box": [661, 313, 203, 78]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#ea7e00", "box": [916.4, 295, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#fff503", "box": [914.5, 295, 35.8, 105.1]},
-        {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [72, 311, 490, 81]}
-      ]
-    },
-    "Tasks/Header / Done=3": {
-      "id": "31713:3092", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Done = progress.dots()); .tk-pill, .tk-dot, .tk-tick in app/tasks.css",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "bg_body", "fill": "#054ee9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #076ef5", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Finish all tasks", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 62, "fill": "#171b20", "box": [661, 313, 203, 78]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#ea7e00", "box": [916.4, 295, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#fff503", "box": [914.5, 295, 35.8, 105.1]},
-        {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [72, 311, 490, 81]}
-      ]
-    },
-    "Tasks/Header / Done=4": {
-      "id": "31713:3152", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Done = progress.dots()); .tk-pill, .tk-dot, .tk-tick in app/tasks.css",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "bg_body", "fill": "#054ee9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #076ef5", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Finish all tasks", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 62, "fill": "#171b20", "box": [661, 313, 203, 78]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#ea7e00", "box": [916.4, 295, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#fff503", "box": [914.5, 295, 35.8, 105.1]},
-        {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [72, 311, 490, 81]}
-      ]
-    },
-    "Tasks/Header / Done=5": {
-      "id": "31713:3213", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Done = progress.dots()); .tk-pill, .tk-dot, .tk-tick in app/tasks.css",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "bg_body", "fill": "#054ee9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #076ef5", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "All tasks done", "chars": "All tasks done", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7297", "fill": "#0b499c", "stroke": "#000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#6bfaff", "stroke": "", "weight": 4.584629535675049, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 62, "fill": "#171b20", "box": [661, 313, 203, 78]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#ea7e00", "box": [916.4, 295, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 69.54680633544922, "fill": "#fff503", "box": [914.5, 295, 35.8, 105.1]},
-        {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [72, 311, 490, 81]}
-      ]
-    },
-    "Money Safe/Header / Gems=5": {
-      "id": "31713:3277", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=5": {
+      "id": "31719:4572", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Open a safe", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "5/10", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [464, 449, 126, 73]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 209, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [24, 4, 126, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 209, 51]}
       ]
     },
-    "Money Safe/Header / Gems=6": {
-      "id": "31713:3305", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=6": {
+      "id": "31719:4581", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Open a safe", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "6/10", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [465, 449, 125, 73]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 240, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [25, 4, 125, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 240, 51]}
       ]
     },
-    "Money Safe/Header / Gems=7": {
-      "id": "31713:3333", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=7": {
+      "id": "31719:4590", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Open a safe", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "7/10", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [466, 449, 123, 73]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 271, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [26, 4, 123, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 271, 51]}
       ]
     },
-    "Money Safe/Header / Gems=8": {
-      "id": "31713:3361", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=8": {
+      "id": "31719:4599", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Open a safe", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "8/10", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [464, 449, 127, 73]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 302, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [24, 4, 127, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 302, 51]}
       ]
     },
-    "Money Safe/Header / Gems=9": {
-      "id": "31713:3389", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=9": {
+      "id": "31719:4608", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Open a safe", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "9/10", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [465, 449, 125, 73]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 333, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [25, 4, 125, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 333, 51]}
       ]
     },
-    "Money Safe/Header / Gems=10": {
-      "id": "31713:3417", "size": [1080, 551],
+    "Money Safe/Gem bar / Gems=10": {
+      "id": "31719:4617", "size": [600, 95],
       "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
       "props": {},
       "layers": [
+        {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [11, 4, 152, 73]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 364, 51]}
+      ]
+    },
+    "Money Safe/Header": {
+      "id": "31719:4627", "size": [1080, 551],
+      "code": "Safe() in app/src/screens/tasks.js (Label 'Safe is ready' at 10); the safe is cut out of the picture (assets/tasks/safe.webp, .tk-safe-pic: lands, then wiggles)",
+      "props": {"Label": "Open a safe "},
+      "layers": [
         {"k": "shape", "name": "Rectangle 7296", "fill": "#05b8fa + #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Safe is ready", "chars": "Safe is ready", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "10/10", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [451, 449, 152, 73]},
+        {"k": "text", "name": "Label", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 52, "fill": "#ffffff", "box": [60, 449, 439, 81]},
+        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]},
+        {"k": "instance", "name": "Gem bar", "main": "Gems=5", "props": {"Gems": "5"}, "box": [440, 445, 600, 95]},
+        {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "#ffffff", "box": [464, 449, 126, 73]},
         {"k": "shape", "name": "Rectangle 7643", "fill": "#401d02", "stroke": "#032148", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 364, 51]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "#ffffff", "box": [52, 315, 490, 81]}
+        {"k": "shape", "name": "Rectangle 7644", "fill": "#5fff82", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 209, 51]}
       ]
     }
   }

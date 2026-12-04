@@ -8,6 +8,10 @@ export const BackIcon = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><
 // a button that ticks under the finger (on a phone that can)
 export const press = (fn) => (e) => { tick(); fn(e); };
 
+// the way back on a pushed screen with no tab bar (the Treasure Trove, Tasks, the Money Safe): the Back disc in the top-left corner, over
+// the picture (.scr-back in styles.css)
+export const BackButton = ({ nav }) => html`<button class="disc scr-back" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>`;
+
 // true once the screen is in place: when its layer has finished sliding in, or at once when it was swapped in without a slide. For an
 // entrance animation that should be seen rather than played under the slide (const ready = useEntered(ref), ref on the screen's element)
 export function useEntered(ref) {

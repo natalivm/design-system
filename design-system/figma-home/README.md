@@ -33,8 +33,9 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`SPEED`); `.tt-game`, `.tt-bar` |
 | `Trove/See previous rewards` | `Trove()`: `.tt-prev` |
 | `Tasks/Task card` (set: `Reward` × `Bar` × `State`; `Task`, `Where`, `Coins`, `Gems`) | `Card()` in `app/src/screens/tasks.js` (`State` Done = `progress.done`); `.tk-card`, `.tk-play.done` in `app/tasks.css` |
-| `Tasks/Header` (set: `Done` = 1 to 5) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
-| `Money Safe/Header` (set: `Gems` = 5 to 10) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
+| `Tasks/Header` (one component: booleans `Task 1` to `Task 5` turn each check mark on, `Label` the band text) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
+| `Money Safe/Header` (one component: `Label`, and the nested `Gem bar` instance) | `Safe()`; the safe is cut out of the picture so it lands and wiggles (`.tk-safe-pic`) |
+| `Money Safe/Gem bar` (set: `Gems` = 5 to 10, only the count and the bar) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
 | `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
 | `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
 | `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
