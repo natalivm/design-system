@@ -42,8 +42,8 @@ const SCREENS = {
   safe: {
     cls: "tk-safe", title: ["Money Safe"], at: [52, 315, 490], picture: "header-safe.webp", h: 551, first: 621, unit: "gem",
     list: [
-      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true, purple: true }),
-      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true, purple: true }),
+      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
+      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
       task("water", "Win 1 game", "Water Sort", "1"),
       task("connect", "Use 1 bonus roll", "Domino", "1"),
       task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
@@ -87,7 +87,7 @@ function Card({ t, i, kind }) {
     <img class="f tk-icon" style="--x:26;--y:42;--w:208;--h:208" src=${A(`game-${t.game}.webp`)} alt="" />
     <p class="t tk-task" style=${`--x:255;--y:${t.bar ? 49 : 78}`}>${what}</p>
     <p class="t tk-where" style=${`--x:264;--y:${t.bar ? 123 : 152};--fs:48`}>in ${t.where}</p>
-    ${t.bar && html`<span class=${"f tk-track" + (t.purple ? " purple" : "")} style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
+    ${t.bar && html`<span class="f tk-track" style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
     ${kind === "tasks"
       ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${t.reward}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
       : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}

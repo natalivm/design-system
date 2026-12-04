@@ -50,9 +50,16 @@ Kept for every change made here (also in `CLAUDE.md` at the root of the repo):
 - **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
   words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the
   instance (`Money Safe/Gem bar` in `Money Safe/Header`), so the big one is not copied per state.
+- **Progress bars:** one per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar` for the Home tiles,
+  `Trove/Progress bar` for the Trove header and the Events August card), each a set of two parts, `Part=Track` and `Part=Fill`. Each
+  colour lives once, on its part: change it there and every bar of that feature follows. A bar is placed as a Track at full length
+  and a Fill on top, resized to the progress. Never recolour an instance: an override stops it following.
 - **States:** screens with progress (Tasks, the Money Safe) keep three: none done, a few done, all done. The app draws the steps between.
 - **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows); UI layers use their screen's
   semantic variables, which point at the shared palette. A missing colour is added to the library; colours that look alike are merged.
+- **Text colours:** dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Besides it, text is
+  white, the grey of the inactive tabs, the task cards' blue, or an accent (the green timer, the active tab's blue, the Emerald Box
+  green). Pages are `grey/50` (#f5f4f4), not pure white.
 - **Type:** every text layer has a text style, from the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82, 100).
 - **Art:** shaded illustrations are pictures, not vectors full of gradients.
 - **Corners:** none baked into screens or pictures; the web shows what the phone shows.

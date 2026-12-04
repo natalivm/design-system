@@ -11,7 +11,7 @@
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column; overflow: hidden;
-  --s-page: var(--p-white); --s-ink: var(--p-purple-900); --s-band: var(--p-blue-550);
+  --s-page: var(--p-grey-50); --s-ink: var(--p-navy-350); --s-band: var(--p-blue-550);
   background: var(--s-page); color: var(--s-ink);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
@@ -58,10 +58,10 @@
 .ev-box-shadow { border-radius: 50%; background: var(--p-teal-600); }
 .ev-shade, .ev-more { filter: drop-shadow(0 calc(2.2 * var(--u)) calc(4.34 * var(--u)) var(--p-alpha-black-40)); }
 .ev-more { white-space: pre; }
-.ev-track { border-radius: calc(34 * var(--u)); background: var(--p-teal-700); }
-.ev-fill { border-radius: calc(34 * var(--u)); background: var(--p-cyan-150); }
+.ev-track { border-radius: calc(36 * var(--u)); background: var(--tt-ink); }
+.ev-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--tt-fill); }
 /* white with a 3 px teal/700 outline outside the letters (a stroke twice as wide, drawn under the fill) */
-.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; }
+.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--tt-ink); paint-order: stroke fill; }
 
 /* July, the Lucky Draw */
 .ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }

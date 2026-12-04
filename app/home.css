@@ -9,8 +9,8 @@
 
 .screen.home {
   --u: calc(100cqw / 1074);
-  --h-ink: var(--p-navy-700); --h-title: var(--p-navy-350); --h-count: var(--p-navy-350); --h-green: var(--p-green-450); --h-chip-text: var(--p-white);
-  --h-page: var(--p-white); --h-bar: var(--p-white); --h-chip-bg: var(--p-green-650); --h-info: var(--p-blue-400);
+  --h-ink: var(--p-navy-350); --h-title: var(--p-navy-350); --h-count: var(--p-navy-350); --h-green: var(--p-green-450); --h-chip-text: var(--p-white);
+  --h-page: var(--p-grey-50); --h-bar: var(--p-grey-50); --h-chip-bg: var(--p-green-650); --h-info: var(--p-blue-400);
   --h-goal-back: var(--p-blue-550); --h-goal-rail: var(--p-navy-100); --h-goal-fill: var(--p-green-100); --h-day-off: var(--p-navy-400); --h-day-done: var(--p-green-200);
   --h-track: var(--p-blue-300); --h-fill: var(--p-blue-750); --h-spin: var(--p-blue-650); --h-panel-line: var(--p-blue-100);
   max-width: 560px; margin-inline: auto;
