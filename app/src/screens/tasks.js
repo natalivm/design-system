@@ -90,7 +90,7 @@ function Card({ t, i, kind }) {
     ${t.bar && html`<span class=${"f tk-track" + (t.purple ? " purple" : "")} style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
     ${kind === "tasks"
       ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${t.reward}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
-      : html`<span class="t tk-one" style="--x:746;--y:49;--fs:92.9">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
+      : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
     ${done
       ? html`<p class="f tk-play done" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Done."}><span class="t c" style="--x:0;--y:21;--w:248;--fs:48">DONE</span></p>`
       : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Play."} onClick=${press(() => progress.finish(kind, i))}>
@@ -121,7 +121,7 @@ export function Tasks({ nav }) {
   useProgress();
   return html`<${TaskList} kind="tasks" nav=${nav}>
     <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
-    <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:62">+300k</span>
+    <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
     <${Band}>
       <p class="t" style="--x:79;--y:16;--w:533;--fs:52">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>

@@ -22,16 +22,15 @@
   box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--tk-card-edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--tk-blue); }
 .tk-icon { border-radius: calc(38 * var(--u)); }
 .tk-card .t { font-weight: 700; }
-.tk-task { --fs: 56; }
+.tk-task { --fs: 52; }
 .tk-card .tk-where { font-weight: 400; }
 .tk-tasks .tk-card.dark { color: var(--p-black); }
-.tk-tasks .tk-card.dark .tk-task { --fs: 52; }
 .tk-safe .tk-card.dark { color: var(--tk-safe-dark); }
 .tk-track { border-radius: calc(45 * var(--u)); background: var(--tk-track); overflow: hidden; }
 .tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--tk-fill); }
 .tk-track.purple i { background: var(--tk-purple); }
 .tk-reward { color: var(--tk-reward); }
-.tk-card .tk-one { font: 800 calc(92.9 * var(--u)) / calc(92.9 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tk-one); }
+.tk-card .tk-one { font: 800 calc(100 * var(--u)) / calc(100 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tk-one); }
 .tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--tk-blue); color: var(--p-white); }
 .tk-gem img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tk-gem img:first-child { top: 5.25%; width: 98.75%; height: 86.8%; }

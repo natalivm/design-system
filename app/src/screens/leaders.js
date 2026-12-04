@@ -64,7 +64,7 @@ export function Leaders({ nav }) {
       <${Band}>
         <div class="ld-timer f" style="--x:743;--y:15;--w:321;--h:87" role="timer" aria-label="Time left in the tournament">
           <${ClockIcon} cls="f" style="--x:14.72;--y:12.91;--w:61.34;--h:61.34" />
-          <span class="t tick" style="--x:101.72;--y:12.91;--w:200;--fs:49.073"><${Countdown} id="tournament" /></span>
+          <span class="t tick" style="--x:101.72;--y:12.91;--w:200;--fs:48"><${Countdown} id="tournament" /></span>
         </div>
       <//>
       <div class="ld-medals f" style="--x:59;--y:447;--w:321;--h:87" aria-label="Your medals: 9,999">

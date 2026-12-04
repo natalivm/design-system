@@ -59,11 +59,11 @@ export function Trove({ nav }) {
           <p class="t c" style="--x:56;--y:90;--w:603;--fs:42">The more you earn, the bigger your share of the $4000.</p>
           <img class="f" style="--x:729;--y:31;--w:282;--h:288" src=${A("crystal.webp")} alt="" />
         </div>
-        <h2 class="t tt-browse" style="--x:56;--y:1884;--fs:45">Browse Games</h2>
+        <h2 class="t tt-browse" style="--x:56;--y:1884;--fs:42">Browse Games</h2>
         ${GAMES.map((g, i) => html`<${GameCard} key=${i} g=${g} i=${i} onOpen=${play} />`)}
         <button class="hm-btn f tt-prev" style=${`--x:148;--y:${END + 93};--w:784;--h:153`} onClick=${press(soon("Previous rewards"))}>
           <span class="f tt-prev-pic" style="--x:52.5;--y:20.4;--w:111.8;--h:111.8"><img src=${A("rewards.webp")} alt="" /></span>
-          <span class="t c" style="--x:0;--y:47;--w:831;--fs:45">See previous rewards</span>
+          <span class="t c" style="--x:0;--y:47;--w:831;--fs:42">See previous rewards</span>
           <img class="f" style="--x:687.6;--y:54.9;--w:44;--h:44.2" src=${A("arrow.svg")} alt="" />
         </button>
       </div>
@@ -75,12 +75,12 @@ export function Trove({ nav }) {
       <img class="f" style="--x:977;--y:683;--w:114.1;--h:84.6" src=${A("leaves-2.svg")} alt="" />
       <div class="f tt-timer" style="--x:116;--y:402;--w:321;--h:87" role="timer" aria-label=${`Ends in ${words(left)}`}>
         <${ClockIcon} cls="f" style="--x:14.7;--y:12.6;--w:61.3;--h:61.3" />
-        <span class="t tick" style="--x:90.7;--y:12.6;--fs:49.07" aria-hidden="true"><${Countdown} id="event" /></span>
+        <span class="t tick" style="--x:90.7;--y:12.6;--fs:48" aria-hidden="true"><${Countdown} id="event" /></span>
       </div>
       <p class="t c tt-h" style="--x:0;--y:559;--w:1081;--fs:52">Your Emeralds</p>
       <span class="f tt-track" style="--x:157;--y:641;--w:767;--h:62.9"></span>
       <span class="f tt-fill" style="--x:184;--y:641;--w:375;--h:62.9"></span>
-      <span class="t c tt-count" style="--x:414;--y:647.7;--w:253.9;--fs:40" aria-label="1000 of 2000 emeralds">1000 /  2000</span>
+      <span class="t c tt-count" style="--x:405.5;--y:647.7;--w:271;--fs:42" aria-label="1000 of 2000 emeralds">1000 /  2000</span>
       <img class="f" style="--x:80;--y:602;--w:164;--h:138" src=${A("emerald.webp")} alt="" />
     </div>
     <${BackButton} nav=${nav} />

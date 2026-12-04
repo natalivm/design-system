@@ -23,7 +23,8 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
   UI colours use the semantic variables of their screen (`Home/Color`, `Events and Leaderboard/Color`, ...), which point at the shared
   palette; anything else uses the palette directly. If a colour is missing, add it to the library rather than leaving it loose.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
-- Every text layer uses a text style from the library. Use the few standard sizes of the type scale, not one-off sizes.
+- Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
+  100), not one-off sizes.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
   (`python3 tools/figma_home_sync.py check`).

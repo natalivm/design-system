@@ -46,8 +46,8 @@ export function Banner({ onOpen, onInfo, plain }) {
       <img class="fill" src=${A("banner-bg.webp")} alt="" />
       <img class="f" style="--x:20.4;--y:39.1;--w:469;--h:230.5" src=${A("banner-title.webp")} alt="" />
       ${!plain && html`<span class="pill"></span>
-      <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:38">Starts in</span>
-      <span class="t r chip tick" style="--x:0;--y:289;--w:442;--fs:40"><${Countdown} id="event" /></span>
+      <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:36">Starts in</span>
+      <span class="t r chip tick" style="--x:0;--y:289;--w:442;--fs:42"><${Countdown} id="event" /></span>
       <span class="dots"><i></i><i></i><i></i><i></i></span>`}
     </button>
     ${!plain && html`<button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>`}
@@ -85,10 +85,10 @@ export function Goal({ onOpen }) {
       ${d.kind === "done" && html`<img class="f" style=${`--x:${d.x + 15};--y:333;--w:40;--h:40`} src=${A("dyc-check.svg")} alt="" />`}
       ${d.reward === "coin" && html`<img class="f" style=${`--x:${d.x + 1};--y:312;--w:64.85;--h:76.03`} src=${A("coin.webp")} alt="" />`}
       ${d.reward === "cash" && html`<span class="cashbox" style=${pos({ left: d.cx })}><img src=${A("cash.webp")} alt="" /></span>`}
-      <span class="t white" style=${`--x:${d.nx};--y:396;--fs:38`}>${d.n}</span>
+      <span class="t white" style=${`--x:${d.nx};--y:396;--fs:36`}>${d.n}</span>
     </${Fragment}>`)}
     <img class="f" style="--x:62.1;--y:285.7;--w:88.5;--h:110" src=${A("dyc-fire.png")} alt="" />
-    <span class="t white" style="--x:67;--y:396;--fs:38">Day 3</span>
+    <span class="t white" style="--x:67;--y:396;--fs:36">Day 3</span>
   </button>`;
 }
 
@@ -164,21 +164,21 @@ const LABEL = {
     strip: 766, bottom: 7, amount: { size: 60, color: "var(--p-yellow-100)", shadow: `0 ${u(4)} 0 var(--p-amber-650)`, track: -4.2, stroke: `${u(6)} var(--p-amber-650)` },
     shape: { src: "label-v1.svg", left: 382, w: 49.99 },
     rib: { src: "label-v2.svg", box: "left:0;top:6.72%;right:59.1%;bottom:0", pad: "left:1.18%;width:98.82%" },
-    word: { text: "Hyper", left: 16, top: 24.25, w: 195.2, size: 70, drop: 8, track: -4.9 },
+    word: { text: "Hyper", left: 16, top: 24.25, w: 199, size: 72, drop: 8, track: -4.9 },
     dollars: { w: 39.36, h: 62, top: 43.9, items: [["label-c1.svg", 216.7, "-6.45% -10.16%"], ["label-c2.svg", 272.3, "-6.45% -10.16% -12.9% -10.16%"], ["label-c3.svg", 328.3, "-6.45% -10.16%"]] },
   },
   fast: {
-    strip: 766, bottom: 9.33, amount: { size: 55, color: "var(--p-white)", shadow: "none", track: 0 },
+    strip: 766, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none", track: 0 },
     shape: { src: "label-fast-v1.svg", left: 299, w: 41.49 },
     rib: { src: "label-fast-v2.svg", box: "left:0;top:21.64%;right:67.92%;bottom:0", pad: "left:1.18%;width:98.82%" },
-    word: { text: "Fast", left: 28, top: 29.54, w: 134, size: 69, drop: 6, track: -4.83 },
+    word: { text: "Fast", left: 28, top: 29.54, w: 141, size: 72, drop: 6, track: -4.83 },
     dollars: { w: 31.742, h: 50, top: 58.4, items: [["label-dollar.svg", 191.7, "-8% -12.6%"], ["label-dollar.svg", 236.5, "-8% -12.6%"]] },
   },
   slow: {
-    strip: 835, bottom: 9.33, amount: { size: 55, color: "var(--p-white)", shadow: "none", track: 0 },
+    strip: 835, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none", track: 0 },
     shape: { src: "label-slow-v1.svg", left: 258, w: 36.5 },
     rib: { src: "label-slow-v2.svg", box: "left:0;bottom:0;width:" + u(288) + ";height:" + u(87), pad: "left:1.23%;width:98.77%" },
-    word: { text: "Slow", left: 34, top: 42.19, w: 136, size: 65, drop: 6, track: -4.55 },
+    word: { text: "Slow", left: 34, top: 42.19, w: 136, size: 60, drop: 6, track: -4.55 },
     dollars: { w: 31.742, h: 50, top: 68.9, items: [["label-dollar.svg", 207.7, "-8% -12.6%"]] },
   },
 };
@@ -222,8 +222,8 @@ export function Offer({ onOpen }) {
     <span class="f rot" style="--x:12.975;--y:67.45;--w:144.38;--h:171.22"><span style=${pos({ width: 106.7, height: 146.77 }) + ";transform:rotate(-16.7deg)"}><img src=${A("offer-a.webp")} alt="" /></span></span>
     <span class="f" style="--x:84.5;--y:16;--w:121.2;--h:152.3;overflow:hidden"><img src=${A("offer-bg.webp")} alt="" style="position:absolute;left:-12.81%;top:-21%;width:320.65%;height:142.77%" /></span>
     <span class="f rot" style="--x:144.9;--y:43.87;--w:142.41;--h:167.8"><span style=${pos({ width: 113.85, height: 147 }) + ";transform:rotate(12.23deg)"}><img src=${A("offer-b.webp")} alt="" /></span></span>
-    <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:50;color:var(--p-orange-800)">Unique Deals!</span>
-    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:45;color:var(--p-white);font-weight:600;white-space:normal">Check them out, many games available and big payouts!</span>
+    <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:48;color:var(--p-orange-800)">Unique Deals!</span>
+    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:42;color:var(--p-white);font-weight:600;white-space:normal">Check them out, many games available and big payouts!</span>
     <span class="bang">!</span>
   </button>`;
 }
