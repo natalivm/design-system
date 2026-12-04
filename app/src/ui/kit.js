@@ -12,20 +12,46 @@ export const press = (fn) => (e) => { tick(); fn(e); };
 // the picture (.scr-back in styles.css)
 export const BackButton = ({ nav }) => html`<button class="disc scr-back" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>`;
 
-// true once the screen is in place: when its layer has finished sliding in, or at once when it was swapped in without a slide. For an
-// entrance animation that should be seen rather than played under the slide (const ready = useEntered(ref), ref on the screen's element)
+// settles once the launch splash (index.html, ended in main.js) has faded out: #app gets "launched" when the fade starts, and the fade is
+// 0.4 s. At once when there is no splash left (it is removed after its fade), and never more than 0.5 s after the fade starts.
+let splashGone = null;
+export function afterSplash() {
+  if (splashGone) return splashGone;
+  splashGone = new Promise((resolve) => {
+    const app = document.getElementById("app");
+    const fading = () => {
+      const s = document.getElementById("splash");
+      if (!s || +getComputedStyle(s).opacity === 0) { resolve(); return; }
+      s.addEventListener("transitionend", (e) => { if (e.target === s && e.propertyName === "opacity") resolve(); });
+      setTimeout(resolve, 500);
+    };
+    if (!app || app.classList.contains("launched")) { fading(); return; }
+    const watch = new MutationObserver(() => { if (app.classList.contains("launched")) { watch.disconnect(); fading(); } });
+    watch.observe(app, { attributes: true, attributeFilter: ["class"] });
+  });
+  return splashGone;
+}
+
+// true once the screen is in place and can be seen: the launch splash has faded out (a link straight to the screen opens under it), and
+// its layer has finished sliding in, or at once when it was swapped in without a slide. For an entrance animation that should be seen
+// rather than played under the splash or the slide (const ready = useEntered(ref), ref on the screen's element)
 export function useEntered(ref) {
   const [ready, set] = useState(false);
   useEffect(() => {
-    const layer = ref.current && ref.current.closest(".layer");
-    const moving = () => layer && (!layer.classList.contains("on") || getComputedStyle(layer).transform !== "none");
-    if (!moving()) { set(true); return; }
-    let done = false;
-    const go = () => { if (!done) { done = true; set(true); } };
-    const end = (e) => { if (e.target === layer && e.propertyName === "transform") go(); };
-    layer.addEventListener("transitionend", end);
-    const late = setTimeout(go, 650);   // the slide is 0.4 s; never wait longer than this
-    return () => { done = true; layer.removeEventListener("transitionend", end); clearTimeout(late); };
+    let gone = false, stop = () => {};
+    afterSplash().then(() => {
+      if (gone) return;
+      const layer = ref.current && ref.current.closest(".layer");
+      const moving = () => layer && (!layer.classList.contains("on") || getComputedStyle(layer).transform !== "none");
+      if (!moving()) { set(true); return; }
+      let done = false;
+      const go = () => { if (!done) { done = true; set(true); } };
+      const end = (e) => { if (e.target === layer && e.propertyName === "transform") go(); };
+      layer.addEventListener("transitionend", end);
+      const late = setTimeout(go, 650);   // the slide is 0.4 s; never wait longer than this
+      stop = () => { done = true; layer.removeEventListener("transitionend", end); clearTimeout(late); };
+    });
+    return () => { gone = true; stop(); };
   }, []);
   return ready;
 }
