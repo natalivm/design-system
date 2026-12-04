@@ -11,7 +11,7 @@
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column; overflow: hidden;
-  --s-page: var(--p-grey-50); --s-ink: var(--p-purple-900); --s-band: var(--p-blue-550);
+  --s-page: var(--p-white); --s-ink: var(--p-purple-900); --s-band: var(--p-blue-550);
   background: var(--s-page); color: var(--s-ink);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
