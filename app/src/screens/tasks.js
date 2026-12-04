@@ -1,6 +1,6 @@
 /* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
    "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money Safe/Header with
-   its Gem bar (Gems 5-10); a screen per state in the section of screens next to it, from the designer's frames "tasks" and "money
+   its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the section of screens next to it, from the designer's frames "tasks" and "money
    safe"). Both open from their tiles on the Home; Back, in the top-left corner, is the Home.
 
    They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
@@ -10,9 +10,9 @@
    come up and fade in one after another, as on Events; the header and the band stay still, but for the Money Safe's safe (its own
    picture, cut out of the header's): it lands with a little squash, then wiggles every few seconds (tasks.css).
 
-   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). The design has
-   only the first one, so the rest are filled in here: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
-   on Tasks the next dot gets its tick, and when the five are done every card is done and the band says so; on the Money Safe each task
+   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). Figma keeps
+   three states of each (none done, two done, all done); the app draws every step between: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
+   on Tasks a dot gets its tick for each, and when the five are done the band says so; on the Money Safe each task
    is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
    jumps to any of them (main.js). */
 import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
@@ -52,16 +52,16 @@ const SCREENS = {
 };
 
 /* ---------- how far the player is: the tasks finished on each screen, in the order they were played ----------
-   Tasks starts with one of its five dots done (as the design has it) and counts one more for each task; the Money Safe starts at 5 of 10
-   gems and adds one for each. Kept while the app is open. */
+   Both start with no task done: Tasks ticks one of its five dots for each task; the Money Safe starts at 5 of 10 gems and adds one for
+   each. Kept while the app is open. */
 const DOTS = 5, GEMS = 10;
 const state = { tasks: [], safe: [] };
 const subs = new Set();
 export const progress = {
-  dots: () => Math.min(DOTS, 1 + state.tasks.length),
+  dots: () => Math.min(DOTS, state.tasks.length),
   gems: () => Math.min(GEMS, 5 + state.safe.length),
-  // a card is done when it was played, or when the whole list is (the fifth dot finishes every task)
-  done: (kind, i) => state[kind].includes(i) || (kind === "tasks" && progress.dots() === DOTS),
+  // a card is done when it was played
+  done: (kind, i) => state[kind].includes(i),
   finish(kind, i) {
     if (progress.done(kind, i)) return;
     state[kind] = [...state[kind], i];

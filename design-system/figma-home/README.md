@@ -42,6 +42,20 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
 
+## Figma rules
+
+Kept for every change made here (also in `CLAUDE.md` at the root of the repo):
+
+- **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
+  words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the
+  instance (`Money Safe/Gem bar` in `Money Safe/Header`), so the big one is not copied per state.
+- **States:** screens with progress (Tasks, the Money Safe) keep three: none done, a few done, all done. The app draws the steps between.
+- **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows); UI layers use their screen's
+  semantic variables, which point at the shared palette. A missing colour is added to the library; colours that look alike are merged.
+- **Type:** every text layer has a text style, from the few standard sizes of the type scale.
+- **Art:** shaded illustrations are pictures, not vectors full of gradients.
+- **Corners:** none baked into screens or pictures; the web shows what the phone shows.
+
 ## Picking up a change
 
 1. **Read Figma.** Run `extract.js` through `use_figma` (it is read-only) and save the JSON it returns.

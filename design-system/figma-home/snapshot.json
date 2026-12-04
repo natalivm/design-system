@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405"},
   "_collections": {"Home/Color": "VariableCollectionId:31502:1015", "Events and Leaderboard/Color": "VariableCollectionId:31665:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (1 to 5 done)": ["31714:2798", "31714:2960", "31714:3123", "31714:3287", "31714:3452"], "Money Safe screens (5 to 10 of 10)": ["31714:3618", "31714:3730", "31714:3842", "31714:3954", "31714:4066", "31714:4178"]},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"]},
   "variables": {
     "home/text/ink": {"hex": "#171b20", "css": "--h-ink"},
     "home/text/title": {"hex": "#053183", "css": "--h-title"},
