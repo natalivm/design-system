@@ -1,25 +1,39 @@
-/* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events and Leaderboard components as the
-   designer left them. It returns { variables, components }, the same shape as snapshot.json, so the two can be compared with
-   `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
+/* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events, Leaderboard, Treasure Trove, Tasks and
+   Money Safe components as the designer left them. It returns { variables, palette, components }, the same shape as snapshot.json, so the
+   two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components" on
-   the page PAGE; COLLECTIONS are "Home/Color" and "Events and Leaderboard/Color". A component set (Tab bar, Events/Card,
-   Leaderboard/Row, Trove/Game card, Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as "<set> / <variant>". */
+   the page PAGE. PALETTE is the collection "Palette", the shared colours; COLLECTIONS are the screens' own colours ("Home/Color",
+   "Events and Leaderboard/Color", "Trove, Tasks and Money Safe/Color"), each one an alias of a palette colour, read with the colour it
+   resolves to (hex) and the palette colour it points at (pal). A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
+   Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as "<set> / <variant>". The whole result is over the 48 KB a
+   use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
 const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405'];
-const COLLECTIONS = ['VariableCollectionId:31502:1015', 'VariableCollectionId:31665:621'];
+const PALETTE = 'VariableCollectionId:31729:621';
+const COLLECTIONS = ['VariableCollectionId:31502:1015', 'VariableCollectionId:31665:621', 'VariableCollectionId:31729:697'];
+const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);
 await figma.setCurrentPageAsync(page);
 const hex = (c, o) => '#' + [c.r, c.g, c.b].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('') + (o !== undefined && o < 1 ? '@' + Math.round(o * 100) : '');
 const r1 = (v) => Math.round(v * 10) / 10;
+const cssOf = (v) => ((v.codeSyntax && v.codeSyntax.WEB) || '').replace(/^var\((.*)\)$/, '$1');
 
-// variables: Figma name -> value and the CSS custom property it is written as
-const names = new Map(), variables = {};
+// the palette, then the screens' colours: Figma name -> value and the CSS custom property it is written as
+const names = new Map(), variables = {}, palette = {};
+const pal = await figma.variables.getVariableCollectionByIdAsync(PALETTE);
+for (const id of pal.variableIds) {
+  const v = await figma.variables.getVariableByIdAsync(id);
+  names.set(v.id, v.name);
+  const c = v.valuesByMode[pal.modes[0].modeId];
+  palette[v.name] = { hex: hex(c, c.a), css: cssOf(v) };
+}
 for (const cid of COLLECTIONS) {
   const coll = await figma.variables.getVariableCollectionByIdAsync(cid);
   for (const id of coll.variableIds) {
     const v = await figma.variables.getVariableByIdAsync(id);
     names.set(v.id, v.name);
-    const val = v.valuesByMode[coll.modes[0].modeId];
-    variables[v.name] = { hex: hex(val), css: ((v.codeSyntax && v.codeSyntax.WEB) || '').replace(/^var\((.*)\)$/, '$1') };
+    let val = v.valuesByMode[coll.modes[0].modeId], to = '';
+    if (val && val.type === 'VARIABLE_ALIAS') { const t = await figma.variables.getVariableByIdAsync(val.id); to = t.name; val = t.valuesByMode[Object.keys(t.valuesByMode)[0]]; }
+    variables[v.name] = { hex: hex(val), css: cssOf(v), pal: to };
   }
 }
 const paintStr = (p, bound) => {
@@ -28,7 +42,10 @@ const paintStr = (p, bound) => {
   const own = p.boundVariables && p.boundVariables.color;
   const b = (own && names.get(own.id)) || (bound && bound.id && names.get(bound.id));
   if (p.type === 'SOLID') return (b ? 'var:' + b + ' ' : '') + hex(p.color, p.opacity ?? 1);
-  if (p.type.startsWith('GRADIENT')) return p.type.replace('GRADIENT_', 'G') + '[' + p.gradientStops.map(s => hex(s.color, s.color.a) + ' ' + r1(s.position * 100)).join(', ') + ']';
+  if (p.type.startsWith('GRADIENT')) return p.type.replace('GRADIENT_', 'G') + '[' + p.gradientStops.map(s => {
+    const sb = s.boundVariables && s.boundVariables.color && names.get(s.boundVariables.color.id);
+    return (sb ? 'var:' + sb + ' ' : '') + hex(s.color, s.color.a) + ' ' + r1(s.position * 100);
+  }).join(', ') + ']';
   if (p.type === 'IMAGE') return 'IMG';
   return p.type;
 };
@@ -58,7 +75,7 @@ const read = (comp, name, defs) => {
     } else {
       if (g[2] < 12) continue;
       const fill = paints(n, 'fills'); if (fill === 'IMG') continue;
-      if (n.type === 'VECTOR' && !(fill + paints(n, 'strokes')).includes('var:')) continue;   // a vector only when it wears a variable
+      if (n.type === 'VECTOR' && ![...(fill + ' ' + paints(n, 'strokes')).matchAll(/var:(\S+)/g)].some(m => m[1] in variables)) continue;   // a vector only when it wears a screen's colour
       layers.push({ k: 'shape', name: n.name, fill, stroke: paints(n, 'strokes'), weight: n.strokes && n.strokes.length ? n.strokeWeight : 0, radius: n.cornerRadius === figma.mixed ? 'mixed' : n.cornerRadius, box: g });
     }
   }
@@ -67,8 +84,8 @@ const read = (comp, name, defs) => {
 for (const sid of SECTIONS) {
   const section = await figma.getNodeByIdAsync(sid);
   for (const node of section.children) {
-    if (node.type === 'COMPONENT') read(node, node.name, node.componentPropertyDefinitions);
-    else if (node.type === 'COMPONENT_SET') for (const v of node.children) read(v, node.name + ' / ' + v.name, node.componentPropertyDefinitions);
+    if (node.type === 'COMPONENT' && (!ONLY || ONLY.test(node.name))) read(node, node.name, node.componentPropertyDefinitions);
+    else if (node.type === 'COMPONENT_SET' && (!ONLY || ONLY.test(node.name))) for (const v of node.children) read(v, node.name + ' / ' + v.name, node.componentPropertyDefinitions);
   }
 }
-return { variables, components: out };
+return { variables, palette, components: out };

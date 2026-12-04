@@ -99,7 +99,7 @@ export function Missions({ onTasks, onSafe, onSpin }) {
     <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label="Tasks, 3 of 5 done" onClick=${press(onTasks)}>
       <span class="ttl" style=${pos({ left: 16.5, width: 273 })}>Tasks</span>
       <span class="panel"></span>
-      <span class="sky" style="background:radial-gradient(ellipse 57% 57% at 53% 43%,#70acfb 0,#458fef 50%,#3080e9 75%,#1a71e3 100%)"></span>
+      <span class="sky" style="background:radial-gradient(ellipse 57% 57% at 53% 43%,var(--p-blue-350) 0,var(--p-blue-450) 50%,var(--p-blue-450) 75%,var(--p-blue-550) 100%)"></span>
       <span class="crop" style=${pos({ left: 16.5, top: 91, width: 304, height: 246 })}><img src=${A("m-tasks.webp")} alt="" style="left:0;top:0;width:100%;height:123.38%" /></span>
       <span class="count" style=${pos({ left: 237, top: 357 })}>3/5</span>
       ${bar(33.94, 378, 188, 140)}
@@ -107,7 +107,7 @@ export function Missions({ onTasks, onSafe, onSpin }) {
     <button class="hm-btn hm-tile" style=${pos({ left: 356, width: 325 })} aria-label="Money Safe, 9 of 10" onClick=${press(onSafe)}>
       <span class="ttl" style=${pos({ left: 3.5, width: 315 })}>Money Safe</span>
       <span class="panel"></span>
-      <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,#ffae35 23.121%,#ffbf24 41.045%,#ffd012 58.969%)"></span>
+      <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,var(--p-amber-200) 23.121%,var(--p-yellow-200) 41.045%,var(--p-yellow-200) 58.969%)"></span>
       <span class="crop" style=${pos({ left: .5, top: 85, width: 325, height: 250 })}><img src=${A("m-safe.webp")} alt="" style="left:-12.47%;top:-11.65%;width:124.66%;height:146.68%" /></span>
       <span class="count" style=${pos({ left: 220, top: 356 })}>9/10</span>
       ${bar(34.84, 377, 165, 133)}
@@ -115,7 +115,7 @@ export function Missions({ onTasks, onSafe, onSpin }) {
     <button class="hm-btn hm-tile spin" style=${pos({ left: 706, width: 325 })} aria-label="Roulette. Spin!" onClick=${press(onSpin)}>
       <span class="ttl" style=${pos({ left: .5, width: 315 })}>Roulette</span>
       <span class="group">
-        <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,#ff8935 23.121%,#f77b5c 32.083%,#ee6d82 41.045%,#e65fa8 50.007%,#dd51ce 58.969%)"></span>
+        <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,var(--p-amber-400) 23.121%,var(--p-orange-300) 32.083%,var(--p-red-400) 41.045%,var(--p-pink-400) 50.007%,var(--p-pink-450) 58.969%)"></span>
         <span class="crop" style=${pos({ left: -.5, top: 25, width: 326, height: 321 })}><img src=${A("m-wheel.webp")} alt="" style="left:-5.37%;top:-.05%;width:110.43%;height:100.1%" /></span>
         <span class="go"><b>Spin!</b></span>
       </span>
@@ -161,21 +161,21 @@ export const GAMES = [
    colour of the ribbon, the word and the dollars, so each has its own numbers (all in Figma pixels, from the Speed label component). */
 const LABEL = {
   hyper: {
-    strip: 766, bottom: 7, amount: { size: 60, color: "#fff308", shadow: `0 ${u(4)} 0 #884302`, track: -4.2, stroke: `${u(6)} #884302` },
+    strip: 766, bottom: 7, amount: { size: 60, color: "var(--p-yellow-100)", shadow: `0 ${u(4)} 0 var(--p-amber-650)`, track: -4.2, stroke: `${u(6)} var(--p-amber-650)` },
     shape: { src: "label-v1.svg", left: 382, w: 49.99 },
     rib: { src: "label-v2.svg", box: "left:0;top:6.72%;right:59.1%;bottom:0", pad: "left:1.18%;width:98.82%" },
     word: { text: "Hyper", left: 16, top: 24.25, w: 195.2, size: 70, drop: 8, track: -4.9 },
     dollars: { w: 39.36, h: 62, top: 43.9, items: [["label-c1.svg", 216.7, "-6.45% -10.16%"], ["label-c2.svg", 272.3, "-6.45% -10.16% -12.9% -10.16%"], ["label-c3.svg", 328.3, "-6.45% -10.16%"]] },
   },
   fast: {
-    strip: 766, bottom: 9.33, amount: { size: 55, color: "#fff", shadow: "none", track: 0 },
+    strip: 766, bottom: 9.33, amount: { size: 55, color: "var(--p-white)", shadow: "none", track: 0 },
     shape: { src: "label-fast-v1.svg", left: 299, w: 41.49 },
     rib: { src: "label-fast-v2.svg", box: "left:0;top:21.64%;right:67.92%;bottom:0", pad: "left:1.18%;width:98.82%" },
     word: { text: "Fast", left: 28, top: 29.54, w: 134, size: 69, drop: 6, track: -4.83 },
     dollars: { w: 31.742, h: 50, top: 58.4, items: [["label-dollar.svg", 191.7, "-8% -12.6%"], ["label-dollar.svg", 236.5, "-8% -12.6%"]] },
   },
   slow: {
-    strip: 835, bottom: 9.33, amount: { size: 55, color: "#fff", shadow: "none", track: 0 },
+    strip: 835, bottom: 9.33, amount: { size: 55, color: "var(--p-white)", shadow: "none", track: 0 },
     shape: { src: "label-slow-v1.svg", left: 258, w: 36.5 },
     rib: { src: "label-slow-v2.svg", box: "left:0;bottom:0;width:" + u(288) + ";height:" + u(87), pad: "left:1.23%;width:98.77%" },
     word: { text: "Slow", left: 34, top: 42.19, w: 136, size: 65, drop: 6, track: -4.55 },
@@ -197,7 +197,7 @@ function Label({ speed, paid }) {
     <span class="shape" style=${pos({ left: L.shape.left, bottom: 0, width: L.shape.w, height: 87 })}><img src=${A(L.shape.src)} alt="" /></span>
     <span class="rib" style=${L.rib.box}><img src=${A(L.rib.src)} alt="" style=${L.rib.pad} /></span>
     ${L.dollars.items.map(([src, x, pad], i) => html`<span key=${i} style=${pos({ left: x, top: L.dollars.top, width: L.dollars.w, height: L.dollars.h })}><span class="grow" style=${"inset:" + pad}><img src=${A(src)} alt="" /></span></span>`)}
-    <span class="word" style=${`left:${u(w.left)};top:${u(w.top)};width:${u(w.w)};font-size:${u(w.size)};text-shadow:0 ${u(w.drop)} 0 #7c2901;letter-spacing:${u(w.track)}`}>${w.text}</span>
+    <span class="word" style=${`left:${u(w.left)};top:${u(w.top)};width:${u(w.w)};font-size:${u(w.size)};text-shadow:0 ${u(w.drop)} 0 var(--p-orange-700);letter-spacing:${u(w.track)}`}>${w.text}</span>
   </span>`;
 }
 
@@ -222,8 +222,8 @@ export function Offer({ onOpen }) {
     <span class="f rot" style="--x:12.975;--y:67.45;--w:144.38;--h:171.22"><span style=${pos({ width: 106.7, height: 146.77 }) + ";transform:rotate(-16.7deg)"}><img src=${A("offer-a.webp")} alt="" /></span></span>
     <span class="f" style="--x:84.5;--y:16;--w:121.2;--h:152.3;overflow:hidden"><img src=${A("offer-bg.webp")} alt="" style="position:absolute;left:-12.81%;top:-21%;width:320.65%;height:142.77%" /></span>
     <span class="f rot" style="--x:144.9;--y:43.87;--w:142.41;--h:167.8"><span style=${pos({ width: 113.85, height: 147 }) + ";transform:rotate(12.23deg)"}><img src=${A("offer-b.webp")} alt="" /></span></span>
-    <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:50;color:#512300">Unique Deals!</span>
-    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:45;color:#fff;font-weight:600;white-space:normal">Check them out, many games available and big payouts!</span>
+    <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:50;color:var(--p-orange-800)">Unique Deals!</span>
+    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:45;color:var(--p-white);font-weight:600;white-space:normal">Check them out, many games available and big payouts!</span>
     <span class="bang">!</span>
   </button>`;
 }

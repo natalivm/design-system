@@ -1,48 +1,56 @@
 /* Tasks ("Bonus Play") and the Money Safe (screens/tasks.js): one screen in two colours. Sizes are Figma pixels times --u, one Figma
    pixel at the width the screen has (the frames are 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The title
    and the band are Events' (events.css), in this screen's colour; the cards come up as Events' do (.enter). */
-.screen.tk { --u: calc(100cqw / 1080); --tk-blue: #1154d0; }
-.screen.tk-tasks { background: #62d3ff; --s-band: #076ef5; }
-.screen.tk-safe { background: #ffcb10; --s-band: #e76807; }
+.screen.tk { --u: calc(100cqw / 1080);
+  /* the colours of Tasks and the Money Safe: Figma "Trove, Tasks and Money Safe/Color", tasks/... and safe/..., each one a colour of the
+     shared palette (palette.css) */
+  --tk-blue: var(--p-blue-650); --tk-page: var(--p-cyan-300); --tk-band: var(--p-blue-550); --tk-head: var(--p-blue-650); --tk-card: var(--p-grey-50);
+  --tk-card-edge: var(--p-blue-100); --tk-track: var(--p-grey-200); --tk-fill: var(--p-blue-450); --tk-purple: var(--p-purple-500);
+  --tk-reward: var(--p-purple-900); --tk-done: var(--p-green-450); --tk-pill: var(--p-grey-50); --tk-pill-text: var(--p-navy-700);
+  --tk-dot: var(--p-navy-100); --tk-dot-done: var(--p-cyan-150);
+  --tk-safe-page: var(--p-yellow-200); --tk-safe-band: var(--p-orange-400); --tk-one: var(--p-amber-800); --tk-safe-dark: var(--p-navy-350);
+  --tk-safe-track: var(--p-orange-800); --tk-safe-edge: var(--p-navy-600); --tk-safe-fill: var(--p-green-100); }
+.screen.tk-tasks { background: var(--tk-page); --s-band: var(--tk-band); }
+.screen.tk-safe { background: var(--tk-safe-page); --s-band: var(--tk-safe-band); }
 .tk-head { position: relative; flex: none; height: calc(551 * var(--u)); }
-.tk-tasks .tk-head { background: #054ee9; }
+.tk-tasks .tk-head { background: var(--tk-head); }
 .tk-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));
   padding: calc((var(--first) - 551) * var(--u)) 0 calc(60 * var(--u) + var(--safe-b, 0px)) calc(46 * var(--u)); }
 
-/* a task: Figma "Style_1", #f5f4f4 with a 6 px #dfe5f2 edge inside and a soft navy shadow */
-.tk-card { position: relative; flex: none; width: calc(986 * var(--u)); height: calc(306 * var(--u)); border-radius: calc(46 * var(--u)); background: #f5f4f4;
-  box-shadow: inset 0 0 0 calc(6 * var(--u)) #dfe5f2, 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(52, 64, 124, .51); color: var(--tk-blue); }
+/* a task: Figma "Style_1", tasks/card with a 6 px tasks/card-edge inside and a soft navy shadow */
+.tk-card { position: relative; flex: none; width: calc(986 * var(--u)); height: calc(306 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--tk-card);
+  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--tk-card-edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--tk-blue); }
 .tk-icon { border-radius: calc(38 * var(--u)); }
 .tk-card .t { font-weight: 700; }
 .tk-task { --fs: 56; }
 .tk-card .tk-where { font-weight: 400; }
-.tk-tasks .tk-card.dark { color: #000; }
+.tk-tasks .tk-card.dark { color: var(--p-black); }
 .tk-tasks .tk-card.dark .tk-task { --fs: 52; }
-.tk-safe .tk-card.dark { color: #022c7f; }
-.tk-track { border-radius: calc(45 * var(--u)); background: #c3c8d2; overflow: hidden; }
-.tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: #0f82fc; }
-.tk-track.purple i { background: #ba02fd; }
-.tk-reward { color: #050249; }
-.tk-card .tk-one { font: 800 calc(92.9 * var(--u)) / calc(92.9 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: #412d00; }
-.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--tk-blue); color: #fff; }
+.tk-safe .tk-card.dark { color: var(--tk-safe-dark); }
+.tk-track { border-radius: calc(45 * var(--u)); background: var(--tk-track); overflow: hidden; }
+.tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--tk-fill); }
+.tk-track.purple i { background: var(--tk-purple); }
+.tk-reward { color: var(--tk-reward); }
+.tk-card .tk-one { font: 800 calc(92.9 * var(--u)) / calc(92.9 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tk-one); }
+.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--tk-blue); color: var(--p-white); }
 .tk-gem img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tk-gem img:first-child { top: 5.25%; width: 98.75%; height: 86.8%; }
 
 /* Tasks: +300k on a light pill, and the five dots of the band (done is the cyan one under the tick) */
-.tk-pill { border-radius: calc(52.5 * var(--u)); background: #f2f2f2; }
-.tk-head .tk-pill-text { font-weight: 700; color: #171b20; }
-.tk-dot { border-radius: 50%; background: #0b499c; box-shadow: inset 0 0 0 calc(3 * var(--u)) #000; }
-.tk-dot.done { background: #6bfaff; box-shadow: 0 calc(2.3 * var(--u)) calc(2.3 * var(--u)) rgba(13, 34, 143, .73); }
+.tk-pill { border-radius: calc(52.5 * var(--u)); background: var(--tk-pill); }
+.tk-head .tk-pill-text { font-weight: 700; color: var(--tk-pill-text); }
+.tk-dot { border-radius: 50%; background: var(--tk-dot); box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--p-black); }
+.tk-dot.done { background: var(--tk-dot-done); box-shadow: 0 calc(2.3 * var(--u)) calc(2.3 * var(--u)) var(--p-alpha-navy-350-75); }
 
 /* the Money Safe: 5/10 in the band and the gems' bar */
 .tk-head .band .t { font-weight: 500; }
 .tk-head .band .tk-of { font-weight: 700; }
-.tk-safe-track { border-radius: calc(45 * var(--u)); background: #401d02; box-shadow: inset 0 0 0 calc(2 * var(--u)) #032148; }
-.tk-safe-fill { border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: #5fff82; }
+.tk-safe-track { border-radius: calc(45 * var(--u)); background: var(--tk-safe-track); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--tk-safe-edge); }
+.tk-safe-fill { border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--tk-safe-fill); }
 
 /* ---------- a task done (no Figma frame for it): the bar full, and DONE in green where PLAY was; the band's new tick and the safe's bar
    grow into place. None of it moves with reduced motion. */
-.tk-play.done { margin: 0; background: #2fb544; }
+.tk-play.done { margin: 0; background: var(--tk-done); }
 .tk-track i { transition: width .5s cubic-bezier(.33, 0, .3, 1); }
 .tk-safe-fill { transition: width .6s cubic-bezier(.33, 0, .3, 1); }
 .tk-tick { animation: tk-tick .4s cubic-bezier(.34, 1.56, .64, 1) both; }
