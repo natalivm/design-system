@@ -16,14 +16,14 @@ import { Home } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
 import { Trove } from "./screens/trove.js";
-import { Tasks, Safe } from "./screens/tasks.js";
+import { Tasks, Safe, progress } from "./screens/tasks.js";
 import { onboardingStory } from "./screens/onboarding-ui.js";
 import { cashoutStory } from "./screens/cashout-ui.js";
 import { Player } from "./screens/player.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer } from "./screens/referral-ui.js";
 
-// Events and the Leaderboard open over the Home (its tabs and its event banner), so back from either is the Home; the Treasure Trove
-// opens over Events (its August card). Tasks and the Money Safe open over the Home, from its tiles.
+// Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
+// August card) and over the Home (its event banner). Tasks and the Money Safe open over the Home, from its tiles.
 // A prototype opens full screen at /prototypes/<id>/auto or /manual (a link, a home-screen shortcut, or a button on a real screen later).
 // There is no list of them: they are reached from the screens that lead to them. The referral program's pages are stacked as they are
 // reached: Home, the invite hub, then a friend's page or the welcome bonus.
@@ -31,6 +31,7 @@ const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
   { pattern: "/events/trove", screen: Trove },
+  { pattern: "/trove", screen: Trove },   // the same page from the Home's event banner: back is the Home
   { pattern: "/leaders", screen: Leaders },
   { pattern: "/tasks", screen: Tasks },
   { pattern: "/safe", screen: Safe },
@@ -66,6 +67,16 @@ const cashGroup = () => debug.set("cashout", { title: "Cash out", scope: ["/"], 
   label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); if (nav.path !== "/") nav.go("/"); } })) });
 cashGroup();
 cashout.subscribe(cashGroup);
+
+// Tasks and the Money Safe: jump to any of their states (PLAY finishes one task at a time; the design is the first state)
+const taskGroups = () => {
+  debug.set("tasks", { title: "Tasks", scope: ["/tasks"], items: [1, 2, 3, 4, 5].map((n) => ({
+    label: n === 5 ? "All 5 done" : `${n} of 5 done` + (n === 1 ? " (the design)" : ""), pick: progress.dots() === n, run: () => progress.jump("tasks", n - 1) })) });
+  debug.set("safe", { title: "Money Safe", scope: ["/safe"], items: [5, 6, 7, 8, 9, 10].map((n) => ({
+    label: `${n}/10` + (n === 5 ? " (the design)" : n === 10 ? ": ready to open" : ""), pick: progress.gems() === n, run: () => progress.jump("safe", n - 5) })) });
+};
+taskGroups();
+progress.subscribe(taskGroups);
 
 
 // The referral program, for a player of a week: where to start it from, what makes it happen (a friend joins, time passes), and the

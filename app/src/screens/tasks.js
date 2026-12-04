@@ -5,10 +5,16 @@
    the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts
    levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots, with +300k for all of them; the Money Safe pays
    gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). When the screen is in place the cards
-   come up and fade in one after another, as on Events; the header and the band stay still. Playing is not built yet. */
-import { html, useRef } from "../../vendor/htm-preact.js";
+   come up and fade in one after another, as on Events; the header and the band stay still.
+
+   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). The design has
+   only the first one, so the rest are filled in here: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
+   on Tasks the next dot gets its tick, and when the five are done every card is done and the band says so; on the Money Safe each task
+   is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
+   jumps to any of them (main.js). */
+import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
 import { press, useEntered } from "../ui/kit.js";
-import { soon } from "../ui/toast.js";
+import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
 
 const A = (f) => "assets/tasks/" + f;
@@ -42,19 +48,51 @@ const SCREENS = {
   },
 };
 
+/* ---------- how far the player is: the tasks finished on each screen, in the order they were played ----------
+   Tasks starts with one of its five dots done (as the design has it) and counts one more for each task; the Money Safe starts at 5 of 10
+   gems and adds one for each. Kept while the app is open. */
+const DOTS = 5, GEMS = 10;
+const state = { tasks: [], safe: [] };
+const subs = new Set();
+export const progress = {
+  dots: () => Math.min(DOTS, 1 + state.tasks.length),
+  gems: () => Math.min(GEMS, 5 + state.safe.length),
+  // a card is done when it was played, or when the whole list is (the fifth dot finishes every task)
+  done: (kind, i) => state[kind].includes(i) || (kind === "tasks" && progress.dots() === DOTS),
+  finish(kind, i) {
+    if (progress.done(kind, i)) return;
+    state[kind] = [...state[kind], i];
+    const t = SCREENS[kind].list[i];
+    if (kind === "tasks") toast(progress.dots() === DOTS ? "All tasks done: +300k coins" : `+${t.reward} coins`);
+    else toast(progress.gems() === GEMS ? "The safe is ready to open" : "+1 gem");
+    subs.forEach((f) => f());
+  },
+  // the debug dashboard: the first n tasks of the list done
+  jump(kind, n) { state[kind] = SCREENS[kind].list.slice(0, n).map((_, i) => i); subs.forEach((f) => f()); },
+  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+};
+function useProgress() {
+  const [, tick] = useState(0);
+  useEffect(() => progress.subscribe(() => tick((n) => n + 1)), []);
+}
+
 function Card({ t, i, kind }) {
-  const label = `${t.what} in ${t.where}${t.bar ? `, ${t.bar} of 10 done` : ""}. Reward: ${t.reward} ${SCREENS[kind].unit}. Play.`;
-  return html`<section class=${"tk-card enter" + (t.dark ? " dark" : "")} style=${`--i:${i}`}>
+  const done = progress.done(kind, i);
+  const what = done && t.bar ? t.what.replace(`${t.bar}/10`, "10/10") : t.what;
+  const label = `${what} in ${t.where}${t.bar && !done ? `, ${t.bar} of 10 done` : ""}. Reward: ${t.reward} ${SCREENS[kind].unit}.`;
+  return html`<section class=${"tk-card enter" + (t.dark ? " dark" : "") + (done ? " done" : "")} style=${`--i:${i}`}>
     <img class="f tk-icon" style="--x:26;--y:42;--w:208;--h:208" src=${A(`game-${t.game}.webp`)} alt="" />
-    <p class="t tk-task" style=${`--x:255;--y:${t.bar ? 49 : 78}`}>${t.what}</p>
+    <p class="t tk-task" style=${`--x:255;--y:${t.bar ? 49 : 78}`}>${what}</p>
     <p class="t tk-where" style=${`--x:264;--y:${t.bar ? 123 : 152};--fs:48`}>in ${t.where}</p>
-    ${t.bar && html`<span class=${"f tk-track" + (t.purple ? " purple" : "")} style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${(204 / 388) * 100}%`}></i></span>`}
+    ${t.bar && html`<span class=${"f tk-track" + (t.purple ? " purple" : "")} style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
     ${kind === "tasks"
       ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${t.reward}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
       : html`<span class="t tk-one" style="--x:746;--y:49;--fs:92.9">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
-    <button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label} onClick=${press(soon("Play " + t.where))}>
+    ${done
+      ? html`<p class="f tk-play done" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Done."}><span class="t c" style="--x:0;--y:21;--w:248;--fs:48">DONE</span></p>`
+      : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Play."} onClick=${press(() => progress.finish(kind, i))}>
       <span class="t c" style="--x:0;--y:21;--w:248;--fs:48">PLAY</span>
-    </button>
+    </button>`}
   </section>`;
 }
 
@@ -62,6 +100,7 @@ function TaskList({ kind, children }) {
   const s = SCREENS[kind];
   const root = useRef(null);
   const ready = useEntered(root);
+  useProgress();
   return html`<section class=${`screen fig tk ${s.cls}` + (ready ? " go" : "")} ref=${root}>
     <div class="tk-head">
       <img class="f" style=${`--x:0;--y:0;--w:1080;--h:${s.h}`} src=${A(s.picture)} alt="" />
@@ -75,30 +114,34 @@ function TaskList({ kind, children }) {
 }
 
 export function Tasks() {
+  useProgress();
   return html`<${TaskList} kind="tasks">
     <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
     <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:62">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
     <${Band}>
-      <p class="t" style="--x:79;--y:16;--w:533;--fs:52">Finish all tasks</p>
+      <p class="t" style="--x:79;--y:16;--w:533;--fs:52">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>
     <//>
-    <div class="tk-dots" role="img" aria-label="1 of 5 tasks done">
-      <span class="f tk-dot done" style="--x:648.1;--y:459.8;--w:58.5;--h:58.6"></span>
-      <img class="f" style="--x:647;--y:459;--w:60.7;--h:60.7" src=${A("check.webp")} alt="" />
-      ${[726.7, 804.2, 881.6, 959.1].map((x) => html`<span class="f tk-dot" style=${`--x:${x};--y:459.8;--w:58.6;--h:58.6`}></span>`)}
+    <div class="tk-dots" role="img" aria-label=${`${progress.dots()} of 5 tasks done`}>
+      ${[648.1, 726.7, 804.2, 881.6, 959.1].map((x, i) => i < progress.dots()
+        ? html`<span class="f tk-dot done" key=${"d" + i} style=${`--x:${x};--y:459.8;--w:58.5;--h:58.6`}></span>
+          <img class="f tk-tick" key=${"c" + i} style=${`--x:${x - 1.1};--y:459;--w:60.7;--h:60.7`} src=${A("check.webp")} alt="" />`
+        : html`<span class="f tk-dot" key=${"d" + i} style=${`--x:${x};--y:459.8;--w:58.6;--h:58.6`}></span>`)}
     </div>
   <//>`;
 }
 
 export function Safe() {
+  useProgress();
+  const gems = progress.gems();   // the bar: 209 wide at 5 of 10 (the design), 364 at 10, under the gem at 0
   return html`<${TaskList} kind="safe">
     <${Band}>
-      <p class="t" style="--x:75;--y:16;--w:439;--fs:52">Open a safe</p>
-      <p class="t c tk-of" style="--x:442;--y:16;--w:200;--fs:52">5/10</p>
+      <p class="t" style="--x:75;--y:16;--w:439;--fs:52">${gems === GEMS ? "Safe is ready" : "Open a safe"}</p>
+      <p class="t c tk-of" style="--x:442;--y:16;--w:200;--fs:52">${gems}/10</p>
     <//>
-    <div class="tk-safe-bar" role="img" aria-label="5 of 10 gems to open the safe">
+    <div class="tk-safe-bar" role="img" aria-label=${`${gems} of 10 gems to open the safe`}>
       <span class="f tk-safe-track" style="--x:661;--y:466;--w:371;--h:51"></span>
-      <span class="f tk-safe-fill" style="--x:668;--y:466;--w:209;--h:51"></span>
+      <span class="f tk-safe-fill" style=${`--x:668;--y:466;--w:${54 + 31 * gems};--h:51`}></span>
       <${Gem} style="--x:628;--y:449;--w:84.7;--h:84.7" />
     </div>
   <//>`;

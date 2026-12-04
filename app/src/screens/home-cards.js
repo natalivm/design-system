@@ -146,8 +146,8 @@ export function Recent({ onOpen }) {
 }
 
 /* ---------- Browse New Games ---------- */
-// how fast a game pays: its tag and the picture it is drawn with (see LABEL)
-const GAMES = [
+// how fast a game pays: its tag and the picture it is drawn with (see LABEL). The Treasure Trove lists the same games (screens/trove.js).
+export const GAMES = [
   { name: "Domino Legends", art: 1, speed: "hyper", paid: "$59,093" },
   { name: "Yatzy", art: 2, speed: "fast", paid: "$10,586" },
   { name: "Water Sort Puzzle", art: 3, speed: "slow", paid: "$2,432" },

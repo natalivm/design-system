@@ -92,7 +92,7 @@ export function Home({ nav }) {
     <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open(ob ? ONBOARDING_CASH : null)} />
 
     <div class="hm-scroll" ref=${scroller}>
-      <${Banner} onOpen=${go("/events")} onInfo=${soon("Event rules")} />
+      <${Banner} onOpen=${go("/trove")} onInfo=${soon("Event rules")} />
       <${Goal} onOpen=${go("/prototypes/boost/manual")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
