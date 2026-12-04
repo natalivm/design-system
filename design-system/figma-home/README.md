@@ -6,7 +6,8 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 - **The screens:** section **Home screen** (node `31518:1860`) has two frames made only of instances of those components, at the positions of the original design: **Home screen** (`31518:1861`, the first screen with the phone chrome) and **Home screen - full length** (`31681:2098`, the whole scroll). Section **Events and Leaderboard screens** (node `31671:2611`) has **Events screen** (`31671:2612`) and **Leaderboard screen** (`31671:2842`): the designer's frames (`31658:115411`, `31658:115671`, left where they were) with every piece replaced by an instance (the header pictures stay pictures). The Leaderboard frame draws the design's sample (rows 1 to 16, your card pinned over the tabs); the scrolling list of the top 25 with your row in it, and the card going while your row is in sight, are the app's only (`app/src/screens/leaders.js`). The designer's loose "20" and rank badge between rows 5 and 6 are hidden, not deleted. They all follow the components by themselves.
 - **Shared, as in the app:** the **Tab bar** is one component set for the three screens (`Current` = Home, Events or Leaderboard, like `on` in `TabBar`). **Events/Card** is drawn from the designer's frame "new events": August is the Treasure Trove card, July the Lucky Draw. **Trove/Game card** uses the Home's game pictures (the app's `GAMES`), as the app does.
 - **The newer screens:** section **Events, Treasure Trove, Tasks and Money Safe screens** (node `31712:2566`): **Events screen** (`31714:4484`, which replaces the earlier `31671:2612`), **Treasure Trove screen** (`31712:2758`) and **Treasure Trove - full length** (`31712:2567`), **Tasks - 1 of 5 done (the design)** to **Tasks - all done** and **Money Safe - 5 of 10 (the design)** to **Money Safe - 10 of 10, ready**: every state PLAY leads to in the app. They are made only of instances; the designer's frames they came from ("new events", "treasure trove", "tasks", "money safe" and the three loose game cards) are deleted.
-- **Colours:** the variable collections **Home/Color** (21 variables) and **Events and Leaderboard/Color** (20). Each variable's name matches a CSS custom property, which is its *code syntax*: `home/surface/chip` is `--h-chip-bg`, `screen/band` is `--s-band`, `leaderboard/gold` is `--ld-gold`. The Home's are set in `app/home.css`, `screen/*` and `events/*` in `app/events.css`, `leaderboard/*` in `app/leaders.css`.
+- **Colours:** one shared collection, **Palette** (100 colours: white, black, families `grey`, `navy`, `blue`, `cyan`, `teal`, `green`, `yellow`, `amber`, `orange`, `red`, `pink`, `purple` in steps from light 50 to dark 900, and `alpha/<colour> N%` for the see-through ones). Near-duplicates were merged into one, so add a colour only when none of these is close. The screens' own colours are three collections of *semantic* variables, each an alias of a palette colour: **Home/Color**, **Events and Leaderboard/Color** and **Trove, Tasks and Money Safe/Color**. A UI layer wears its screen's semantic variable, anything else the palette colour directly. Each variable's *code syntax* is its CSS custom property: `blue/550` is `--p-blue-550` (all of them in `app/palette.css`), `home/surface/chip` is `--h-chip-bg`, `screen/band` is `--s-band`, `leaderboard/gold` is `--ld-gold`, `tasks/band` is `--tk-band`, `trove/page` is `--tt-page`. The semantic ones are set as `var(--p-…)` in their screen's stylesheet: `app/home.css`, `app/events.css`, `app/leaders.css`, `app/trove.css`, `app/tasks.css`.
+- **Type:** every text layer has a text style of the library, from one scale of nine sizes (Figma pixels, the screens are 1080 wide): **28, 36, 42, 48, 52, 60, 72, 82, 100**. The styles are `Text/<size> <weight>` (Plus Jakarta Sans), `Display/<size>` (Baloo: titles, the coin's "c", the reward numbers) and `Pixel/28 Bold` (Pixelify Sans). Line height auto, no letter spacing. The app writes the same numbers (`--fs` in the markup, `font-size` in the CSS). A new text takes the nearest size of the scale, never a size in between. The banner titles in QUARTZO ("$4,000", "Treasure Trove", "Lucky Draw", "50,000") have no style: the font cannot be loaded by the tools and they are drawn as pictures in the app.
 - **Words:** each component has TEXT properties (the instance panel) for what changes: `Balance`, `Chip time`, `Card title`, `Title`, `Count`, `Month`, `When`, `Rank`, `Name`, `Score`, and so on.
 
 ## The components
@@ -33,20 +34,35 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`SPEED`); `.tt-game`, `.tt-bar` |
 | `Trove/See previous rewards` | `Trove()`: `.tt-prev` |
 | `Tasks/Task card` (set: `Reward` × `Bar` × `State`; `Task`, `Where`, `Coins`, `Gems`) | `Card()` in `app/src/screens/tasks.js` (`State` Done = `progress.done`); `.tk-card`, `.tk-play.done` in `app/tasks.css` |
-| `Tasks/Header` (set: `Done` = 1 to 5) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
-| `Money Safe/Header` (set: `Gems` = 5 to 10) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
+| `Tasks/Header` (one component: booleans `Task 1` to `Task 5` turn each check mark on, `Label` the band text) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
+| `Money Safe/Header` (one component: `Label`, and the nested `Gem bar` instance) | `Safe()`; the safe is cut out of the picture so it lands and wiggles (`.tk-safe-pic`) |
+| `Money Safe/Gem bar` (set: `Gems` = 5 to 10, only the count and the bar) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
 | `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
 | `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
 | `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
 
+## Figma rules
+
+Kept for every change made here (also in `CLAUDE.md` at the root of the repo):
+
+- **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
+  words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the
+  instance (`Money Safe/Gem bar` in `Money Safe/Header`), so the big one is not copied per state.
+- **States:** screens with progress (Tasks, the Money Safe) keep three: none done, a few done, all done. The app draws the steps between.
+- **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows); UI layers use their screen's
+  semantic variables, which point at the shared palette. A missing colour is added to the library; colours that look alike are merged.
+- **Type:** every text layer has a text style, from the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82, 100).
+- **Art:** shaded illustrations are pictures, not vectors full of gradients.
+- **Corners:** none baked into screens or pictures; the web shows what the phone shows.
+
 ## Picking up a change
 
 1. **Read Figma.** Run `extract.js` through `use_figma` (it is read-only) and save the JSON it returns.
 2. **See what changed.** `python3 tools/figma_home_sync.py diff <saved result>` compares it with `snapshot.json` and prints each change with its place in the app: a variable that changed value (and the CSS name to set, and in which stylesheet), a text, a colour, a size or position (Figma pixels; the app uses them as they are), a new or removed layer.
-3. **Update the app.** A colour is one value: `.screen.home` in `app/home.css`, `.screen.fig` or `.screen.ev` in `app/events.css`, `.screen.ld` in `app/leaders.css`; a text is the string in the markup; a position is the `--x --y` numbers or the CSS.
-4. **Check the colours.** `python3 tools/figma_home_sync.py check` compares the colours in the three stylesheets with the variables in the snapshot.
+3. **Update the app.** A palette colour is one line of `app/palette.css`; a semantic colour is the `var(--p-…)` it points at, in its screen's stylesheet (`.screen.home` in `app/home.css`, `.screen.fig` or `.screen.ev` in `app/events.css`, `.screen.ld` in `app/leaders.css`, `.screen.tt` in `app/trove.css`, `.screen.tk` in `app/tasks.css`); a text is the string in the markup; a size is the `--fs` number (one of the scale); a position is the `--x --y` numbers or the CSS.
+4. **Check the colours.** `python3 tools/figma_home_sync.py check` compares `app/palette.css` with the palette, and each screen colour with the palette colour its variable points at.
 5. **Save the new baseline.** Replace `snapshot.json` with the fresh extract (keep each component's `code` line).
 
 ## Things to know

@@ -68,12 +68,12 @@ const cashGroup = () => debug.set("cashout", { title: "Cash out", scope: ["/"], 
 cashGroup();
 cashout.subscribe(cashGroup);
 
-// Tasks and the Money Safe: jump to any of their states (PLAY finishes one task at a time; the design is the first state)
+// Tasks and the Money Safe: jump to any of their states (PLAY finishes one task at a time; both start with none done)
 const taskGroups = () => {
-  debug.set("tasks", { title: "Tasks", scope: ["/tasks"], items: [1, 2, 3, 4, 5].map((n) => ({
-    label: n === 5 ? "All 5 done" : `${n} of 5 done` + (n === 1 ? " (the design)" : ""), pick: progress.dots() === n, run: () => progress.jump("tasks", n - 1) })) });
+  debug.set("tasks", { title: "Tasks", scope: ["/tasks"], items: [0, 1, 2, 3, 4, 5].map((n) => ({
+    label: n === 0 ? "None done" : n === 5 ? "All 5 done" : `${n} of 5 done`, pick: progress.dots() === n, run: () => progress.jump("tasks", n) })) });
   debug.set("safe", { title: "Money Safe", scope: ["/safe"], items: [5, 6, 7, 8, 9, 10].map((n) => ({
-    label: `${n}/10` + (n === 5 ? " (the design)" : n === 10 ? ": ready to open" : ""), pick: progress.gems() === n, run: () => progress.jump("safe", n - 5) })) });
+    label: `${n}/10` + (n === 5 ? " (none done)" : n === 10 ? ": ready to open" : ""), pick: progress.gems() === n, run: () => progress.jump("safe", n - 5) })) });
 };
 taskGroups();
 progress.subscribe(taskGroups);

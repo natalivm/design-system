@@ -4,17 +4,17 @@
    The colours are the Figma variables "Events and Leaderboard/Color" (leaderboard/gold is --ld-gold). */
 
 .screen.ld {
-  --ld-timer: #086ff6; --ld-pill: #f2f2f2; --ld-pill-text: #171b20; --ld-name: #11478d; --ld-you-score: #f9fffe;
-  --ld-gold: #f6c810; --ld-gold-edge: #ffed26; --ld-silver: #bce8e7; --ld-silver-edge: #befaff; --ld-bronze: #faa83e; --ld-bronze-edge: #f7c63d;
-  --ld-plain: #f5f4f4; --ld-plain-edge: #dfe5f2; --ld-you: #77c826; --ld-you-edge: #73ff54;
+  --ld-timer: var(--p-blue-550); --ld-pill: var(--p-grey-50); --ld-pill-text: var(--p-navy-700); --ld-name: var(--p-navy-100); --ld-you-score: var(--p-white);
+  --ld-gold: var(--p-yellow-200); --ld-gold-edge: var(--p-yellow-100); --ld-silver: var(--p-cyan-200); --ld-silver-edge: var(--p-cyan-100); --ld-bronze: var(--p-amber-200); --ld-bronze-edge: var(--p-yellow-200);
+  --ld-plain: var(--p-grey-50); --ld-plain-edge: var(--p-blue-100); --ld-you: var(--p-green-300); --ld-you-edge: var(--p-green-100);
 }
 
 .ld-head { position: relative; flex: none; height: calc(643 * var(--u)); }
 .ld-medals { border-radius: calc(43.5 * var(--u)); background: var(--ld-pill); color: var(--ld-pill-text); font-weight: 700; }
-.ld-medals img { filter: drop-shadow(0 calc(2 * var(--u)) calc(1.8 * var(--u)) rgba(0, 0, 0, .77)); }
-.ld-timer { border-radius: calc(82.2 * var(--u)); background: var(--ld-timer); color: #fff; }
+.ld-medals img { filter: drop-shadow(0 calc(2 * var(--u)) calc(1.8 * var(--u)) var(--p-alpha-black-75)); }
+.ld-timer { border-radius: calc(82.2 * var(--u)); background: var(--ld-timer); color: var(--p-white); }
 .ld-mult { font-weight: 500; line-height: 1.4; }
-.ld-mult b { font-weight: 700; font-size: calc(62 * var(--u)); }
+.ld-mult b { font-weight: 700; font-size: calc(60 * var(--u)); }
 
 .ld-body { position: relative; flex: 1; min-height: 0; }
 .ld-list { position: absolute; inset: 0; margin: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(33 * var(--u)) 0 calc(261 * var(--u)) calc(30 * var(--u)); }
@@ -25,24 +25,24 @@
 .ld-list .ld-row.you { width: calc(1052 * var(--u)); height: calc(226 * var(--u)); margin-left: calc(-16 * var(--u)); }
 
 /* a row (Figma "Leaderboard row"): its colour, the ring inside its edge and its shadow, by kind */
-.ld-row { position: relative; flex: none; width: calc(1018 * var(--u)); height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--edge), 0 calc(4 * var(--u)) calc(9.2 * var(--u)) rgba(0, 0, 0, .53); --ring: 3; }
+.ld-row { position: relative; flex: none; width: calc(1018 * var(--u)); height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--edge), 0 calc(4 * var(--u)) calc(9.2 * var(--u)) var(--p-alpha-black-50); --ring: 3; }
 .ld-row.gold { --bg: var(--ld-gold); --edge: var(--ld-gold-edge); }
 .ld-row.silver { --bg: var(--ld-silver); --edge: var(--ld-silver-edge); }
 .ld-row.bronze { --bg: var(--ld-bronze); --edge: var(--ld-bronze-edge); }
-.ld-row.plain { --bg: var(--ld-plain); --edge: var(--ld-plain-edge); --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(52, 64, 124, .53); }
+.ld-row.plain { --bg: var(--ld-plain); --edge: var(--ld-plain-edge); --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
 .ld-row.you { --bg: var(--ld-you); --edge: var(--ld-you-edge); --ring: 4; width: 100%; height: 100%; }
 
 .ld-row .els { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(47 * var(--u)); padding: 0 calc(34 * var(--u)); }
 .ld-row.you .els { top: calc(50% - .5 * var(--u)); }
 .ld-row .rank { position: relative; flex: none; width: calc(129 * var(--u)); height: calc(103 * var(--u)); }
-.ld-row .rank b { position: absolute; left: calc(65 * var(--u)); top: calc(8 * var(--u)); transform: translateX(-50%); font-size: calc(60 * var(--u)); font-weight: 800; letter-spacing: calc(-.6 * var(--u)); line-height: normal; color: #fff; }
+.ld-row .rank b { position: absolute; left: calc(65 * var(--u)); top: calc(8 * var(--u)); transform: translateX(-50%); font-size: calc(60 * var(--u)); font-weight: 800; letter-spacing: calc(-.6 * var(--u)); line-height: normal; color: var(--p-white); }
 .ld-row .who { flex: none; display: flex; align-items: center; gap: calc(25 * var(--u)); width: calc(441 * var(--u)); }
-.ld-row .ava { flex: none; box-sizing: border-box; width: calc(131 * var(--u)); height: calc(131 * var(--u)); border-radius: 50%; border: calc(6 * var(--u)) solid #dbdcef; background: linear-gradient(#8fbcc8, #5487de); overflow: hidden; }
+.ld-row .ava { flex: none; box-sizing: border-box; width: calc(131 * var(--u)); height: calc(131 * var(--u)); border-radius: 50%; border: calc(6 * var(--u)) solid var(--p-blue-100); background: linear-gradient(var(--p-cyan-400), var(--p-blue-450)); overflow: hidden; }
 .ld-row .ava img { width: 100%; height: 100%; }
 .ld-row .name { flex: none; width: calc(395 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 500; color: var(--ld-name); white-space: nowrap; }
-.ld-row.you .name { font-size: calc(40 * var(--u)); font-weight: 800; color: #fff; }
+.ld-row.you .name { font-size: calc(42 * var(--u)); font-weight: 800; color: var(--p-white); }
 .ld-row .score { flex: none; display: flex; align-items: center; gap: calc(15 * var(--u)); }
 .ld-row .medal { position: relative; flex: none; width: calc(93 * var(--u)); height: calc(93 * var(--u)); }
-.ld-row .medal img { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(94 * var(--u)); height: calc(94 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4.7 * var(--u)) #000); }
+.ld-row .medal img { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(94 * var(--u)); height: calc(94 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4.7 * var(--u)) var(--p-black)); }
 .ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 800; color: var(--ld-name); }
 .ld-row.you .score b { color: var(--ld-you-score); }

@@ -11,12 +11,12 @@
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column; overflow: hidden;
-  --s-page: #f5f4f4; --s-ink: #231a4f; --s-band: #0a72f5;
+  --s-page: var(--p-grey-50); --s-ink: var(--p-purple-900); --s-band: var(--p-blue-550);
   background: var(--s-page); color: var(--s-ink);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
 .screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
-.screen.ev { --u: calc(100cqw / 1074); --ev-card: #124ab3; --ev-soon: #aebad6; }
+.screen.ev { --u: calc(100cqw / 1074); --ev-card: var(--p-blue-650); --ev-soon: var(--p-blue-300); }
 .screen.ld { --u: calc(100cqw / 1080); }
 .fig .clock { display: block; fill: currentColor; }
 
@@ -24,15 +24,15 @@
 .head-title {
   position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
   font: 800 calc(82 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.82 * var(--u)); color: #fff; white-space: nowrap; pointer-events: none;
+  letter-spacing: calc(-.82 * var(--u)); color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
-.head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: #0c23cf; -webkit-text-stroke: calc(10 * var(--u)) #0c23cf; }
-/* the gradient, with Figma's 20% black over it: #253db5 > #1e3191, #09e2fa > #07b5c8, the top of the letters about 80% of the way to it */
-.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, #0c9abd 8%, #1e3191 82%); -webkit-background-clip: text; background-clip: text; }
+.head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }
+/* the gradient, with Figma's 20% black over it: navy/200 > navy/350, cyan/250 > cyan/500, the top of the letters about 80% of the way to it */
+.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, var(--p-cyan-550) 8%, var(--p-navy-350) 82%); -webkit-background-clip: text; background-clip: text; }
 
 /* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
-.band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: #fff; }
+.band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: var(--p-white); }
 .band .t { line-height: 1.4; }
 
 /* ---------- the entrance, once, when the screen is in place (.go): the cards come up a little and fade in, one after another (--i is a
@@ -49,25 +49,25 @@
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }
-.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: #fff; }
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
 /* August, the Treasure Trove (Figma "The $4,000 Treasure Trove 1" is a picture under a radial gradient that covers it: the gradient is all
    that shows) */
-.ev-art.aug { background: radial-gradient(calc(760.6 * var(--u)) calc(422 * var(--u)) at calc(548 * var(--u)) calc(207.5 * var(--u)), #35af64, #1e9264 50%, #087564); }
-.ev-box-shadow { border-radius: 50%; background: #0a705c; }
-.ev-shade, .ev-more { filter: drop-shadow(0 calc(2.2 * var(--u)) calc(4.34 * var(--u)) rgba(0, 0, 0, .39)); }
+.ev-art.aug { background: radial-gradient(calc(760.6 * var(--u)) calc(422 * var(--u)) at calc(548 * var(--u)) calc(207.5 * var(--u)), var(--p-green-400), var(--p-teal-500) 50%, var(--p-teal-600)); }
+.ev-box-shadow { border-radius: 50%; background: var(--p-teal-600); }
+.ev-shade, .ev-more { filter: drop-shadow(0 calc(2.2 * var(--u)) calc(4.34 * var(--u)) var(--p-alpha-black-40)); }
 .ev-more { white-space: pre; }
-.ev-track { border-radius: calc(34 * var(--u)); background: #0a5345; }
-.ev-fill { border-radius: calc(34 * var(--u)); background: #6bfaff; }
-/* white with a 3 px #0a5345 outline outside the letters (a stroke twice as wide, drawn under the fill) */
-.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) #0a5345; paint-order: stroke fill; }
+.ev-track { border-radius: calc(34 * var(--u)); background: var(--p-teal-700); }
+.ev-fill { border-radius: calc(34 * var(--u)); background: var(--p-cyan-150); }
+/* white with a 3 px teal/700 outline outside the letters (a stroke twice as wide, drawn under the fill) */
+.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; }
 
 /* July, the Lucky Draw */
-.ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, #a640fc, #8826f0 50%, #6b0ce5); }
+.ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }
 .ev-line { line-height: 1.05; }
-.ev-x2 { border-radius: calc(72 * var(--u)); background: #440792; }
-.ev-art .ev-x2-text { font-weight: 700; color: #fcfcfe; letter-spacing: calc(-.62 * var(--u)); }
+.ev-x2 { border-radius: calc(72 * var(--u)); background: var(--p-purple-800); }
+.ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); letter-spacing: calc(-.62 * var(--u)); }
 
 /* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
    The mystery box hops now and then: a crouch, up, down with a squash, a little bounce, then still for a while; its shadow shrinks and
@@ -99,5 +99,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets { animation: none; } }
 
-.ev-art.soon { background: var(--ev-soon); color: #fff; }
+.ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
 .ev-art.soon .t { font-weight: 400; line-height: calc(50 * var(--u)); }

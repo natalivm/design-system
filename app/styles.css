@@ -86,6 +86,7 @@ h1, h2, h3, p { margin: 0; }
 .disc:active::before { background: rgba(0, 0, 0, .62); }
 .disc:focus-visible { outline: 0; } .disc:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
 .disc svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scr-back { position: absolute; z-index: 4; top: calc(var(--safe-t) + 4px); left: calc(var(--safe-l) + 4px); }
 
 /* ---------- a prototype, full screen ---------- */
 .player { container-type: size; display: flex; align-items: center; justify-content: center; background: var(--proto-bg, var(--app-bg)); }

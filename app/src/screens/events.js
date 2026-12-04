@@ -42,7 +42,7 @@ function August({ onOpen }) {
       <span class="t c ev-more" style="--x:470;--y:209;--w:450;--fs:48">Get  more emeralds</span>
       <span class="f ev-track" style="--x:477;--y:313.8;--w:420;--h:59.5"></span>
       <span class="f ev-fill" style="--x:477;--y:314;--w:220;--h:59"></span>
-      <span class="t c ev-count" style="--x:573;--y:317;--w:253.9;--fs:40">1000 /  2000</span>
+      <span class="t c ev-count" style="--x:564.5;--y:317;--w:271;--fs:42">1000 /  2000</span>
       <img class="f" style="--x:411;--y:289;--w:129.5;--h:109" src=${T("emerald.webp")} alt="" />
       <${Chevron} style="--x:925;--y:299;--w:80;--h:80" />
     </button>
@@ -62,7 +62,7 @@ function July() {
       <span class="t c ev-line" style="--x:407;--y:267;--w:533;--fs:48">Get more tickets</span>
       <img class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320" src=${A("jul-tickets.webp")} alt="" />
       <span class="f ev-x2" style="--x:142;--y:288;--w:199;--h:91"></span>
-      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:62">x2</span>
+      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:60">x2</span>
       <${Chevron} style="--x:925;--y:299;--w:80;--h:80" />
     </button>
   </section>`;
