@@ -1,5 +1,6 @@
-/* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", frames "tasks"
-   31699:120066 and "money safe" 31699:120258). Both open from their tiles on the Home; back is the Home.
+/* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
+   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header, Money Safe/Header; a screen per state in the section of
+   screens next to it, from the designer's frames "tasks" and "money safe"). Both open from their tiles on the Home; back is the Home.
 
    They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
    the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts

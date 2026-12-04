@@ -1,4 +1,5 @@
-/* Events, from the Figma design (file "test", page "Home · Components and screen", frame "new events" 31699:119704): the fox with the
+/* Events, from the Figma design (file "test", page "Home · Components and screen", component set "Events/Card" and "Events screen"
+   31714:4484, assembled from the designer's frame "new events"): the fox with the
    calendar under the "Exclusive Events" title, and one card a month scrolling under them; the tabs at the bottom (ui/tab-bar.js).
    events.css says how it is sized (Figma pixels, like the Home).
 

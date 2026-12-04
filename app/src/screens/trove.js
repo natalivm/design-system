@@ -1,5 +1,6 @@
-/* The $4,000 Treasure Trove, the event's first page, from the Figma design (file "test", page "Home · Components and screen", frame
-   "treasure trove" 31705:120387). It opens from the Home's event banner and from the August card on Events; back is where it came from.
+/* The $4,000 Treasure Trove, the event's first page, from the Figma design (file "test", page "Home · Components and screen", section
+   "Events, Treasure Trove, Tasks and Money Safe components": Trove/Header, Trove/Emerald Box, Trove/Boost, Trove/Game card, Trove/See previous
+   rewards; screens "Treasure Trove screen" 31712:2758 and "- full length" 31712:2567, from the designer's frame "treasure trove"). It opens from the Home's event banner and from the August card on Events; back is where it came from.
 
    At the top, over everything, the forest with the pot of gold and the title (one picture), the event's countdown in a light pill and
    "Your Emeralds" with the bar. Under them the page scrolls: the Emerald Box (the mystery box, how many are open, what it is and Open with

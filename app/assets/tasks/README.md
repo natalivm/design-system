@@ -1,7 +1,8 @@
 # Tasks and Money Safe artwork
 
-From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components and screen", frames `tasks` (`31699:120066`) and
-`money safe` (`31699:120258`).
+From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components and screen", the designer's frames `tasks`
+(`31699:120066`) and `money safe` (`31699:120258`), now the components Tasks/Task card, Tasks/Header and Money Safe/Header (section
+`31712:2405`; the frames themselves are deleted). The node ids below are the frames', as exported.
 
 | File | Figma node |
 |---|---|

@@ -1,7 +1,8 @@
 # Treasure Trove artwork
 
-From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components and screen", frame `treasure trove` (`31705:120387`; the
-banner, the hills and the box came from the frame's first version, `31699:119856`, and are unchanged).
+From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components and screen", the designer's frame `treasure trove`
+(`31705:120387`, now the components Trove/Header, Trove/Emerald Box, Trove/Boost, Trove/See previous rewards and Trove/Game card, section
+`31712:2405`; the frame itself is deleted). The node ids below are the frame's, as exported.
 
 | File | Figma node |
 |---|---|

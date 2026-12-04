@@ -1,10 +1,11 @@
-# The Home, Events and Leaderboard in Figma, and how they are kept in step with the app
+# The Home, Events, the Leaderboard, the Treasure Trove, Tasks and the Money Safe in Figma, and how they are kept in step with the app
 
 The Home, Events and the Leaderboard exist in Figma as **components**, and the screens are built from them, so a change to their text or colours can be picked up without comparing whole frames. The components are cut the way the app's code is: one Figma component per piece of code that draws it (the table below), and a piece the app shares is one component in Figma too.
 
-- **Components:** file "test" (`xx3Wl01iiG5MWSoqtC0vz8`), page **home** (`31477:3594`): section **Home components** (node `31505:1610`) and section **Events and Leaderboard components** (node `31669:2533`). The designer works there.
+- **Components:** file "test" (`xx3Wl01iiG5MWSoqtC0vz8`), page **home** (`31477:3594`): section **Home components** (node `31505:1610`) section **Events and Leaderboard components** (node `31669:2533`) and section **Events, Treasure Trove, Tasks and Money Safe components** (node `31712:2405`). The designer works there.
 - **The screens:** section **Home screen** (node `31518:1860`) has two frames made only of instances of those components, at the positions of the original design: **Home screen** (`31518:1861`, the first screen with the phone chrome) and **Home screen - full length** (`31681:2098`, the whole scroll). Section **Events and Leaderboard screens** (node `31671:2611`) has **Events screen** (`31671:2612`) and **Leaderboard screen** (`31671:2842`): the designer's frames (`31658:115411`, `31658:115671`, left where they were) with every piece replaced by an instance (the header pictures stay pictures). The Leaderboard frame draws the design's sample (rows 1 to 16, your card pinned over the tabs); the scrolling list of the top 25 with your row in it, and the card going while your row is in sight, are the app's only (`app/src/screens/leaders.js`). The designer's loose "20" and rank badge between rows 5 and 6 are hidden, not deleted. They all follow the components by themselves.
-- **Shared, as in the app:** the **Tab bar** is one component set for the three screens (`Current` = Home, Events or Leaderboard, like `on` in `TabBar`). The August card here is still an instance of **Home/Event banner** with **Chip and i** off; the app now follows the newer frame "new events" (`31699:119704`), where August is its own Treasure Trove card and July the Lucky Draw, so these Events/Card components are behind the app until they are redrawn from that frame.
+- **Shared, as in the app:** the **Tab bar** is one component set for the three screens (`Current` = Home, Events or Leaderboard, like `on` in `TabBar`). **Events/Card** is drawn from the designer's frame "new events": August is the Treasure Trove card, July the Lucky Draw. **Trove/Game card** uses the Home's game pictures (the app's `GAMES`), as the app does.
+- **The newer screens:** section **Events, Treasure Trove, Tasks and Money Safe screens** (node `31712:2566`): **Events screen** (`31714:4484`, which replaces the earlier `31671:2612`), **Treasure Trove screen** (`31712:2758`) and **Treasure Trove - full length** (`31712:2567`), **Tasks - 1 of 5 done (the design)** to **Tasks - all done** and **Money Safe - 5 of 10 (the design)** to **Money Safe - 10 of 10, ready**: every state PLAY leads to in the app. They are made only of instances; the designer's frames they came from ("new events", "treasure trove", "tasks", "money safe" and the three loose game cards) are deleted.
 - **Colours:** the variable collections **Home/Color** (21 variables) and **Events and Leaderboard/Color** (20). Each variable's name matches a CSS custom property, which is its *code syntax*: `home/surface/chip` is `--h-chip-bg`, `screen/band` is `--s-band`, `leaderboard/gold` is `--ld-gold`. The Home's are set in `app/home.css`, `screen/*` and `events/*` in `app/events.css`, `leaderboard/*` in `app/leaders.css`.
 - **Words:** each component has TEXT properties (the instance panel) for what changes: `Balance`, `Chip time`, `Card title`, `Title`, `Count`, `Month`, `When`, `Rank`, `Name`, `Score`, and so on.
 
@@ -25,7 +26,15 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (one line of `Title` per item of `lines`); `.head-title` in `app/events.css`. In SwiftUI: `ScreenTitle` in `ios/Cashout/Sources/Components/ScreenTitle.swift` |
 | `Band` (`Text`, `Show text`) | `Band` in `app/src/ui/screen-head.js`; `.band` |
 | `Events/Month row` (`Month`, `When`, `Clock`) | `Row()` in `app/src/screens/events.js`; `.ev-row` |
-| `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art` (`.aug`, `.jul`). The app's August and July follow the frame "new events" now, see above |
+| `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art` (`.aug`, `.jul`) |
+| `Trove/Header` | the `.tt-head` in `Trove()`, `app/src/screens/trove.js`; `app/trove.css` |
+| `Trove/Emerald Box` | `Trove()`: `.tt-box`, `.tt-n`, `.tt-h`, `.tt-p`, `.tt-open` |
+| `Trove/Boost` | `Trove()`: `.tt-more`, `.tt-boost` |
+| `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`SPEED`); `.tt-game`, `.tt-bar` |
+| `Trove/See previous rewards` | `Trove()`: `.tt-prev` |
+| `Tasks/Task card` (set: `Reward` × `Bar` × `State`; `Task`, `Where`, `Coins`, `Gems`) | `Card()` in `app/src/screens/tasks.js` (`State` Done = `progress.done`); `.tk-card`, `.tk-play.done` in `app/tasks.css` |
+| `Tasks/Header` (set: `Done` = 1 to 5) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
+| `Money Safe/Header` (set: `Gems` = 5 to 10) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
 | `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
 | `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
 | `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
