@@ -5,7 +5,7 @@
   "_collections": {"Palette": "VariableCollectionId:31729:621", "Home/Color": "VariableCollectionId:31502:1015", "Events and Leaderboard/Color": "VariableCollectionId:31665:621", "Trove, Tasks and Money Safe/Color": "VariableCollectionId:31729:697"},
   "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"]},
   "variables": {
-    "home/text/ink": {"hex": "#171b20", "css": "--h-ink", "pal": "navy/700"},
+    "home/text/ink": {"hex": "#053183", "css": "--h-ink", "pal": "navy/350"},
     "home/text/title": {"hex": "#053183", "css": "--h-title", "pal": "navy/350"},
     "home/text/count": {"hex": "#053183", "css": "--h-count", "pal": "navy/350"},
     "home/text/green": {"hex": "#04ae32", "css": "--h-green", "pal": "green/450"},
@@ -27,19 +27,19 @@
     "home/line/panel": {"hex": "#dfe5f2", "css": "--h-panel-line", "pal": "blue/100"},
     "home/line/tabbar": {"hex": "#dfe5f2", "css": "--h-line", "pal": "blue/100"},
     "screen/page": {"hex": "#f5f4f4", "css": "--s-page", "pal": "grey/50"},
-    "screen/ink": {"hex": "#231a4f", "css": "--s-ink", "pal": "purple/900"},
+    "screen/ink": {"hex": "#053183", "css": "--s-ink", "pal": "navy/350"},
     "screen/band": {"hex": "#1364ff", "css": "--s-band", "pal": "blue/550"},
     "events/card": {"hex": "#1154d0", "css": "--ev-card", "pal": "blue/650"},
     "events/soon": {"hex": "#a5b1cc", "css": "--ev-soon", "pal": "blue/300"},
     "leaderboard/timer": {"hex": "#1364ff", "css": "--ld-timer", "pal": "blue/550"},
     "leaderboard/pill": {"hex": "#f5f4f4", "css": "--ld-pill", "pal": "grey/50"},
-    "leaderboard/pill-text": {"hex": "#171b20", "css": "--ld-pill-text", "pal": "navy/700"},
-    "leaderboard/name": {"hex": "#11478d", "css": "--ld-name", "pal": "navy/100"},
+    "leaderboard/pill-text": {"hex": "#053183", "css": "--ld-pill-text", "pal": "navy/350"},
+    "leaderboard/name": {"hex": "#053183", "css": "--ld-name", "pal": "navy/350"},
     "leaderboard/you-score": {"hex": "#ffffff", "css": "--ld-you-score", "pal": "white"},
     "leaderboard/gold": {"hex": "#ffcb10", "css": "--ld-gold", "pal": "yellow/200"},
     "leaderboard/gold-edge": {"hex": "#ffed26", "css": "--ld-gold-edge", "pal": "yellow/100"},
     "leaderboard/silver": {"hex": "#bce8e7", "css": "--ld-silver", "pal": "cyan/200"},
-    "leaderboard/silver-edge": {"hex": "#befaff", "css": "--ld-silver-edge", "pal": "cyan/100"},
+    "leaderboard/silver-edge": {"hex": "#bce8e7", "css": "--ld-silver-edge", "pal": "cyan/200"},
     "leaderboard/bronze": {"hex": "#faa83e", "css": "--ld-bronze", "pal": "amber/200"},
     "leaderboard/bronze-edge": {"hex": "#ffcb10", "css": "--ld-bronze-edge", "pal": "yellow/200"},
     "leaderboard/plain": {"hex": "#f5f4f4", "css": "--ld-plain", "pal": "grey/50"},
@@ -47,35 +47,34 @@
     "leaderboard/you": {"hex": "#77c826", "css": "--ld-you", "pal": "green/300"},
     "leaderboard/you-edge": {"hex": "#8eff6f", "css": "--ld-you-edge", "pal": "green/100"},
     "trove/page": {"hex": "#eaf7fa", "css": "--tt-page", "pal": "cyan/50"},
-    "trove/text": {"hex": "#4a5c98", "css": "--tt-text", "pal": "blue/600"},
+    "trove/text": {"hex": "#053183", "css": "--tt-text", "pal": "navy/350"},
     "trove/title": {"hex": "#0a7439", "css": "--tt-title", "pal": "green/600"},
     "trove/count": {"hex": "#053183", "css": "--tt-count", "pal": "navy/350"},
     "trove/shadow": {"hex": "#8fbcc8", "css": "--tt-shadow", "pal": "cyan/400"},
     "trove/open": {"hex": "#77c826", "css": "--tt-open", "pal": "green/300"},
-    "trove/more": {"hex": "#095584", "css": "--tt-more", "pal": "blue/800"},
+    "trove/more": {"hex": "#053183", "css": "--tt-more", "pal": "navy/350"},
     "trove/boost": {"hex": "#0b7abf", "css": "--tt-boost", "pal": "blue/500"},
     "trove/prev": {"hex": "#1364ff", "css": "--tt-prev", "pal": "blue/550"},
     "trove/ink": {"hex": "#0a5345", "css": "--tt-ink", "pal": "teal/700"},
     "trove/fill": {"hex": "#6bfaff", "css": "--tt-fill", "pal": "cyan/150"},
     "tasks/blue": {"hex": "#1154d0", "css": "--tk-blue", "pal": "blue/650"},
-    "tasks/page": {"hex": "#62d3ff", "css": "--tk-page", "pal": "cyan/300"},
+    "tasks/page": {"hex": "#08d8fd", "css": "--tk-page", "pal": "cyan/350"},
     "tasks/band": {"hex": "#1364ff", "css": "--tk-band", "pal": "blue/550"},
     "tasks/head": {"hex": "#1154d0", "css": "--tk-head", "pal": "blue/650"},
     "tasks/card": {"hex": "#f5f4f4", "css": "--tk-card", "pal": "grey/50"},
     "tasks/card-edge": {"hex": "#dfe5f2", "css": "--tk-card-edge", "pal": "blue/100"},
     "tasks/track": {"hex": "#b9b9b9", "css": "--tk-track", "pal": "grey/200"},
     "tasks/fill": {"hex": "#5487de", "css": "--tk-fill", "pal": "blue/450"},
-    "tasks/purple": {"hex": "#a640fc", "css": "--tk-purple", "pal": "purple/500"},
-    "tasks/reward": {"hex": "#231a4f", "css": "--tk-reward", "pal": "purple/900"},
+    "tasks/reward": {"hex": "#053183", "css": "--tk-reward", "pal": "navy/350"},
     "tasks/done": {"hex": "#04ae32", "css": "--tk-done", "pal": "green/450"},
     "tasks/pill": {"hex": "#f5f4f4", "css": "--tk-pill", "pal": "grey/50"},
-    "tasks/pill-text": {"hex": "#171b20", "css": "--tk-pill-text", "pal": "navy/700"},
+    "tasks/pill-text": {"hex": "#053183", "css": "--tk-pill-text", "pal": "navy/350"},
     "tasks/dot": {"hex": "#11478d", "css": "--tk-dot", "pal": "navy/100"},
     "tasks/dot-done": {"hex": "#6bfaff", "css": "--tk-dot-done", "pal": "cyan/150"},
     "safe/page": {"hex": "#ffcb10", "css": "--tk-safe-page", "pal": "yellow/200"},
     "safe/band": {"hex": "#e76807", "css": "--tk-safe-band", "pal": "orange/400"},
-    "safe/one": {"hex": "#412d00", "css": "--tk-one", "pal": "amber/800"},
-    "safe/dark": {"hex": "#053183", "css": "--tk-safe-dark", "pal": "navy/350"},
+    "safe/one": {"hex": "#053183", "css": "--tk-one", "pal": "navy/350"},
+    "tasks/dark": {"hex": "#053183", "css": "--tk-dark", "pal": "navy/350"},
     "safe/track": {"hex": "#401d02", "css": "--tk-safe-track", "pal": "orange/800"},
     "safe/track-edge": {"hex": "#0d1b3a", "css": "--tk-safe-edge", "pal": "navy/600"},
     "safe/fill": {"hex": "#8eff6f", "css": "--tk-safe-fill", "pal": "green/100"}
@@ -107,17 +106,12 @@
     "blue/650": {"hex": "#1154d0", "css": "--p-blue-650"},
     "blue/700": {"hex": "#4b5d66", "css": "--p-blue-700"},
     "blue/750": {"hex": "#0e3eee", "css": "--p-blue-750"},
-    "blue/800": {"hex": "#095584", "css": "--p-blue-800"},
     "cyan/50": {"hex": "#eaf7fa", "css": "--p-cyan-50"},
-    "cyan/100": {"hex": "#befaff", "css": "--p-cyan-100"},
     "cyan/150": {"hex": "#6bfaff", "css": "--p-cyan-150"},
     "cyan/200": {"hex": "#bce8e7", "css": "--p-cyan-200"},
-    "cyan/250": {"hex": "#09e2fa", "css": "--p-cyan-250"},
-    "cyan/300": {"hex": "#62d3ff", "css": "--p-cyan-300"},
     "cyan/350": {"hex": "#08d8fd", "css": "--p-cyan-350"},
     "cyan/400": {"hex": "#8fbcc8", "css": "--p-cyan-400"},
     "cyan/450": {"hex": "#05b8fa", "css": "--p-cyan-450"},
-    "cyan/500": {"hex": "#07b5c8", "css": "--p-cyan-500"},
     "cyan/550": {"hex": "#0c9abd", "css": "--p-cyan-550"},
     "cyan/600": {"hex": "#106571", "css": "--p-cyan-600"},
     "cyan/700": {"hex": "#0d4e57", "css": "--p-cyan-700"},
@@ -135,7 +129,6 @@
     "green/800": {"hex": "#00390c", "css": "--p-green-800"},
     "yellow/50": {"hex": "#fff3a1", "css": "--p-yellow-50"},
     "yellow/100": {"hex": "#ffed26", "css": "--p-yellow-100"},
-    "yellow/150": {"hex": "#ffda03", "css": "--p-yellow-150"},
     "yellow/200": {"hex": "#ffcb10", "css": "--p-yellow-200"},
     "amber/200": {"hex": "#faa83e", "css": "--p-amber-200"},
     "amber/400": {"hex": "#ea7e00", "css": "--p-amber-400"},
@@ -175,7 +168,6 @@
     "alpha/navy-350 40%": {"hex": "#053183@40", "css": "--p-alpha-navy-350-40"},
     "alpha/navy-350 50%": {"hex": "#053183@50", "css": "--p-alpha-navy-350-50"},
     "alpha/navy-350 75%": {"hex": "#053183@75", "css": "--p-alpha-navy-350-75"},
-    "alpha/navy-400 0%": {"hex": "#002c5a@0", "css": "--p-alpha-navy-400-0"},
     "alpha/blue-650 75%": {"hex": "#1154d0@75", "css": "--p-alpha-blue-650-75"},
     "alpha/blue-700 40%": {"hex": "#4b5d66@40", "css": "--p-alpha-blue-700-40"},
     "alpha/blue-800 50%": {"hex": "#095584@50", "css": "--p-alpha-blue-800-50"},
@@ -197,14 +189,14 @@
       "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:home/surface/page #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 46, "box": [0, 22, 1038, 170]},
-        {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [15, 51, 270, 66]},
+        {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #053183", "box": [15, 51, 270, 66]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:amber/400 #ea7e00", "box": [250.3, 108.5, 26, 82]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [248.9, 108.5, 26, 82]},
-        {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [15, 121, 254, 56]},
+        {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #053183", "box": [15, 121, 254, 56]},
         {"k": "text", "name": "convert time", "chars": "3h 45m", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/green #04ae32", "box": [419, 54, 200, 49.6]},
-        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [777, 121, 171.1, 41]},
-        {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #171b20", "box": [760, 50, 204.1, 69]},
-        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #171b20", "box": [392, 124, 254, 56]}
+        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #053183", "box": [777, 121, 171.1, 41]},
+        {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #053183", "box": [760, 50, 204.1, 69]},
+        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #053183", "box": [392, 124, 254, 56]}
       ]
     },
     "Home/Event banner": {
@@ -293,8 +285,8 @@
         {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f5f4f4", "stroke": "var:home/line/panel #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 324, 382]},
         {"k": "shape", "name": "panel", "fill": "GRADIAL[var:blue/350 #70acfb 0, var:blue/550 #1364ff 100]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 324, 277]},
         {"k": "text", "name": "count", "chars": "3/5", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #053183", "box": [237, 357, 73, 53]},
-        {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #dfe5f2", "weight": 3, "radius": 54, "box": [33.9, 378, 188, 24]},
-        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [33.9, 378, 140, 24]},
+        {"k": "instance", "name": "bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [33.9, 378, 188, 24]},
+        {"k": "instance", "name": "bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [33.9, 378, 140, 24]},
         {"k": "text", "name": "title", "chars": "Tasks", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [16.5, -3.5, 273, 53]}
       ]
     },
@@ -304,8 +296,8 @@
       "props": {"Title": "Money Safe", "Count": "9/10"},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "var:home/surface/page #f5f4f4", "stroke": "var:home/line/panel #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 325, 382]},
-        {"k": "shape", "name": "bar track", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #dfe5f2", "weight": 3, "radius": 54, "box": [34.8, 377, 165, 24]},
-        {"k": "shape", "name": "bar fill", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [35.8, 377, 133, 24]},
+        {"k": "instance", "name": "bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [34.8, 377, 165, 24]},
+        {"k": "instance", "name": "bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [35.8, 377, 133, 24]},
         {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/200 #faa83e 23.1, var:yellow/200 #ffcb10 59]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 325, 277]},
         {"k": "text", "name": "count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/count #053183", "box": [220, 356, 94, 53]},
         {"k": "text", "name": "title", "chars": "Money Safe", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/text/title #053183", "box": [3.5, -3.5, 315, 53]}
@@ -342,7 +334,7 @@
       "props": {"Title": "Unique Deals!", "Body": "Check them out, many games available and big payouts!"},
       "layers": [
         {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:amber/200 #faa83e 40.3, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:amber/650 #884302 0, var:yellow/50 #fff3a1 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
-        {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:orange/800 #401d02", "box": [310.6, 41.5, 343.6, 60]},
+        {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/text/ink #053183", "box": [310.6, 41.5, 343.6, 60]},
         {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans SemiBold", "size": 42, "fill": "var:white #ffffff", "box": [310.4, 124, 664.7, 106]},
         {"k": "shape", "name": "Rectangle 7267", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18, 59.5, 58]},
         {"k": "shape", "name": "Ellipse 1062", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18.2, 59.5, 58]},
@@ -542,7 +534,7 @@
       "props": {"Medals": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle", "fill": "var:leaderboard/pill #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 48, "box": [0, 0, 321, 87]},
-        {"k": "text", "name": "9,999", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:leaderboard/pill-text #171b20", "box": [129, 10, 132, 60]}
+        {"k": "text", "name": "9,999", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:leaderboard/pill-text #053183", "box": [129, 10, 132, 60]}
       ]
     },
     "Events/Month row": {
@@ -550,8 +542,8 @@
       "code": "Row() in app/src/screens/events.js; .ev-row in app/events.css; calendar app/assets/events/calendar.png",
       "props": {"Month": "August", "When": "Starts in 22:30:00", "Clock": false},
       "layers": [
-        {"k": "text", "name": "month", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #231a4f", "box": [86, 13, 167, 60]},
-        {"k": "text", "name": "when", "chars": "Starts in 22:30:00", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #231a4f", "box": [304, 18, 700, 60]}
+        {"k": "text", "name": "month", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #053183", "box": [86, 13, 167, 60]},
+        {"k": "text", "name": "when", "chars": "Starts in 22:30:00", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #053183", "box": [304, 18, 700, 60]}
       ]
     },
     "Leaderboard/Row / Kind=Gold": {
@@ -561,9 +553,9 @@
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/gold #ffcb10", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:yellow/200 #ffcb10 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
-        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #053183", "box": [806, 80.7, 149.1, 57.6]}
       ]
     },
     "Leaderboard/Row / Kind=Silver": {
@@ -571,11 +563,11 @@
       "code": "Row() in app/src/screens/leaders.js (kind silver); .ld-row.silver in app/leaders.css (--ld-silver, --ld-silver-edge); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/silver #bce8e7", "stroke": "GLINEAR[var:cyan/100 #befaff 0, var:cyan/300 #62d3ff 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
+        {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/silver #bce8e7", "stroke": "GLINEAR[var:cyan/200 #bce8e7 0, var:cyan/350 #08d8fd 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
-        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #053183", "box": [806, 80.7, 149.1, 57.6]}
       ]
     },
     "Leaderboard/Row / Kind=Bronze": {
@@ -585,9 +577,9 @@
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:leaderboard/bronze #faa83e", "stroke": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
-        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #053183", "box": [806, 80.7, 149.1, 57.6]}
       ]
     },
     "Leaderboard/Row / Kind=Plain": {
@@ -598,9 +590,9 @@
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:leaderboard/plain #f5f4f4", "stroke": "var:leaderboard/plain-edge #dfe5f2", "weight": 6, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "text", "name": "rank", "chars": "4", "font": "Plus Jakarta Sans ExtraBold", "size": 60, "fill": "var:white #ffffff", "box": [79, 66, 40, 76]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
-        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #11478d", "box": [366, 79.5, 395, 60]},
+        {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:leaderboard/name #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #11478d", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans ExtraBold", "size": 52, "fill": "var:leaderboard/name #053183", "box": [806, 80.7, 149.1, 57.6]}
       ]
     },
     "Leaderboard/Row / Kind=You": {
@@ -628,14 +620,14 @@
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 98.98088073730469, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [363, 198.2, 442.7, 103.9]},
         {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Regular", "size": 43.99150466918945, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [475.2, 130, 218.9, 106.7]},
         {"k": "text", "name": "Get more emeralds", "chars": "Get  more emeralds", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [470, 314, 450, 60]},
-        {"k": "shape", "name": "Rectangle 7295", "fill": "var:teal/700 #0a5345", "stroke": "", "weight": 0, "radius": 33.9775276184082, "box": [477, 418.8, 420, 59.5]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 33.9775276184082, "box": [477, 419, 220, 59]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [477, 418.8, 420, 59.5]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [477, 419, 220, 59]},
         {"k": "text", "name": "1000 / 2000", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [564.4, 422, 271, 53]},
         {"k": "text", "name": "TreasurRe Trove", "chars": "TreasurRe\nTrove", "font": "QUARTZO Regular", "size": 54.9893798828125, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [665, 190, 422.9, 106.7]},
-        {"k": "text", "name": "Starts in 22h 30m", "chars": "Starts in 22h 30m", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:purple/900 #231a4f", "box": [608, 18, 396, 60]},
+        {"k": "text", "name": "Starts in 22h 30m", "chars": "Starts in 22h 30m", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #053183", "box": [608, 18, 396, 60]},
         {"k": "instance", "name": "icon_back", "main": "icon_back", "props": {}, "box": [925, 404, 80, 80]},
         {"k": "shape", "name": "Rectangle 5988", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [925, 404, 80, 80]},
-        {"k": "text", "name": "August", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:purple/900 #231a4f", "box": [86, 13, 167, 60]}
+        {"k": "text", "name": "August", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #053183", "box": [86, 13, 167, 60]}
       ]
     },
     "Events/Card / Month=July": {
@@ -647,10 +639,10 @@
         {"k": "shape", "name": "Rectangle 7643", "fill": "GRADIAL[var:purple/500 #a640fc 0, var:purple/600 #6b0ce5 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "text", "name": "Win real rewards!", "chars": "Win real rewards!", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [413, 303, 533, 60]},
         {"k": "text", "name": "Get more tickets", "chars": "Get more tickets", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [407, 372, 533, 60]},
-        {"k": "text", "name": "04:15:25", "chars": "04:15:25", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:purple/900 #231a4f", "box": [801, 18, 203, 60]},
+        {"k": "text", "name": "04:15:25", "chars": "04:15:25", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #053183", "box": [801, 18, 203, 60]},
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [729, 19, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [736.8, 26.8, 46.5, 46.5]},
-        {"k": "text", "name": "July", "chars": "July", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:purple/900 #231a4f", "box": [79, 13, 88, 60]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [736.8, 26.7, 46.5, 46.5]},
+        {"k": "text", "name": "July", "chars": "July", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #053183", "box": [79, 13, 88, 60]},
         {"k": "text", "name": "Lucky Draw", "chars": "Lucky Draw", "font": "QUARTZO Regular", "size": 82, "fill": "var:white #ffffff", "box": [433, 198, 494, 82]},
         {"k": "instance", "name": "icon_back", "main": "icon_back", "props": {}, "box": [925, 404, 80, 80]},
         {"k": "shape", "name": "Rectangle 5988", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [925, 404, 80, 80]},
@@ -665,9 +657,9 @@
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/300 #a5b1cc", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "shape", "name": "Rectangle 7643", "fill": "var:blue/300 #a5b1cc", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
-        {"k": "text", "name": "Coming soon", "chars": "Coming soon", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:purple/900 #231a4f", "box": [697, 18, 307, 60]},
+        {"k": "text", "name": "Coming soon", "chars": "Coming soon", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:screen/ink #053183", "box": [697, 18, 307, 60]},
         {"k": "text", "name": "Coming soon...", "chars": "Coming soon...", "font": "Plus Jakarta Sans Regular", "size": 52, "fill": "var:white #ffffff", "box": [379, 277, 376, 66]},
-        {"k": "text", "name": "Jun", "chars": "Jun", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:purple/900 #231a4f", "box": [85, 13, 76, 60]}
+        {"k": "text", "name": "Jun", "chars": "Jun", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:screen/ink #053183", "box": [85, 13, 76, 60]}
       ]
     },
     "Trove/Header": {
@@ -676,7 +668,7 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 550]},
-        {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/250 #09e2fa 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 678]},
+        {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 678]},
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 124.4644546508789, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [13, 128.7, 556.6, 130.7]},
         {"k": "text", "name": "TreasurRe Trove", "chars": "TreasurRe\nTrove", "font": "QUARTZO Regular", "size": 69.14691925048828, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 234.5, 531.7, 134.1]},
         {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Regular", "size": 55.317535400390625, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [154.1, 43, 275.2, 134.1]},
@@ -684,11 +676,11 @@
         {"k": "shape", "name": "Vector 1989", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [48, 724, 58, 27]},
         {"k": "shape", "name": "Vector 1987", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [977, 694.7, 71.3, 72.9]},
         {"k": "shape", "name": "Vector 1990", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [1032, 683, 59.1, 64]},
-        {"k": "shape", "name": "Rectangle 7295", "fill": "var:trove/ink #0a5345", "stroke": "", "weight": 0, "radius": 36, "box": [157, 641, 767, 63]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "var:trove/fill #6bfaff", "stroke": "", "weight": 4, "radius": "mixed", "box": [184, 641, 375, 63]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [157, 641, 767, 63]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [184, 641, 375, 63]},
         {"k": "text", "name": "1000 / 2000", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [405.4, 647.7, 271, 53]},
         {"k": "shape", "name": "Rectangle 7480", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 82.19747924804688, "box": [116, 402, 321, 87]},
-        {"k": "text", "name": "22:15:22", "chars": "22:15:22", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:trove/ink #0a5345", "box": [210.7, 415.6, 194, 60]},
+        {"k": "text", "name": "22:15:22", "chars": "22:15:22", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:trove/text #053183", "box": [210.7, 415.6, 194, 60]},
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [130.7, 414.9, 61.3, 61.3]},
         {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [138.4, 422.6, 46, 46]},
         {"k": "text", "name": "Your Emeralds", "chars": "Your Emeralds", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [361, 559, 359, 66]}
@@ -701,7 +693,7 @@
       "layers": [
         {"k": "text", "name": "0/2", "chars": "0/2", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:trove/count #053183", "box": [169, 394, 109, 76]},
         {"k": "text", "name": "Emerald Box", "chars": "Emerald Box", "font": "Baloo Regular", "size": 60, "fill": "var:trove/title #0a7439", "box": [536, 22, 398, 77]},
-        {"k": "text", "name": "Open the box to collect your emeralds that you need to enter the draw", "chars": "Open the box to collect your emeralds that you need to enter the draw", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:trove/text #4a5c98", "box": [473, 124, 515, 186]},
+        {"k": "text", "name": "Open the box to collect your emeralds that you need to enter the draw", "chars": "Open the box to collect your emeralds that you need to enter the draw", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:trove/text #053183", "box": [473, 124, 515, 186]},
         {"k": "shape", "name": "Ellipse 1421", "fill": "var:trove/shadow #8fbcc8", "stroke": "", "weight": 0, "radius": 0, "box": [36, 323, 376, 35]},
         {"k": "shape", "name": "Rectangle 7300", "fill": "var:trove/open #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [515, 326, 431, 106]},
         {"k": "text", "name": "Open", "chars": "Open", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [662, 347, 133, 60]},
@@ -713,7 +705,7 @@
       "code": "Trove(): .tt-more and .tt-boost (crystal app/assets/trove/crystal.webp)",
       "props": {},
       "layers": [
-        {"k": "text", "name": "Play games to get more emeralds", "chars": "Play games to get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:trove/more #095584", "box": [89, 22, 902, 88]},
+        {"k": "text", "name": "Play games to get more emeralds", "chars": "Play games to get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:trove/more #053183", "box": [89, 22, 902, 88]},
         {"k": "shape", "name": "Rectangle 7461", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100] + var:trove/boost #0b7abf", "stroke": "", "weight": 0, "radius": 0, "box": [0, 110, 1080, 349]},
         {"k": "text", "name": "The more you earn, the bigger your share of the $4000.", "chars": "The more you earn, the bigger your share of the $4000.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [56, 200, 603, 223]}
       ]
@@ -766,11 +758,11 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 122, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/blue #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
-        {"k": "shape", "name": "Bar track", "fill": "var:tasks/track #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [264, 211, 388, 33]},
-        {"k": "shape", "name": "Bar fill", "fill": "var:tasks/fill #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [264, 211, 204, 33]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #231a4f", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #053183", "box": [722, 52, 137, 91]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=On, State=Done": {
@@ -782,11 +774,11 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 122, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/done #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
-        {"k": "shape", "name": "Bar track", "fill": "var:tasks/track #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [264, 211, 388, 33]},
-        {"k": "shape", "name": "Bar fill", "fill": "var:tasks/fill #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [264, 211, 388, 33]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #231a4f", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #053183", "box": [722, 52, 137, 91]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Play": {
@@ -800,7 +792,7 @@
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #231a4f", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #053183", "box": [722, 52, 137, 91]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Done": {
@@ -814,7 +806,7 @@
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #231a4f", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:tasks/reward #053183", "box": [722, 52, 137, 91]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Play": {
@@ -826,9 +818,9 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 122, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/blue #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
-        {"k": "shape", "name": "Bar track", "fill": "var:tasks/track #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [264, 211, 388, 33]},
-        {"k": "shape", "name": "Bar fill", "fill": "var:tasks/fill #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [264, 211, 204, 33]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:amber/800 #412d00", "box": [746, 17, 40, 157]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:safe/one #053183", "box": [746, 17, 40, 157]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Done": {
@@ -840,9 +832,9 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 122, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/done #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
-        {"k": "shape", "name": "Bar track", "fill": "var:tasks/track #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [264, 211, 388, 33]},
-        {"k": "shape", "name": "Bar fill", "fill": "var:tasks/fill #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [264, 211, 388, 33]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:amber/800 #412d00", "box": [746, 17, 40, 157]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:safe/one #053183", "box": [746, 17, 40, 157]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Play": {
@@ -854,7 +846,7 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 150, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/blue #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:amber/800 #412d00", "box": [746, 17, 40, 157]}
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:safe/one #053183", "box": [746, 17, 40, 157]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Done": {
@@ -866,7 +858,7 @@
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Regular", "size": 48, "fill": "var:tasks/blue #1154d0", "box": [264, 150, 353, 82.5]},
         {"k": "shape", "name": "Button bg", "fill": "var:tasks/done #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:amber/800 #412d00", "box": [746, 17, 40, 157]}
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:safe/one #053183", "box": [746, 17, 40, 157]}
       ]
     },
     "Tasks/Header": {
@@ -884,7 +876,7 @@
         {"k": "shape", "name": "Dot", "fill": "var:tasks/dot #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
         {"k": "shape", "name": "Dot", "fill": "var:tasks/dot #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
         {"k": "shape", "name": "Rectangle", "fill": "var:tasks/pill #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 79, "box": [597, 303, 424, 105]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:tasks/pill-text #171b20", "box": [668, 314, 196, 76]},
+        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:tasks/pill-text #053183", "box": [668, 314, 196, 76]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [916.4, 295, 35.8, 105.1]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [914.5, 295, 35.8, 105.1]},
         {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 82, "fill": "var:white #ffffff", "box": [72, 287, 490, 129]}
@@ -896,8 +888,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 126, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 209, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 209, 51]}
       ]
     },
     "Money Safe/Gem bar / Gems=6": {
@@ -906,8 +898,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 240, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 240, 51]}
       ]
     },
     "Money Safe/Gem bar / Gems=7": {
@@ -916,8 +908,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [26, 7.5, 123, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 271, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 271, 51]}
       ]
     },
     "Money Safe/Gem bar / Gems=8": {
@@ -926,8 +918,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 127, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 302, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 302, 51]}
       ]
     },
     "Money Safe/Gem bar / Gems=9": {
@@ -936,8 +928,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 333, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 333, 51]}
       ]
     },
     "Money Safe/Gem bar / Gems=10": {
@@ -946,8 +938,8 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [11, 7.5, 152, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [221, 21, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [228, 21, 364, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 364, 51]}
       ]
     },
     "Money Safe/Header": {
@@ -960,8 +952,72 @@
         {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 82, "fill": "var:white #ffffff", "box": [52, 291, 490, 129]},
         {"k": "instance", "name": "Gem bar", "main": "Gems=5", "props": {"Gems": "5"}, "box": [440, 445, 600, 95]},
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [464, 452.5, 126, 66]},
-        {"k": "shape", "name": "Rectangle 7643", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [661, 466, 371, 51]},
-        {"k": "shape", "name": "Rectangle 7644", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [668, 466, 209, 51]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [661, 466, 371, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [668, 466, 209, 51]}
+      ]
+    },
+    "Home/Progress bar / Part=Track": {
+      "id": "31753:3403", "size": [188, 24],
+      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours --h-track, --h-panel-line, --h-fill; placed by Missions() in app/src/screens/home-cards.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/surface/track #a5b1cc", "stroke": "var:home/line/panel #dfe5f2", "weight": 3, "radius": 54, "box": [0, 0, 188, 24]}
+      ]
+    },
+    "Home/Progress bar / Part=Fill": {
+      "id": "31753:3404", "size": [140, 24],
+      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours --h-track, --h-panel-line, --h-fill; placed by Missions() in app/src/screens/home-cards.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/surface/fill #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 140, 24]}
+      ]
+    },
+    "Tasks/Progress bar / Part=Track": {
+      "id": "31753:3377", "size": [388, 33],
+      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours --tk-track, --tk-fill; placed by Card() in app/src/screens/tasks.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:tasks/track #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [0, 0, 388, 33]}
+      ]
+    },
+    "Tasks/Progress bar / Part=Fill": {
+      "id": "31753:3378", "size": [204, 33],
+      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours --tk-track, --tk-fill; placed by Card() in app/src/screens/tasks.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:tasks/fill #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 204, 33]}
+      ]
+    },
+    "Money Safe/Progress bar / Part=Track": {
+      "id": "31753:3388", "size": [371, 51],
+      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours --tk-safe-track, --tk-safe-edge, --tk-safe-fill; placed by Safe() in app/src/screens/tasks.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:safe/track #401d02", "stroke": "var:safe/track-edge #0d1b3a", "weight": 2, "radius": 45, "box": [0, 0, 371, 51]}
+      ]
+    },
+    "Money Safe/Progress bar / Part=Fill": {
+      "id": "31753:3389", "size": [209, 51],
+      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours --tk-safe-track, --tk-safe-edge, --tk-safe-fill; placed by Safe() in app/src/screens/tasks.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:safe/fill #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 209, 51]}
+      ]
+    },
+    "Trove/Progress bar / Part=Track": {
+      "id": "31757:3377", "size": [767, 63],
+      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .ev-track and .ev-fill in app/events.css (the Events August card); colours --tt-ink, --tt-fill (set once, in app/trove.css)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:trove/ink #0a5345", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 767, 63]}
+      ]
+    },
+    "Trove/Progress bar / Part=Fill": {
+      "id": "31757:3378", "size": [375, 63],
+      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .ev-track and .ev-fill in app/events.css (the Events August card); colours --tt-ink, --tt-fill (set once, in app/trove.css)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:trove/fill #6bfaff", "stroke": "", "weight": 4, "radius": "mixed", "box": [0, 0, 375, 63]}
       ]
     }
   }

@@ -3,9 +3,10 @@
    where it is; the page under it scrolls: the Emerald Box, the band of the $4000 and the games. */
 .screen.tt { --u: calc(100cqw / 1080); background: var(--tt-page); color: var(--p-white);
   /* the Trove's colours: Figma "Trove, Tasks and Money Safe/Color", trove/..., each one a colour of the shared palette (palette.css) */
-  --tt-page: var(--p-cyan-50); --tt-text: var(--p-blue-600); --tt-title: var(--p-green-600); --tt-count: var(--p-navy-350); --tt-shadow: var(--p-cyan-400);
-  --tt-open: var(--p-green-300); --tt-more: var(--p-blue-800); --tt-boost: var(--p-blue-500); --tt-prev: var(--p-blue-550); --tt-ink: var(--p-teal-700);
-  --tt-fill: var(--p-cyan-150); }
+  --tt-page: var(--p-cyan-50); --tt-text: var(--p-navy-350); --tt-title: var(--p-green-600); --tt-count: var(--p-navy-350); --tt-shadow: var(--p-cyan-400);
+  --tt-open: var(--p-green-300); --tt-more: var(--p-navy-350); --tt-boost: var(--p-blue-500); --tt-prev: var(--p-blue-550); }
+/* the emerald bar (Figma Trove/Progress bar) is the Trove's and the Events August card's: its colours are set once, for both */
+:root { --tt-ink: var(--p-teal-700); --tt-fill: var(--p-cyan-150); }
 .tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(768 * var(--u)); pointer-events: none; }
 .tt-head .t { font-weight: 700; }
 .tt-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -19,7 +20,7 @@
 .tt-more { color: var(--tt-more); letter-spacing: calc(-.48 * var(--u)); }
 .tt-boost { background: var(--tt-boost); }
 .tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
-.tt-page .tt-browse { font-weight: 600; color: var(--p-black); letter-spacing: calc(1.35 * var(--u)); }
+.tt-page .tt-browse { font-weight: 600; color: var(--tt-text); letter-spacing: calc(1.35 * var(--u)); }
 
 /* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }
@@ -31,7 +32,7 @@
 .tt-prev .t { font-style: italic; }
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
-.tt-timer { border-radius: calc(82.2 * var(--u)); background: var(--tt-page); color: var(--tt-ink); }
+.tt-timer { border-radius: calc(82.2 * var(--u)); background: var(--tt-page); color: var(--tt-text); }
 .tt-timer .t { font-weight: 500; }
 .tt-track { border-radius: calc(36 * var(--u)); background: var(--tt-ink); }
 .tt-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--tt-fill); }

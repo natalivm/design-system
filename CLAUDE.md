@@ -10,6 +10,9 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
   a variant per state when only a layer shows or hides (example: `Tasks/Header` has `Task 1` to `Task 5` booleans, not five variants).
 - What varies in a small part of a big component goes in a small nested component, exposed on the instance (example:
   `Money Safe/Gem bar` inside `Money Safe/Header`), so the big component is not copied once per state.
+- A progress bar is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`, `Trove/Progress bar`)
+  with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there changes every bar of that
+  feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an override stops it following).
 
 ## Figma: screens and states
 
@@ -23,6 +26,8 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
   UI colours use the semantic variables of their screen (`Home/Color`, `Events and Leaderboard/Color`, ...), which point at the shared
   palette; anything else uses the palette directly. If a colour is missing, add it to the library rather than leaving it loose.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
+- Dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of the
+  inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
   100), not one-off sizes.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.

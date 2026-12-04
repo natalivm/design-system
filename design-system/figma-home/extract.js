@@ -62,6 +62,8 @@ const read = (comp, name, defs) => {
   const props = {};
   for (const k of Object.keys(defs)) if (defs[k].type !== 'VARIANT') props[k.replace(/#[^#]+$/, '')] = defs[k].defaultValue;
   const layers = [];
+  // a component that is one shape (a progress bar's Track or Fill) wears its colour itself
+  if (!comp.children.length) layers.push({ k: 'shape', name: '(itself)', fill: paints(comp, 'fills'), stroke: paints(comp, 'strokes'), weight: comp.strokes.length ? comp.strokeWeight : 0, radius: comp.cornerRadius === figma.mixed ? 'mixed' : comp.cornerRadius, box: [0, 0, r1(comp.width), r1(comp.height)] });
   for (const n of comp.findAll(x => x.type === 'TEXT' || x.type === 'RECTANGLE' || x.type === 'ELLIPSE' || x.type === 'INSTANCE' || x.type === 'VECTOR')) {
     if (!visible(n, comp)) continue;
     const g = rel(n); if (!g) continue;

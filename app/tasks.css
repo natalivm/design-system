@@ -4,11 +4,11 @@
 .screen.tk { --u: calc(100cqw / 1080);
   /* the colours of Tasks and the Money Safe: Figma "Trove, Tasks and Money Safe/Color", tasks/... and safe/..., each one a colour of the
      shared palette (palette.css) */
-  --tk-blue: var(--p-blue-650); --tk-page: var(--p-cyan-300); --tk-band: var(--p-blue-550); --tk-head: var(--p-blue-650); --tk-card: var(--p-grey-50);
-  --tk-card-edge: var(--p-blue-100); --tk-track: var(--p-grey-200); --tk-fill: var(--p-blue-450); --tk-purple: var(--p-purple-500);
-  --tk-reward: var(--p-purple-900); --tk-done: var(--p-green-450); --tk-pill: var(--p-grey-50); --tk-pill-text: var(--p-navy-700);
+  --tk-blue: var(--p-blue-650); --tk-page: var(--p-cyan-350); --tk-band: var(--p-blue-550); --tk-head: var(--p-blue-650); --tk-card: var(--p-grey-50);
+  --tk-card-edge: var(--p-blue-100); --tk-track: var(--p-grey-200); --tk-fill: var(--p-blue-450);
+  --tk-reward: var(--p-navy-350); --tk-done: var(--p-green-450); --tk-pill: var(--p-grey-50); --tk-pill-text: var(--p-navy-350);
   --tk-dot: var(--p-navy-100); --tk-dot-done: var(--p-cyan-150);
-  --tk-safe-page: var(--p-yellow-200); --tk-safe-band: var(--p-orange-400); --tk-one: var(--p-amber-800); --tk-safe-dark: var(--p-navy-350);
+  --tk-safe-page: var(--p-yellow-200); --tk-safe-band: var(--p-orange-400); --tk-one: var(--p-navy-350); --tk-dark: var(--p-navy-350);
   --tk-safe-track: var(--p-orange-800); --tk-safe-edge: var(--p-navy-600); --tk-safe-fill: var(--p-green-100); }
 .screen.tk-tasks { background: var(--tk-page); --s-band: var(--tk-band); }
 .screen.tk-safe { background: var(--tk-safe-page); --s-band: var(--tk-safe-band); }
@@ -24,11 +24,9 @@
 .tk-card .t { font-weight: 700; }
 .tk-task { --fs: 52; }
 .tk-card .tk-where { font-weight: 400; }
-.tk-tasks .tk-card.dark { color: var(--p-black); }
-.tk-safe .tk-card.dark { color: var(--tk-safe-dark); }
+.tk-card.dark { color: var(--tk-dark); }
 .tk-track { border-radius: calc(45 * var(--u)); background: var(--tk-track); overflow: hidden; }
 .tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--tk-fill); }
-.tk-track.purple i { background: var(--tk-purple); }
 .tk-reward { color: var(--tk-reward); }
 .tk-card .tk-one { font: 800 calc(100 * var(--u)) / calc(100 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tk-one); }
 .tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--tk-blue); color: var(--p-white); }
