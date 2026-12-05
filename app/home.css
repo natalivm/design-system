@@ -10,7 +10,7 @@
 .screen.home {
   --u: calc(100cqw / 1074);
   --h-ink: var(--p-navy-350); --h-title: var(--p-navy-350); --h-count: var(--p-navy-350); --h-green: var(--p-green-450); --h-chip-text: var(--p-white);
-  --h-page: var(--p-grey-50); --h-bar: var(--p-grey-50); --h-chip-bg: var(--p-green-650); --h-info: var(--p-blue-400);
+  --h-page: var(--p-grey-50); --h-bar: var(--p-grey-50); --h-chip-bg: var(--p-green-650); --h-info: var(--p-blue-400); --h-timer: var(--p-alpha-white-75);
   --h-goal-back: var(--p-blue-550); --h-goal-rail: var(--p-navy-100); --h-goal-fill: var(--p-green-100); --h-day-off: var(--p-navy-400); --h-day-done: var(--p-green-200);
   --h-track: var(--p-blue-300); --h-fill: var(--p-blue-750); --h-spin: var(--p-blue-650); --h-panel-line: var(--p-blue-100);
   max-width: 560px; margin-inline: auto;
@@ -50,15 +50,9 @@
 .hm-scroll > .hm-sec:first-child { margin-top: 0; }
 
 /* the event banner */
-.hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; }
-.hm-banner .hit { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hm-banner .pill { position: absolute; left: calc(39 * var(--u)); top: calc(283 * var(--u)); width: calc(461 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-cyan-50); }
-.hm-banner .chip { color: var(--p-green-800); }
-.hm-banner .dots { position: absolute; left: calc(442 * var(--u)); top: calc(430 * var(--u)); width: calc(147 * var(--u)); height: calc(24 * var(--u)); }
-.hm-banner .dots i { position: absolute; top: 0; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: color-mix(in srgb, var(--p-grey-200) 66%, transparent); }
-.hm-banner .dots i:nth-child(1) { left: 0; } .hm-banner .dots i:nth-child(2) { left: calc(41 * var(--u)); } .hm-banner .dots i:nth-child(3) { left: calc(82 * var(--u)); background: var(--p-white); } .hm-banner .dots i:nth-child(4) { left: calc(123 * var(--u)); }
-.hm-banner .info { padding: 0; border: 0; font-family: inherit; line-height: 1; position: absolute; left: calc(952 * var(--u)); top: calc(14 * var(--u)); width: calc(63 * var(--u)); height: calc(63 * var(--u)); border-radius: 50%; background: var(--h-info); color: var(--p-white); font-size: calc(42 * var(--u)); display: grid; place-items: center; }
-.hm-banner .info::after { content: ""; position: absolute; inset: calc(-12 * var(--u)); }   /* a bigger target than the circle */
+.hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-grey-100); color: var(--p-white); }
+.hm-banner .pill { position: absolute; left: calc(730 * var(--u)); top: calc(19 * var(--u)); width: calc(285 * var(--u)); height: calc(69 * var(--u)); border-radius: calc(38 * var(--u)); background: var(--h-timer); }
+.hm-banner .navy { color: var(--h-title); }
 
 /* today's goal and Double Your Coins: the title and the timer over the blue card with the bar */
 .hm-goal { width: calc(1038 * var(--u)); height: calc(258 * var(--u)); }

@@ -1,8 +1,9 @@
 /* The parts of the Home that scroll, one function each, in the order they appear: the event banner, today's goal (Double Your Coins), the
    three tiles, the ad, Keep Playing, Browse New Games and the offer wall. The numbers are Figma pixels, placed with --x --y --w --h and
    --fs (see home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
-import { html } from "../../vendor/htm-preact.js";
-import { press } from "../ui/kit.js";
+import { html, useRef } from "../../vendor/htm-preact.js";
+import { press, useEntered } from "../ui/kit.js";
+import { EmeraldBar } from "../ui/emerald-bar.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 
 const A = (f) => "assets/home/" + f;
@@ -36,21 +37,23 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
   </header>`;
 }
 
-/* ---------- the event banner ---------- */
-// `plain` is the art alone, without the chip, the dots and the "i".
-export function Banner({ onOpen, onInfo, plain }) {
-  const left = useRemaining("event", 60);   // the label is kept to the minute; the chip counts the seconds
-  return html`<div class=${"hm-sec hm-banner" + (plain ? " plain" : "")}>
-    <button class="hm-btn hit" aria-label=${`The $4,000 Treasure Trove. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
-      <img class="fill" src=${A("banner-bg.webp")} alt="" />
-      <img class="f" style="--x:20.4;--y:39.1;--w:469;--h:230.5" src=${A("banner-title.webp")} alt="" />
-      ${!plain && html`<span class="pill"></span>
-      <span class="t r chip" style="--x:0;--y:291;--w:246;--fs:36">Starts in</span>
-      <span class="t r chip tick" style="--x:0;--y:289;--w:442;--fs:42"><${Countdown} id="event" /></span>
-      <span class="dots"><i></i><i></i><i></i><i></i></span>`}
-    </button>
-    ${!plain && html`<button class="info" aria-label="About this event" onClick=${press(onInfo)}>i</button>`}
-  </div>`;
+/* ---------- the event banner (Figma "Home/Event banner") ----------
+   The forest, the title, the timer, the mystery box and the event's emerald bar (ui/emerald-bar.js, shared with the Events August card,
+   which shows the same pictures). Once the Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
+export function Banner({ onOpen }) {
+  const root = useRef(null);
+  const ready = useEntered(root);
+  const left = useRemaining("event", 60);   // the label is kept to the minute; the timer counts the seconds
+  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
+    <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
+    <img class="f" style="--x:89.77;--y:85;--w:330.32;--h:262" src=${A("banner-title.webp")} alt="" />
+    <span class="pill"></span>
+    <img class="f" style="--x:743;--y:21;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
+    <span class="t navy tick" style="--x:811;--y:24;--w:183;--fs:42"><${Countdown} id="event" /></span>
+    <span class="f box-hop" style="--x:599;--y:110;--w:304.94;--h:277"><img src=${A("banner-box.webp")} alt="" /></span>
+    <${EmeraldBar} x=${480} y=${342} />
+    <span class="t bold" style="--x:101;--y:375;--w:335;--fs:36">Get more emeralds</span>
+  </button>`;
 }
 
 /* ---------- today's goal and Double Your Coins ---------- */

@@ -6,7 +6,8 @@
   python3 tools/figma_home_sync.py check             the colours in the app against the snapshot: the palette (Figma "Palette")
                                                      in app/palette.css, and each screen's colours (Home/Color, Events and
                                                      Leaderboard/Color, Trove, Tasks and Money Safe/Color) in its stylesheet,
-                                                     each pointing at the palette colour it points at in Figma
+                                                     each pointing at the palette colour it points at in Figma; and the type:
+                                                     every text size, in Figma and in the app's screens, one of the scale (SCALE)
 
 FRESH.json is the result of design-system/figma-home/extract.js run through use_figma (the plain JSON, or the tool result saved as
 it came back). Nothing here changes any file: it reads and prints. See design-system/figma-home/README.md for the whole routine."""
@@ -20,6 +21,9 @@ SNAP = ROOT / "design-system/figma-home/snapshot.json"
 PALETTE_CSS = ROOT / "app/palette.css"
 CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css"]
 TOL = 0.6   # Figma pixels
+# the type scale, in Figma pixels (the screens are 1080 wide): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
+SCALE = {28, 36, 42, 48, 52, 60, 72, 82, 100}
+SRC = ROOT / "app/src"
 
 
 def load(path):
@@ -162,8 +166,46 @@ def check():
         elif m.group(1).lower() != v["hex"].lower():
             print(f"DIFFERS  {v['css']}: app {m.group(1)}, Figma {name} = {v['hex']} ({where_css(name)})")
             bad += 1
-    print(f"The app's colours match Figma: {len(palette)} palette colours, {len(snap['variables'])} screen colours." if not bad else f"{bad} differ.")
+    if not bad:
+        print(f"The app's colours match Figma: {len(palette)} palette colours, {len(snap['variables'])} screen colours.")
+    bad += check_type(snap)
+    if bad:
+        print(f"{bad} to fix.")
     return 1 if bad else 0
+
+
+def check_type(snap):
+    """every text on the type scale: in Figma (the snapshot's text layers) and in the app's Figma-sized screens (--fs: N in the markup and
+    the CSS, font-size / font: calc(N * var(--u)) in the stylesheets). The titles still in QUARTZO are pictures in the app and the tools
+    cannot load that font, so they are listed apart, not counted."""
+    bad, quartzo, sizes = 0, [], 0
+    for cname, comp in sorted(snap["components"].items()):
+        for layer in comp["layers"]:
+            if layer["k"] != "text" or not isinstance(layer.get("size"), (int, float)):
+                continue
+            size = round(layer["size"], 2)
+            if size in SCALE:
+                continue
+            if str(layer.get("font", "")).startswith("QUARTZO"):
+                quartzo.append(f"{cname} '{layer['chars'][:20]}' {size:g}")
+                continue
+            print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {size:g}, not a size of the scale {sorted(SCALE)} (Figma)")
+            bad += 1
+    files = sorted(SRC.rglob("*.js")) + [p for p in sorted((ROOT / "app").glob("*.css"))]
+    pat = re.compile(r"--fs:\s*([0-9.]+)|font-size:\s*calc\(([0-9.]+) \* var\(--u\)\)|font:\s*\d+\s+calc\(([0-9.]+) \* var\(--u\)\)")
+    for f in files:
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in pat.finditer(line):
+                size = float(next(g for g in m.groups() if g))
+                sizes += 1
+                if size not in SCALE:
+                    print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {size:g}, not a size of the scale {sorted(SCALE)}")
+                    bad += 1
+    if not bad:
+        print(f"Every text size is on the scale: the Figma components and {sizes} sizes in the app.")
+    if quartzo:
+        print("Still in QUARTZO (pictures in the app; the font cannot be loaded by the tools, so the designer sets their size): " + "; ".join(quartzo))
+    return bad
 
 
 if __name__ == "__main__":
