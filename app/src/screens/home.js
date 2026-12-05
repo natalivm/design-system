@@ -30,7 +30,7 @@ import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
-import { roulette } from "../core/roulette.js";
+import { roulette, left } from "../core/roulette.js";
 import { RouletteLayer, useRoulette } from "./roulette-ui.js";
 import { debug } from "../core/debug.js";
 import { home, BOOSTS, VIDEOS } from "../core/home.js";
@@ -117,7 +117,7 @@ export function Home({ nav }) {
       <${InviteBanner} nav=${nav} />
       ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} size="thin" /></section>` : html`<${MissionCard} />`}
       <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
-      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
       <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />
