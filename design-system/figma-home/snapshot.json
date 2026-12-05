@@ -96,7 +96,6 @@
     "home/onboarding/go": {"hex": "#1154d0", "css": "--h-ob-go", "pal": "blue/650"},
     "home/onboarding/claim": {"hex": "#77c826", "css": "--h-ob-claim", "pal": "green/300"},
     "home/onboarding/claimed": {"hex": "#35af64", "css": "--h-ob-claimed", "pal": "green/400"},
-    "home/onboarding/claimed-edge": {"hex": "#401d02", "css": "--h-ob-claimed-edge", "pal": "orange/800"},
     "home/onboarding/accent": {"hex": "#78f293", "css": "--h-ob-accent", "pal": "green/150"},
     "home/onboarding/outline": {"hex": "#000000", "css": "--h-ob-outline", "pal": "black"},
     "home/onboarding/time": {"hex": "#6b0ce5", "css": "--h-ob-time", "pal": "purple/600"},
@@ -1072,11 +1071,14 @@
       ]
     },
     "Onboarding/Pill": {
-      "id": "31830:5471", "size": [648, 102],
-      "code": "Pill() in app/src/screens/onboarding-ui.js; .ob-pill in app/onboarding.css",
-      "props": {},
+      "id": "31831:5505", "size": [648, 102],
+      "code": "Pill() in app/src/screens/onboarding-ui.js (plain, or with time: the clock and the time); .ob-pill, .ob-pill.timed, .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
+      "props": {"Time": "15 min", "Show time": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/pill #f5f4f4", "stroke": "", "weight": 0, "radius": 51, "box": [0, 0, 648, 102]}
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/pill #f5f4f4", "stroke": "", "weight": 0, "radius": 51, "box": [0, 0, 648, 102]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [35, 20, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [42.8, 27.8, 46.5, 46.5]},
+        {"k": "text", "name": "Time", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/time #6b0ce5", "box": [116, 21, 143, 60]}
       ]
     },
     "Onboarding/Hand": {
@@ -1097,7 +1099,9 @@
       "id": "31830:5475", "size": [187, 187],
       "code": "ICON.pile in app/src/screens/onboarding-ui.js; .ob-icon.pile in app/onboarding.css; app/assets/onboarding/task-pile.webp",
       "props": {},
-      "layers": []
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/pile #1364ff", "stroke": "", "weight": 0, "radius": 38, "box": [0, 0, 187, 187]}
+      ]
     },
     "Onboarding/Task icon/Domino": {
       "id": "31830:5477", "size": [187, 187],
@@ -1116,6 +1120,7 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [110, 19, 87, 53]}
       ]
     },
@@ -1124,6 +1129,7 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [118.5, 27, 87, 53]}
       ]
     },
@@ -1132,6 +1138,7 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/text #ffffff", "box": [346.5, 54, 124, 76]}
       ]
     },
@@ -1140,6 +1147,7 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [110, 19, 87, 53]}
       ]
     },
@@ -1148,6 +1156,7 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [118.5, 27, 87, 53]}
       ]
     },
@@ -1156,51 +1165,19 @@
       "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/text #ffffff", "box": [346.5, 54, 124, 76]}
       ]
     },
-    "Onboarding/Coins / Coin=After": {
+    "Onboarding/Coins": {
       "id": "31831:5484", "size": [239.5, 94.6],
-      "code": "Coins() in app/src/screens/onboarding-ui.js; .ob-num in app/onboarding.css",
+      "code": "Coins() in app/src/screens/onboarding-ui.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin)",
       "props": {"Amount": "1000"},
       "layers": [
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [0, 9.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [176, 0, 63.5, 94.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [193.7, 0, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [192.1, 0, 30, 94]}
-      ]
-    },
-    "Onboarding/Coins / Coin=Before": {
-      "id": "31831:5494", "size": [227.5, 94.6],
-      "code": "Coins() in app/src/screens/onboarding-ui.js; .ob-num in app/onboarding.css",
-      "props": {"Amount": "1000"},
-      "layers": [
-        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [0, 0, 63.5, 94.6]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [17.7, 0, 30, 94]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [16.1, 0, 30, 94]},
-        {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [75.5, 9.3, 152, 76]}
-      ]
-    },
-    "Onboarding/Timer pill / Kind=Length": {
-      "id": "31831:5505", "size": [648, 102],
-      "code": "TimerPill() in app/src/screens/onboarding-ui.js; .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
-      "props": {"Time": "15 min"},
-      "layers": [
-        {"k": "instance", "name": "Onboarding/Pill", "main": "Onboarding/Pill", "props": {}, "box": [0, 0, 648, 102]},
-        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [35, 17, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [42.8, 24.8, 46.5, 46.5]},
-        {"k": "text", "name": "Time", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/time #6b0ce5", "box": [116, 16, 143, 60]}
-      ]
-    },
-    "Onboarding/Timer pill / Kind=Clock": {
-      "id": "31831:5512", "size": [330, 102],
-      "code": "TimerPill() in app/src/screens/onboarding-ui.js; .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
-      "props": {"Time": "15 min"},
-      "layers": [
-        {"k": "instance", "name": "Onboarding/Pill", "main": "Onboarding/Pill", "props": {}, "box": [0, 0, 330, 102]},
-        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [39, 20, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [46.8, 27.8, 46.5, 46.5]},
-        {"k": "text", "name": "Time", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/time #6b0ce5", "box": [85, 23, 205, 53]}
       ]
     },
     "Onboarding/Starburst": {
@@ -1228,7 +1205,7 @@
         {"k": "shape", "name": "Panel", "fill": "var:home/onboarding/panel #eaf7fa", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1009, 215]},
         {"k": "instance", "name": "Icon", "main": "Onboarding/Task icon/Welcome", "props": {}, "box": [16, 13, 187, 187]},
         {"k": "text", "name": "Title", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/ink #053183", "box": [244, 29, 400, 120]},
-        {"k": "instance", "name": "Coins", "main": "Coin=After", "props": {"Amount": "1000", "Coin": "After"}, "box": [703, 9, 239.5, 94.6]},
+        {"k": "instance", "name": "Coins", "main": "Onboarding/Coins", "props": {"Amount": "1000", "Coin": "After"}, "box": [703, 9, 239.5, 94.6]},
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [703, 18.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [879, 9, 63.5, 94.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [896.7, 9, 30, 94]},
@@ -1252,7 +1229,7 @@
         {"k": "shape", "name": "Panel", "fill": "var:home/onboarding/panel #eaf7fa", "stroke": "", "weight": 0, "radius": 46, "box": [14, 112, 1009, 215]},
         {"k": "instance", "name": "Icon", "main": "Onboarding/Task icon/Welcome", "props": {}, "box": [30, 125, 187, 187]},
         {"k": "text", "name": "Title", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/ink #053183", "box": [258, 141, 400, 120]},
-        {"k": "instance", "name": "Coins", "main": "Coin=After", "props": {"Amount": "1000", "Coin": "After"}, "box": [717, 121, 239.5, 94.6]},
+        {"k": "instance", "name": "Coins", "main": "Onboarding/Coins", "props": {"Amount": "1000", "Coin": "After"}, "box": [717, 121, 239.5, 94.6]},
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [717, 130.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [893, 121, 63.5, 94.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [910.7, 121, 30, 94]},
@@ -1267,7 +1244,7 @@
       "props": {},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 273]},
-        {"k": "text", "name": "Title", "chars": "Mission complete", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [351, 27, 361, 53]},
+        {"k": "text", "name": "Title", "chars": "Mission complete", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/onboarding/text #ffffff", "box": [351, 27, 310, 45]},
         {"k": "instance", "name": "Dots", "main": "Onboarding/Dots", "props": {"Task 3": true, "Task 2": true, "Task 1": true}, "box": [761, 24, 223, 57]},
         {"k": "shape", "name": "Dot 1", "fill": "var:home/onboarding/dot #440792", "stroke": "var:home/onboarding/dot-rim #6b0ce5", "weight": 4.5, "radius": 0, "box": [761, 24, 57, 57]},
         {"k": "shape", "name": "On", "fill": "var:home/onboarding/dot-on #6bfaff", "stroke": "var:home/onboarding/dot-done #78f293", "weight": 4.5, "radius": 0, "box": [761, 24, 57, 57]},
@@ -1275,16 +1252,16 @@
         {"k": "shape", "name": "On", "fill": "var:home/onboarding/dot-on #6bfaff", "stroke": "var:home/onboarding/dot-done #78f293", "weight": 4.5, "radius": 0, "box": [844, 24, 57, 57]},
         {"k": "shape", "name": "Dot 3", "fill": "var:home/onboarding/dot #440792", "stroke": "var:home/onboarding/dot-rim #6b0ce5", "weight": 4.5, "radius": 0, "box": [927, 24, 57, 57]},
         {"k": "shape", "name": "On", "fill": "var:home/onboarding/dot-on #6bfaff", "stroke": "var:home/onboarding/dot-done #78f293", "weight": 4.5, "radius": 0, "box": [927, 24, 57, 57]},
-        {"k": "instance", "name": "Pill", "main": "Onboarding/Pill", "props": {}, "box": [387, 140, 617, 102]},
-        {"k": "instance", "name": "Coins", "main": "Coin=Before", "props": {"Amount": "1500", "Coin": "Before"}, "box": [435, 141, 222.5, 94.6]},
-        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [435, 141, 63.5, 94.6]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [452.7, 141, 30, 94]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [451.1, 141, 30, 94]},
-        {"k": "text", "name": "Amount", "chars": "1500", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [510.5, 150.3, 147, 76]},
+        {"k": "instance", "name": "Pill", "main": "Onboarding/Pill", "props": {"Show time": false, "Time": "15 min"}, "box": [387, 140, 617, 102]},
+        {"k": "instance", "name": "Coins", "main": "Onboarding/Coins", "props": {"Amount": "1500"}, "box": [425, 141, 234.5, 94.6]},
+        {"k": "text", "name": "Amount", "chars": "1500", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [425, 150.3, 147, 76]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [596, 141, 63.5, 94.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [613.7, 141, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [612.1, 141, 30, 94]},
         {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Big", "props": {"Video": true, "Label": "Claim!", "Tone": "Claim", "Size": "Big"}, "box": [698, 137, 324, 107]},
-        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [759.4, 164, 133, 53]},
-        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [904.4, 172.2, 56.1, 36.6]},
-        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [904.4, 172.2, 56.1, 36.6]}
+        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/onboarding/text #ffffff", "box": [768.9, 168, 114, 45]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [894.9, 172.2, 56.1, 36.6]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [894.9, 172.2, 56.1, 36.6]}
       ]
     },
     "Onboarding/Intro card": {
@@ -1305,21 +1282,20 @@
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "No video is ready yet. Try again soon."},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
-        {"k": "text", "name": "Title", "chars": "Limited Offer", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [406, 27, 273, 53]},
-        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [384, 94, 333, 129]},
-        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 82, "fill": "GLINEAR[var:home/onboarding/gold #ffed26 0, var:home/onboarding/gold-deep #faa83e 100]", "box": [384, 94, 93, 129]},
-        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 82, "fill": "var:home/onboarding/text #ffffff", "box": [487, 94, 230, 129]},
+        {"k": "text", "name": "Title", "chars": "Limited Offer", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/onboarding/text #ffffff", "box": [406, 27, 234, 45]},
+        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [384, 94, 293, 113]},
+        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:home/onboarding/gold #ffed26 0, var:home/onboarding/gold-deep #faa83e 100]", "box": [384, 94, 81, 113]},
+        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [475, 94, 202, 113]},
         {"k": "instance", "name": "Starburst", "main": "Onboarding/Starburst", "props": {"Word": "Boost!"}, "box": [738, -34, 300, 290]},
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [770.5, 44.9, 235, 132.3]},
-        {"k": "instance", "name": "Length", "main": "Kind=Length", "props": {"Time": "15 min", "Kind": "Length"}, "box": [356, 203, 648, 102]},
-        {"k": "instance", "name": "Onboarding/Pill", "main": "Onboarding/Pill", "props": {}, "box": [356, 203, 648, 102]},
-        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [391, 220, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [398.8, 227.8, 46.5, 46.5]},
-        {"k": "text", "name": "Time", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/time #6b0ce5", "box": [472, 219, 143, 60]},
+        {"k": "instance", "name": "Length", "main": "Onboarding/Pill", "props": {"Show time": true, "Time": "15 min"}, "box": [356, 203, 648, 102]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [391, 223, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [398.7, 230.8, 46.5, 46.5]},
+        {"k": "text", "name": "Time", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/time #6b0ce5", "box": [472, 224, 143, 60]},
         {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Big", "props": {"Video": true, "Label": "Claim!", "Tone": "Claim", "Size": "Big"}, "box": [694, 200, 324, 107]},
-        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/text #ffffff", "box": [755.4, 227, 133, 53]},
-        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [900.4, 235.2, 56.1, 36.6]},
-        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [900.4, 235.2, 56.1, 36.6]}
+        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/onboarding/text #ffffff", "box": [764.9, 231, 114, 45]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [890.9, 235.2, 56.1, 36.6]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [890.9, 235.2, 56.1, 36.6]}
       ]
     },
     "Onboarding/Boost card / Size=Compact": {
@@ -1328,16 +1304,15 @@
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "No video is ready yet. Try again soon."},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 164]},
-        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [45, 49, 333, 129]},
-        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 82, "fill": "GLINEAR[var:home/onboarding/gold #ffed26 0, var:home/onboarding/gold-deep #faa83e 100]", "box": [45, 49, 93, 129]},
-        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 82, "fill": "var:home/onboarding/text #ffffff", "box": [148, 49, 230, 129]},
-        {"k": "instance", "name": "Starburst", "main": "Onboarding/Starburst", "props": {"Word": "It’s ON"}, "box": [411, -63, 300, 290]},
-        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [443.5, 15.9, 235, 132.3]},
-        {"k": "instance", "name": "Clock", "main": "Kind=Clock", "props": {"Time": "00:15:00", "Kind": "Clock"}, "box": [667, 29, 330, 102]},
-        {"k": "instance", "name": "Onboarding/Pill", "main": "Onboarding/Pill", "props": {}, "box": [667, 29, 330, 102]},
-        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [706, 49, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [713.8, 56.8, 46.5, 46.5]},
-        {"k": "text", "name": "Time", "chars": "00:15:00", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:home/onboarding/time #6b0ce5", "box": [752, 52, 205, 53]}
+        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [45, 30, 293, 113]},
+        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:home/onboarding/gold #ffed26 0, var:home/onboarding/gold-deep #faa83e 100]", "box": [45, 30, 81, 113]},
+        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [136, 30, 202, 113]},
+        {"k": "instance", "name": "Starburst", "main": "Onboarding/Starburst", "props": {"Word": "It’s ON"}, "box": [380, -63, 300, 290]},
+        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [412.5, 15.9, 235, 132.3]},
+        {"k": "instance", "name": "Clock", "main": "Onboarding/Pill", "props": {"Show time": true, "Time": "00:15:00"}, "box": [636, 29, 373, 102]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [671, 49, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [678.8, 56.8, 46.5, 46.5]},
+        {"k": "text", "name": "Time", "chars": "00:15:00", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:home/onboarding/time #6b0ce5", "box": [752, 50, 222, 60]}
       ]
     },
     "Onboarding/Coach line": {
@@ -1370,6 +1345,7 @@
       "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; app/assets/onboarding/reward-coins.webp, reward-sparks.webp",
       "props": {"Amount": "+1000 Coins"},
       "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/dim #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "text", "name": "Title", "chars": "Welcome Reward!", "font": "Baloo Regular", "size": 100, "fill": "var:home/onboarding/text #ffffff", "box": [0, 374, 1074, 157]},
         {"k": "text", "name": "Amount", "chars": "+1000 Coins", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:home/onboarding/gold-edge #ffcb10 16, var:home/onboarding/gold #ffed26 48, var:home/onboarding/gold-edge #ffcb10 84]", "box": [0, 1359, 1074, 157]},
         {"k": "text", "name": "Text", "chars": "Start playing to earn even more!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/text #ffffff", "box": [80, 1586, 913, 152]},

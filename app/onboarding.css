@@ -38,10 +38,13 @@
 .ob-vid .play { fill: var(--h-ob-video-play); }
 
 /* coins, pills, the clock */
-.ob-num { color: var(--h-ob-ink); }
+.ob-coins { display: flex; align-items: center; gap: calc(24 * var(--u)); }
+.ob-num { color: var(--h-ob-ink); font-size: calc(60 * var(--u)); font-weight: 700; white-space: nowrap; }
+.ob-coins img { flex: none; width: calc(65 * var(--u)); height: calc(93 * var(--u)); }
 .ob-pill { border-radius: calc(73 * var(--u)); background: var(--h-ob-pill); }
-.ob-clock { display: block; fill: var(--h-ob-time); }
-.ob-time { color: var(--h-ob-time); }
+.ob-pill.timed { display: flex; align-items: center; gap: calc(19 * var(--u)); padding: 0 calc(35 * var(--u)); box-sizing: border-box; }
+.ob-clock { display: block; flex: none; width: calc(62 * var(--u)); height: calc(62 * var(--u)); fill: var(--h-ob-time); }
+.ob-time { color: var(--h-ob-time); font-size: calc(48 * var(--u)); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ---------- a task: its panel, icon, words, coins and button; Claimed! ---------- */
 .ob-row { position: absolute; inset: 0; pointer-events: none; }
@@ -54,7 +57,7 @@
 .ob-card .ob-game { font-weight: 500; color: var(--h-ob-ink); }
 .ob-row.claimed .ob-panel { background: var(--h-ob-claimed); }
 .ob-row.claimed .ob-in { opacity: 0; transform: scale(.96); pointer-events: none; }
-.ob-claimed { color: var(--h-ob-text); -webkit-text-stroke: calc(8 * var(--u)) var(--h-ob-claimed-edge); paint-order: stroke fill;
+.ob-claimed { color: var(--h-ob-text);
   animation: ob-stamp .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
 
 /* ---------- the 2x coins: the offer, It's ON, and folded into one line while the Home is scrolled down ---------- */
