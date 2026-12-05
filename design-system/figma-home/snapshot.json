@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A2, frames named by state)": "31835:8227", "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10)": ["31955:868", "31955:2010", "31955:2144", "31955:2278", "31955:2412"]},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10)": ["31955:868", "31955:2010", "31955:2144", "31955:2278", "31955:2412"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -1074,7 +1074,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Card": {
       "id": "31831:5441", "size": [307, 91],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
@@ -1083,7 +1083,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Big": {
       "id": "31831:5448", "size": [324, 107],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
@@ -1092,7 +1092,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Popup": {
       "id": "31831:5455", "size": [817, 184],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
@@ -1101,7 +1101,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Card": {
       "id": "31831:5462", "size": [307, 91],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
@@ -1110,7 +1110,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Big": {
       "id": "31831:5469", "size": [324, 107],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
@@ -1119,7 +1119,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Popup": {
       "id": "31831:5476", "size": [817, 184],
-      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
@@ -1140,12 +1140,26 @@
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [192.1, 0, 30, 94]}
       ]
     },
-    "Onboarding/Starburst": {
+    "Onboarding/Starburst / Kind=Word": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "Starburst() in app/src/ui/onboarding-parts.js; .ob-star in app/onboarding.css",
+      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON); .ob-star in app/onboarding.css",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [32.5, 78.9, 235, 132.3]}
+      ]
+    },
+    "Onboarding/Starburst / Kind=2x coins": {
+      "id": "31929:7988", "size": [176, 170.1],
+      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"2x coins\"), on the Tasks and Roulette tiles and the ad while the 2x boost is on (Missions() and Ad() in app/src/screens/home-cards.js); .ob-star.badge in app/onboarding.css",
+      "props": {"Word": "Boost!"},
+      "layers": [
+        {"k": "text", "name": "2x", "chars": "2x", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [25, 38, 63, 94]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [96, 43, 55, 82]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [96, 57.7, 55, 55]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [102.2, 63.8, 41.8, 41.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [103.3, 65, 41.2, 41.2]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:amber/400 #ea7e00", "box": [111.3, 43, 26, 82]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [109.9, 43, 26, 82]}
       ]
     },
     "Onboarding/2X coins": {
@@ -1247,15 +1261,15 @@
     },
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection."},
+      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small (folded: It’s ON, or the offer with no video), .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, the line (Message) or folded Connecting… (Short message)",
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
         {"k": "text", "name": "Title", "chars": "Limited Offer", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [406, 27, 234, 45]},
         {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [384, 94, 293, 113]},
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [384, 94, 81, 113]},
         {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [475, 94, 202, 113]},
-        {"k": "instance", "name": "Starburst", "main": "Onboarding/Starburst", "props": {"Word": "Boost!"}, "box": [738, -34, 300, 290]},
+        {"k": "instance", "name": "Starburst", "main": "Kind=Word", "props": {"Word": "Boost!", "Kind": "Word"}, "box": [738, -34, 300, 290]},
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [770.5, 44.9, 235, 132.3]},
         {"k": "instance", "name": "Length", "main": "Onboarding/Pill", "props": {"Show time": true, "Time": "15 min"}, "box": [356, 203, 648, 102]},
         {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [391, 223, 62, 62]},
@@ -1269,19 +1283,15 @@
     },
     "Onboarding/Boost card / Size=Compact": {
       "id": "31833:5570", "size": [1038, 164],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection."},
+      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small (folded: It’s ON, or the offer with no video), .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, the line (Message) or folded Connecting… (Short message)",
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 164]},
         {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [45, 30, 293, 113]},
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [45, 30, 81, 113]},
         {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [136, 30, 202, 113]},
-        {"k": "instance", "name": "Starburst", "main": "Onboarding/Starburst", "props": {"Word": "It’s ON"}, "box": [380, -63, 300, 290]},
-        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [412.5, 15.9, 235, 132.3]},
-        {"k": "instance", "name": "Clock", "main": "Onboarding/Pill", "props": {"Show time": true, "Time": "00:15:00"}, "box": [636, 29, 373, 102]},
-        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [671, 49, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [678.8, 56.8, 46.5, 46.5]},
-        {"k": "text", "name": "Time", "chars": "00:15:00", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:purple/600 #6b0ce5", "box": [752, 50, 222, 60]}
+        {"k": "instance", "name": "Starburst", "main": "Kind=Word", "props": {"Word": "It’s ON", "Kind": "Word"}, "box": [380, -63, 300, 290]},
+        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [412.5, 15.9, 235, 132.3]}
       ]
     },
     "Onboarding/Coach line": {
@@ -1311,11 +1321,12 @@
     },
     "Onboarding/Welcome reward": {
       "id": "31834:5604", "size": [1074, 2394],
-      "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; app/assets/onboarding/reward-coins.webp, reward-sparks.webp",
+      "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; the Coin pile (app/assets/onboarding/coin-pile.webp) and app/assets/onboarding/reward-sparks.webp",
       "props": {"Amount": "+1000 Coins"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "text", "name": "Title", "chars": "Welcome Reward!", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [0, 374, 1074, 157]},
+        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [96, 769, 881, 496]},
         {"k": "text", "name": "Amount", "chars": "+1000 Coins", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [0, 1359, 1074, 157]},
         {"k": "text", "name": "Text", "chars": "Start playing to earn even more!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [80, 1586, 913, 152]},
         {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": true, "Label": "Claim Now!", "Tone": "Go", "Size": "Popup"}, "box": [129, 1837, 817, 184]},
@@ -1330,9 +1341,98 @@
       "props": {},
       "layers": []
     },
+    "Onboarding/Coin pile": {
+      "id": "31928:7988", "size": [881, 496],
+      "code": "a picture: app/assets/onboarding/coin-pile.webp (the coins and their shadow, transparent), in Reward() and DoubleOffer() in app/src/screens/onboarding-ui.js",
+      "props": {},
+      "layers": []
+    },
+    "Onboarding/No wifi": {
+      "id": "31930:8044", "size": [120, 104],
+      "code": "NoWifi() in app/src/ui/onboarding-parts.js, in BoostCard() when no video is ready; .ob-wifi in app/onboarding.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Wave 3", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [6.3, 16, 107.5, 22.3]},
+        {"k": "shape", "name": "Wave 2", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [23.9, 41, 72.1, 14.9]},
+        {"k": "shape", "name": "Wave 1", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [41.6, 66, 36.8, 7.6]},
+        {"k": "shape", "name": "Dot", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [52, 83, 16, 16]},
+        {"k": "shape", "name": "Cut", "fill": "", "stroke": "var:purple/600 #6b0ce5", "weight": 26, "radius": 0, "box": [18, 8, 82, 88]},
+        {"k": "shape", "name": "Slash", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [18, 8, 82, 88]}
+      ]
+    },
+    "Onboarding/Countdown": {
+      "id": "31931:8073", "size": [166, 166],
+      "code": "Countdown() in app/src/ui/onboarding-parts.js, on GET NOW! in DoubleOffer(); .ob-count in app/onboarding.css; the seconds are FLOW.double.time.seconds",
+      "props": {"Seconds": "7"},
+      "layers": [
+        {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 166, 166]},
+        {"k": "shape", "name": "Time left", "fill": "var:cyan/350 #08d8fd", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 166, 166]},
+        {"k": "text", "name": "Seconds", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:cyan/350 #08d8fd", "box": [0, 0, 166, 166]}
+      ]
+    },
+    "Onboarding/Double offer / Offer=Coins": {
+      "id": "31932:8073", "size": [1074, 2394],
+      "code": "DoubleOffer() in app/src/screens/onboarding-ui.js (kind \"double\": Offer=Coins, \"time\": Offer=Time; Doubled is twice Amount, Was and Now the flow's boost length and twice it); .ob-pop.offer, .ob-offer-card, .ob-doubled, .ob-for, .ob-x, .ob-keep in app/onboarding.css; the words are FLOW.double (design-system/onboarding-flow.json)",
+      "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "text", "name": "Title", "chars": "Double Coins", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
+        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [920, 722, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5966", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5967", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
+        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [96, 952, 881, 496]},
+        {"k": "text", "name": "Amount", "chars": "+1000", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 1483, 956, 126]},
+        {"k": "text", "name": "Doubled amount", "chars": "+2000", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [299, 1645.8, 339, 126]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [670, 1630, 105.8, 157.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [670, 1658.2, 105.8, 105.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [681.8, 1670, 80.4, 80.4]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [684.1, 1672.3, 79.3, 79.3]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 100, "fill": "var:amber/400 #ea7e00", "box": [699.5, 1630, 49, 157]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [696.8, 1630, 49, 157]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": true, "Label": "GET DOUBLE", "Tone": "Go", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "GET DOUBLE", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [290.4, 1886, 378, 76]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [688.4, 1892.7, 96.2, 62.7]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [688.4, 1892.7, 96.2, 62.7]},
+        {"k": "text", "name": "Claim", "chars": "Claim", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [59, 2161, 956, 76]}
+      ]
+    },
+    "Onboarding/Double offer / Offer=Time": {
+      "id": "31938:8090", "size": [1074, 2394],
+      "code": "DoubleOffer() in app/src/screens/onboarding-ui.js (kind \"double\": Offer=Coins, \"time\": Offer=Time; Doubled is twice Amount, Was and Now the flow's boost length and twice it); .ob-pop.offer, .ob-offer-card, .ob-doubled, .ob-for, .ob-x, .ob-keep in app/onboarding.css; the words are FLOW.double (design-system/onboarding-flow.json)",
+      "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "text", "name": "Title", "chars": "Double Time", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
+        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [920, 722, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5966", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5967", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
+        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [96, 952, 881, 496]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": true, "Label": "GET NOW!", "Tone": "Go", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "GET NOW!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [409.4, 1886, 307, 76]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [736.4, 1892.7, 96.2, 62.7]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [736.4, 1892.7, 96.2, 62.7]},
+        {"k": "text", "name": "Claim", "chars": "Claim", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [59, 2161, 956, 76]},
+        {"k": "instance", "name": "Onboarding/Starburst", "main": "Kind=Word", "props": {"Word": "Boost!", "Kind": "Word"}, "box": [667, 1189, 300, 290]},
+        {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [699.5, 1267.9, 235, 132.3]},
+        {"k": "instance", "name": "Onboarding/2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [334, 1525, 406.9, 157]},
+        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [334, 1525, 113, 157]},
+        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [460.9, 1525, 280, 157]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [184, 1687, 81, 81]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [194.1, 1697.1, 60.8, 60.8]},
+        {"k": "text", "name": "For", "chars": "For", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [285, 1682, 116, 91]},
+        {"k": "text", "name": "Was", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:green/150 #78f293", "box": [421, 1682, 214, 91]},
+        {"k": "text", "name": "Now", "chars": "30 min", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [655, 1682, 236, 91]},
+        {"k": "instance", "name": "Onboarding/Countdown", "main": "Onboarding/Countdown", "props": {"Seconds": "7"}, "box": [149, 1843, 166, 166]},
+        {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
+        {"k": "shape", "name": "Time left", "fill": "var:cyan/350 #08d8fd", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
+        {"k": "text", "name": "Seconds", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:cyan/350 #08d8fd", "box": [149, 1843, 166, 166]}
+      ]
+    },
     "Roulette/Wedge / Colour=Orange": {
       "id": "31951:620", "size": [269.5, 436],
-      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-sec.<colour> .fill, .rl-sec .edge in app/roulette.css",
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Fill", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
@@ -1341,7 +1441,7 @@
     },
     "Roulette/Wedge / Colour=Red": {
       "id": "31951:624", "size": [269.5, 436],
-      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-sec.<colour> .fill, .rl-sec .edge in app/roulette.css",
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Fill", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
@@ -1350,7 +1450,7 @@
     },
     "Roulette/Wedge / Colour=Blue": {
       "id": "31951:628", "size": [269.5, 436],
-      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-sec.<colour> .fill, .rl-sec .edge in app/roulette.css",
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Fill", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
@@ -1359,7 +1459,7 @@
     },
     "Roulette/Wedge / Colour=Purple": {
       "id": "31951:632", "size": [269.5, 436],
-      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-sec.<colour> .fill, .rl-sec .edge in app/roulette.css",
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Fill", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
@@ -1368,7 +1468,7 @@
     },
     "Roulette/Wedge / Colour=Green": {
       "id": "31951:636", "size": [269.5, 436],
-      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-sec.<colour> .fill, .rl-sec .edge in app/roulette.css",
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},

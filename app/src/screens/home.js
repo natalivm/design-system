@@ -76,6 +76,7 @@ export function Home({ nav }) {
   // (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
   // starts with the onboarding's amount (become() in core/player.js).
   const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
+  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
@@ -91,8 +92,8 @@ export function Home({ nav }) {
       <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} />
-      <${Ad} onOpen=${soon("Watch a video")} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} />
+      <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />
       <${Offer} onOpen=${soon("Unique Deals")} />

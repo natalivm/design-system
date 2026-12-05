@@ -551,8 +551,8 @@ FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
 FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')   # the native app's mission rows (the onboarding's "native" words)
 # where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
 FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
-           'popup': ('reward',), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
-FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'coins', 'bonus'),   # {n} {game} {time} are the app's; the build fills the rest
+           'popup': ('reward', 'double', 'time'), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'bonus'),   # {n} {game} {time} are the app's; the build fills the rest
              'cashout': ('amount', 'convert', 'wait')}     # all three are the app's: the balance, the Home's Convert in time, the clock
 
 
@@ -599,10 +599,11 @@ def flow_load(name='onboarding'):
 def onboarding_key(at):
     """Which moment of the onboarding a state is, as a short key. The web app (app/src/core/onboarding.js, key()) works it out the same
     way from where the player is, so it can say which state that is; here every state has to have a key of its own. A state for when no
-    video is ready (at.noAd) is its twin's key and ":noad". A wait over a card other than the tasks (the video of Mission complete's bonus or of the 2x offer) names the card."""
+    video is ready (at.noAd) is its twin's key and ":noad". A wait or a popup over a card other than the tasks (the video of Mission complete's
+    bonus or of the 2x offer, the double offer of the bonus or of the boost) names the card."""
     if at.get('step') == 'intro': k = 'intro'
     elif at.get('wait'): k = 'wait:' + at['wait'] + (':' + at['card'] if at.get('card') else '')
-    elif at.get('popup'): k = 'popup:' + at['popup']
+    elif at.get('popup'): k = 'popup:' + at['popup'] + (':' + at['card'] if at.get('card') else '')
     elif at.get('play'): k = 'play:' + at['play']
     elif at.get('card'): k = at['card'] + (':compact' if at.get('compact') else '')
     else: k = '%s:%d:%s' % (at.get('step') or 'task', at.get('task', 0), at.get('status', 'go'))
@@ -611,7 +612,7 @@ def onboarding_key(at):
 
 def _onboarding_checks(f, bad, byid):
     """The onboarding's own: the tasks, where each state puts the web app (its "at", FLOW_AT), the scenarios (each starts at a state), and
-    the amounts the build fills in: {minutes} and {coins} in the web app's words, {bonus} and {minutes} in the native app's ("native": the
+    the amounts the build fills in: {minutes}, {doubled} (twice the minutes) and {coins} in the web app's words, {bonus} and {minutes} in the native app's ("native": the
     previous design's words, which the native app still shows)."""
     n = len(f['missions'])
     for i, m in enumerate(f['missions']):
@@ -647,7 +648,7 @@ def _onboarding_checks(f, bad, byid):
             return v
         return fill
     f['native'] = filler({'bonus': '{:,}'.format(nat['bonus']['coins']), 'minutes': str(nat['boost']['minutes'])})(nat)
-    web = filler({'minutes': str(f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})
+    web = filler({'minutes': str(f['boost']['minutes']), 'doubled': str(2 * f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})
     return {k: v if k == 'native' else web(v) for k, v in f.items()}
 
 
