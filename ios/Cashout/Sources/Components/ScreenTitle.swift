@@ -4,8 +4,8 @@ import SwiftUI
 /// the Figma component "Screen title", and HeadTitle in the web app (app/src/ui/screen-head.js, .head-title in
 /// app/events.css). It is text, not a picture, drawn the same way as on the web:
 ///
-/// - Baloo 2 ExtraBold, white, 72 Figma pixels, a line per item of `lines`, the lines 113 Figma pixels apart (Figma's
-///   automatic line height for Baloo 72).
+/// - Baloo 2 ExtraBold, white, 72 Figma pixels, a line per item of `lines` (Figma's Line 1 and Line 2), the lines 82 Figma
+///   pixels apart, each line's letters where Figma's box of 113 (Baloo 72's own line height) puts them.
 /// - A 5 px black outline outside the letters (palette black).
 /// - A hard shadow 4 px down in #0c23cf (palette navy/200): the outlined letters again, in that colour.
 ///
@@ -20,7 +20,8 @@ struct ScreenTitle: View {
     private static let shadow = Color(red: 12 / 255, green: 35 / 255, blue: 207 / 255)       // #0c23cf, navy/200
 
     private var size: CGFloat { 72 * unit }
-    private var line: CGFloat { 113 * unit }
+    private var line: CGFloat { 82 * unit }
+    private var lead: CGFloat { (113 - 82) / 2 * unit }   // a line 82 tall starts this far below Figma's box of 113
     private var outline: CGFloat { 5 * unit }
     private var drop: CGFloat { 4 * unit }
 
@@ -36,16 +37,17 @@ struct ScreenTitle: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    /// The lines, each in a box `line` tall with the letters centred in it, as CSS sets a line-height.
+    /// The lines, each in a box `line` tall with the letters centred in it, as CSS sets a line-height, from `lead` down.
     private var letters: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
-                Text(line)
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, text in
+                Text(text)
                     .font(.custom(Self.font, fixedSize: size))
                     .fixedSize()
                     .frame(height: line, alignment: .leading)
             }
         }
+        .padding(.top, lead)
     }
 
     /// The letters with the outline round them: copies of the letters around a circle `outline` wide, and the letters.

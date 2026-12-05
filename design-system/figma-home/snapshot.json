@@ -219,8 +219,8 @@
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [0, 377.6, 1038, 141.4]},
         {"k": "shape", "name": "Rectangle 7495", "fill": "GLINEAR[var:alpha/navy-350 0% #053183@0 0, var:navy/350 #053183 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
         {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[var:blue/650 #1154d0 93.2, var:blue/500 #0b7abf 96.9]", "stroke": "GLINEAR[var:blue/400 #3396ea 0, var:blue/450 #5487de 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [564, 451.1, 173, 45]},
-        {"k": "text", "name": "$ 59,093", "chars": "$ 59,093", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [753, 435.6, 258, 76]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [575, 451.1, 173, 45]},
+        {"k": "text", "name": "$ 59,093", "chars": "$59,093", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [764, 435.6, 247, 76]},
         {"k": "shape", "name": "Vector 1995", "fill": "var:navy/700 #171b20", "stroke": "", "weight": 0, "radius": "mixed", "box": [382, 431.6, 55, 87]},
         {"k": "shape", "name": "Rectangle 7496", "fill": "GLINEAR[var:pink/500 #e7128e 10.1, var:pink/500 #e7128e 89.9, var:pink/400 #e65fa8 97.1]", "stroke": "GLINEAR[var:red/500 #df165c 0, var:red/300 #ff82b4 100]", "weight": 3, "radius": "mixed", "box": [0, 387.1, 424.5, 131.9]},
         {"k": "shape", "name": "Vector 1172", "fill": "var:yellow/100 #ffed26", "stroke": "var:orange/800 #401d02", "weight": 4, "radius": 0, "box": [216.7, 421.5, 39.4, 62]},
@@ -429,11 +429,12 @@
       ]
     },
     "Screen title": {
-      "id": "31669:2535", "size": [309, 226],
-      "code": "HeadTitle in app/src/ui/screen-head.js (lines = the title's lines, at = the text's x, y and width); .head-title in app/events.css; Events, Leaderboard, Tasks and Money Safe",
-      "props": {"Title": "Exclusive\nEvents"},
+      "id": "31669:2535", "size": [309, 195],
+      "code": "HeadTitle in app/src/ui/screen-head.js (lines = Line 1 and, with Two lines, Line 2; at = the title's x, y and width); .head-title in app/events.css (lines 82 apart); Events, Leaderboard, Tasks and Money Safe",
+      "props": {"Line 1": "Exclusive", "Line 2": "Events", "Two lines": true},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Exclusive\nEvents", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 0, 309, 226]}
+        {"k": "text", "name": "Line 1", "chars": "Exclusive", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 0, 309, 113]},
+        {"k": "text", "name": "Line 2", "chars": "Events", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 82, 223, 113]}
       ]
     },
     "Band": {
@@ -539,14 +540,14 @@
     },
     "Events/Card / Month=August": {
       "id": "31714:4439", "size": [1038, 520],
-      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug), which opens screens/trove.js (#/events/trove); counts down from START.event in app/src/core/clock.js; the Home event banner's art (app/assets/home/banner-bg.webp, banner-title.webp, banner-box.webp; the box hops, .box-hop in app/trove.css) and its emerald bar (Trove/Emerald bar)",
+      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug), which opens screens/trove.js (#/events/trove); counts down from START.event in app/src/core/clock.js; the Home event banner's art (app/assets/home/banner-bg.webp, banner-box.webp; the box hops, .box-hop in app/trove.css) and its emerald bar (Trove/Emerald bar)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "shape", "name": "Rectangle 7643", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 194.5, 323, 157]},
         {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [111, 309.5, 137, 94]},
-        {"k": "text", "name": "Win", "chars": "Win", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [105, 141.5, 104, 94]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [103, 141.5, 208, 94]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1000 /  2000"}, "box": [485, 398.5, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [551, 423.3, 420, 59.5]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [551, 423.5, 220, 59]},

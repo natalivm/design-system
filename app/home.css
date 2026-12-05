@@ -45,8 +45,9 @@
 
 /* the event banner */
 .hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-grey-100); color: var(--p-white); }
-/* Win the $4,000 Prize: Baloo in yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the fill) */
-.hm-banner .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+/* Win the $4,000 Prize, on the Home banner and the Events August card: Baloo in yellow/100 with Figma's 8 px navy/600 stroke outside the
+   letters (a stroke twice as wide, under the fill) */
+.hm-banner .prize, .ev-art .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
 .hm-banner .timer { font-weight: 500; }
 
 /* today's goal and Double Your Coins: the title and the timer over the blue card with the bar */

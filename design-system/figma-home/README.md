@@ -26,7 +26,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Home/Game card - <game>` (seven: Domino Legends, Yatzy, Water Sort Puzzle, Spades Stars, Domino Legends 2, Ball Sort Puzzle, Yatzy 2) | `Games()` and `GAMES`; `.game`, `.lb` (the speed label is a library instance: Hyper, Fast or Slow; the amount is its text) |
 | `Home/Offer wall` | `Offer()`; `.hm-offer` (a local copy of the library `offerwall`) |
 | `Tab bar` (set: `Current` = Home, Events, Leaderboard) | `TabBar` in `app/src/ui/tab-bar.js` (`on`); `.hm-tabs`, `.tab` in `app/home.css` |
-| `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (one line of `Title` per item of `lines`); `.head-title` in `app/events.css`. In SwiftUI: `ScreenTitle` in `ios/Cashout/Sources/Components/ScreenTitle.swift` |
+| `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (`lines` = `Line 1` and, with `Two lines`, `Line 2`); `.head-title` in `app/events.css`. In SwiftUI: `ScreenTitle` in `ios/Cashout/Sources/Components/ScreenTitle.swift` |
 | `Band` (`Text`, `Show text`) | `Band` in `app/src/ui/screen-head.js`; `.band` |
 | `Events/Month row` (`Month`, `When`, `Clock`) | `Row()` in `app/src/screens/events.js`; `.ev-row` |
 | `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art` (`.aug`, `.jul`). August shows the Home event banner's pictures and its `Trove/Emerald bar` |
@@ -107,5 +107,5 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 - **New component or layer.** The diff lists it; add it to the app, then to the snapshot.
 - **Variables.** Add a variable in Figma with its CSS name as WEB code syntax, add the custom property to `app/home.css`, and `check` will keep the two honest.
 - **A new section on the screen.** Add it as a component, then place an instance in the screen frames (and add it to `snapshot.json`).
-- **The title.** `Screen title` is the text itself, with the line break where the app breaks it (`Exclusive` / `Events`). Figma's Baloo is drawn in the app with Baloo 2 ExtraBold at Figma's line height (113 for Baloo 72), placed at the text's x and y in Figma, and the black stroke and navy shadow in CSS (`app/src/ui/screen-head.js` says how).
+- **The title.** `Screen title` is two texts on `Baloo/Regular/72`, `Line 1` and `Line 2`, 82 apart (an auto layout with negative spacing: a line height of its own would take the text off its style), with `Two lines` off for a one-line title. Figma's Baloo is drawn in the app with Baloo 2 ExtraBold, its lines 82 apart, placed at the title's x and y in Figma, and the black stroke and navy shadow in CSS (`app/src/ui/screen-head.js` says how).
 - **What the app does not take from the components.** The entrance motion is the app's own, calmer than the designer's prototype on the original frames (which slid the band in and bounced the rows): the cards come up a little and fade in, one after another, and the header and the band stay still (`.enter` in `app/events.css`).

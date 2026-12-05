@@ -8,7 +8,6 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 | File | Figma node |
 |---|---|
 | `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`): the emerald forest, the whole 1033 x 529 picture, placed with Figma's numbers (the banner and the Events August card crop it differently) |
-| `banner-title.webp` | `31504:1042`, "Win $4,000 Prize" (Baloo, yellow with a navy outline), at twice its size: the Events August card's title. The Home banner's "Win the $4,000 Prize" is text (`.hm-banner .prize`) |
 | `banner-box.webp` | `31775:11090`, the mystery box, at twice its size (it hops) |
 | `top-coin.png`, `top-arrow.svg`, `top-cash.svg` | `31486:6001`, `31486:5995`, `31486:6012` |
 | `dyc-target.png`, `dyc-2x.png`, `dyc-fire.png` | `31486:6433`, `31486:6399`, `31486:6441` (cut out) |

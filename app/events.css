@@ -20,10 +20,12 @@
 .screen.ld { --u: calc(100cqw / 1080); }
 .clock { display: block; fill: currentColor; }
 
-/* the title: Baloo, white, a 5 px gradient stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how) */
+/* the title: Baloo, white, a 5 px black stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how). Figma's lines
+   are 82 apart, each in a box 113 tall (Baloo 72's own line height): a CSS line 82 tall puts the letters where Figma's are when the text
+   starts (113 - 82) / 2 = 15.5 below Figma's y */
 .head-title {
-  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
-  font: 800 calc(72 * var(--u)) / calc(113 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc((var(--y) + 15.5) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
+  font: 800 calc(72 * var(--u)) / calc(82 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
  color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
