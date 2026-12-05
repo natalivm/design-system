@@ -74,9 +74,10 @@
 /* ---------- Roulette/Super Spin: the line, Roulette/Progress bar (Part = Track, Fill) and the count ---------- */
 .rl-line { font-weight: 500; color: var(--p-white); }
 .rl-line em { font-style: normal; color: var(--p-amber-200); }
-.rl-track { border-radius: calc(36 * var(--u)); background: var(--p-navy-600); }
-.rl-fill { border-radius: calc(36 * var(--u)); background: var(--p-green-100); box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--p-navy-600); transition: width .6s var(--push); }
-.rl-count { font-weight: 700; color: var(--p-white); }
+.rl-track { border-radius: calc(40 * var(--u)); background: var(--p-alpha-white-40); }
+.rl-fill { border-radius: calc(40 * var(--u)); background: var(--p-green-100); box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--p-navy-600); transition: width .6s var(--push); }
+/* the count, inside the bar: white with the navy/600 outline (as the wheel's words and the Trove's count), so it reads on the fill and the track */
+.rl-count { font-weight: 700; color: var(--p-white); -webkit-text-stroke: calc(8 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
 
 /* ---------- Roulette/Footer and Roulette/Button ---------- */
 .rl-spins { font-weight: 500; color: var(--p-white); }

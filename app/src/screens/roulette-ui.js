@@ -150,8 +150,8 @@ export function RouletteLayer() {
         </div>
       </div>
       <div class="rl-bottom">
-        <${SuperSpin} x=${93} y=${40} count=${s.count} />
-        <${Footer} x=${0} y=${270} spins=${held == null ? s.spins : held} pop=${bump} button=${button} onClose=${() => roulette.close()} />
+        <${SuperSpin} x=${93} y=${20} count=${s.count} />
+        <${Footer} x=${0} y=${262} spins=${held == null ? s.spins : held} pop=${bump} button=${button} onClose=${() => roulette.close()} />
       </div>
     </div>
     ${s.ad && html`<${WaitLine} line=${FLOW.video.title} />`}

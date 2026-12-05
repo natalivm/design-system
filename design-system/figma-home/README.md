@@ -67,9 +67,10 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Roulette/Hub` | `Hub()`; `.rl-hub`, the picture `app/assets/roulette/hub.webp` |
 | `Roulette/Rim` (Glow, Shade, Gold and 14 `Roulette/Light`) | `Rim()` (`lights`: "chase" while it turns, "win" when it stops); `.rl-rim`. `Roulette/Light` is `Light()`, `.rl-light` |
 | `Roulette/Pin` | `Pin()`; `.rl-pin`, `.rl-pinbox` (it gives as each section's edge goes by: `.tick0`, `.tick1`) |
-| `Roulette/Super Spin` (`Count`; the bar is `Roulette/Progress bar`, Track and Fill) | `SuperSpin()` (`count`); `.rl-super`, `.rl-line`, `.rl-track`, `.rl-fill`, `.rl-count`; the flame is `app/assets/roulette/super-spin.webp` |
+| `Roulette/Super Spin` (the line on `Jakarta/Medium/48`, SUPER SPIN in amber; `Bar` exposed: its `Spins` is the count) | `SuperSpin()` (`count`); `.rl-super`, `.rl-line`; the flame is `app/assets/roulette/super-spin.webp` |
+| `Roulette/Super Spin bar` (set: `Spins` = 0 to 10, only the bar and the count; as `Money Safe/Gem bar`) | `SpinBar()` (`spins`); `Roulette/Progress bar` 846 x 80, the Track in `alpha/white 40%` (it shows on the dim) at full length and the Fill 846 x spins / 10 (none at 0); the count inside it on `Jakarta/Bold/52`, white with a `navy/600` outline (`.rl-track`, `.rl-fill`, `.rl-count`) |
 | `Roulette/Button` (`Label`, `Video`, `Free`, `Spinning`; one component, no variants) | `Button()` (`label`, `video`, `free`, `spinning`); `.rl-btn`, `.rl-btn.spinning`, `.rl-free`, `.rl-lbl`. `Video` is `Onboarding/Video icon` (`VideoIcon()`) |
-| `Roulette/Footer` (`Spins`; `Button` exposed) | `Footer()` (`spins`, `button`, `onClose`); `.rl-spins` (it pops when free spins land), `.rl-close` |
+| `Roulette/Footer` (`Spins`, on `Jakarta/Medium/48`; `Button` exposed) | `Footer()` (`spins`, `button`, `onClose`); `.rl-spins` (it pops when free spins land), `.rl-close` |
 | `Roulette/Dim` | `.rl-dim` (`alpha/black 75%`, under the Cash Roulette; the onboarding's `Onboarding/Dim` is 90%) |
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
@@ -83,7 +84,7 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 
 - **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
   words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the
-  instance (`Money Safe/Gem bar` in `Money Safe/Header`), so the big one is not copied per state.
+  instance (`Money Safe/Gem bar` in `Money Safe/Header`, `Roulette/Super Spin bar` in `Roulette/Super Spin`), so the big one is not copied per state.
 - **Progress bars:** one per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar` for the Home tiles,
   `Trove/Progress bar` for the Trove header and the Events August card, `Roulette/Progress bar` for the Super Spin), each a set of two parts, `Part=Track` and `Part=Fill`. Each
   colour lives once, on its part: change it there and every bar of that feature follows. A bar is placed as a Track at full length

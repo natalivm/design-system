@@ -6,8 +6,9 @@ export default {
   title: "Roulette/Progress bar",
   parameters: {
     ...docs(
-      "The Super Spin bar, in two parts: the Track at its full length and the Fill, as long as the count (846 x count / 10, never under " +
-        "52, none at 0). Each colour lives once, on its part.",
+      "The Super Spin bar, in two parts, 80 tall: the Track at its full length (alpha/white 40%, so it shows on the dim) and the Fill, " +
+        "as long as the count (846 x count / 10, never under 80, none at 0). Each colour lives once, on its part. Roulette/Super Spin " +
+        "bar places them.",
       "Roulette/Progress bar",
     ),
     stage: { w: BAR.w, h: BAR.h, dim: true },

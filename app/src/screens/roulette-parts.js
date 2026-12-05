@@ -7,7 +7,8 @@
      Rim       the gold ring over the disc's edge, its 14 Lights and the pink glow around it; it stays still
      Light     one of the rim's lights
      Pin       the pin at the top that says which section won; it ticks as the sections go by
-     SuperSpin Spin 10 times for a SUPER SPIN, its Progress bar (Part = Track, Fill) and the count
+     SuperSpin Spin 10 times for a SUPER SPIN, its Bar (SpinBar) and the flame
+     SpinBar   Roulette/Super Spin bar (Spins = 0 to 10): the Progress bar (Part = Track, Fill) and the count inside it
      Button    Spin it! (Video: the video icon; Free: the ribbon; Spinning: grey, it does not answer)
      Footer    SPINS AVAILABLE, the Button and Close x
 
@@ -109,17 +110,27 @@ export const Pin = ({ tick = 0 }) => html`<svg class=${"rl-pin" + (tick ? " tick
   <circle class="dot" cx="55" cy="54" r="24" />
 </svg>`;
 
-/* ---------- Roulette/Super Spin: Spin 10 times for a SUPER SPIN, the bar and the count ----------
-   The bar is Roulette/Progress bar: the Track at its full length and the Fill as long as the count, each colour once, on its part */
-export const BAR = { w: 846, h: 52 };
+/* ---------- Roulette/Super Spin bar: Spins = 0 to 10 ----------
+   Roulette/Progress bar, the Track at its full 846 and the Fill as long as the count (846 x spins / 10, never under 80, none at 0), each
+   colour once, on its part; the count inside it on Jakarta/Bold/52, white with a navy/600 outline. 846 x 80, as the app's other bars */
+export const BAR = { w: 846, h: 80 };
+export function SpinBar({ x = 0, y = 0, spins = 3 }) {
+  const n = Math.max(0, Math.min(SUPER, spins));
+  return html`<span class="f rl-bar" style=${at(x, y, BAR.w, BAR.h)}>
+    <span class="f rl-track" style=${at(0, 0, BAR.w, BAR.h)}></span>
+    ${n > 0 && html`<span class="f rl-fill" style=${at(0, 0, n2(Math.max(BAR.h, (BAR.w * n) / SUPER)), BAR.h)}></span>`}
+    <span class="t c mid rl-count" style=${at(0, 0, BAR.w, BAR.h, 52)}>${n}/${SUPER}</span>
+  </span>`;
+}
+
+/* ---------- Roulette/Super Spin: Spin 10 times for a SUPER SPIN (Jakarta/Medium/48, SUPER SPIN in amber), its Bar and the flame ----------
+   count: the exposed Bar's Spins */
 export function SuperSpin({ x = 0, y = 0, count = 3 }) {
   const n = Math.max(0, Math.min(SUPER, count));
-  return html`<div class="f rl-super" style=${at(x, y, 894, 146)} role="img" aria-label=${`${n} of ${SUPER} spins to a Super Spin`}>
-    <p class="t c rl-line" style=${at(0, 4, 894, null, 36)}>Spin ${SUPER} times for a <em>SUPER SPIN</em></p>
-    <span class="f rl-track" style=${at(0, 75, BAR.w, BAR.h)}></span>
-    ${n > 0 && html`<span class="f rl-fill" style=${at(0, 75, n2(Math.max(BAR.h, (BAR.w * n) / SUPER)), BAR.h)}></span>`}
-    <span class="t c rl-count" style=${at(0, 71, BAR.w, null, 48)}>${n}/${SUPER}</span>
-    <img class="f" style=${at(772.59, -9.39, 131, 165)} src=${R("super-spin.webp")} alt="" />
+  return html`<div class="f rl-super" style=${at(x, y, 894, 206)} role="img" aria-label=${`${n} of ${SUPER} spins to a Super Spin`}>
+    <p class="t c rl-line" style=${at(0, 0, 894, 60, 48)}>Spin ${SUPER} times for a <em>SUPER SPIN</em></p>
+    <${SpinBar} x=${0} y=${100} spins=${n} />
+    <img class="f" style=${at(763, 41, 131, 165)} src=${R("super-spin.webp")} alt="" />
   </div>`;
 }
 
@@ -139,7 +150,7 @@ export function Button({ x = 0, y = 0, label: words = "Spin it!", video = false,
    pop: a number that, when it changes, makes SPINS AVAILABLE pop (free spins have landed on it) */
 export function Footer({ x = 0, y = 0, spins = 0, button = {}, pop = 0, onClose }) {
   return html`<div class="f rl-foot" style=${at(x, y, 1080, 400)}>
-    <p class=${"t c rl-spins" + (pop ? " pop" : "")} key=${"s" + pop} style=${at(0, 0, 1080, null, 36)}>SPINS AVAILABLE: ${spins}</p>
+    <p class=${"t c rl-spins" + (pop ? " pop" : "")} key=${"s" + pop} style=${at(0, 0, 1080, null, 48)}>SPINS AVAILABLE: ${spins}</p>
     <${Button} x=${131.5} y=${85} ...${button} />
     <button class="t c rl-close" style=${at(432, 322, 216, 78, 60)} disabled=${button.spinning} onClick=${press(onClose || (() => {}))}>Close x</button>
   </div>`;
