@@ -521,7 +521,7 @@ export const FLOW = {
    "figma": "31803:14489",
    "native": null,
    "web": true,
-   "what": "Scrolled down, the card folds into one line (2X COINS, It's ON, the clock); back at the top it opens again.",
+   "what": "Scrolled down, the card folds into one line (2X COINS, It's ON, the clock); back at the top it opens again, and the fox springs back in.",
    "at": {
     "card": "on",
     "compact": true

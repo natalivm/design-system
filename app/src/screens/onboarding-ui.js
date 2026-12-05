@@ -101,9 +101,14 @@ export function BoostCard({ s }) {
     sc.addEventListener("scroll", f, { passive: true });
     return () => sc.removeEventListener("scroll", f);
   }, [on]);
+  // each time the folded card opens again the fox comes back with a spring (.fox.back in app/onboarding.css): a new picture, so it plays anew
+  const opens = useRef({ small, n: 0 });
+  if (opens.current.small && !small) opens.current.n++;
+  opens.current.small = small;
+  const back = opens.current.n;
   const offline = navigator.onLine === false;
   return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "")}>
-    <img class="f ob-art fox" style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
+    <img class=${"f ob-art fox" + (back ? " back" : "")} key=${"fox" + back} style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
     <span class="ob-mv twox" style=${small ? "--mx:45;--my:30" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
     <span class="ob-mv star" style=${small ? "--mx:380;--my:-63" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} word=${on ? B.on : B.offer} /></span>

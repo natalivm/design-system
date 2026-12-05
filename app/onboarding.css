@@ -71,6 +71,10 @@
 .ob-card.small { overflow: hidden; }
 .ob-card .fox, .ob-card .lim { transition: opacity .3s, transform .45s var(--push); }
 .ob-card.small .fox, .ob-card.small .lim { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
+/* opened again (back at the top): the fox springs up from its feet once the card has mostly grown, overshoots, wobbles and settles.
+   backwards: the animation holds its start during the delay and lets go at the end, so folding again still hides the fox */
+.ob-card .fox.back { transform-origin: 45% 96%; animation: ob-fox-back .8s .15s backwards; }
+.ob-card.small .fox.back { animation: none; }
 .ob-mv { position: absolute; left: 0; top: 0; transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); transition: transform .45s var(--push); }
 .ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(72 * var(--u)) / calc(67 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
   letter-spacing: calc(-.57 * var(--u)); color: var(--h-ob-text); }
@@ -140,6 +144,14 @@
 @keyframes ob-tap { 0%, 100% { transform: none; } 45% { transform: translate(calc(-12 * var(--u)), calc(-16 * var(--u))) scale(.94); } }
 @keyframes ob-throb { 0%, 100% { transform: none; } 50% { transform: scale(1.04) rotate(-2deg); } }
 @keyframes ob-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes ob-fox-back {
+  0% { opacity: 0; transform: translateY(calc(24 * var(--u))) scale(.45) rotate(-14deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  14% { opacity: 1; }
+  42% { transform: translateY(calc(-20 * var(--u))) scale(1.08) rotate(5deg); animation-timing-function: ease-in-out; }
+  62% { transform: translateY(calc(4 * var(--u))) scale(.97) rotate(-3deg); animation-timing-function: ease-in-out; }
+  80% { transform: translateY(calc(-3 * var(--u))) scale(1.01) rotate(1deg); animation-timing-function: ease-out; }
+  100% { opacity: 1; transform: none; }
+}
 @keyframes ob-hint-pop {
   0% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--h-ob-claim) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   8% { scale: 1.08; animation-timing-function: ease-in-out; }
