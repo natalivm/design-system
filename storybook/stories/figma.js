@@ -1,16 +1,18 @@
 /* What Figma says about a component, for its page here: a link to it, its properties, and where it lives in the app. It is read from
-   design-system/figma-home/snapshot.json (the last extract of the Figma file, with a "code" line per component), so the Storybook never
-   says something the snapshot does not. figma("Onboarding/Button") finds the component, or the variants of a set ("... / Tone=Go, ..."). */
+   design-system/figma-home/snapshot.json (the last extract of the Figma file's Home page, with a "code" line per component) and, for the
+   cash-out's components on the page "Home - Cash out", cashout-components.json beside it, so the Storybook never says something they do
+   not. figma("Onboarding/Button") finds the component, or the variants of a set ("... / Tone=Go, ..."). */
 import snap from "../../design-system/figma-home/snapshot.json";
+import cashout from "../../design-system/figma-home/cashout-components.json";
 
 export const FILE = "xx3Wl01iiG5MWSoqtC0vz8";
 export const link = (id) => `https://www.figma.com/design/${FILE}/?node-id=${id.replace(":", "-")}`;
 const esc = (s) => String(s).replace(/([*_<>])/g, "\\$1");
 
 export function figma(name) {
-  const C = snap.components;
+  const C = { ...snap.components, ...cashout.components };
   const parts = C[name] ? [[name, C[name]]] : Object.keys(C).filter((k) => k.startsWith(name + " / ")).map((k) => [k, C[k]]);
-  if (!parts.length) return `**Figma:** not in the snapshot yet (${esc(name)}). Add the component in Figma, then to snapshot.json.`;
+  if (!parts.length) return `**Figma:** not in the snapshot yet (${esc(name)}). Add the component in Figma, then to snapshot.json (or cashout-components.json).`;
   const [, first] = parts[0];
   const out = [];
   if (parts.length === 1) out.push(`**Figma:** [${esc(name)}](${link(first.id)}), ${first.size[0]} × ${first.size[1]}`);

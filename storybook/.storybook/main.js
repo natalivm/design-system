@@ -4,8 +4,8 @@ const config = {
   framework: "@storybook/html-vite",
   stories: ["../docs/**/*.mdx", "../stories/**/*.stories.js"],
   addons: ["@storybook/addon-docs"],
-  // the app's pictures, at the path its code asks for them (assets/...)
-  staticDirs: [{ from: "../../app/assets", to: "/assets" }],
+  // the app's pictures, at the path its code asks for them (assets/...); the cash-out's two icons are copied there by tools/build.py
+  staticDirs: [{ from: "../../app/assets", to: "/assets" }, { from: "../../tools/assets/icons", to: "/assets/cashout" }],
   core: { disableTelemetry: true },
   async viteFinal(cfg) {
     cfg.server = { ...cfg.server, fs: { ...(cfg.server && cfg.server.fs), allow: [".."] } };

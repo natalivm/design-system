@@ -10,3 +10,6 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-stage > .band { top: 0; }
 /* the app's overlay covers its frame; here it covers the page, for a toast */
 #overlay { position: fixed; z-index: 10; }
+/* a cash-out part, in points (parameters.points): the font and ink the app's layer gives it (.cox in app/cashout.css) */
+.sb-co { margin: 0 auto; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sb-co button { font-family: inherit; }

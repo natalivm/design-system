@@ -60,6 +60,8 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
 
+`cashout-components.json` is the same record for the cash-out's components, on the page "Home - Cash out" (section "5 · Components"): per component or variant its id, size and properties, and its `code` line. It has no layers: the cash-out is drawn with the 393-pt tokens (`design-system/tokens.json`), not the palette. The Storybook reads both (its **Cash out** pages).
+
 ## Figma rules
 
 Kept for every change made here (also in `CLAUDE.md` at the root of the repo, and in `design-system/rules.md`, which adds the app's
