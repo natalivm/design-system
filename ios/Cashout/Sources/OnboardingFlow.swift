@@ -7,8 +7,8 @@ enum OnboardingFlow {
     struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }
     static let missions: [Mission] = [
         Mission(title: "Collect the welcome bonus", reward: "1,000", coins: 1000, total: 0),
-        Mission(title: "Win 1 regular level", reward: "1,000", coins: 1000, total: 1),
-        Mission(title: "Play 10 levels in Kitchen Ninja", reward: "1,500", coins: 1500, total: 10),
+        Mission(title: "Play 1 level in Domino", reward: "1,000", coins: 1000, total: 1),
+        Mission(title: "Play 1 level in WaterSort", reward: "1,000", coins: 1000, total: 1),
     ]
     static let bonusCoins = 1500
     static let boostMinutes = 15
@@ -80,5 +80,9 @@ enum OnboardingFlow {
     enum Video {
         static let title = "Rewarded video"
         static let note = "Your reward unlocks when it ends"
+        /// when no rewarded video is ready: the congrats button, and the line that replaces the boost button (online, offline)
+        static let claim = "Claim"
+        static let noBoost = "No video is ready right now, so the boost is not available."
+        static let offline = "You’re offline. Check your internet connection to get the boost."
     }
 }

@@ -1,7 +1,7 @@
 /* The referral program in the app (screens/referral-ui.js, logic in core/referral.js): the invite banner on the Home, the three pages and the
    layer over everything. It is the Referral prototype's own design (tools/src/referral.html) at real size, from the design system's tokens
    (tokens.css): the pages are fluid like any native screen, the banner is Home-shaped (Figma pixels, see home.css), and the popups are the
-   design system's Popup (tools/src/popup.css) with `.rfx ` in front of each selector, as the onboarding's are with `.obx `.
+   design system's Popup (tools/src/popup.css) with `.rfx ` in front of each selector.
    Every class here starts with `rf-` (or lives under .rfx or .screen.rf) because the Home has its own short ones (.f, .t, .info). */
 
 /* the prototype's names for the design system's styles, and the tints worked out from tokens so a token change carries through */

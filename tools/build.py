@@ -366,7 +366,7 @@ def boost_css():
 
 
 def glow_js():
-    """The God rays and light motes (tools/src/glow.js), as the components draw them; app/src/ui/glow.js is the app's copy."""
+    """The God rays and light motes (tools/src/glow.js), as the components draw them."""
     return read(P('tools', 'src', 'glow.js'))
 
 
@@ -615,16 +615,19 @@ def build_app(out):
 
 # ---------- the flows: design-system/<name>-flow.json ----------
 FLOW_FILES = ['onboarding', 'cashout']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
-FLOW_KINDS = {'onboarding': ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push'),
+FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
               'cashout': ('home', 'sheet', 'history')}
-FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
-FLOW_VARS = {'onboarding': ('time', 'bonus', 'minutes'),   # {time} is the app's (a live countdown); the build fills the other two
+FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')   # the native app's mission rows (the onboarding's "native" words)
+# where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
+FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
+           'popup': ('reward',), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'coins', 'bonus'),   # {n} {game} {time} are the app's; the build fills the rest
              'cashout': ('amount', 'convert', 'wait')}     # all three are the app's: the balance, the Home's Convert in time, the clock
 
 
 def flow_load(name='onboarding'):
     """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
-    states (unique ids, a kind, a Figma node, where they go, the native file and symbol they name) and
+    states (unique ids, a kind, a Figma node or null when the page does not draw it, where they go, the native file and symbol they name) and
     its phases (every state once). What only one flow has is checked by its own function below. Everything the web app and the native app
     have to agree on is in the file; the layout is not."""
     W = 'design-system/%s-flow.json' % name
@@ -639,7 +642,7 @@ def flow_load(name='onboarding'):
     for x in f['states']:
         where = 'state %s' % x['id']
         if x['kind'] not in kinds: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(kinds)))
-        if not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667' % (where, x['figma']))
+        if x['figma'] is not None and not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667 (or null)' % (where, x['figma']))
         for nx in x['next']:
             if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
         if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
@@ -663,45 +666,41 @@ def flow_load(name='onboarding'):
 
 
 def _onboarding_checks(f, bad, byid):
-    """The onboarding's own: the missions in each scenario and card state, the hints and popups the states name, and the amounts the two
-    reward popups pay, with {bonus} and {minutes} filled in."""
+    """The onboarding's own: the tasks, where each state puts the web app (its "at", FLOW_AT), the scenarios (each starts at a state), and
+    the amounts the build fills in: {minutes} and {coins} in the web app's words, {bonus} and {minutes} in the native app's ("native": the
+    previous design's words, which the native app still shows)."""
     n = len(f['missions'])
-    for k, sc in f['scenarios'].items():
-        if len(sc['missions']) != n: bad('scenario "%s" has %d mission states, there are %d missions' % (k, len(sc['missions']), n))
-        for st in sc['missions']:
-            if st not in FLOW_STATUSES: bad('scenario "%s": "%s" is not one of %s' % (k, st, ', '.join(FLOW_STATUSES)))
-        go = sc['start']   # the state machine (app/src/core/onboarding.js) knows these four ways to begin
-        if not (go.get('step') in ('terms', 'second') or go.get('popup') == 'congrats' or go.get('push')):
-            bad('scenario "%s": start must be a step "terms" or "second", a popup "congrats", or a push' % k)
-        if go.get('step') != 'terms' and not go.get('delay'): bad('scenario "%s": start needs a delay in ms' % k)
     for i, m in enumerate(f['missions']):
-        if m['total'] < 0 or m['coins'] <= 0: bad('mission %d: coins must be above 0 and total 0 or more' % i)
-    for k, h in f['hints'].items():
-        if not h['say'] or not h['target'] or not h['hand']: bad('hint "%s" needs say, target and hand' % k)
+        if m['coins'] <= 0 or m['fly'] <= 0: bad('mission %d: coins and fly must be above 0' % i)
+        if i and not m['game']: bad('mission %d: every task after the welcome bonus is a game to play' % i)
+    for k, sc in f['scenarios'].items():
+        if sc['at'] not in byid: bad('scenario "%s": at "%s" is not a state' % (k, sc['at']))
     for x in f['states']:
-        where = 'state %s' % x['id']
-        if x.get('hint') and x['hint'] not in f['hints']: bad('%s: hint "%s" does not exist' % (where, x['hint']))
-        if x.get('popup') and x['popup'] not in f['popups']: bad('%s: popup "%s" does not exist' % (where, x['popup']))
-        if x.get('card') and byid.get(x['card'], {}).get('kind') != 'card': bad('%s: card "%s" is not a card state' % (where, x['card']))
-        if x['kind'] == 'card' and (len(x['missions']) != n or any(st not in FLOW_STATUSES for st in x['missions'])):
-            bad('%s: needs %d mission states from %s' % (where, n, ', '.join(FLOW_STATUSES)))
-        extra = x.get('show', {})
-        if set(extra) - {'bonus', 'collapsed', 'push', 'play'}: bad('%s: show has %s; the app knows bonus, collapsed, push and play' % (where, sorted(set(extra) - {'bonus', 'collapsed', 'push', 'play'})))
-        if extra.get('play') not in (None, 'rewardOk'): bad('%s: show.play "%s" is not one the app can play (rewardOk)' % (where, extra['play']))
-        if x['web'] and x['kind'] != 'card' and x.get('card') not in byid:
-            bad('%s: it is in the web app, so it needs a "card": the card state (M1 to M8) the missions card shows while it is up' % where)
+        where, at = 'state %s' % x['id'], x['at']
+        extra = set(at) - set(FLOW_AT) - {'task', 'compact', 'noAd'}
+        if extra: bad('%s: at has %s; the app knows %s, task, compact and noAd' % (where, sorted(extra), ', '.join(FLOW_AT)))
+        for key, ok in FLOW_AT.items():
+            if key in at and at[key] not in ok: bad('%s: at.%s "%s" is not one of %s' % (where, key, at[key], ', '.join(ok)))
+        if 'task' in at and not 0 <= at['task'] < n: bad('%s: at.task %s is not a task (0 to %d)' % (where, at['task'], n - 1))
+        if 'card' in at and 'task' in at: bad('%s: at has a card and a task; a task is on the tasks card' % where)
+    nat = f['native']
+    for k, sc in nat.get('scenarios', {}).items():
+        if any(st not in FLOW_STATUSES for st in sc['missions']): bad('native scenario "%s": mission states are %s' % (k, ', '.join(FLOW_STATUSES)))
+    nat['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
+    nat['popups']['congrats']['amount']['value'] = nat['bonus']['coins']
 
-    f['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
-    f['popups']['congrats']['amount']['value'] = f['bonus']['coins']
-    fills = {'bonus': '{:,}'.format(f['bonus']['coins']), 'minutes': str(f['boost']['minutes'])}
-    def fill(v):
-        if isinstance(v, str):
-            for k, x in fills.items(): v = v.replace('{%s}' % k, x)
+    def filler(fills):
+        def fill(v):
+            if isinstance(v, str):
+                for k, x in fills.items(): v = v.replace('{%s}' % k, x)
+                return v
+            if isinstance(v, list): return [fill(x) for x in v]
+            if isinstance(v, dict): return {k: x if k == 'about' else fill(x) for k, x in v.items()}
             return v
-        if isinstance(v, list): return [fill(x) for x in v]
-        if isinstance(v, dict): return {k: x if k == 'about' else fill(x) for k, x in v.items()}
-        return v
-    return fill(f)
+        return fill
+    f['native'] = filler({'bonus': '{:,}'.format(nat['bonus']['coins']), 'minutes': str(nat['boost']['minutes'])})(nat)
+    web = filler({'minutes': str(f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})
+    return {k: v if k == 'native' else web(v) for k, v in f.items()}
 
 
 CASHOUT_SHEETS = ('earned', 'empty', 'pending', 'success')
@@ -779,32 +778,34 @@ def _swift_text(name, v, doc=None):
 
 def onboarding_flow():
     f = flow_load('onboarding')
+    nat = f['native']   # the native app's onboarding is the previous design: its words are these until it is rebuilt
     note = 'generated by tools/build.py from design-system/onboarding-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
 
     write(P('app', 'src', 'core', 'onboarding-flow.js'),
           '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
-          % (note, json.dumps(f, indent=1, ensure_ascii=False)))
+          % (note, json.dumps({k: v for k, v in f.items() if k != 'native'}, indent=1, ensure_ascii=False)))   # the web app has no use for the native app's words
 
     I = '    '
     out = ['// ' + note, '', 'import Foundation', '',
            '/// The onboarding\'s words and numbers, the same ones the web app reads (app/src/core/onboarding-flow.js).', 'enum OnboardingFlow {']
     out += [I + 'struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }',
             I + 'static let missions: [Mission] = [']
-    for m in f['missions']:
-        out.append(I * 2 + 'Mission(title: %s, reward: "%s", coins: %d, total: %d),' % (_swift_str(_plain(m['title'])), '{:,}'.format(m['coins']), m['coins'], m['total']))
-    out += [I + ']', I + 'static let bonusCoins = %d' % f['bonus']['coins'], I + 'static let boostMinutes = %d' % f['boost']['minutes'], '']
+    for m in f['missions']:   # a game to play is one level of it
+        title = m['title'] + (' in ' + m['game'] if m['game'] else '')
+        out.append(I * 2 + 'Mission(title: %s, reward: "%s", coins: %d, total: %d),' % (_swift_str(_plain(title)), '{:,}'.format(m['coins']), m['coins'], 1 if m['game'] else 0))
+    out += [I + ']', I + 'static let bonusCoins = %d' % nat['bonus']['coins'], I + 'static let boostMinutes = %d' % nat['boost']['minutes'], '']
 
-    c = f['card']
+    c = nat['card']
     out += [I + 'enum Card {'] + [I * 2 + x for x in (
         _swift_text('chip', c['chip']), _swift_text('titleStart', ' '.join(c['title'])), _swift_text('titleProgress', ' '.join(c['titleProgress'])),
         _swift_text('complete', c['complete']), _swift_text('boost', c['boost']))] + [I + '}', '']
 
-    t = f['screens']['terms']
+    t = nat['screens']['terms']
     out += [I + 'enum Terms {']
     out += [I * 2 + _swift_text('title', t['title']), I * 2 + _swift_text('body', t['body']),
             I * 2 + 'static let links = [%s]' % ', '.join(_swift_str(x) for x in t['links']), I * 2 + _swift_text('primary', t['primary']), I + '}', '']
 
-    r = f['screens']['trust']
+    r = nat['screens']['trust']
     out += [I + 'enum Trust {',
             I * 2 + 'struct Rating { let source: String; let score: String; let note: String }',
             I * 2 + 'struct Review { let meta: String; let body: String }',
@@ -820,7 +821,7 @@ def onboarding_flow():
     out += [I + 'struct Popup { let label: String; let title: String; let subtitle: String?; let amount: String?; let text: String?; let action: String; let showsAd: Bool; let dismiss: String? }',
             I + 'enum Popups {']
     opt = lambda v: 'nil' if v is None else _swift_str(v)
-    for k, p in f['popups'].items():
+    for k, p in nat['popups'].items():
         a = p['amount']
         amount = None if a is None else a.get('prefix', '') + '{:,}'.format(a['value'])
         out.append(I * 2 + 'static let %s = Popup(label: %s, title: %s, subtitle: %s, amount: %s, text: %s, action: %s, showsAd: %s, dismiss: %s)'
@@ -829,14 +830,16 @@ def onboarding_flow():
     out += [I + '}', '']
 
     out += [I + '/// The coach marks\' lines; \\n is where the line breaks.', I + 'enum Hints {']
-    out += [I * 2 + _swift_text(k, h['say']) for k, h in f['hints'].items()]
+    out += [I * 2 + _swift_text(k, h['say']) for k, h in nat['hints'].items()]
     out += [I + '}', '']
 
-    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in f['toasts'].items()] + [I + '}', '']
-    pu = f['push']
+    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in nat['toasts'].items()] + [I + '}', '']
+    pu = nat['push']
     out += [I + 'enum Push {', I * 2 + _swift_text('app', pu['app']), I * 2 + _swift_text('when', pu['when']), I * 2 + _swift_text('text', pu['text']), I + '}', '']
-    v = f['video']
-    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']), I + '}', '}', '']
+    v = nat['video']
+    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']),
+            I * 2 + '/// when no rewarded video is ready: the congrats button, and the line that replaces the boost button (online, offline)',
+            I * 2 + _swift_text('claim', v['claim']), I * 2 + _swift_text('noBoost', v['noBoost']), I * 2 + _swift_text('offline', v['offline']), I + '}', '}', '']
     write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
 
 
