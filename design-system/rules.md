@@ -85,7 +85,8 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   `app/onboarding.css`, …).
 - **Words live in the feature's flow** (`design-system/onboarding-flow.json` for the onboarding), shared with the native app; the
   component is how they look.
-- **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion.
+- **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion. The one that keeps
+  going is the Roulette tile's wheel, lit as at a fair: its sections one after another and the bulbs on its rim in turns (`WheelLights`).
 - **Don't add elements that are not in the design.**
 
 ## Making a new component
