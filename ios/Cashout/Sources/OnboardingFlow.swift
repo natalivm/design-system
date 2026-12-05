@@ -7,8 +7,8 @@ enum OnboardingFlow {
     struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }
     static let missions: [Mission] = [
         Mission(title: "Collect the welcome bonus", reward: "1,000", coins: 1000, total: 0),
-        Mission(title: "Win 1 regular level", reward: "1,000", coins: 1000, total: 1),
-        Mission(title: "Play 10 levels in Kitchen Ninja", reward: "1,500", coins: 1500, total: 10),
+        Mission(title: "Play 1 level in Domino", reward: "1,000", coins: 1000, total: 1),
+        Mission(title: "Play 1 level in WaterSort", reward: "1,000", coins: 1000, total: 1),
     ]
     static let bonusCoins = 1500
     static let boostMinutes = 15

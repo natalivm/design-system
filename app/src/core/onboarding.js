@@ -1,18 +1,20 @@
-/* The onboarding, rebuilt on the real Home: a new player's first minutes. It is a small state machine; the screens (ui/onboarding-ui.js,
-   the missions card on the Home) only draw what it says and call its actions. A run starts with onboarding.start(scenario) and ends with
-   stop() (a player of a week has none). The scenarios are the prototype's: "first" (the whole thing), "progress" (the second task),
-   "push" (the second task, reached by tapping a notification), "complete" (all three done). Everything that waits checks that its run is still the current one, so starting again cancels the old.
+/* The onboarding on the real Home: a new player's first minutes. It is a small state machine; the screens (screens/onboarding-ui.js: the
+   tasks card on the Home, and the dim, the coach lines, the welcome reward and the waits over it) only draw what it says and call its
+   actions. A run starts with onboarding.start(scenario) and ends with stop() (a player of a week has none). The scenarios start at one of
+   the flow's states (design-system/onboarding-flow.json: First launch, Second task, Mission complete, 2x coins offer). Everything that waits
+   checks that its run is still the current one, so starting again cancels the old.
 
-   step:    null | "terms" | "trust"            the two full screens before the Home
-                 | "hint0" | "hint1" | "hint2"  three hints, tap anywhere to go on
-                 | "first"                      claim the welcome bonus
-                 | "second"                     start the second task (the hand keeps pointing after the dim has gone)
-   popup:   null | "reward" | "congrats" | "boost"
-   no video ready (the debug switch noAd, or offline): the congrats popup offers Claim alone (F4), and the boost is not offered: a line says
-            why and only Skip closes it, so a player reconnecting keeps it; when a video is ready again, Boost now comes back (F5)
-   m[i]:    "claim" | "go" | "progress" | "claimed"      each of the three missions
+   card:    "tasks" | "complete" | "offer" | "on" | null    what the card on the Home is: the three tasks one at a time, Mission complete,
+                                                            the 2x coins offer, the boost on (its clock running); null once the boost is over
+   t, m[i]: the task on the card, and where each is: "next" (it has just come in: its button names it, Task 2), "go" (GO!), "claim" (played:
+            Claim!, with a video), "claimed" (the green Claimed! before the next comes in)
+   step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots) | "coach" (the dim, a line, the hand on the button)
+   popup:   null | "reward"                                 the welcome reward
+   wait:    null | "store" | "ad"                           over the dim: the game opening in the App Store, a rewarded video playing
+   compact: the boost card folded into one line (the Home scrolled down; back at the top it opens)
+   no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; the 2x offer cannot be
+            taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
-import { toast } from "../ui/toast.js";
 import { FLOW } from "./onboarding-flow.js";
 
 /* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which the native app reads too, and
@@ -26,17 +28,10 @@ export function rich(str) {
     t.startsWith("**") ? [t.slice(2, -2), "strong"] : t.startsWith("*") ? [t.slice(1, -1), "em"] : [t]);
 }
 
-export const MISSIONS = FLOW.missions.map((m) => ({ ...m, title: rich(m.title) }));
-export const BONUS = FLOW.bonus.coins;
+export const MISSIONS = FLOW.missions;
 const BOOST_SECONDS = FLOW.boost.minutes * 60;
-
-// the flow's states, for jumping to one (show) and for saying which one the player is in (stateId)
 const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
-const byKind = (kind) => FLOW.states.filter((x) => x.kind === kind);
-const STEP = Object.fromEntries(FLOW.states.filter((x) => x.web && x.kind !== "card" && (x.step || x.hint)).map((x) => [x.step || x.hint, x.id]));
-const POPUP = Object.fromEntries(byKind("popup").filter((x) => x.web && !x.noAd).map((x) => [x.popup, x.id]));
-const NOAD = Object.fromEntries(byKind("popup").filter((x) => x.web && x.noAd).map((x) => [x.popup, x.id]));   // the same popups with no video ready
-const CARD = Object.fromEntries(byKind("card").map((x) => [x.missions.join(), x.id]));
+const BASE = FLOW.scenarios.first.coins;   // the balance a first launch starts from; a state's is this plus what has been claimed by then
 
 let S = null;                       // this run
 let runs = 0;
@@ -45,7 +40,7 @@ const emit = () => subs.forEach((f) => f());
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
 
-// is a rewarded video ready? Not when the debug switch says the ad network has none, nor offline. Coming back online redraws the popups.
+// is a rewarded video ready? Not when the debug switch says the ad network has none, nor offline. Coming back online redraws the card.
 let noAd = false;
 const videoReady = () => !noAd && navigator.onLine !== false;
 addEventListener("online", emit);
@@ -55,50 +50,105 @@ addEventListener("offline", emit);
 export const hooks = { rect: () => null, fly: () => Promise.resolve() };
 
 function fresh(scenario) {
-  const sc = FLOW.scenarios[scenario];
-  if (!sc) throw new Error(`onboarding: no scenario "${scenario}" in onboarding-flow.json`);
   return {
-    id: ++runs, scenario, coins: sc.coins, m: [...sc.missions],
-    p: sc.missions.map(() => 0), step: null, dim: true, popup: null, ad: false, busy: false, push: false,
-    bonus: false, boosted: false, left: BOOST_SECONDS, collapsed: false, timer: 0,
+    id: ++runs, scenario, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0,
+    popup: null, wait: null, busy: false, flying: false, compact: false, left: BOOST_SECONDS, timer: 0,
   };
 }
 
-function coach(s, step) { s.step = step; s.dim = true; s.collapsed = false; emit(); }
-function uncoach(s) { s.step = null; emit(); }
-function focusSecond(s) {
-  coach(s, "second");
-  setTimeout(() => { if (alive(s) && s.step === "second" && s.m[1] === "go") { s.dim = false; emit(); } }, 2600);   // the dim goes, the hand stays
-}
+const T = { dot: 650, claimed: 1300, next: 800, store: 2200, video: 1900 };
 
 async function flyCoins(s, from, n, add) {
-  s.coins += add; emit();
+  s.coins += add; s.flying = true; emit();
   await hooks.fly(from, n);
+  if (alive(s)) { s.flying = false; emit(); }
 }
 
-async function claimRow(s, i, from) {
+// a rewarded video stands in for the ad; the reward unlocks when it ends. No video ready: nothing to watch, the reward comes at once
+async function video(s) {
+  if (!videoReady()) return;
+  s.wait = "ad"; emit(); await sleep(T.video);
+  if (alive(s)) { s.wait = null; emit(); } await sleep(250);
+}
+
+// 1, 2, 3: the dots fill one by one, then the first task
+async function countdown(s) {
+  for (let k = s.dots + 1; k <= MISSIONS.length; k++) { await sleep(T.dot); if (!alive(s)) return; s.dots = k; emit(); }
+  await sleep(T.dot);
+  if (alive(s)) { s.step = "coach"; s.t = 0; emit(); }
+}
+
+// a task is claimed: Claimed! (its dot fills with it), then the next comes in naming itself (Task 2), then GO! (the coach for the second)
+async function claimed(s, i) {
+  s.busy = true; s.m[i] = "claimed"; emit();
+  await sleep(T.claimed); if (!alive(s)) return;
+  if (i + 1 >= MISSIONS.length) { s.card = "complete"; s.busy = false; emit(); return; }
+  arrive(s, i + 1);
+}
+async function arrive(s, i) {
+  s.busy = true; s.t = i; s.m[i] = "next"; emit();
+  await sleep(T.next); if (!alive(s)) return;
+  s.m[i] = "go"; s.busy = false;
+  if (MISSIONS[i].coach) s.step = "coach";
+  emit();
+}
+
+// GO! on a game: it opens in the App Store, the player installs it and plays a level; back on the Home the task is done
+async function play(s, i) {
+  s.busy = true; s.wait = "store"; emit();
+  await sleep(T.store); if (!alive(s)) return;
+  s.wait = null; s.m[i] = "claim"; s.busy = false; emit();
+}
+
+async function claimTask(s, i) {
   s.busy = true; emit();
-  await flyCoins(s, from, MISSIONS[i].fly, MISSIONS[i].coins);
-  if (!alive(s)) return;
-  s.m[i] = "claimed"; s.busy = false; emit();
-  if (s.m.every((x) => x === "claimed")) { await sleep(700); if (alive(s)) showCongrats(s); }
+  await video(s); if (!alive(s)) return;
+  await flyCoins(s, hooks.rect(`[data-fly="task${i}"]`), MISSIONS[i].fly, MISSIONS[i].coins);
+  if (alive(s)) claimed(s, i);
 }
 
-function play(s, i) {
-  const total = MISSIONS[i].total; let n = 0;
-  const iv = setInterval(() => {
-    if (!alive(s) || s.m[i] !== "progress") { clearInterval(iv); return; }
-    n++; s.p[i] = n; emit();
-    if (n >= total) {
-      clearInterval(iv);
-      setTimeout(() => { if (alive(s) && s.m[i] === "progress") { s.m[i] = "claim"; toast(FLOW.toasts.missionDone); emit(); } }, 450);
-    }
-  }, total > 1 ? 190 : 900);
+async function claimReward(s) {
+  s.busy = true; emit();
+  await video(s); if (!alive(s)) return;
+  const from = hooks.rect('[data-fly="reward"]');
+  s.popup = null; emit();
+  await flyCoins(s, from, MISSIONS[0].fly, MISSIONS[0].coins);
+  if (alive(s)) claimed(s, 0);
 }
 
-function showCongrats(s) { s.step = null; s.popup = "congrats"; emit(); }
-async function watchVideo(s) {   // a rewarded video stands in for the ad; the reward unlocks when it ends
-  s.ad = true; emit(); await sleep(1900); s.ad = false; emit(); await sleep(250);
+function startBoost(s) {
+  s.card = "on"; s.left = BOOST_SECONDS; s.compact = false;
+  clearInterval(s.timer);
+  s.timer = setInterval(() => {
+    if (!alive(s)) { clearInterval(s.timer); return; }
+    s.left = Math.max(0, s.left - 1);
+    if (!s.left) { clearInterval(s.timer); s.card = null; }   // the boost is over: the card goes
+    emit();
+  }, 1000);
+  emit();
+}
+
+// a run that starts at one of the flow's states
+function open(x, scenario) {
+  const at = x.at, s = fresh(scenario);
+  onboarding.stop();
+  s.card = at.card || "tasks";
+  s.t = at.card ? MISSIONS.length : at.task || 0;
+  s.m = MISSIONS.map((_, i) => (i < s.t ? "claimed" : i === s.t ? at.status || "go" : "go"));
+  s.coins = BASE + MISSIONS.reduce((n, m, i) => n + (s.m[i] === "claimed" ? m.coins : 0), 0) + (at.card === "offer" || at.card === "on" ? FLOW.complete.coins : 0);
+  s.step = at.step || null; s.popup = at.popup || null; s.compact = !!at.compact;
+  if (s.step === "intro") s.dots = 0;
+  S = s;
+  if (at.card === "on") { startBoost(s); s.compact = !!at.compact; }
+  emit();
+  // the states that are a moment of motion play it, and go on from there as a live run would
+  if (s.step === "intro") countdown(s);
+  else if (at.status === "claimed") claimed(s, s.t);
+  else if (at.status === "next") arrive(s, s.t);
+  else if (at.wait === "store") play(s, s.t);
+  else if (at.wait === "ad" || at.play === "claim") sleep(400).then(() => { if (alive(s)) claimTask(s, s.t); });
+  else if (at.play === "reward") { s.popup = "reward"; emit(); sleep(400).then(() => { if (alive(s)) claimReward(s); }); }
+  return true;
 }
 
 export const onboarding = {
@@ -109,43 +159,40 @@ export const onboarding = {
   setNoAd(on) { noAd = !!on; emit(); },
   get videoReady() { return videoReady(); },
 
-  /** Start the run at one of the flow's states (N1 ... M8, as in onboarding-flow.json), still a live run: the player goes on from there. */
+  /** Start the run at one of the flow's states (I1 ... A2, as in onboarding-flow.json), still a live run: the player goes on from there.
+      A state with no video ready (A1, A2) turns the debug switch on, and its twins with a video (T4, D2) turn it off. */
   show(id) {
     const x = STATE[id];
     if (!x || !x.web) return false;
-    const card = STATE[x.kind === "card" ? id : x.card], play = x.show && x.show.play, s = fresh("first");
-    if (x.popup && FLOW.popups[x.popup].ad) noAd = !!x.noAd;   // F4 and F5 are F1 and F2 with no video ready
-    onboarding.stop();
-    Object.assign(s, {
-      m: [...card.missions],
-      p: card.missions.map((st, i) => (st === "claimed" || st === "claim" ? MISSIONS[i].total : st === "progress" ? Math.floor(MISSIONS[i].total / 2) : 0)),
-      coins: s.coins + card.missions.reduce((n, st, i) => n + (st === "claimed" ? MISSIONS[i].coins : 0), 0) + (x.show && x.show.bonus ? BONUS : 0),
-      step: x.step || x.hint || null, popup: x.popup || (play === "rewardOk" ? "reward" : null),
-      push: !!(x.show && x.show.push), bonus: !!(x.show && x.show.bonus), collapsed: !!(x.show && x.show.collapsed),
-    });
-    S = s; emit();
-    if (play === "rewardOk") sleep(700).then(() => { if (alive(s)) onboarding.rewardOk(); });   // the coins fly: the state is the motion
-    return true;
+    if (x.at.noAd || ["T4", "D2"].includes(id)) noAd = !!x.at.noAd;
+    return open(x, "first");
   },
-  /** which of the flow's states the player is in now (null between two, e.g. a row started out of order) */
+  /** which of the flow's states the player is in now (null between two) */
   stateId() {
     const s = S;
     if (!s) return null;
-    if (s.step && STEP[s.step]) return STEP[s.step];
-    if (s.popup) return (!videoReady() && NOAD[s.popup]) || POPUP[s.popup] || null;
-    if (s.push) return byKind("push")[0].id;
-    if (s.bonus) return byKind("home")[0].id;
-    return CARD[s.m.join()] || null;
+    if (s.step === "intro") return "I1";
+    if (s.wait === "store") return "T3";
+    if (s.wait === "ad") return "T5";
+    if (s.popup) return "R1";
+    if (s.flying) return s.card === "tasks" && s.t === 0 ? "R2" : s.card === "tasks" ? "T6" : null;
+    if (s.card === "complete") return "D1";
+    if (s.card === "offer") return videoReady() ? "D2" : "A2";
+    if (s.card === "on") return s.compact ? "D4" : "D3";
+    if (s.card !== "tasks") return null;
+    const st = s.m[s.t];
+    if (s.step === "coach") return s.t === 0 ? "I2" : s.t === 1 ? "T2" : null;
+    if (st === "claimed") return ["R3", "T7", "T9"][s.t];
+    if (st === "next") return s.t === 1 ? "T1" : null;
+    if (st === "claim") return videoReady() ? "T4" : "A1";
+    if (st === "go") return s.t === 2 ? "T8" : null;
+    return null;
   },
 
   start(scenario = "first") {
-    onboarding.stop();
-    const s = (S = fresh(scenario)), go = FLOW.scenarios[scenario].start;   // how it begins is in the flow: a full screen, a popup, the notification or the second task
-    if (go.step === "terms") s.step = "terms";
-    else if (go.popup === "congrats") sleep(go.delay).then(() => { if (alive(s)) showCongrats(s); });
-    else if (go.push) sleep(go.delay).then(() => { if (alive(s)) { s.push = true; emit(); } });   // a player who left comes back by the notification
-    else sleep(go.delay).then(() => { if (alive(s) && s.m[1] === "go") focusSecond(s); });
-    emit();
+    const sc = FLOW.scenarios[scenario];
+    if (!sc) throw new Error(`onboarding: no scenario "${scenario}" in onboarding-flow.json`);
+    open(STATE[sc.at], scenario);
   },
   stop() {
     if (S) clearInterval(S.timer);
@@ -153,87 +200,34 @@ export const onboarding = {
     if (had) emit();
   },
 
-  // the two full screens, then the three hints
-  acceptTerms() { if (S && S.step === "terms") { S.step = "trust"; emit(); } },
-  async continueTrust() {
-    const s = S; if (!s || s.step !== "trust") return;
-    s.step = null; emit();
-    await sleep(450);
-    if (alive(s) && s.scenario === "first") coach(s, "hint0");
-  },
-  nextHint() {
-    const s = S; if (!s) return;
-    if (s.step === "hint0") coach(s, "hint1");
-    else if (s.step === "hint1") coach(s, "hint2");
-    else if (s.step === "hint2") coach(s, "first");
-  },
-  // a tap on the dim that has no next: the hint goes
-  dismissCoach() { if (S && S.step) uncoach(S); },
-
-  // the notification: tapping it lands on the next task
-  async openPush() {
-    const s = S; if (!s || !s.push) return;
-    s.push = false; emit();
-    await sleep(350);
-    if (alive(s) && s.m[1] === "go") focusSecond(s);
-  },
-
-  // the missions
-  async pressRow(i) {
-    const s = S; if (!s || s.busy || s.popup || s.ad || s.step === "terms" || s.step === "trust") return;
-    const st = s.m[i];
-    if (st === "claim") {
-      if (i === 0) { s.step = null; s.popup = "reward"; emit(); return; }
-      uncoach(s);
-      await claimRow(s, i, hooks.rect(`[data-fly="btn${i}"]`));
-    } else if (st === "go") {
-      uncoach(s); s.m[i] = "progress"; emit();
-      toast(MISSIONS[i].toast);
+  // the task on the card: GO! (the welcome bonus opens its reward, a game opens in the App Store), Claim! (a video, then the coins)
+  pressTask() {
+    const s = S; if (!s || s.busy || s.popup || s.wait || s.step === "intro" || s.card !== "tasks") return;
+    const i = s.t, st = s.m[i];
+    if (st === "go") {
+      s.step = null;
+      if (i === 0) { s.popup = "reward"; emit(); return; }
       play(s, i);
-    }
+    } else if (st === "claim") { s.step = null; claimTask(s, i); }
   },
-  toggle() { if (S) { S.collapsed = !S.collapsed; if (S.step === "second") S.step = null; emit(); } },
+  rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
 
-  // the popups
-  async rewardOk() {
-    const s = S; if (!s || s.popup !== "reward" || s.busy) return;
-    const from = hooks.rect('[data-fly="rewardPile"]');
-    s.popup = null; emit();
-    await claimRow(s, 0, from);
-    await sleep(500);
-    if (alive(s) && s.m[1] === "go" && s.scenario === "first") focusSecond(s);
-  },
-  async finish(mult) {
-    const s = S; if (!s || s.busy || s.popup !== "congrats") return;
-    if (mult === 2 && !videoReady()) mult = 1;   // no video: Claim takes the plain bonus
+  // Mission complete: the bonus (a video first), then the 2x coins offer
+  async claimComplete() {
+    const s = S; if (!s || s.busy || s.card !== "complete") return;
     s.busy = true; emit();
-    if (mult === 2) await watchVideo(s);
+    await video(s); if (!alive(s)) return;
+    await flyCoins(s, hooks.rect('[data-fly="complete"]'), FLOW.complete.fly, FLOW.complete.coins);
     if (!alive(s)) return;
-    const from = hooks.rect('[data-fly="congratsPile"]');
-    s.popup = null; emit();
-    await flyCoins(s, from, mult === 2 ? FLOW.bonus.fly.double : FLOW.bonus.fly.single, BONUS * mult);
-    if (!alive(s)) return;
-    s.busy = false; s.bonus = true; s.collapsed = true; emit();
-    await sleep(500);
-    if (alive(s)) { s.popup = "boost"; emit(); }
+    s.busy = false; s.card = "offer"; emit();
   },
-  async boost(taken) {
-    const s = S; if (!s || s.busy || s.popup !== "boost") return;
-    if (taken && !videoReady()) return;   // no boost without a video
+  // the 2x coins: only for a video
+  async takeBoost() {
+    const s = S; if (!s || s.busy || s.card !== "offer" || !videoReady()) return;
     s.busy = true; emit();
-    if (taken) await watchVideo(s);
-    if (!alive(s)) return;
-    s.busy = false; s.popup = null;
-    if (taken) {
-      s.boosted = true; s.left = BOOST_SECONDS; toast(FLOW.toasts.boostOn);
-      clearInterval(s.timer);
-      s.timer = setInterval(() => {
-        if (!alive(s)) { clearInterval(s.timer); return; }
-        s.left = Math.max(0, s.left - 1);
-        if (!s.left) { clearInterval(s.timer); s.boosted = false; toast(FLOW.toasts.boostOff); }
-        emit();
-      }, 1000);
-    } else toast(FLOW.toasts.allDone);
-    emit();
+    await video(s); if (!alive(s)) return;
+    s.busy = false; startBoost(s);
   },
+  // the boost card folds when the Home is scrolled down and opens again at the top
+  setCompact(on) { if (S && S.card === "on" && S.compact !== !!on) { S.compact = !!on; emit(); } },
 };

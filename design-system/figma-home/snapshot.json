@@ -162,6 +162,7 @@
     "alpha/black 40%": {"hex": "#000000@40", "css": "--p-alpha-black-40"},
     "alpha/black 50%": {"hex": "#000000@50", "css": "--p-alpha-black-50"},
     "alpha/black 75%": {"hex": "#000000@75", "css": "--p-alpha-black-75"},
+    "alpha/black 90%": {"hex": "#000000@90", "css": "--p-alpha-black-90"},
     "alpha/grey-100 0%": {"hex": "#d9d9d9@0", "css": "--p-alpha-grey-100-0"},
     "alpha/navy-300 50%": {"hex": "#1b3d51@50", "css": "--p-alpha-navy-300-50"},
     "alpha/navy-300 75%": {"hex": "#1b3d51@75", "css": "--p-alpha-navy-300-75"},
