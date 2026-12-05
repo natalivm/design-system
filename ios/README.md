@@ -31,8 +31,8 @@ different files in `tools/assets` have the same name, each gets its own in `IOS_
 
 ## Before it builds
 
-**Fonts.** The repo has no font binaries — the prototypes pull Plus Jakarta Sans, Nunito and Baloo 2
-from Google at runtime, which an app cannot do. All three are SIL OFL, so download them, drop the
+**Fonts.** The repo has no font binaries — the prototypes pull Plus Jakarta Sans and Baloo 2
+from Google at runtime, which an app cannot do. Both are SIL OFL, so download them, drop the
 `.ttf` files next to `Info.plist`, and keep the licence file alongside. The names in
 `UIAppFonts` must match the files, and `DSTextStyle.family` must match the fonts' PostScript
 names — that enum is the one place to fix it if they differ. Baloo 2 is only the big titles of Events

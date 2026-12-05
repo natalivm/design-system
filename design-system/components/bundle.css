@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap");
 
 /* Cashout iOS components. Every value comes from tokens.css. Sizes are iOS points rendered 1:1 as px. */
 body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
@@ -7,7 +7,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-label { font-size: 11px; line-height: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
 
 /* Button */
-.co-btn { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-target); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--link); -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--easing-snappy), transform var(--duration-fast) var(--easing-snappy); }
+.co-btn { font-family: var(--font-sans); font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-target); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--link); -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--easing-snappy), transform var(--duration-fast) var(--easing-snappy); }
 .co-btn-filled { height: var(--control-height); background: var(--blue-500); color: var(--on-accent); }
 .co-btn-full { width: 100%; }
 .co-btn:active:not(:disabled):not([aria-disabled="true"]) { opacity: 0.7; transform: scale(0.98); }
@@ -27,13 +27,13 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
    so the eyebrow, the subtitle and the History pill all failed AA on their own card. */
 .co-hero-earned, .co-hero-success { background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
 .co-hero-empty, .co-hero-pending { background: var(--navy-900); }
-.co-hero-eyebrow { font-size: 16px; line-height: 21px; font-weight: 500; }
+.co-hero-eyebrow { font-size: var(--text-callout-size); line-height: var(--text-callout-line); font-weight: var(--text-callout-weight); }
 /* proportional figures, as Figma sets the amount: it does not tick, so it has no digits to keep in place */
-.co-hero-amount { font-size: 54px; line-height: 60px; font-weight: 700; letter-spacing: -0.5px; }
-.co-hero-sub { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.9; }
+.co-hero-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); }
+.co-hero-sub { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); opacity: 0.9; }
 
 /* Pill */
-.co-pill { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: var(--space-1); height: var(--pill-height); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 0; background: var(--green-700); color: var(--on-accent); cursor: pointer; position: relative; }
+.co-pill { font-family: var(--font-sans); font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); display: inline-flex; align-items: center; gap: var(--space-1); height: var(--pill-height); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 0; background: var(--green-700); color: var(--on-accent); cursor: pointer; position: relative; }
 .co-pill::after { content: ""; position: absolute; inset: -6px -4px; }
 .co-pill img { width: 16px; height: 16px; }
 .co-pill-glass { background: rgba(255,255,255,0.2); }
@@ -43,16 +43,16 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-info { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-info); color: var(--ink); }
 .co-info-tile { flex: none; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--green-700); display: grid; place-items: center; overflow: hidden; }
 .co-info-tile img { width: 18px; height: 28.2px; object-fit: contain; }   /* Figma's Icon/Tip */
-.co-info-text { font-size: 15px; line-height: 20px; font-weight: 500; min-width: 0; }
-.co-info-text b { font-weight: 700; }
+.co-info-text { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); min-width: 0; }
+.co-info-text b { font-size: var(--text-caption-size); font-weight: var(--text-caption-weight); }   /* Figma: a Bold 36 run inside the Medium 42 line */
 
 /* Countdown */
 .co-count { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
-/* the card's clock is the Large Title style (Nunito 34/41 ExtraBold), the inline one Headline (17/22 SemiBold); both keep tabular digits so they do not shift as they tick */
-.co-count-value { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 800; }
-.co-count-sm .co-count-value { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; }
+/* the card's clock is the Large Title style (Jakarta Bold 100 in Figma), the inline one Headline (Jakarta Bold 48); both keep tabular digits so they do not shift as they tick */
+.co-count-value { font-family: var(--font-sans); font-size: var(--text-large-title-size); line-height: var(--text-large-title-line); font-weight: var(--text-large-title-weight); }
+.co-count-sm .co-count-value { font-family: var(--font-sans); font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); }
 .co-count-card { flex-direction: column; background: var(--navy-900); color: var(--on-accent); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5); width: 100%; box-sizing: border-box; }
-.co-count-caption { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.85; }
+.co-count-caption { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); opacity: 0.85; }
 
 /* HistoryList */
 .co-list { background: var(--surface-grouped); color: var(--ink); border-radius: var(--radius-lg); overflow: hidden; }
@@ -60,35 +60,35 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-list-row + .co-list-row { padding-top: 13px; }   /* in Figma each row after the first carries its 1 pt separator */
 .co-list-row + .co-list-row::before { content: ""; position: absolute; top: 0; left: var(--space-4); right: 0; height: 1px; background: var(--separator); transform: scaleY(0.5); transform-origin: top; }
 .co-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.co-list-title { font-size: 17px; line-height: 22px; font-weight: 700; }
-.co-list-meta { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-secondary); }
+.co-list-title { font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); }
+.co-list-meta { font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); color: var(--ink-secondary); }
 .co-list-meta.is-success { color: var(--success); }
 .co-list-meta.is-pending { color: var(--ink-secondary); }
 .co-list-meta.is-failed { color: var(--danger); }
-.co-list-amount { font-size: 17px; line-height: 22px; font-weight: 700; }
+.co-list-amount { font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); }
 
 /* HistoryHeader: Back on the left, the title in the middle */
 .co-hh { position: relative; height: var(--hit-target); display: flex; align-items: center; justify-content: center; }
-.co-hh-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 700; color: var(--ink); }
-.co-back { position: absolute; left: 0; top: 6px; height: var(--pill-height); padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; cursor: pointer; }
+.co-hh-title { margin: 0; font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); color: var(--ink); }
+.co-back { position: absolute; left: 0; top: 6px; height: var(--pill-height); padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); cursor: pointer; }
 .co-back::after { content: ""; position: absolute; inset: -6px -4px; }   /* a 44 pt target */
 .co-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 
 /* StatTile */
 .co-stat { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); min-width: 0; flex: 1; }
 .co-stat img { width: 32px; height: 32px; flex: none; }
-.co-stat-label { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ink-secondary); }
-.co-stat-value { font-size: 20px; line-height: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.co-stat-label { font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); color: var(--ink-secondary); }
+.co-stat-value { font-size: var(--text-title3-size); line-height: var(--text-title3-line); font-weight: var(--text-title3-weight); font-variant-numeric: tabular-nums; }
 
 /* InlineMessage */
-.co-msg { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: 15px; line-height: 20px; font-weight: 500; }
+.co-msg { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); }
 .co-msg-danger { background: var(--danger-surface); color: var(--danger); }
 .co-msg-info { background: var(--surface-info); color: var(--ink); }
 .co-msg svg { flex: none; width: 20px; height: 20px; margin-top: 0; }
 
 /* TabBar */
 .co-tabbar { display: flex; justify-content: space-around; align-items: flex-start; height: var(--tab-bar-height); background: var(--surface); border-top: 1px solid var(--separator); padding-top: 6px; }
-.co-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 700; cursor: pointer; min-height: var(--hit-target); }
+.co-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--ink-secondary); font-family: var(--font-sans); font-size: var(--text-tab-label-size); line-height: var(--text-tab-label-line); font-weight: var(--text-tab-label-weight); cursor: pointer; min-height: var(--hit-target); }
 .co-tab svg { width: 24px; height: 24px; }
 .co-tab[aria-selected="true"] { color: var(--blue-500); }
 .co-tab:focus-visible { outline: 2px solid var(--blue-500); outline-offset: -4px; border-radius: 10px; }
@@ -105,7 +105,6 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-demo-stage { display: flex; align-items: center; justify-content: center; min-height: 56px; }
 .co-demo figcaption { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); text-align: center; }
 .co-mini { width: 260px; }
-.co-mini .co-hero-amount { font-size: 40px; line-height: 46px; }
 .co-scale { transform-origin: top left; }
 
 .co-code { position: relative; display: flex; align-items: flex-start; gap: 8px; background: var(--navy-900); color: var(--on-accent); border-radius: var(--radius-md); padding: 10px 10px 10px 12px; min-width: 0; }

@@ -25,7 +25,7 @@
 
 /* the action button: blue GO!, green Claim!, with the video icon when it plays a video first */
 .ob-btn { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); padding: 0; border: 0; border-radius: calc(61 * var(--u));
-  color: var(--h-ob-text); font: 700 calc(42 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  color: var(--h-ob-text); font: 700 calc(36 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
   cursor: pointer; transition: transform .14s ease, filter .14s ease, background-color .25s; -webkit-tap-highlight-color: transparent; }
 .ob-btn.go { background: var(--h-ob-go); }
 .ob-btn.claim { background: var(--h-ob-claim); }
@@ -65,9 +65,9 @@
 .ob-card .fox, .ob-card .lim { transition: opacity .3s, transform .45s var(--push); }
 .ob-card.small .fox, .ob-card.small .lim { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
 .ob-mv { position: absolute; left: 0; top: 0; transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); transition: transform .45s var(--push); }
-.ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(82 * var(--u)) / calc(76 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.65 * var(--u)); color: var(--h-ob-text); }
-.ob-2x b { font-weight: inherit; letter-spacing: calc(-2.28 * var(--u)); color: transparent;
+.ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(72 * var(--u)) / calc(67 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+  letter-spacing: calc(-.57 * var(--u)); color: var(--h-ob-text); }
+.ob-2x b { font-weight: inherit; letter-spacing: calc(-2 * var(--u)); color: transparent;
   background: linear-gradient(180deg, var(--h-ob-gold), var(--h-ob-gold-deep)); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 calc(4.3 * var(--u)) 0 var(--h-ob-gold-shadow)); }
 .ob-star { pointer-events: none; }

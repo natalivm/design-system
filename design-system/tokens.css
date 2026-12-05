@@ -108,66 +108,64 @@
   --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --easing-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  --font-display: "Nunito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --text-amount-size: 54px;
-  --text-amount-line: 60px;
+  --text-amount-size: 36.39px;
+  --text-amount-line: 46px;
   --text-amount-weight: 700;
-  --text-amount-track: -0.5px;
-  --text-large-title-size: 34px;
-  --text-large-title-line: 41px;
-  --text-large-title-weight: 800;
-  --text-popup-title-size: 37px;
-  --text-popup-title-line: 44px;
-  --text-popup-title-weight: 800;
-  --text-title1-size: 28px;
-  --text-title1-line: 34px;
-  --text-title1-weight: 800;
-  --text-title2-size: 22px;
+  --text-large-title-size: 36.39px;
+  --text-large-title-line: 46px;
+  --text-large-title-weight: 700;
+  --text-popup-title-size: 36.39px;
+  --text-popup-title-line: 46px;
+  --text-popup-title-weight: 700;
+  --text-title1-size: 26.2px;
+  --text-title1-line: 33px;
+  --text-title1-weight: 700;
+  --text-title2-size: 21.83px;
   --text-title2-line: 28px;
-  --text-title2-weight: 800;
-  --text-title3-size: 20px;
-  --text-title3-line: 25px;
-  --text-title3-weight: 800;
-  --text-headline-size: 17px;
+  --text-title2-weight: 700;
+  --text-title3-size: 18.92px;
+  --text-title3-line: 24px;
+  --text-title3-weight: 700;
+  --text-headline-size: 17.47px;
   --text-headline-line: 22px;
   --text-headline-weight: 700;
-  --text-body-size: 17px;
+  --text-body-size: 17.47px;
   --text-body-line: 22px;
   --text-body-weight: 500;
-  --text-callout-size: 16px;
-  --text-callout-line: 21px;
+  --text-callout-size: 15.28px;
+  --text-callout-line: 19px;
   --text-callout-weight: 500;
-  --text-subheadline-size: 15px;
-  --text-subheadline-line: 20px;
+  --text-subheadline-size: 15.28px;
+  --text-subheadline-line: 19px;
   --text-subheadline-weight: 500;
-  --text-footnote-size: 13px;
-  --text-footnote-line: 18px;
+  --text-footnote-size: 13.1px;
+  --text-footnote-line: 17px;
   --text-footnote-weight: 500;
-  --text-caption-size: 12px;
-  --text-caption-line: 16px;
+  --text-caption-size: 13.1px;
+  --text-caption-line: 17px;
   --text-caption-weight: 700;
-  --text-tab-label-size: 10px;
-  --text-tab-label-line: 12px;
-  --text-tab-label-weight: 700;
-  --text-button-large-size: 22px;
+  --text-tab-label-size: 10.19px;
+  --text-tab-label-line: 13px;
+  --text-tab-label-weight: 500;
+  --text-button-large-size: 21.83px;
   --text-button-large-line: 28px;
   --text-button-large-weight: 700;
-  --text-popup-body-size: 19px;
-  --text-popup-body-line: 25px;
+  --text-popup-body-size: 17.47px;
+  --text-popup-body-line: 22px;
   --text-popup-body-weight: 500;
 }
-.amount { font-family: var(--font-sans); font-size: 54px; line-height: 60px; font-weight: 700; letter-spacing: -0.5px; }
-.large-title { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 800; }
-.popup-title { font-family: var(--font-display); font-size: 37px; line-height: 44px; font-weight: 800; }
-.title1 { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 800; }
-.title2 { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 800; }
-.title3 { font-family: var(--font-display); font-size: 20px; line-height: 25px; font-weight: 800; }
-.headline { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; }
-.body { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 500; }
-.callout { font-family: var(--font-sans); font-size: 16px; line-height: 21px; font-weight: 500; }
-.subheadline { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
-.footnote { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
-.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; }
-.tab-label { font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 700; }
-.button-large { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 700; }
-.popup-body { font-family: var(--font-sans); font-size: 19px; line-height: 25px; font-weight: 500; }
+.amount { font-family: var(--font-sans); font-size: 36.39px; line-height: 46px; font-weight: 700; }
+.large-title { font-family: var(--font-sans); font-size: 36.39px; line-height: 46px; font-weight: 700; }
+.popup-title { font-family: var(--font-sans); font-size: 36.39px; line-height: 46px; font-weight: 700; }
+.title1 { font-family: var(--font-sans); font-size: 26.2px; line-height: 33px; font-weight: 700; }
+.title2 { font-family: var(--font-sans); font-size: 21.83px; line-height: 28px; font-weight: 700; }
+.title3 { font-family: var(--font-sans); font-size: 18.92px; line-height: 24px; font-weight: 700; }
+.headline { font-family: var(--font-sans); font-size: 17.47px; line-height: 22px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 17.47px; line-height: 22px; font-weight: 500; }
+.callout { font-family: var(--font-sans); font-size: 15.28px; line-height: 19px; font-weight: 500; }
+.subheadline { font-family: var(--font-sans); font-size: 15.28px; line-height: 19px; font-weight: 500; }
+.footnote { font-family: var(--font-sans); font-size: 13.1px; line-height: 17px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 13.1px; line-height: 17px; font-weight: 700; }
+.tab-label { font-family: var(--font-sans); font-size: 10.19px; line-height: 13px; font-weight: 500; }
+.button-large { font-family: var(--font-sans); font-size: 21.83px; line-height: 28px; font-weight: 700; }
+.popup-body { font-family: var(--font-sans); font-size: 17.47px; line-height: 22px; font-weight: 500; }

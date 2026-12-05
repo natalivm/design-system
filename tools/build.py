@@ -139,10 +139,8 @@ def design_tokens_swift():
                                                    WEIGHTS[s['fontWeight']], RELATIVE_TO[s['name']]) for s, _ in styles]
     src = inline(src, 'type-spec', '\n'.join(spec), W)
 
-    display = [camel(s['name']) for s, g in styles if s.get('family', g['family']) == 'display']
-    sans = [camel(s['name']) for s, g in styles if s.get('family', g['family']) != 'display']
-    src = inline(src, 'type-family', '        case %s: "Nunito-ExtraBold"\n        case %s: "PlusJakartaSans"'
-                 % (', '.join('.' + n for n in display), ', '.join('.' + n for n in sans)), W)
+    fams = {s.get('family', g['family']) for s, g in styles}
+    assert fams == {'sans'}, 'DesignTokens.swift sets every style in Plus Jakarta Sans; tokens.json asks for %s' % sorted(fams)
 
     def group(enum, fam, strip, rename=None):
         items = [((rename or camel)(c['name'], strip) if rename else camel(c['name'], strip), pt(c['value']))
@@ -403,7 +401,7 @@ def previews():
     rows = json.loads(m.group(1))
     if not any(r['cls'] == 'title1' for r in rows):
         at = next(i for i, r in enumerate(rows) if r['cls'] == 'large-title') + 1
-        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': 'Cashout/Text/Title 1', 'size': '', 'weight': '', 'track': '0',
+        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0',
                          'rel': '.title', 'code': 'Text("Congrats!").font(.ds(.title1))'})
     for r in rows:
         t = styles.get(r['cls'])
@@ -411,6 +409,7 @@ def previews():
             r['size'] = '%s / %s' % (t['fontSize'][:-2], t['lineHeight'][:-2])
             r['weight'] = WEIGHT_NAME.get(t['fontWeight'], str(t['fontWeight']))
             r['track'] = t.get('letterSpacing', '0').replace('px', '') if t.get('letterSpacing') else '0'
+            if t.get('figma'): r['figma'] = t['figma']
     write(p, s[:m.start(1)] + json.dumps(rows) + s[m.end(1):])
 
 

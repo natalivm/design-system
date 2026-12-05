@@ -78,12 +78,12 @@
 /* the three tiles: Tasks, Money Safe, Roulette */
 .hm-mis { width: calc(1038 * var(--u)); height: calc(474 * var(--u)); }
 .hm-tile { position: absolute; top: calc(12 * var(--u)); height: calc(441 * var(--u)); }
-.hm-tile .ttl { position: absolute; top: 0; margin: 0; font-size: calc(42 * var(--u)); line-height: calc(46 * var(--u)); color: var(--h-title); text-align: center; white-space: nowrap; }
+.hm-tile .ttl { position: absolute; top: 0; margin: 0; font-size: calc(36 * var(--u)); line-height: calc(46 * var(--u)); color: var(--h-title); text-align: center; white-space: nowrap; }
 .hm-tile .panel { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); border: calc(3 * var(--u)) solid var(--h-panel-line); border-radius: calc(54 * var(--u)); background: var(--h-page); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-15); }
 .hm-tile .sky { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(277 * var(--u)); border-radius: calc(54 * var(--u)) calc(54 * var(--u)) 0 0; }
 .hm-tile .crop { position: absolute; overflow: hidden; pointer-events: none; }
 .hm-tile .crop img { position: absolute; }
-.hm-tile .count { position: absolute; margin: 0; font-size: calc(42 * var(--u)); line-height: normal; color: var(--h-count); white-space: nowrap; }
+.hm-tile .count { position: absolute; margin: 0; font-size: calc(36 * var(--u)); line-height: normal; color: var(--h-count); white-space: nowrap; }
 .hm-tile .bar { position: absolute; height: calc(24 * var(--u)); border: calc(3 * var(--u)) solid var(--h-panel-line); border-radius: calc(54 * var(--u)); background: var(--h-track); }
 .hm-tile .bar i { position: absolute; left: calc(-3 * var(--u)); top: calc(-3 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(54 * var(--u)) 0 0 calc(54 * var(--u)); background: var(--h-fill); }
 .hm-tile.spin { filter: none; }
@@ -112,7 +112,7 @@
 .lb .paid { right: 0; display: flex; align-items: center; gap: calc(16 * var(--u)); padding-right: calc(27 * var(--u)); color: var(--p-white); white-space: nowrap; }
 .lb .paid .cash { flex: none; display: grid; place-items: center; width: calc(68.816 * var(--u)); height: calc(71.337 * var(--u)); }
 .lb .paid .cash img { width: calc(56.416 * var(--u)); height: calc(52.023 * var(--u)); transform: rotate(-111.05deg) scaleY(-1); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-navy-350-75)); }
-.lb .paid span { font-size: calc(42 * var(--u)); line-height: normal; }
+.lb .paid span { font-size: calc(36 * var(--u)); line-height: normal; }
 .lb .paid b { font-weight: 700; line-height: normal; }
 .lb .rib { transform: scaleX(-1); }
 .lb .rib img, .lb .shape img, .lb .grow img { position: absolute; width: 100%; height: 100%; }
@@ -135,7 +135,6 @@
 .tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
 .tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); letter-spacing: calc(.0538 * var(--u)); font-weight: 500; white-space: nowrap; }
 .tab.on { color: var(--h-blue); }
-.tab.on span { font-weight: 700; }
 
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }

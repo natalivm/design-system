@@ -26,7 +26,7 @@ extension ShapeStyle where Self == LinearGradient {
     }
 }
 
-// MARK: Type — Plus Jakarta Sans for UI, Nunito ExtraBold for titles, scaled like the system text styles
+// MARK: Type — Plus Jakarta Sans, Medium for running text and Bold for titles, scaled like the system text styles
 enum DSTextStyle {
 /* @gen type-cases */
 /* @end type-cases */
@@ -38,13 +38,8 @@ enum DSTextStyle {
         }
     }
 
-    /// Titles are set in Nunito ExtraBold; everything else is Plus Jakarta Sans.
-    var family: String {
-        switch self {
-/* @gen type-family */
-/* @end type-family */
-        }
-    }
+    /// Every style is Plus Jakarta Sans; the weight comes from the spec.
+    var family: String { "PlusJakartaSans" }
 }
 
 extension Font {

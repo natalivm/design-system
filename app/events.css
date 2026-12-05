@@ -23,8 +23,8 @@
 /* the title: Baloo, white, a 5 px gradient stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how) */
 .head-title {
   position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
-  font: 800 calc(82 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.82 * var(--u)); color: var(--p-white); white-space: nowrap; pointer-events: none;
+  font: 800 calc(72 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+  letter-spacing: calc(-.72 * var(--u)); color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
 .head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }

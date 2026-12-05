@@ -47,7 +47,7 @@ export function MissionCard() {
 export function TasksCard({ s }) {
   const done = s.m.filter((x) => x === "claimed").length;
   return html`<${Card} h=${342}>
-    <h3 class="t ob-title" style=${at(42, 32, null, null, 42)}>${FLOW.card.title}</h3>
+    <h3 class="t ob-title" style=${at(42, 32, null, null, 36)}>${FLOW.card.title}</h3>
     <${Dots} x=${762} y=${26} done=${done} />
     <${TaskRow} s=${s} i=${s.t} key=${s.t} />
   </${Card}>`;
@@ -83,7 +83,7 @@ export function CompleteCard({ s }) {
   const ad = onboarding.videoReady;
   return html`<${Card} h=${273} cls="done">
     <img class="f ob-art" style=${at(-4, -14, 298, 269)} src=${A("fox-done.webp")} alt="" />
-    <h3 class="t ob-title" style=${at(351, 27, null, null, 42)}>${FLOW.complete.title}</h3>
+    <h3 class="t ob-title" style=${at(351, 27, null, null, 36)}>${FLOW.complete.title}</h3>
     <${Dots} x=${761} y=${24} done=${MISSIONS.length} />
     <${Pill} x=${387} y=${140} w=${617}><${Coins} x=${38} y=${1} n=${FLOW.complete.coins} flyId="complete" /></${Pill}>
     <${Button} x=${698} y=${137} big tone="claim" label=${FLOW.complete.claim} ad=${ad} disabled=${s.busy} onClick=${() => onboarding.claimComplete()} />
@@ -105,8 +105,8 @@ export function BoostCard({ s }) {
   const offline = navigator.onLine === false;
   return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "")}>
     <img class="f ob-art fox" style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
-    <span class="t ob-title lim" style=${at(406, 27, null, null, 42)}>${B.title}</span>
-    <span class="ob-mv twox" style=${small ? "--mx:45;--my:49" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
+    <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
+    <span class="ob-mv twox" style=${small ? "--mx:45;--my:30" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
     <span class="ob-mv star" style=${small ? "--mx:380;--my:-63" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} word=${on ? B.on : B.offer} /></span>
     ${on ? html`<span class="ob-mv clock" style=${small ? "--mx:636;--my:29" : "--mx:356;--my:203"}><${Pill} x=${0} y=${0} w=${373} time=${hms(s.left)} /></span>`
       : onboarding.videoReady ? html`

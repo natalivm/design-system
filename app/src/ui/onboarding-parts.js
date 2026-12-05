@@ -56,7 +56,7 @@ export const Starburst = ({ x, y, word }) => html`<span class="f ob-star" style=
 </span>`;
 
 /** 2X COINS, in Baloo: the 2X gold with its hard shadow */
-export const TwoX = ({ x, y }) => html`<span class="t ob-2x" style=${at(x, y, null, null, 82)}><b>${FLOW.boost.x}</b> ${FLOW.boost.word}</span>`;
+export const TwoX = ({ x, y }) => html`<span class="t ob-2x" style=${at(x, y, null, null, 72)}><b>${FLOW.boost.x}</b> ${FLOW.boost.word}</span>`;
 
 /** the purple card everything in the onboarding sits on */
 export const Card = ({ h, cls = "", children }) => html`<div class=${"ob-card " + cls} style=${`--ch:${h}`} data-ob="card">${children}</div>`;

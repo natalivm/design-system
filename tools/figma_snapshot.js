@@ -1,6 +1,6 @@
 // Run in the Figma file (use_figma, or the console of a development plugin) to take a snapshot of the
-// design system: every Cashout/* variable resolved per mode, with its web code name, and every
-// Cashout/* text style. Save the returned JSON as figma/snapshot.json, then run tools/figma_sync.py.
+// design system: every Cashout/* variable resolved per mode, with its web code name, and every library
+// text style (Jakarta/..., Baloo/..., Pixelify/...). Save the returned JSON as figma/snapshot.json, then run tools/figma_sync.py.
 const cols = (await figma.variables.getLocalVariableCollectionsAsync()).filter(c => c.name.startsWith('Cashout/'));
 const all = await figma.variables.getLocalVariablesAsync();
 const byId = Object.fromEntries(all.map(v => [v.id, v]));
@@ -25,7 +25,7 @@ for (const c of cols) {
     })
   };
 }
-snap.textStyles = (await figma.getLocalTextStylesAsync()).filter(s => s.name.startsWith('Cashout/')).map(s => ({
+snap.textStyles = (await figma.getLocalTextStylesAsync()).filter(s => /^(Jakarta|Baloo|Pixelify)\//.test(s.name)).map(s => ({
   name: s.name, family: s.fontName.family, style: s.fontName.style, size: s.fontSize,
   lineHeight: s.lineHeight.unit === 'PIXELS' ? s.lineHeight.value : s.lineHeight.unit,
   letterSpacing: s.letterSpacing.value ? s.letterSpacing.value + (s.letterSpacing.unit === 'PERCENT' ? '%' : 'px') : 0

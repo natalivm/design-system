@@ -7,7 +7,7 @@
                                                      in app/palette.css, and each screen's colours (Home/Color, Events and
                                                      Leaderboard/Color, Trove, Tasks and Money Safe/Color) in its stylesheet,
                                                      each pointing at the palette colour it points at in Figma; and the type:
-                                                     every text size, in Figma and in the app's screens, one of the scale (SCALE)
+                                                     every text size, in Figma and in the app's screens, one of its font and weight's scale (SCALES)
 
 FRESH.json is the result of design-system/figma-home/extract.js run through use_figma (the plain JSON, or the tool result saved as
 it came back). Nothing here changes any file: it reads and prints. See design-system/figma-home/README.md for the whole routine."""
@@ -21,8 +21,10 @@ SNAP = ROOT / "design-system/figma-home/snapshot.json"
 PALETTE_CSS = ROOT / "app/palette.css"
 CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css"]
 TOL = 0.6   # Figma pixels
-# the type scale, in Figma pixels (the screens are 1080 wide): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
-SCALE = {28, 36, 42, 48, 52, 60, 72, 82, 100}
+# the type scale, in Figma pixels (the screens are 1080 wide), one set per font and weight, as the library's text styles are named
+# (Jakarta/Medium/28, Jakarta/Bold/36, Baloo/Regular/72, ...): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
+SCALES = {"Jakarta Medium": {28, 36, 42, 48}, "Jakarta Bold": {36, 48, 52, 60, 72, 100}, "Baloo": {52, 60, 72, 100}, "Pixelify": {28}}
+SCALE = set().union(*SCALES.values())   # every size of some style: what a size in the app is held to when its weight is not on the same line
 SRC = ROOT / "app/src"
 
 
@@ -174,38 +176,72 @@ def check():
     return 1 if bad else 0
 
 
+def scale_of(font, weight=None):
+    """the style set a text belongs to: from a Figma font ("Plus Jakarta Sans Bold", "Baloo Regular") or, in the app, a CSS weight"""
+    font = str(font or "")
+    if font.startswith("Baloo"):
+        return "Baloo"
+    if font.startswith("Pixelify"):
+        return "Pixelify"
+    if font.startswith("Plus Jakarta Sans"):
+        return "Jakarta Bold" if font.endswith("Bold") else "Jakarta Medium" if font.endswith("Medium") else None
+    if weight is not None:
+        return "Jakarta Bold" if weight >= 700 else "Jakarta Medium"
+    return None
+
+
 def check_type(snap):
-    """every text on the type scale: in Figma (the snapshot's text layers) and in the app's Figma-sized screens (--fs: N in the markup and
-    the CSS, font-size / font: calc(N * var(--u)) in the stylesheets). QUARTZO is gone from the file (Baloo replaced it): a text in it
-    fails too."""
+    """every text on the type scale of its font and weight (SCALES): in Figma (the snapshot's text layers) and in the app's Figma-sized
+    screens (--fs: N in the markup and the CSS, font-size / font: calc(N * var(--u)) in the stylesheets, and the onboarding's at(..., N)).
+    In the app a size is held to its weight's set when the weight is on the same line (font: 700 calc(...), font-weight: 500 beside an
+    --fs, Baloo in the font); otherwise to the sizes of every style. Plus Jakarta Sans comes in Medium and Bold only, and QUARTZO is gone
+    from the file (Baloo replaced it): a text in another weight, or in QUARTZO, fails too."""
     bad, sizes = 0, 0
     for cname, comp in sorted(snap["components"].items()):
         for layer in comp["layers"]:
             if layer["k"] != "text" or not isinstance(layer.get("size"), (int, float)):
                 continue
-            size = round(layer["size"], 2)
-            if str(layer.get("font", "")).startswith("QUARTZO"):
-                print(f"FONT     {cname}: '{layer['chars'][:30]}' is in QUARTZO, which Baloo replaced (a Display style)")
+            size, font = round(layer["size"], 2), str(layer.get("font", ""))
+            kind = scale_of(font)
+            if kind is None:
+                print(f"FONT     {cname}: '{layer['chars'][:30]}' is in {font}: the styles are Plus Jakarta Sans Medium and Bold, Baloo and Pixelify (QUARTZO is gone)")
                 bad += 1
                 continue
-            if size in SCALE:
+            if size in SCALES[kind]:
                 continue
-            print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {size:g}, not a size of the scale {sorted(SCALE)} (Figma)")
+            print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {kind} {size:g}, not a size of {kind} {sorted(SCALES[kind])} (Figma)")
             bad += 1
     files = sorted(SRC.rglob("*.js")) + [p for p in sorted((ROOT / "app").glob("*.css"))]
-    pat = re.compile(r"--fs:\s*([0-9.]+)|font-size:\s*calc\(([0-9.]+) \* var\(--u\)\)|font:\s*\d+\s+calc\(([0-9.]+) \* var\(--u\)\)")
+    pat = re.compile(r"--fs:\s*([0-9.]+)|font-size:\s*calc\(([0-9.]+) \* var\(--u\)\)|font:\s*(\d+)\s+calc\(([0-9.]+) \* var\(--u\)\)|\bat\((?:[^(),]+,){4}\s*([0-9.]+)\)|font-size:\"?\s*\+\s*u\(([0-9.]+)\)")
+    weight_pat = re.compile(r"font-weight:\s*(\d+)")
     for f in files:
         for i, line in enumerate(f.read_text().splitlines(), 1):
             for m in pat.finditer(line):
-                size = float(next(g for g in m.groups() if g))
+                size = float(m.group(1) or m.group(2) or m.group(4) or m.group(5) or m.group(6))
                 sizes += 1
-                if size not in SCALE:
-                    print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {size:g}, not a size of the scale {sorted(SCALE)}")
+                weight = int(m.group(3)) if m.group(3) else None
+                if weight is None:
+                    w = weight_pat.search(line)
+                    weight = int(w.group(1)) if w else None
+                kind = "Baloo" if "Baloo" in line else scale_of("", weight) if weight is not None else None
+                allowed = SCALES[kind] if kind else SCALE
+                if size not in allowed:
+                    print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {size:g}{' ' + kind if kind else ''}, not a size of {sorted(allowed)}")
                     bad += 1
+    # the screens drawn in points on a 393 wide phone (cash out, referral): a size is a token (var(--text-*), var(--f-*)), or for the
+    # Home's invite banner a calc(N * var(--p)) whose N is a token's point size (a style's Figma size x 393/1080)
+    points = {round(x * 393 / 1080, 2) for k in ("Jakarta Medium", "Jakarta Bold") for x in SCALES[k]}
+    for f in (ROOT / "app" / "cashout.css", ROOT / "app" / "referral.css"):
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in re.finditer(r"font-size:\s*([0-9.]+)px|font:[^;]*?\b([0-9.]+)px|font-size:\s*calc\(([0-9.]+) \* var\(--p\)\)", line):
+                sizes += 1
+                if m.group(3) and float(m.group(3)) in points:
+                    continue
+                print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {m.group(0)}: use a type token, or one of the points {sorted(points)}")
+                bad += 1
     if not bad:
-        print(f"Every text size is on the scale: the Figma components and {sizes} sizes in the app.")
+        print(f"Every text size is on the scale of its font and weight: the Figma components and {sizes} sizes in the app.")
     return bad
-
 
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "diff":

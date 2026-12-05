@@ -49,7 +49,7 @@ export function Banner({ onOpen }) {
     <img class="f" style="--x:89.77;--y:85;--w:330.32;--h:262" src=${A("banner-title.webp")} alt="" />
     <span class="pill"></span>
     <img class="f" style="--x:743;--y:21;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
-    <span class="t navy tick" style="--x:811;--y:24;--w:183;--fs:42"><${Countdown} id="event" /></span>
+    <span class="t navy tick" style="--x:811;--y:24;--w:183;--fs:36"><${Countdown} id="event" /></span>
     <span class="f box-hop" style="--x:599;--y:110;--w:304.94;--h:277"><img src=${A("banner-box.webp")} alt="" /></span>
     <${EmeraldBar} x=${480} y=${342} />
     <span class="t bold" style="--x:101;--y:375;--w:335;--fs:36">Get more emeralds</span>
@@ -60,8 +60,8 @@ export function Banner({ onOpen }) {
 export function Goal({ onOpen }) {
   const left = useRemaining("goal", 60);
   return html`<button class="hm-btn hm-sec hm-goal" aria-label=${`Double your coins: 200 of 400k. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
-    <span class="t c navy" style="--x:20;--y:0;--w:381;--fs:42">Double your coins!</span>
-    <span class="t r navy tick" style="--x:0;--y:-2;--w:1004;--fs:42"><${Countdown} id="goal" /></span>
+    <span class="t c navy" style="--x:20;--y:0;--w:381;--fs:36">Double your coins!</span>
+    <span class="t r navy tick" style="--x:0;--y:-2;--w:1004;--fs:36"><${Countdown} id="goal" /></span>
     <img class="f" style="--x:753;--y:-5;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
     <span class="top"></span>
     <span class="track"></span><span class="done"></span>
@@ -117,7 +117,7 @@ const RECENT = ["Solitaire", "Water Sort", "Block Puzzle", "Word Search"];
 export function Recent({ onOpen }) {
   return html`<div class="hm-sec hm-rec">
     <img class="f" style="--x:0;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(42) + ";letter-spacing:" + u(1.26)}>Keep Playing</h2>
+    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(36) + ";letter-spacing:" + u(1.08)}>Keep Playing</h2>
     ${RECENT.map((name, i) => html`<button class="hm-btn tile" key=${name} style=${pos({ left: 3.75 + 255 * i })} aria-label=${"Play " + name} onClick=${press(() => onOpen(name))}>
       <img class="fill" src=${A(`recent-${i + 1}.webp`)} alt="" />
     </button>`)}
@@ -185,7 +185,7 @@ const GAME_TOPS = [105, 664, 1223, 1782, 2347, 2906, 3465];   // y of each card 
 export function Games({ onOpen }) {
   return html`<div class="hm-sec hm-games" style=${"height:" + u(3985)}>
     <img class="f" style="--x:33;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 110, top: 2 }) + ";font-size:" + u(42) + ";letter-spacing:" + u(1.26)}>Browse New Games</h2>
+    <h2 class="hm-title" style=${pos({ left: 110, top: 2 }) + ";font-size:" + u(36) + ";letter-spacing:" + u(1.08)}>Browse New Games</h2>
     ${GAMES.map((g, i) => html`<button class="hm-btn game" key=${i} style=${pos({ top: GAME_TOPS[i] })} aria-label=${`${g.name}. ${g.speed} payouts, ${g.paid} paid now.`} onClick=${press(() => onOpen(g.name))}>
       <img class="fill" src=${A(`game-${g.art}.webp`)} alt="" />
       ${g.logo && html`<img class="f" style="--x:19;--y:31;--w:415;--h:275" src=${A("logo-bsp.webp")} alt="" />`}
@@ -202,7 +202,7 @@ export function Offer({ onOpen }) {
     <span class="f" style="--x:84.5;--y:16;--w:121.2;--h:152.3;overflow:hidden"><img src=${A("offer-bg.webp")} alt="" style="position:absolute;left:-12.81%;top:-21%;width:320.65%;height:142.77%" /></span>
     <span class="f rot" style="--x:144.9;--y:43.87;--w:142.41;--h:167.8"><span style=${pos({ width: 113.85, height: 147 }) + ";transform:rotate(12.23deg)"}><img src=${A("offer-b.webp")} alt="" /></span></span>
     <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:48;color:var(--h-ink)">Unique Deals!</span>
-    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:42;color:var(--p-white);font-weight:700;white-space:normal">Check them out, many games available and big payouts!</span>
+    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:36;color:var(--p-white);font-weight:700;white-space:normal">Check them out, many games available and big payouts!</span>
     <span class="bang">!</span>
   </button>`;
 }

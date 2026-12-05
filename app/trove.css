@@ -33,7 +33,7 @@
 .tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
 .tt-page .t { font-weight: 700; }
 .tt .tt-p { white-space: normal; color: var(--tt-text); }
-.tt-page .tt-h { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tt-title); }
+.tt-page .tt-h { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tt-title); }
 .tt-n { color: var(--tt-count); }
 .tt-shadow { border-radius: 50%; background: var(--tt-shadow); }
 .tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--tt-open); color: var(--p-white); }
