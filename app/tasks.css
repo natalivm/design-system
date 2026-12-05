@@ -23,7 +23,7 @@
 .tk-icon { border-radius: calc(38 * var(--u)); }
 .tk-card .t { font-weight: 700; }
 .tk-task { --fs: 52; }
-.tk-card .tk-where { font-weight: 400; }
+.tk-card .tk-where { font-weight: 500; }
 .tk-card.dark { color: var(--tk-dark); }
 .tk-track { border-radius: calc(45 * var(--u)); background: var(--tk-track); overflow: hidden; }
 .tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--tk-fill); }

@@ -111,7 +111,7 @@
   --font-display: "Nunito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --text-amount-size: 54px;
   --text-amount-line: 60px;
-  --text-amount-weight: 800;
+  --text-amount-weight: 700;
   --text-amount-track: -0.5px;
   --text-large-title-size: 34px;
   --text-large-title-line: 41px;
@@ -130,10 +130,10 @@
   --text-title3-weight: 800;
   --text-headline-size: 17px;
   --text-headline-line: 22px;
-  --text-headline-weight: 600;
+  --text-headline-weight: 700;
   --text-body-size: 17px;
   --text-body-line: 22px;
-  --text-body-weight: 400;
+  --text-body-weight: 500;
   --text-callout-size: 16px;
   --text-callout-line: 21px;
   --text-callout-weight: 500;
@@ -145,10 +145,10 @@
   --text-footnote-weight: 500;
   --text-caption-size: 12px;
   --text-caption-line: 16px;
-  --text-caption-weight: 600;
+  --text-caption-weight: 700;
   --text-tab-label-size: 10px;
   --text-tab-label-line: 12px;
-  --text-tab-label-weight: 600;
+  --text-tab-label-weight: 700;
   --text-button-large-size: 22px;
   --text-button-large-line: 28px;
   --text-button-large-weight: 700;
@@ -156,18 +156,18 @@
   --text-popup-body-line: 25px;
   --text-popup-body-weight: 500;
 }
-.amount { font-family: var(--font-sans); font-size: 54px; line-height: 60px; font-weight: 800; letter-spacing: -0.5px; }
+.amount { font-family: var(--font-sans); font-size: 54px; line-height: 60px; font-weight: 700; letter-spacing: -0.5px; }
 .large-title { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 800; }
 .popup-title { font-family: var(--font-display); font-size: 37px; line-height: 44px; font-weight: 800; }
 .title1 { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 800; }
 .title2 { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 800; }
 .title3 { font-family: var(--font-display); font-size: 20px; line-height: 25px; font-weight: 800; }
-.headline { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; }
-.body { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 400; }
+.headline { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 500; }
 .callout { font-family: var(--font-sans); font-size: 16px; line-height: 21px; font-weight: 500; }
 .subheadline { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
 .footnote { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
-.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
-.tab-label { font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; }
+.tab-label { font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 700; }
 .button-large { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 700; }
 .popup-body { font-family: var(--font-sans); font-size: 19px; line-height: 25px; font-weight: 500; }

@@ -20,7 +20,7 @@
 .tt-more { color: var(--tt-more); letter-spacing: calc(-.48 * var(--u)); }
 .tt-boost { background: var(--tt-boost); }
 .tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
-.tt-page .tt-browse { font-weight: 600; color: var(--tt-text); letter-spacing: calc(1.35 * var(--u)); }
+.tt-page .tt-browse { font-weight: 700; color: var(--tt-text); letter-spacing: calc(1.35 * var(--u)); }
 
 /* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }

@@ -73,19 +73,19 @@ enum DSTextStyle {
     var spec: (size: CGFloat, weight: Font.Weight, relativeTo: Font.TextStyle) {
         switch self {
 /* @gen type-spec */
-        case .amount:      (54, .heavy, .largeTitle)
+        case .amount:      (54, .bold, .largeTitle)
         case .largeTitle:  (34, .heavy, .largeTitle)
         case .popupTitle:  (37, .heavy, .largeTitle)
         case .title1:      (28, .heavy, .title)
         case .title2:      (22, .heavy, .title2)
         case .title3:      (20, .heavy, .title3)
-        case .headline:    (17, .semibold, .headline)
-        case .body:        (17, .regular, .body)
+        case .headline:    (17, .bold, .headline)
+        case .body:        (17, .medium, .body)
         case .callout:     (16, .medium, .callout)
         case .subheadline: (15, .medium, .subheadline)
         case .footnote:    (13, .medium, .footnote)
-        case .caption:     (12, .semibold, .caption)
-        case .tabLabel:    (10, .semibold, .caption2)
+        case .caption:     (12, .bold, .caption)
+        case .tabLabel:    (10, .bold, .caption2)
         case .buttonLarge: (22, .bold, .title2)
         case .popupBody:   (19, .medium, .body)
 /* @end type-spec */
