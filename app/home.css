@@ -148,7 +148,7 @@
 .launched .sheet-wrap.in .sheet-scrim { opacity: 1; pointer-events: auto; transition-delay: .1s; }
 .launched .sheet-wrap.in .sheet { transform: none; pointer-events: auto; transition-delay: .1s; }
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }
-.sheet h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); color: var(--ink); }
+.sheet h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: 700; color: var(--ink); }
 .sheet .lead { margin: 4px 0 16px; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--ink-secondary); }
 .opt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 14px; border: 1.5px solid var(--separator); border-radius: 20px; background: var(--h-page); color: var(--ink); text-align: left; transition: transform .14s, background .14s; }
 .opt:active { transform: scale(.985); background: #eef1fb; }

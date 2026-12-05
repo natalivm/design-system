@@ -19,7 +19,7 @@
 .ob-reward .pp-body > :not(.ob-pile) { position: relative; z-index: 3; }
 /* The shared card height lives in popup.css, on every hero and 2x coins pop-up. */
 .ob-reward .pp-title { color: var(--gold); text-shadow: 0 3px 0 rgba(60,20,0,.5); }
-.ob-reward .pp-text { margin-top: 2px; font-weight: 600; }
+.ob-reward .pp-text { margin-top: 2px; font-weight: 700; }
 .ob-boost-amount { margin-top: 4px; color: var(--gold); }
 .ob-pile { position: relative; width: 100%; height: 215px; display: grid; place-items: center; }
 .ob-pile::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255,221,32,.14), transparent 68%); }

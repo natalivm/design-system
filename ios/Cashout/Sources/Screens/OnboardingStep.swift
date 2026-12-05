@@ -51,7 +51,7 @@ struct OnboardingStep: View {
         for phrase in OnboardingFlow.Terms.links {
             if let r = s.range(of: phrase) {
                 s[r].foregroundColor = .link
-                s[r].font = .ds(.body).weight(.semibold)
+                s[r].font = .ds(.body).weight(.bold)
             }
         }
         return s

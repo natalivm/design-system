@@ -26,8 +26,8 @@
 .mr-coin { flex: none; width: 69px; height: 100%; background: var(--row-coin); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 700; }
 .mr-coin img { width: 20px; height: 20px; }
 .mr-main { flex: 1; min-width: 0; padding: 0 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.mr-title { font-size: 13px; line-height: 18px; font-weight: 600; }
-.mr-title b { font-weight: 800; }
+.mr-title { font-size: 13px; line-height: 18px; font-weight: 700; }
+.mr-title b { font-weight: 700; }
 .mr-bar { height: 16px; border-radius: 999px; background: var(--navy-900); position: relative; overflow: hidden; display: none; }
 .mr-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mint); border-radius: 999px; transition: width .35s var(--smooth); }
 .mr-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #fff; text-shadow: 0 1px 1px rgba(0,7,72,.8); }

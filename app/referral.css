@@ -50,7 +50,7 @@
 /* The pages are laid out for a 393 wide screen under a 54 high status bar, as the prototype is. --rf-pad is how much more room a taller
    status area (the Dynamic Island's 59) asks of the header; --rf-bot is the same at the bottom (the home bar's 34). */
 .screen.rf { --rf-pad: max(0px, calc(var(--safe-t) - 46px)); --rf-bot: max(0px, calc(var(--safe-b) - 18px));
-  max-width: 560px; margin-inline: auto; overflow: hidden; background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
+  max-width: 560px; margin-inline: auto; overflow: hidden; background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-weight: 500; -webkit-font-smoothing: antialiased; }
 .screen.rf button, .rfx button { font-family: var(--font-sans); }
 .screen.rf h1, .screen.rf h2, .screen.rf h3, .screen.rf p { margin: 0; }
 
@@ -85,7 +85,7 @@
 .rf-head.compact + .rf-scroll { top: calc(172px + var(--rf-pad)); }
 .rf-scroll::-webkit-scrollbar { display: none; }
 .rf-tabs { display: flex; gap: 4px; margin: 14px 0; padding: 4px; border-radius: 999px; background: var(--separator); }
-.rf-tab { position: relative; flex: 1; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink-secondary); font: var(--f-callout); font-weight: 600; cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth); }
+.rf-tab { position: relative; flex: 1; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink-secondary); font: var(--f-callout); font-weight: 700; cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth); }
 .rf-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
 .rf-tab:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 1px; }
 .rf-tab .pip { position: absolute; top: 6px; right: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink-ink); box-shadow: 0 0 0 2px var(--separator); }
@@ -102,14 +102,14 @@
 .rf-hub .amt { display: block; margin: 2px 0 0; font: var(--f-amount); letter-spacing: var(--text-amount-track); }
 .rf-hub .s { margin: 0; font: var(--f-callout); opacity: .9; }
 .rf-hub .gets { display: inline-flex; align-items: center; gap: 6px; height: var(--pill-height); margin: var(--space-3) 0 0; padding: 0 var(--space-4); border-radius: 999px; background: rgba(255, 255, 255, .2); font: var(--f-caption); font-size: 13px; }
-.rf-hub .gets b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.rf-hub .gets b { font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 350px) { .rf-hub .gets { gap: 4px; padding: 0 var(--space-3); font-size: 12px; white-space: nowrap; } }   /* a 320 wide phone: the pill keeps to one line */
 .rf-hub .gets img { width: 16px; height: 16px; object-fit: contain; }
 .rf-ticket { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); box-sizing: border-box; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
 .rf-ticket:active { transform: scale(.98); opacity: .85; }
 .rf-ticket:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
 .rf-ticket small { display: block; font: var(--f-caption); color: var(--ink-secondary); }
-.rf-ticket b { display: block; font: var(--f-title2); font-family: var(--font-sans); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rf-ticket b { display: block; font: var(--f-title2); font-family: var(--font-sans); font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .rf-ticket .cp { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); }
 .rf-ticket .cp svg { width: 22px; height: 22px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -124,7 +124,7 @@
 .rf-redeem button.go:disabled { opacity: .4; cursor: default; }
 .rf-redeem button.go:not(:disabled):active { transform: scale(.97); opacity: .7; }
 .rf-redeem button.go:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
-.rf-redeem .err { display: flex; gap: 7px; align-items: flex-start; margin: 10px 2px 0; font: var(--f-sub); font-weight: 600; color: var(--danger); }
+.rf-redeem .err { display: flex; gap: 7px; align-items: flex-start; margin: 10px 2px 0; font: var(--f-sub); font-weight: 700; color: var(--danger); }
 .rf-redeem .err svg { flex: none; width: 18px; height: 18px; margin-top: 1px; stroke: var(--danger); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .rf-redeem .note { display: flex; gap: 7px; align-items: center; margin: 10px 2px 0; font: var(--f-foot); color: var(--ink-secondary); }
 .rf-redeem .note svg { flex: none; width: 16px; height: 16px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -158,7 +158,7 @@
 .rf-earn small { font: var(--f-caption); letter-spacing: .02em; color: var(--ink-secondary); }
 .rf-earn .two { display: flex; align-items: center; }
 .rf-earn .c { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.rf-earn .c b { display: flex; align-items: center; gap: 6px; font: var(--f-title1); font-family: var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.rf-earn .c b { display: flex; align-items: center; gap: 6px; font: var(--f-title1); font-family: var(--font-sans); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .rf-earn .c b img { width: 24px; height: 24px; object-fit: contain; }
 .rf-earn .c span { font: var(--f-foot); color: var(--ink-secondary); }
 .rf-earn .sep { width: 1px; height: 46px; margin: 0 14px; background: var(--separator); }
@@ -168,7 +168,7 @@
 .rf-fr:active { transform: scale(.99); opacity: .85; }
 .rf-fr:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 .rf-fr .top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.rf-av { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); color: var(--blue-500); font: var(--f-headline); font-weight: 800; }
+.rf-av { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); color: var(--blue-500); font: var(--f-headline); font-weight: 700; }
 .rf-fr.done .rf-av { background: var(--tint-success); color: var(--success); }
 .rf-fr.idle .rf-av { background: var(--surface-grouped); color: var(--ink-secondary); }
 .rf-fr .nm { flex: 1; min-width: 0; }
@@ -190,8 +190,8 @@
 .rf-who .upto { flex: none; text-align: right; font: var(--f-caption); color: var(--ink-secondary); }
 .rf-who .upto b { display: block; font: var(--f-title2); color: var(--success); }
 .rf-prog { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
-.rf-prog small { font: var(--f-foot); font-weight: 600; color: var(--ink-secondary); }
-.rf-prog .v { font: var(--f-title1); font-family: var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.rf-prog small { font: var(--f-foot); font-weight: 700; color: var(--ink-secondary); }
+.rf-prog .v { font: var(--f-title1); font-family: var(--font-sans); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .rf-bar { height: 10px; border-radius: 5px; background: var(--separator); overflow: hidden; margin: 4px 0 6px; }
 .rf-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--green-400), var(--lime-400)); transition: width .6s var(--snappy); }
 .rf-prog p { font: var(--f-sub); font-weight: 700; color: var(--ink); }
@@ -199,11 +199,11 @@
 .rf-wb { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .rf-wb .ic { display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--tint-violet); }
 .rf-wb .ic svg { width: 24px; height: 24px; }
-.rf-wb b { flex: 1; font: var(--f-headline); font-weight: 800; color: var(--ink); }
+.rf-wb b { flex: 1; font: var(--f-headline); font-weight: 700; color: var(--ink); }
 .rf-wb .n { font: var(--f-foot); font-weight: 700; color: var(--success); }
 .rf-ms { display: flex; flex-direction: column; gap: 8px; }
 .rf-row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow .3s; }
-.rf-row .no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-grouped); color: var(--ink-secondary); font: var(--f-sub); font-weight: 800; transition: background .3s, color .3s; }
+.rf-row .no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-grouped); color: var(--ink-secondary); font: var(--f-sub); font-weight: 700; transition: background .3s, color .3s; }
 .rf-row.done .no { background: var(--green-400); color: var(--on-accent); }
 .rf-row.done .no svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rf-row.ready { box-shadow: 0 0 0 2px var(--orange-500), var(--shadow-card); }
@@ -217,7 +217,7 @@
 .rf-row .chips2 span.warn { background: var(--tint-warn); color: var(--ink-warn); }
 .rf-row .chips2 svg { width: 12px; height: 14px; }
 .rf-row .rw { display: flex; align-items: center; gap: 5px; font: var(--f-foot); color: var(--ink-secondary); }
-.rf-row .rw em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 800; color: var(--success); font-variant-numeric: tabular-nums; }
+.rf-row .rw em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 700; color: var(--success); font-variant-numeric: tabular-nums; }
 .rf-row .rw em.coins { color: var(--ink); }
 .rf-row .rw em img { width: 15px; height: 15px; object-fit: contain; }
 .rf-row .claim { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-sub); font-weight: 700; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
@@ -235,7 +235,7 @@
    It lives in #overlay (src/main.js), above the pages and the Home and below the debug dashboard's "i" and the coins that fly (640) and the
    toast (650). It lets taps through; each thing in it takes its own once it is up. */
 #overlay > .rfx { pointer-events: none; }
-.rfx { position: absolute; inset: 0; z-index: 600; font-family: var(--font-sans); font-weight: 400; color: #fff; -webkit-font-smoothing: antialiased; }
+.rfx { position: absolute; inset: 0; z-index: 600; font-family: var(--font-sans); font-weight: 500; color: #fff; -webkit-font-smoothing: antialiased; }
 .rfx h2, .rfx h3, .rfx p { margin-top: 0; }
 .rfx .rf-ov { position: absolute; inset: 0; z-index: 60; background: rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .25s linear; }
 .rfx .rf-ov.on { opacity: 1; pointer-events: auto; }
@@ -280,7 +280,7 @@
 .rfx .pp-head { position: relative; box-sizing: border-box; min-height: 150px; padding: 22px 20px 0; color: #fff; background: var(--pp-head, linear-gradient(180deg, var(--violet-500, #a712f1), var(--indigo-800, #0017aa))); }
 .rfx .pp-head[data-curve]::after { content: ""; position: absolute; left: -45%; right: -45%; bottom: -190px; height: 220px; border-radius: 50%; background: var(--pp-bg, #fff); transition: background .3s; }
 .rfx .pp-body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 24px 20px 20px; }
-.rfx .pp-eyebrow { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 600; }
+.rfx .pp-eyebrow { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
 .rfx .pp-title { margin: 0; font-family: var(--font-display); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
 .rfx .pp[data-size="hero"] .pp-title { font-size: var(--text-popup-title-size); line-height: var(--text-popup-title-line); }
 .rfx .pp-text { margin: 8px 0 0; font-size: var(--text-popup-body-size); line-height: var(--text-popup-body-line); font-weight: var(--text-popup-body-weight); text-wrap: balance; }
@@ -298,8 +298,8 @@
 .rfx .ob-pop .pp-card { box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12); }
 .rfx .ob-pop .pp-body > :not(.pile):not(.pp-btn) { position: relative; z-index: 3; }
 .rfx .ob-pop .pp-title { color: var(--gold-400); text-shadow: 0 3px 0 rgba(60,20,0,.5); }
-.rfx .ob-pop .pp-text { margin-top: 2px; font-weight: 600; }
-.rfx .ob-pop .pp-text b { font-weight: 800; }
+.rfx .ob-pop .pp-text { margin-top: 2px; font-weight: 700; }
+.rfx .ob-pop .pp-text b { font-weight: 700; }
 .rfx .ob-pop .pp-amount { color: var(--on-accent); }
 .rfx .ob-pop .pp-body { padding-top: 22px; }
 .rfx .pile { position: relative; width: 100%; height: 150px; display: grid; place-items: center; }
@@ -310,7 +310,7 @@
 .rfx .next { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(255,255,255,.12); text-align: left; }
 .rfx .next small { display: block; font: var(--f-caption); opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
 .rfx .next span { display: block; font: var(--f-sub); font-weight: 700; }
-.rfx .next b { font: var(--f-headline); font-weight: 800; color: var(--gold-400); white-space: nowrap; }
+.rfx .next b { font: var(--f-headline); font-weight: 700; color: var(--gold-400); white-space: nowrap; }
 /* the code was accepted: the balance it flies to is up in the corner, under the status bar */
 .rfx .pp-scrim > .rf-bal { position: absolute; top: max(48px, calc(var(--safe-t) + 8px)); right: 14px; z-index: 3; }
 
@@ -330,7 +330,7 @@
 /* the cash lands: the Home's own top bar (a still copy) over a dim; the coins that fly arrive at its cash tile */
 .rfx .rf-ov.cf { cursor: pointer; background: var(--scrim-strong, rgba(8,10,28,.84)); outline: 0; }
 .rfx .cfhome { inset: 0 0 auto 0; background: none; pointer-events: none; }   /* the Home's own ink, so the top bar reads as it does on the Home */
-.rfx .cfhome .cfplus { position: absolute; right: calc(40 * var(--u)); top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 10px); z-index: 3; font: var(--f-headline); font-weight: 800; color: var(--mint-400); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .4s var(--snappy); }
+.rfx .cfhome .cfplus { position: absolute; right: calc(40 * var(--u)); top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 10px); z-index: 3; font: var(--f-headline); font-weight: 700; color: var(--mint-400); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .4s var(--snappy); }
 .rfx .cfhome .cfplus.on { opacity: 1; transform: none; }
 .rfx .cfhome .cfmsg { position: absolute; left: 0; right: 0; top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 110px); text-align: center; color: var(--on-accent); }
 .rfx .cfhome .cfmsg b { display: block; font: var(--f-title1); }
@@ -344,7 +344,7 @@
 .rfx .push-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--ob-top, var(--violet-500)), var(--ob-bottom, #5018c4)); overflow: hidden; }
 .rfx .push-icon img { display: block; width: 52px; max-width: none; margin: -2px 0 0 -6px; }
 .rfx .push-main { flex: 1; min-width: 0; }
-.rfx .push-top { display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 600; } .rfx .push-top span { color: var(--ink-secondary); font-weight: 500; }
+.rfx .push-top { display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 700; } .rfx .push-top span { color: var(--ink-secondary); font-weight: 500; }
 .rfx .push-main p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {

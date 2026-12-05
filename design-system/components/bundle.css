@@ -1,13 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Plus+Jakarta+Sans:wght@500;700&display=swap");
 
 /* Cashout iOS components. Every value comes from tokens.css. Sizes are iOS points rendered 1:1 as px. */
 body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
 .co-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); max-width: 393px; box-sizing: border-box; }
 .co-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
-.co-label { font-size: 11px; line-height: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+.co-label { font-size: 11px; line-height: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
 
 /* Button */
-.co-btn { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-target); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--link); -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--easing-snappy), transform var(--duration-fast) var(--easing-snappy); }
+.co-btn { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit-target); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--link); -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--easing-snappy), transform var(--duration-fast) var(--easing-snappy); }
 .co-btn-filled { height: var(--control-height); background: var(--blue-500); color: var(--on-accent); }
 .co-btn-full { width: 100%; }
 .co-btn:active:not(:disabled):not([aria-disabled="true"]) { opacity: 0.7; transform: scale(0.98); }
@@ -29,11 +29,11 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-hero-empty, .co-hero-pending { background: var(--navy-900); }
 .co-hero-eyebrow { font-size: 16px; line-height: 21px; font-weight: 500; }
 /* proportional figures, as Figma sets the amount: it does not tick, so it has no digits to keep in place */
-.co-hero-amount { font-size: 54px; line-height: 60px; font-weight: 800; letter-spacing: -0.5px; }
+.co-hero-amount { font-size: 54px; line-height: 60px; font-weight: 700; letter-spacing: -0.5px; }
 .co-hero-sub { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.9; }
 
 /* Pill */
-.co-pill { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-1); height: var(--pill-height); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 0; background: var(--green-700); color: var(--on-accent); cursor: pointer; position: relative; }
+.co-pill { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: var(--space-1); height: var(--pill-height); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 0; background: var(--green-700); color: var(--on-accent); cursor: pointer; position: relative; }
 .co-pill::after { content: ""; position: absolute; inset: -6px -4px; }
 .co-pill img { width: 16px; height: 16px; }
 .co-pill-glass { background: rgba(255,255,255,0.2); }
@@ -50,7 +50,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-count { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
 /* the card's clock is the Large Title style (Nunito 34/41 ExtraBold), the inline one Headline (17/22 SemiBold); both keep tabular digits so they do not shift as they tick */
 .co-count-value { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 800; }
-.co-count-sm .co-count-value { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; }
+.co-count-sm .co-count-value { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 700; }
 .co-count-card { flex-direction: column; background: var(--navy-900); color: var(--on-accent); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5); width: 100%; box-sizing: border-box; }
 .co-count-caption { font-size: 15px; line-height: 20px; font-weight: 500; opacity: 0.85; }
 
@@ -60,24 +60,24 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-list-row + .co-list-row { padding-top: 13px; }   /* in Figma each row after the first carries its 1 pt separator */
 .co-list-row + .co-list-row::before { content: ""; position: absolute; top: 0; left: var(--space-4); right: 0; height: 1px; background: var(--separator); transform: scaleY(0.5); transform-origin: top; }
 .co-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.co-list-title { font-size: 17px; line-height: 22px; font-weight: 600; }
+.co-list-title { font-size: 17px; line-height: 22px; font-weight: 700; }
 .co-list-meta { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-secondary); }
 .co-list-meta.is-success { color: var(--success); }
 .co-list-meta.is-pending { color: var(--ink-secondary); }
 .co-list-meta.is-failed { color: var(--danger); }
-.co-list-amount { font-size: 17px; line-height: 22px; font-weight: 600; }
+.co-list-amount { font-size: 17px; line-height: 22px; font-weight: 700; }
 
 /* HistoryHeader: Back on the left, the title in the middle */
 .co-hh { position: relative; height: var(--hit-target); display: flex; align-items: center; justify-content: center; }
 .co-hh-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 700; color: var(--ink); }
-.co-back { position: absolute; left: 0; top: 6px; height: var(--pill-height); padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer; }
+.co-back { position: absolute; left: 0; top: 6px; height: var(--pill-height); padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--surface-grouped); color: var(--ink); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; cursor: pointer; }
 .co-back::after { content: ""; position: absolute; inset: -6px -4px; }   /* a 44 pt target */
 .co-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 
 /* StatTile */
 .co-stat { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); min-width: 0; flex: 1; }
 .co-stat img { width: 32px; height: 32px; flex: none; }
-.co-stat-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-secondary); }
+.co-stat-label { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ink-secondary); }
 .co-stat-value { font-size: 20px; line-height: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* InlineMessage */
@@ -88,7 +88,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 
 /* TabBar */
 .co-tabbar { display: flex; justify-content: space-around; align-items: flex-start; height: var(--tab-bar-height); background: var(--surface); border-top: 1px solid var(--separator); padding-top: 6px; }
-.co-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 600; cursor: pointer; min-height: var(--hit-target); }
+.co-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 700; cursor: pointer; min-height: var(--hit-target); }
 .co-tab svg { width: 24px; height: 24px; }
 .co-tab[aria-selected="true"] { color: var(--blue-500); }
 .co-tab:focus-visible { outline: 2px solid var(--blue-500); outline-offset: -4px; border-radius: 10px; }
@@ -103,7 +103,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; padding: 16px; }
 .co-demo { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .co-demo-stage { display: flex; align-items: center; justify-content: center; min-height: 56px; }
-.co-demo figcaption { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); text-align: center; }
+.co-demo figcaption { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); text-align: center; }
 .co-mini { width: 260px; }
 .co-mini .co-hero-amount { font-size: 40px; line-height: 46px; }
 .co-scale { transform-origin: top left; }
@@ -112,7 +112,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-code pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font: 500 12px/18px ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; max-height: 126px; overflow-y: auto; }
 .co-code pre:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
 .co-code-label { position: absolute; top: -9px; left: 10px; font-size: 10px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--blue-500); color: var(--on-accent); padding: 0 6px; border-radius: var(--radius-pill); }
-.co-copy { flex: none; font: 600 12px/16px var(--font-sans); border: 0; border-radius: var(--radius-pill); padding: 6px 12px; background: rgba(255,255,255,0.14); color: var(--on-accent); cursor: pointer; }
+.co-copy { flex: none; font: 700 12px/16px var(--font-sans); border: 0; border-radius: var(--radius-pill); padding: 6px 12px; background: rgba(255,255,255,0.14); color: var(--on-accent); cursor: pointer; }
 .co-copy:hover { background: rgba(255,255,255,0.24); }
 .co-copy:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
 .co-code-inline { padding: 6px 6px 6px 10px; }
@@ -123,7 +123,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-digit, .co-colon { display: inline-block; }
 .co-digit { animation: co-roll var(--duration-base) var(--easing-snappy); }
 @keyframes co-roll { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
-.co-replay { font: 600 12px/16px var(--font-sans); border: 1px solid var(--separator); background: var(--surface); color: var(--link); border-radius: var(--radius-pill); padding: 6px 12px; cursor: pointer; }
+.co-replay { font: 700 12px/16px var(--font-sans); border: 1px solid var(--separator); background: var(--surface); color: var(--link); border-radius: var(--radius-pill); padding: 6px 12px; cursor: pointer; }
 .co-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .co-chip { font: 600 11px/16px ui-monospace, "SF Mono", Menlo, monospace; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--surface-info); color: var(--ink); }
 .co-anim-sheet-in { animation: co-sheet-in var(--duration-slow) var(--easing-smooth) both; }
