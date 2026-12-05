@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412"]},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -201,12 +201,12 @@
     },
     "Home/Tile - Roulette": {
       "id": "31508:1709", "size": [325, 441],
-      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin); .hm-tile.spin in app/home.css; art app/assets/home/m-wheel.webp",
-      "props": {"Title": "Roulette", "Spin label": "Spin!"},
+      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin; No spins = refresh, the clock and the countdown to the next round of spins, ROUND in app/src/core/roulette.js); .hm-tile.spin, .hm-tile.spin.out in app/home.css; art app/assets/home/m-wheel.webp",
+      "props": {"Title": "Roulette", "Spin label": "Spin!", "No spins": false},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/400 #ea7e00 23.1, var:pink/450 #dd51ce 59]", "stroke": "", "weight": 0, "radius": 54, "box": [0, 58, 325, 383]},
         {"k": "shape", "name": "spin button", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 54, "box": [-0.4, 334, 324.9, 107]},
-        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [102, 356.5, 122, 60]},
+        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [101.1, 356.5, 122, 60]},
         {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [0.5, -3.5, 315, 45]}
       ]
     },
@@ -1778,12 +1778,12 @@
     },
     "Roulette/Footer": {
       "id": "31953:831", "size": [1080, 400],
-      "code": "Footer({spins, button, pop, onClose}) in app/src/screens/roulette-parts.js; .rl-spins (it pops when free spins land), .rl-close in app/roulette.css",
-      "props": {"Spins": "SPINS AVAILABLE: 0"},
+      "code": "Footer({spins, button, pop, onClose}) in app/src/screens/roulette-parts.js (spins: left(s), the free spins and the round's spins by video, app/src/core/roulette.js); .rl-spins (it pops when free spins land), .rl-close in app/roulette.css",
+      "props": {"Spins": "SPINS AVAILABLE: 3"},
       "layers": [
-        {"k": "text", "name": "Spins", "chars": "SPINS AVAILABLE: 0", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
-        {"k": "instance", "name": "Button", "main": "Roulette/Button", "props": {"Free": false, "Video": true, "Spinning": false, "Label": "Spin it!"}, "box": [131.5, 85, 817, 184]},
-        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [131.5, 139, 817, 76]},
+        {"k": "text", "name": "Spins", "chars": "SPINS AVAILABLE: 3", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
+        {"k": "instance", "name": "Button", "main": "Roulette/Button", "props": {"Clock": false, "Free": false, "Video": true, "Spinning": false, "Label": "Spin it!"}, "box": [131.5, 85, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [438.5, 139, 203, 76]},
         {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [771.5, 146, 96.2, 62.7]},
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [771.5, 146, 96.2, 62.7]},
         {"k": "text", "name": "Close x", "chars": "Close x", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [432, 322, 216, 78]}
@@ -1791,11 +1791,11 @@
     },
     "Roulette/Button": {
       "id": "31954:703", "size": [817, 184],
-      "code": "Button({label, video, free, spinning}) in app/src/screens/roulette-parts.js; .rl-btn, .rl-btn.spinning, .rl-free, .rl-lbl in app/roulette.css; the video icon is VideoIcon (Onboarding/Video icon) in app/src/ui/onboarding-parts.js",
-      "props": {"Label": "Spin it!", "Video": true, "Free": false, "Spinning": false},
+      "code": "Button({label, video, free, spinning, clock}) in app/src/screens/roulette-parts.js; .rl-btn, .rl-btn.spinning, .rl-btn.wait, .rl-wait (Clock: the clock, ClockIcon, and the time), .rl-free, .rl-lbl in app/roulette.css; the video icon is VideoIcon (Onboarding/Video icon) in app/src/ui/onboarding-parts.js",
+      "props": {"Label": "Spin it!", "Video": true, "Free": false, "Spinning": false, "Clock": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 92, "box": [0, 0, 817, 184]},
-        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [0, 54, 817, 76]},
+        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [307, 54, 203, 76]},
         {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [640, 61, 96.2, 62.7]},
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [640, 61, 96.2, 62.7]}
       ]

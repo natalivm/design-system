@@ -7,14 +7,16 @@
    phone the wheel gets smaller rather than run into them.
 
    A spin by video (Spin it! with the video icon) plays the rewarded video first: Rewarded video over the dim (Onboarding/Wait line, as
-   the onboarding's claims show it) until it ends, then the wheel turns. A free spin turns it at once.
+   the onboarding's claims show it) until it ends, then the wheel turns. A free spin turns it at once. SPINS AVAILABLE is what is left of
+   both; at 0 the round is over and the button shows the clock and the time until the next one, and does not answer (Clock).
 
    The spin is the app's own motion, and it only ever ends where core/roulette.js says: a short pull back, a fast turn that slows down
    over five and a half seconds, a little past the stop and back. The pin gives as each section goes by (and the phone ticks, where it can),
    the rim's lights chase while it turns and flash when it stops, and the section that won lights up while its prize flies to where it
    goes: coins to the balance, the $2 to Cash out, free spins to SPINS AVAILABLE. With reduced motion the wheel is at its stop at once. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { roulette, SECTIONS, SCENARIOS, SPIN, SLICE, label } from "../core/roulette.js";
+import { roulette, SECTIONS, SCENARIOS, SPIN, SLICE, label, left } from "../core/roulette.js";
+import { hms, useRemaining } from "../core/clock.js";
 import { player } from "../core/player.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
@@ -111,7 +113,7 @@ export function RouletteLayer() {
         if (now - lastTick > 70) { tick(4); lastTick = now; }
       }
     };
-    const reduce = reducedMotion(), before = s.spins;
+    const reduce = reducedMotion(), before = left(s);
     setLights("chase");
     (reduce ? new Promise((r) => { draw(s.to); setTimeout(r, 250); }) : turn(shown.current, s.to, draw)).then(() => {
       if (!live) return;
@@ -134,9 +136,14 @@ export function RouletteLayer() {
     return () => removeEventListener("keydown", key);
   }, [s.open]);
 
+  // no spins left: the time until the next round, on the button
+  const out = left(s) === 0 && !s.spinning && !s.ad && s.back != null;
+  const wait = useRemaining(out ? s.back : 0);
+
   if (!mounted) return null;
   const free = s.spins > 0;
-  const button = s.spinning ? { label: "Spinning…", spinning: true } : { label: "Spin it!", video: !free, free, onClick: () => roulette.spin() };
+  const button = s.spinning ? { label: "Spinning…", spinning: true } : out ? { label: hms(wait), clock: true }
+    : { label: "Spin it!", video: !free, free, onClick: () => roulette.spin() };
   return html`<div class=${"rlx" + (on ? " on" : "")} ref=${root} role="dialog" aria-modal="true" aria-label="Cash Roulette">
     <div class="rl-dim"></div>
     <div class="rl-col">
@@ -151,7 +158,7 @@ export function RouletteLayer() {
       </div>
       <div class="rl-bottom">
         <${SuperSpin} x=${93} y=${20} count=${s.count} />
-        <${Footer} x=${0} y=${262} spins=${held == null ? s.spins : held} pop=${bump} button=${button} onClose=${() => roulette.close()} />
+        <${Footer} x=${0} y=${262} spins=${held == null ? left(s) : held} pop=${bump} button=${button} onClose=${() => roulette.close()} />
       </div>
     </div>
     ${s.ad && html`<${WaitLine} line=${FLOW.video.title} />`}
@@ -170,7 +177,9 @@ function pay(sec, from, spinsLanded) {
 
 /* ---------- around the screens: the debug dashboard ----------
    "Roulette" opens it in any of its states (the two of Figma with a button, the bar empty and full); "The next spin wins" picks the
-   section the next spin stops on. A new player starts with nothing won. main.js calls it once. */
+   section the next spin stops on; "Spins left" sets how many spins by video are left in the round (and no free ones): three, one, none
+   (the cooldown from the full 02:45:35) or none with the next round in 10 seconds, to see it come. A new player starts with nothing won
+   and a full round. main.js calls it once. */
 const RIG = [["250", 4], ["500", 2], ["1000", 1], ["$2", 3], ["2 Spins", 0], ["3 Spins", 5]];
 export function rouletteFeature(nav) {
   const group = () => {
@@ -179,6 +188,13 @@ export function rouletteFeature(nav) {
       label: sc.name, pick: s.open && s.scenario === id, run: () => { nav.home(); roulette.start(id); } })) });
     debug.set("roulette-next", { title: "Roulette: the next spin wins", scope: ["/"], items: RIG.map(([name, i]) => ({
       label: name, pick: s.next === i, run: () => { roulette.rig(s.next === i ? null : i); roulette.open(); } })) });
+    const only = (n) => s.spins === 0 && s.ads === n;
+    debug.set("roulette-left", { title: "Roulette: spins left", scope: ["/"], items: [
+      { label: "3 left", pick: only(3), run: () => roulette.only(3) },
+      { label: "1 left", pick: only(1), run: () => roulette.only(1) },
+      { label: "None left", pick: only(0), run: () => roulette.only(0) },
+      { label: "None, back in 10 s", run: () => roulette.only(0, 10) },
+    ] });
   };
   group();
   roulette.subscribe(group);

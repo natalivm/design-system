@@ -77,6 +77,11 @@
 .hm-tile.spin .sky { top: calc(-1 * var(--u)); height: calc(383 * var(--u)); border-radius: calc(54 * var(--u)); }
 .hm-tile.spin .go { position: absolute; left: 0; top: calc(275 * var(--u)); width: 100%; height: calc(107 * var(--u)); border-radius: calc(54 * var(--u)); background: var(--p-blue-650); box-shadow: 0 calc(10 * var(--u)) calc(19.6 * var(--u)) var(--p-alpha-navy-350-15); }
 .hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); color: var(--p-white); white-space: nowrap; }
+/* no free spins left (.out, core/roulette.js): the button says when the next comes back, the clock and the time, in the middle (Figma
+   No spins, Spin label), and the wheel is still (no .hm-lights) */
+.hm-tile.spin.out .go { display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); padding-bottom: calc(2 * var(--u)); color: var(--p-white); }
+.hm-tile.spin.out .go b { position: static; }
+.hm-tile.spin.out .go .clock { flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
 /* the Roulette's lights (WheelLights, home-cards.js), once the Home is in place (.on): a section lights up every 0.15 s, round the wheel
    clockwise, and fades over the next three (a lap is 1.8 s); the bulbs on the rim blink in two sets, in turns, every 0.3 s. The app's own
    (in Figma the tile is the picture); none with reduced motion. */

@@ -4,7 +4,10 @@
    They all start when the app opens, from the sample times of the design (the text in the Figma components), and run while it is open: going
    to another screen and back does not restart them. At 00:00:00 a countdown shows that for a second and then starts again from its full time,
    so there is always one running. One interval serves them all, and it stops while the page is hidden; each countdown works its text out from
-   the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left. */
+   the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left.
+
+   A countdown to a moment runs out once and stays at 00:00:00: the Roulette tile's, until the free spins come back (core/roulette.js).
+   It takes the moment (ms, as Date.now()) in place of the id: <Countdown at=${back} />, useRemaining(back). */
 import { useState, useEffect } from "../../vendor/htm-preact.js";
 
 // where each one starts, in seconds
@@ -22,6 +25,9 @@ function remaining(which, now = Date.now()) {
   const total = START[which], elapsed = Math.floor((now - t0) / 1000);
   return total - (elapsed % (total + 1));
 }
+
+/** seconds left until a moment (ms, as Date.now()), never under 0 */
+const until = (at, now = Date.now()) => Math.max(0, Math.ceil((at - now) / 1000));
 
 const two = (n) => String(n).padStart(2, "0");
 /** 22:20:15 */
@@ -52,9 +58,10 @@ function sync() {
 }
 document.addEventListener("visibilitychange", () => { sync(); if (!document.hidden) tick(); });
 
-/** the seconds left on a countdown, kept up to date; grain 60 changes (and draws again) once a minute, for a label rather than a clock */
+/** the seconds left on a countdown (its id, or the moment it runs out), kept up to date; grain 60 changes (and draws again) once a minute,
+    for a label rather than a clock */
 export function useRemaining(which, grain = 1) {
-  const read = () => { const s = remaining(which); return grain > 1 ? Math.floor(s / grain) * grain : s; };
+  const read = () => { const s = typeof which === "number" ? until(which) : remaining(which); return grain > 1 ? Math.floor(s / grain) * grain : s; };
   const [value, set] = useState(read);
   useEffect(() => {
     const f = () => set(read());
@@ -64,5 +71,5 @@ export function useRemaining(which, grain = 1) {
   return value;
 }
 
-/** the text of a countdown: <${Countdown} id="goal" /> */
-export function Countdown({ id }) { return hms(useRemaining(id)); }
+/** the text of a countdown: <${Countdown} id="goal" />, or to a moment: <${Countdown} at=${back} /> */
+export function Countdown({ id, at }) { return hms(useRemaining(at != null ? at : id)); }
