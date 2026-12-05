@@ -6,7 +6,9 @@ export default {
   title: "Home/Tiles",
   parameters: docs(
     "The three tiles under the goal: Tasks and the Money Safe with their count and progress bar (Home/Progress bar, Track and Fill), " +
-      "and the Roulette with Spin!. Each is a Figma component; the app draws the three in one row.",
+      "and the Roulette with Spin!. Each is a Figma component; the app draws the three in one row. The Roulette's wheel lights up as at a " +
+      "fair, the app's own (in Figma the tile is the picture): its sections one after another, clockwise, and the bulbs on its rim in turns. " +
+      "None with reduced motion.",
     ["Home/Tile - Tasks", "Home/Tile - Money Safe", "Home/Tile - Roulette", "Home/Progress bar"],
   ),
   argTypes: {
