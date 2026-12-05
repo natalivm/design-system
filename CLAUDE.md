@@ -12,9 +12,10 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
   a variant per state when only a layer shows or hides (example: `Tasks/Header` has `Task 1` to `Task 5` booleans, not five variants).
 - What varies in a small part of a big component goes in a small nested component, exposed on the instance (example:
   `Money Safe/Gem bar` inside `Money Safe/Header`), so the big component is not copied once per state.
-- A progress bar is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`, `Trove/Progress bar`)
-  with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there changes every bar of that
-  feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an override stops it following).
+- A progress bar is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`, `Trove/Progress bar`,
+  `Roulette/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there
+  changes every bar of that feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an
+  override stops it following).
 - The event's emerald bar (the emerald, the Trove bar and the count) is one component, `Trove/Emerald bar`, shared by the Home event
   banner and the Events August card (`EmeraldBar` in `app/src/ui/emerald-bar.js`).
 

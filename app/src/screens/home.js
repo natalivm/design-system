@@ -26,6 +26,8 @@ import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
+import { roulette } from "../core/roulette.js";
+import { RouletteLayer, useRoulette } from "./roulette-ui.js";
 import { debug } from "../core/debug.js";
 
 // the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit. main.js calls it once.
@@ -70,15 +72,16 @@ export function Home({ nav }) {
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
   const go = (path) => () => nav.go(path);
   // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
-  // number and count up as coins land). Cash: one wallet, the cash-out's (core/cashout.js), which the Cash out sheet pays out and the
-  // Referral's claims add to; a first-time player's starts with the onboarding's amount (become() in core/player.js).
-  const ob = useOnboarding(), rf = useReferral(), co = useCashout();
+  // number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js). Cash: one wallet, the cash-out's
+  // (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
+  // starts with the onboarding's amount (become() in core/player.js).
+  const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
-  const own = ob ? ob.coins : rf ? rf.coins : null;
+  const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
-  const shown = useCount(own, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
+  const shown = useCount(total, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
   const balance = co.balance;
-  const coins = fmt.coins(own == null ? 5900378 : shown == null ? own : shown), amount = fmt.cash(balance);
+  const coins = fmt.coins(shown == null ? total : shown), amount = fmt.cash(balance);
 
   return html`<section class="screen home">
     <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
@@ -88,7 +91,7 @@ export function Home({ nav }) {
       <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} />
       <${Ad} onOpen=${soon("Watch a video")} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />
@@ -99,6 +102,7 @@ export function Home({ nav }) {
 
     <${OnboardingLayer} scroller=${scroller} />
     <${CashoutLayer} />
+    <${RouletteLayer} />
     ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}
   </section>`;
 }

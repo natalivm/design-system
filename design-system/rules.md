@@ -24,7 +24,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Small nested components** for what varies in a small part of a big one, exposed on the instance (`Money Safe/Gem bar` inside
   `Money Safe/Header`), so the big component is not copied once per state.
 - **A progress bar** is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`,
-  `Trove/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
+  `Trove/Progress bar`, `Roulette/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
   length and a Fill resized to the progress; never recolour an instance (an override stops it following).
 - **Shared things are one component.** The event's emerald bar is `Trove/Emerald bar`, used by the Home event banner and the Events
   August card; the tab bar is one set for the Home, Events and the Leaderboard.
