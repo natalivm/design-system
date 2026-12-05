@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the colour variables and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
@@ -38,15 +38,17 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Colours
 
 - **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-- UI colours use the **semantic variables of their screen** (`Home/Color`, `Events and Leaderboard/Color`,
-  `Trove, Tasks and Money Safe/Color`), which point at the shared **Palette**. Anything else uses the palette directly.
+- **One colour, one name.** The library is one collection, **Palette**: each colour once, with its name (`navy/350`, `green/450`,
+  `alpha/black 40%`, …), used wherever it appears. There is no collection per screen or per feature, and no second name for a colour
+  that is already there: the same green on the Home and in the onboarding is one palette colour. Layers are bound to it directly.
 - **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. If a colour is missing, add it to the
-  library rather than leaving it loose.
-- **Text:** dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of
-  the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
-- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …), and each screen's colours are custom properties named after the
-  variable's WEB code syntax, pointing at the palette: `--h-…` on the Home (`app/home.css`), `--h-ob-…` for the onboarding, `--s-…`
-  and `--ev-…` on Events, `--ld-…` on the Leaderboard, `--tt-…` on the Trove. A stylesheet never writes a hex for a UI colour.
+  palette rather than leaving it loose. A colour that nothing uses any more, in Figma or in the app, goes.
+- **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the inactive tabs, the task cards'
+  blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
+- **In the app** the palette is `app/palette.css`: each colour is a custom property named after its WEB code syntax in Figma
+  (`navy/350` is `--p-navy-350`), and the stylesheets write it where it is used (`color: var(--p-navy-350)`). No screen gives a palette
+  colour a second name; the one exception is a part whose colour its screen or variant sets, like a component property (`--band`, the
+  band under the header; `--bg` and `--edge`, a Leaderboard row). A stylesheet never writes a hex for a UI colour.
 
 ## Type
 
@@ -91,7 +93,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
    small nested component for a small part that varies). Colours from variables, every text on a text style of the scale.
 2. **Figma: use it.** Place instances in the screens (three states for a screen with progress).
 3. **App: draw it.** One function, its props named after the Figma properties, in `app/src/ui/` if more than one screen uses it. Its
-   styles in the feature's stylesheet, its colours as the screen's variables, its sizes in Figma pixels with `--u`.
+   styles in the feature's stylesheet, its colours the palette's (`var(--p-…)`), its sizes in Figma pixels with `--u`.
 4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
    `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
    and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`).
@@ -102,7 +104,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 
 ## Before it ships
 
-- [ ] Every colour a variable in Figma, and a `var(--…)` of the screen in the app
+- [ ] Every colour a palette variable in Figma (a new one only if none is close), and the same `var(--p-…)` in the app
 - [ ] Every text on a text style of the scale; Plus Jakarta Sans only Medium or Bold; titles on `Display`
 - [ ] Properties, not a variant per state; small nested components for small parts that vary
 - [ ] The screens built from instances, three states for progress

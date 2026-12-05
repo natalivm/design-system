@@ -1,63 +1,62 @@
 /* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js), from the Figma flow on the page "Home · Components and
    screen" (frames 31803:12823 ... 31803:14489). It is in the Home's own system: Figma pixels times --u (home.css), the type scale, Plus
-   Jakarta Sans Medium and Bold, Baloo for the big words, and the Home's colours --h-ob-... (the Figma variables home/onboarding/..., in
-   home.css), which point at the shared palette. Each part is styled once and used everywhere it appears: the card, the dots, the buttons
+   Jakarta Sans Medium and Bold, Baloo for the big words, and the colours of the Figma palette (palette.css). Each part is styled once and used everywhere it appears: the card, the dots, the buttons
    with their video icon, the pills, the starburst, 2X COINS. */
 
 /* ---------- the purple card above the Tasks, Money Safe and Roulette tiles ---------- */
 .screen.home .ob-sec { z-index: 1; width: calc(1038 * var(--u)); }
 .ob-card {
   position: relative; height: calc(var(--ch) * var(--u)); border-radius: calc(46 * var(--u));
-  background: var(--h-ob-card); color: var(--h-ob-text); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--h-ob-shadow);
+  background: var(--p-purple-600); color: var(--p-white); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50);
   transition: height .45s var(--push); animation: ob-fade .35s ease-out both;
 }
 .ob-card .t { font-weight: 700; }
-.ob-title { color: var(--h-ob-text); }
+.ob-title { color: var(--p-white); }
 .ob-art { pointer-events: none; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 
 /* the three dots: off, then on with the check, with a pop. The card's are 57 px; the 1, 2, 3's 133 */
 .ob-dots { --d: 57; display: flex; gap: calc(var(--d) * .456 * var(--u)); }
 .ob-dots.big { --d: 133; }
 .ob-dots i { position: relative; flex: none; width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); border-radius: 50%;
-  background: var(--h-ob-dot); box-shadow: inset 0 0 0 calc(var(--d) * .079 * var(--u)) var(--h-ob-dot-rim); }
-.ob-dots i.on { background: var(--h-ob-dot-on); box-shadow: inset 0 0 0 calc(var(--d) * .079 * var(--u)) var(--h-ob-dot-done); animation: ob-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+  background: var(--p-purple-800); box-shadow: inset 0 0 0 calc(var(--d) * .079 * var(--u)) var(--p-purple-600); }
+.ob-dots i.on { background: var(--p-cyan-150); box-shadow: inset 0 0 0 calc(var(--d) * .079 * var(--u)) var(--p-green-150); animation: ob-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
 .ob-dots img { position: absolute; left: calc(var(--d) * -.026 * var(--u)); top: calc(var(--d) * -.026 * var(--u)); width: calc(var(--d) * 1.053 * var(--u)); height: auto; animation: ob-check .45s .08s cubic-bezier(.34, 1.56, .64, 1) both; }
 
 /* the action button: blue GO!, green Claim!, with the video icon when it plays a video first */
 .ob-btn { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); padding: 0; border: 0; border-radius: calc(61 * var(--u));
-  color: var(--h-ob-text); font: 700 calc(36 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  color: var(--p-white); font: 700 calc(36 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
   cursor: pointer; transition: transform .14s ease, filter .14s ease, background-color .25s; -webkit-tap-highlight-color: transparent; }
-.ob-btn.go { background: var(--h-ob-go); }
-.ob-btn.claim { background: var(--h-ob-claim); }
+.ob-btn.go { background: var(--p-blue-650); }
+.ob-btn.claim { background: var(--p-green-300); }
 .ob-btn:active:not(:disabled) { transform: scale(.96); filter: brightness(.95); }
 .ob-btn:disabled { cursor: default; }
-.ob-btn:focus-visible { outline: 2px solid var(--h-ob-text); outline-offset: 2px; }
+.ob-btn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 2px; }
 .ob-btn .ob-vid { position: relative; left: auto; top: auto; flex: none; }
-.ob-vid { overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) 0 var(--h-ob-video-shadow)); }
-.ob-vid .bg { fill: var(--p-white); stroke: var(--h-ob-video-rim); stroke-width: 2; }
-.ob-vid .play { fill: var(--h-ob-video-play); }
+.ob-vid { overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) 0 var(--p-alpha-black-40)); }
+.ob-vid .bg { fill: var(--p-white); stroke: var(--p-blue-700); stroke-width: 2; }
+.ob-vid .play { fill: var(--p-black); }
 
 /* coins, pills, the clock */
 .ob-coins { display: flex; align-items: center; gap: calc(24 * var(--u)); }
-.ob-num { color: var(--h-ob-ink); font-size: calc(60 * var(--u)); font-weight: 700; white-space: nowrap; }
+.ob-num { color: var(--p-navy-350); font-size: calc(60 * var(--u)); font-weight: 700; white-space: nowrap; }
 .ob-coins img { flex: none; width: calc(65 * var(--u)); height: calc(93 * var(--u)); }
-.ob-pill { border-radius: calc(73 * var(--u)); background: var(--h-ob-pill); }
+.ob-pill { border-radius: calc(73 * var(--u)); background: var(--p-grey-50); }
 .ob-pill.timed { display: flex; align-items: center; gap: calc(19 * var(--u)); padding: 0 calc(35 * var(--u)); box-sizing: border-box; }
-.ob-clock { display: block; flex: none; width: calc(62 * var(--u)); height: calc(62 * var(--u)); fill: var(--h-ob-time); }
-.ob-time { color: var(--h-ob-time); font-size: calc(48 * var(--u)); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ob-clock { display: block; flex: none; width: calc(62 * var(--u)); height: calc(62 * var(--u)); fill: var(--p-purple-600); }
+.ob-time { color: var(--p-purple-600); font-size: calc(48 * var(--u)); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ---------- a task: its panel, icon, words, coins and button; Claimed! ---------- */
 .ob-row { position: absolute; inset: 0; pointer-events: none; }
 .ob-row > * { pointer-events: auto; }
-.ob-panel { border-radius: calc(46 * var(--u)); background: var(--h-ob-panel); transition: background-color .3s; }
+.ob-panel { border-radius: calc(46 * var(--u)); background: var(--p-cyan-50); transition: background-color .3s; }
 .ob-in { position: absolute; inset: 0; animation: ob-in .45s var(--push) both; transition: opacity .2s, transform .2s; }
 .ob-icon { overflow: hidden; border-radius: calc(38 * var(--u)); object-fit: cover; }
-.ob-icon.pile { background: var(--h-ob-pile); }
-.ob-card .ob-what { width: calc(400 * var(--u)); white-space: normal; color: var(--h-ob-ink); }
-.ob-card .ob-game { font-weight: 500; color: var(--h-ob-ink); }
-.ob-row.claimed .ob-panel { background: var(--h-ob-claimed); }
+.ob-icon.pile { background: var(--p-blue-550); }
+.ob-card .ob-what { width: calc(400 * var(--u)); white-space: normal; color: var(--p-navy-350); }
+.ob-card .ob-game { font-weight: 500; color: var(--p-navy-350); }
+.ob-row.claimed .ob-panel { background: var(--p-green-400); }
 .ob-row.claimed .ob-in { opacity: 0; transform: scale(.96); pointer-events: none; }
-.ob-claimed { color: var(--h-ob-text);
+.ob-claimed { color: var(--p-white);
   animation: ob-stamp .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
 
 /* ---------- the 2x coins: the offer, It's ON, and folded into one line while the Home is scrolled down ---------- */
@@ -66,62 +65,62 @@
 .ob-card.small .fox, .ob-card.small .lim { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
 .ob-mv { position: absolute; left: 0; top: 0; transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); transition: transform .45s var(--push); }
 .ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(72 * var(--u)) / calc(67 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.57 * var(--u)); color: var(--h-ob-text); }
+  letter-spacing: calc(-.57 * var(--u)); color: var(--p-white); }
 .ob-2x b { font-weight: inherit; letter-spacing: calc(-2 * var(--u)); color: transparent;
-  background: linear-gradient(180deg, var(--h-ob-gold), var(--h-ob-gold-deep)); -webkit-background-clip: text; background-clip: text;
-  filter: drop-shadow(0 calc(4.3 * var(--u)) 0 var(--h-ob-gold-shadow)); }
+  background: linear-gradient(180deg, var(--p-yellow-100), var(--p-amber-200)); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 calc(4.3 * var(--u)) 0 var(--p-alpha-amber-650-40)); }
 .ob-star { pointer-events: none; }
-.ob-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(9 * var(--u)) calc(4 * var(--u)) var(--h-ob-star-shadow)); }
-.ob-star path { fill: var(--h-ob-star); stroke: var(--h-ob-star-rim); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
+.ob-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(9 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
+.ob-star path { fill: var(--p-red-500); stroke: var(--p-white); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
 .ob-star .word { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transform: rotate(-5deg);
-  font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; letter-spacing: calc(-.6 * var(--u)); color: var(--h-ob-text); }
+  font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; letter-spacing: calc(-.6 * var(--u)); color: var(--p-white); }
 .ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 /* no video ready: the offer cannot be taken; the light pill says why where the length and the button were */
-.ob-card .ob-novideo { display: flex; align-items: center; white-space: normal; line-height: 1.2; font-weight: 500; color: var(--h-ob-ink); }
+.ob-card .ob-novideo { display: flex; align-items: center; white-space: normal; line-height: 1.2; font-weight: 500; color: var(--p-navy-350); }
 
 /* ---------- the layer over the Home: the dim with the card lit, the line, the hand, the 1, 2, 3 ---------- */
 .ob-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
-.ob-hole { position: absolute; border-radius: calc(46 * var(--u)); box-shadow: 0 0 0 200vmax var(--h-ob-dim); pointer-events: none;
+.ob-hole { position: absolute; border-radius: calc(46 * var(--u)); box-shadow: 0 0 0 200vmax var(--p-alpha-black-90); pointer-events: none;
   animation: ob-fade .35s ease-out both; transition: background-color .35s; }
-.ob-hole.shut { background: var(--h-ob-dim); }   /* the 1, 2, 3: everything dim, the big card over it */
+.ob-hole.shut { background: var(--p-alpha-black-90); }   /* the 1, 2, 3: everything dim, the big card over it */
 .ob-block { position: absolute; pointer-events: auto; }
 .ob-block.all { inset: 0; }
 .ob-line { position: absolute; left: 50%; width: calc(1000 * var(--u)); margin: 0 0 0 calc(-500 * var(--u)); transform: translateY(-100%);
-  text-align: center; font-size: calc(52 * var(--u)); line-height: 1.26; font-weight: 700; color: var(--h-ob-text); pointer-events: none;
+  text-align: center; font-size: calc(52 * var(--u)); line-height: 1.26; font-weight: 700; color: var(--p-white); pointer-events: none;
   animation: ob-rise .4s var(--push) both; }
-.ob-line em { font-style: normal; color: var(--h-ob-accent); }
+.ob-line em { font-style: normal; color: var(--p-green-150); }
 .ob-line.intro { width: calc(680 * var(--u)); margin-left: calc(-340 * var(--u)); font-size: calc(60 * var(--u));
-  -webkit-text-stroke: calc(10 * var(--u)) var(--h-ob-outline); paint-order: stroke fill; }
+  -webkit-text-stroke: calc(10 * var(--u)) var(--p-black); paint-order: stroke fill; }
 .ob-hand { position: absolute; width: calc(257 * var(--u)); height: calc(257 * var(--u)); pointer-events: none; transform-origin: 30% 10%;
   animation: ob-fade .3s .25s both, ob-tap 1.1s .55s ease-in-out infinite; }
 .ob-intro { position: absolute; width: calc(1038 * var(--u)); height: calc(354 * var(--u)); pointer-events: none; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-.ob-intro-bg { border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--h-ob-card-top), var(--h-ob-card)); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--h-ob-shadow); }
+.ob-intro-bg { border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-purple-600)); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
 
 /* ---------- the welcome reward ---------- */
-.ob-pop { position: absolute; inset: 0; pointer-events: auto; background: var(--h-ob-dim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+.ob-pop { position: absolute; inset: 0; pointer-events: auto; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   opacity: 0; transition: opacity .3s; }
 .ob-pop.on { opacity: 1; }
 .ob-pop-body { position: absolute; left: 0; top: 50%; width: 100%; height: calc(1647 * var(--u)); margin-top: calc(-823 * var(--u));
   transform: scale(calc(var(--k, 1) * .88)); transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
 .ob-pop.on .ob-pop-body { transform: scale(var(--k, 1)); }
-.ob-pop .t { font-weight: 700; color: var(--h-ob-text); }
+.ob-pop .t { font-weight: 700; color: var(--p-white); }
 /* the title: Baloo, white, with an outside stroke going from blue at the top to navy (the gradient shows through the text's own outline) */
 .ob-pop .ob-pop-title { font: 800 calc(100 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
   -webkit-text-stroke: calc(8 * var(--u)) transparent; paint-order: stroke fill;
-  background: linear-gradient(180deg, var(--h-ob-title-edge) 25%, var(--h-ob-title-edge-deep) 80%); -webkit-background-clip: text; background-clip: text; }
+  background: linear-gradient(180deg, var(--p-blue-400) 25%, var(--p-navy-400) 80%); -webkit-background-clip: text; background-clip: text; }
 /* +1000 Coins: Baloo, gold, a black outline behind it (a copy of the text, data-t) */
 .ob-pop .ob-pop-amount { font: 800 calc(100 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: transparent; font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, var(--h-ob-gold-edge) 16%, var(--h-ob-gold) 48%, var(--h-ob-gold-edge) 84%); -webkit-background-clip: text; background-clip: text; }
-.ob-pop .ob-pop-amount::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1; color: var(--h-ob-outline); -webkit-text-stroke: calc(10 * var(--u)) var(--h-ob-outline); }
+  background: linear-gradient(180deg, var(--p-yellow-200) 16%, var(--p-yellow-100) 48%, var(--p-yellow-200) 84%); -webkit-background-clip: text; background-clip: text; }
+.ob-pop .ob-pop-amount::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1; color: var(--p-black); -webkit-text-stroke: calc(10 * var(--u)) var(--p-black); }
 .ob-pop .ob-pop-text { width: calc(913 * var(--u)); white-space: normal; line-height: 1.26; }
 .ob-pop-art { pointer-events: none; }
 .ob-pop-art .sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; }
 .ob-pop .claim-now { gap: calc(20 * var(--u)); border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
 
 /* ---------- the waits: the App Store opening, a video playing ---------- */
-.ob-wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: auto; background: var(--h-ob-dim); animation: ob-fade .25s ease-out both; }
-.ob-wait p { width: calc(900 * var(--u)); margin: 0; text-align: center; font-size: calc(52 * var(--u)); line-height: 1.26; font-weight: 700; color: var(--h-ob-text); }
+.ob-wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: auto; background: var(--p-alpha-black-90); animation: ob-fade .25s ease-out both; }
+.ob-wait p { width: calc(900 * var(--u)); margin: 0; text-align: center; font-size: calc(52 * var(--u)); line-height: 1.26; font-weight: 700; color: var(--p-white); }
 
 /* ---------- motion ---------- */
 @keyframes ob-fade { from { opacity: 0; } }

@@ -4,7 +4,7 @@
    the dim with its line and the hand, the 1, 2, 3, the welcome reward, and the waits for the App Store and a video).
 
    Everything is in the Home's own system (home.css): Figma pixels times --u, placed with the numbers Figma gives (--x, --y, --w, --h and --fs
-   on .f and .t, relative to the card), the type scale, and the Home's colours (--h-ob-..., the Figma variables home/onboarding/...). The parts
+   on .f and .t, relative to the card), the type scale, and the Figma palette's colours (palette.css). The parts
    repeat, so each is drawn once here and used everywhere it appears: the purple Card, the Dots, the action Button with its VideoIcon, the
    Coins amount, the light Pill (plain, or with the clock and a time), the Starburst and the 2X COINS title. What they say is FLOW (design-system/onboarding-flow.json,
    shared with the native app); this file is how it looks. */

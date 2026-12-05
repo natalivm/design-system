@@ -4,10 +4,11 @@
   python3 tools/figma_home_sync.py diff FRESH.json   what changed in Figma since design-system/figma-home/snapshot.json,
                                                      with the place in the app each change belongs to
   python3 tools/figma_home_sync.py check             the colours in the app against the snapshot: the palette (Figma "Palette")
-                                                     in app/palette.css, and each screen's colours (Home/Color, Events and
-                                                     Leaderboard/Color, Trove, Tasks and Money Safe/Color) in its stylesheet,
-                                                     each pointing at the palette colour it points at in Figma; and the type:
-                                                     every text size, in Figma and in the app's screens, one of its font and weight's scale (SCALES)
+                                                     in app/palette.css, one colour, one name: the screens write var(--p-...)
+                                                     directly, every one of them a palette colour, and no stylesheet gives a
+                                                     palette colour a second name (only a part's colour that its screen or
+                                                     variant sets, PARAMS); and the type: every text size, in Figma and in
+                                                     the app's screens, one of its font and weight's scale (SCALES)
 
 FRESH.json is the result of design-system/figma-home/extract.js run through use_figma (the plain JSON, or the tool result saved as
 it came back). Nothing here changes any file: it reads and prints. See design-system/figma-home/README.md for the whole routine."""
@@ -19,7 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "design-system/figma-home/snapshot.json"
 PALETTE_CSS = ROOT / "app/palette.css"
-CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css"]
+# a part whose colour its screen or its variant sets, as a component property would: the band under the header (blue on Events, its
+# own on Tasks and the Money Safe) and a Leaderboard row's fill and edge (gold, silver, bronze, plain, you). Any other custom property
+# set to a palette colour is a second name for that colour: write the palette colour where it is used (CLAUDE.md, "colours and type")
+PARAMS = {"--band", "--bg", "--edge"}
 TOL = 0.6   # Figma pixels
 # the type scale, in Figma pixels (the screens are 1080 wide), one set per font and weight, as the library's text styles are named
 # (Jakarta/Medium/28, Jakarta/Bold/36, Baloo/Regular/72, ...): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
@@ -67,14 +71,6 @@ def diff(fresh_path):
             lines.append(f"palette REMOVED   {name} ({a['css']}): take it out of app/palette.css")
         elif a["hex"].lower() != b["hex"].lower():
             lines.append(f"palette CHANGED   {name}: {a['hex']} -> {b['hex']}   set {a['css']} in app/palette.css")
-    for name in sorted(set(snap["variables"]) | set(fresh["variables"])):
-        a, b = snap["variables"].get(name), fresh["variables"].get(name)
-        if a is None:
-            lines.append(f"variable NEW      {name} = {b['hex']}  ({b['css']}): add it to the app's CSS ({where_css(name)})")
-        elif b is None:
-            lines.append(f"variable REMOVED  {name} ({a['css']})")
-        elif a.get("pal") != b.get("pal") or a["hex"].lower() != b["hex"].lower():
-            lines.append(f"variable CHANGED  {name}: {a.get('pal') or a['hex']} -> {b.get('pal') or b['hex']}   set {a['css']} in {where_css(name)}")
     for cname in sorted(set(snap["components"]) | set(fresh["components"])):
         a, b = snap["components"].get(cname), fresh["components"].get(cname)
         if a is None:
@@ -114,14 +110,6 @@ def diff(fresh_path):
     return 1
 
 
-def where_css(name):
-    """the stylesheet a screen colour lives in: home/* in app/home.css, leaderboard/* in app/leaders.css, trove/* in app/trove.css,
-    tasks/* and safe/* in app/tasks.css, the rest (screen/*, events/*) in app/events.css"""
-    first = name.split("/")[0]
-    return {"home": "app/home.css", "leaderboard": "app/leaders.css", "trove": "app/trove.css", "tasks": "app/tasks.css",
-            "safe": "app/tasks.css"}.get(first, "app/events.css")
-
-
 def css_hex(value):
     """a Figma colour as palette.css writes it: #rrggbb, or #rrggbbaa for one with transparency (#000000@40 -> #00000066)"""
     if "@" in value:
@@ -150,26 +138,22 @@ def check():
     for css in sorted(set(defined) - set(by_css)):
         print(f"EXTRA    {css} is in app/palette.css but not in Figma's palette")
         bad += 1
-    # the screens' colours: each defined in its stylesheet as the palette colour it points at in Figma (var(--p-...)), or as its value
-    css = "\n".join(p.read_text() for p in CSS)
-    for name, v in sorted(snap["variables"].items()):
-        m = re.search(re.escape(v["css"]) + r"\s*:\s*(var\((--p-[\w-]+)\)|#[0-9a-fA-F]{3,8})", css)
-        want = palette.get(v.get("pal", ""), {}).get("css")
-        if not m:
-            print(f"MISSING  {v['css']} (Figma {name} = {v.get('pal') or v['hex']}) is not defined in {where_css(name)}")
-            bad += 1
-        elif m.group(2):
-            if want and m.group(2) != want:
-                print(f"DIFFERS  {v['css']}: app var({m.group(2)}), Figma {name} = {v['pal']} (var({want})) ({where_css(name)})")
-                bad += 1
-            elif not want and css_hex(palette.get(by_css.get(m.group(2), ""), {}).get("hex", "")) != v["hex"].lower():
-                print(f"DIFFERS  {v['css']}: app var({m.group(2)}), Figma {name} = {v['hex']} ({where_css(name)})")
-                bad += 1
-        elif m.group(1).lower() != v["hex"].lower():
-            print(f"DIFFERS  {v['css']}: app {m.group(1)}, Figma {name} = {v['hex']} ({where_css(name)})")
-            bad += 1
+    # one colour, one name: every var(--p-...) the app writes is a palette colour, and no custom property is a second name for one
+    uses = 0
+    files = [f for f in sorted((ROOT / "app").glob("*.css")) if f != PALETTE_CSS] + sorted(SRC.rglob("*.js"))
+    for f in files:
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in re.finditer(r"var\((--p-[\w-]+)\)", line):
+                uses += 1
+                if m.group(1) not in defined:
+                    print(f"UNKNOWN  {f.relative_to(ROOT)}:{i}: {m.group(1)} is not a palette colour (app/palette.css)")
+                    bad += 1
+            for m in re.finditer(r"(--[\w-]+)\s*:\s*var\(--p-[\w-]+\)", line):
+                if m.group(1) not in PARAMS:
+                    print(f"ALIAS    {f.relative_to(ROOT)}:{i}: {m.group(1)} is a second name for a palette colour: write the palette colour where it is used")
+                    bad += 1
     if not bad:
-        print(f"The app's colours match Figma: {len(palette)} palette colours, {len(snap['variables'])} screen colours.")
+        print(f"The app's colours match Figma: {len(palette)} palette colours, one name each, written {uses} times in the app.")
     bad += check_type(snap)
     if bad:
         print(f"{bad} to fix.")

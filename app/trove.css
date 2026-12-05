@@ -1,21 +1,16 @@
 /* The Treasure Trove's first page (screens/trove.js). Sizes are Figma pixels times --u, one Figma pixel at the width the screen has (the
    frame is 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The top (the banner, the timer, the emeralds) stays
    where it is; the page under it scrolls: the Emerald Box, the band of the $4000 and the games. */
-.screen.tt { --u: calc(100cqw / 1080); background: var(--tt-page); color: var(--p-white);
-  /* the Trove's colours: Figma "Trove, Tasks and Money Safe/Color", trove/..., each one a colour of the shared palette (palette.css) */
-  --tt-page: var(--p-cyan-50); --tt-text: var(--p-navy-350); --tt-title: var(--p-green-600); --tt-count: var(--p-navy-350); --tt-shadow: var(--p-cyan-400);
-  --tt-open: var(--p-green-300); --tt-more: var(--p-navy-350); --tt-boost: var(--p-blue-500); --tt-prev: var(--p-blue-550); }
-/* the emerald bar (Figma Trove/Progress bar) is the Trove's, the Events August card's and the Home event banner's: its colours are set once, for all */
-:root { --tt-ink: var(--p-teal-700); --tt-fill: var(--p-cyan-150); }
+.screen.tt { --u: calc(100cqw / 1080); background: var(--p-cyan-50); color: var(--p-white); }
 
 /* the event on the Home event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
    little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None with reduced motion. */
 .emb { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(486 * var(--u)); height: calc(109 * var(--u)); color: var(--p-white); }
-.emb-track { border-radius: calc(36 * var(--u)); background: var(--tt-ink); }
-.emb-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--tt-fill); }
+.emb-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
+.emb-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--p-cyan-150); }
 /* white with a 3 px trove/ink outline outside the letters (a stroke twice as wide, drawn under the fill) */
-.emb .t.emb-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--tt-ink); paint-order: stroke fill; }
+.emb .t.emb-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; }
 .box-hop > img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .go .box-hop > img { animation: box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 2.5s infinite; }
 @keyframes box-hop {
@@ -32,15 +27,15 @@
 .tt-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
 .tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
 .tt-page .t { font-weight: 700; }
-.tt .tt-p { white-space: normal; color: var(--tt-text); }
-.tt-page .tt-h { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--tt-title); }
-.tt-n { color: var(--tt-count); }
-.tt-shadow { border-radius: 50%; background: var(--tt-shadow); }
-.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--tt-open); color: var(--p-white); }
-.tt-more { color: var(--tt-more); letter-spacing: calc(-.48 * var(--u)); }
-.tt-boost { background: var(--tt-boost); }
+.tt .tt-p { white-space: normal; color: var(--p-navy-350); }
+.tt-page .tt-h { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-green-600); }
+.tt-n { color: var(--p-navy-350); }
+.tt-shadow { border-radius: 50%; background: var(--p-cyan-400); }
+.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-300); color: var(--p-white); }
+.tt-more { color: var(--p-navy-350); letter-spacing: calc(-.48 * var(--u)); }
+.tt-boost { background: var(--p-blue-500); }
 .tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
-.tt-page .tt-browse { font-weight: 700; color: var(--tt-text); letter-spacing: calc(1.35 * var(--u)); }
+.tt-page .tt-browse { font-weight: 700; color: var(--p-navy-350); letter-spacing: calc(1.35 * var(--u)); }
 
 /* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }
@@ -48,16 +43,16 @@
 .tt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(112 * var(--u)); background: linear-gradient(90deg, color-mix(in srgb, var(--p-navy-600) 90%, transparent) 50%, color-mix(in srgb, var(--p-navy-600) 31%, transparent)); }
 
 /* See previous rewards: a blue pill with the chest of rewards tipped a little, and an arrow */
-.tt-prev { position: absolute; border-radius: calc(107 * var(--u)); background: var(--tt-prev); color: var(--p-white); }
+.tt-prev { position: absolute; border-radius: calc(107 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
 .tt-prev .t { font-style: italic; }
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
-.tt-timer { border-radius: calc(82.2 * var(--u)); background: var(--tt-page); color: var(--tt-text); }
+.tt-timer { border-radius: calc(82.2 * var(--u)); background: var(--p-cyan-50); color: var(--p-navy-350); }
 .tt-timer .t { font-weight: 500; }
-.tt-track { border-radius: calc(36 * var(--u)); background: var(--tt-ink); }
-.tt-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--tt-fill); }
+.tt-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
+.tt-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--p-cyan-150); }
 /* white with a 3 px trove/ink outline outside the letters and a small shadow under them */
-.tt-count { white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--tt-ink); paint-order: stroke fill; filter: drop-shadow(0 calc(2 * var(--u)) calc(1 * var(--u)) var(--p-alpha-black-25)); }
+.tt-count { white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; filter: drop-shadow(0 calc(2 * var(--u)) calc(1 * var(--u)) var(--p-alpha-black-25)); }
 
 /* ---------- the entrance, once, when the page is in place (.go); none with reduced motion ----------
    The box drops in from above and bounces to rest, squashing a little each time it lands, and its shadow grows as it comes down. Then,
@@ -108,12 +103,12 @@
   background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
   animation: tt-open-shine 6.8s linear 3.6s infinite; }
 @keyframes tt-open-pop {
-  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--tt-open) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green-300) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   48% { scale: 1.08; animation-timing-function: ease-in-out; }
   52% { scale: .98; animation-timing-function: ease-in-out; }
   56% { scale: 1.03; animation-timing-function: ease-in-out; }
   60% { scale: 1; }
-  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--tt-open) 0%, transparent); }
+  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-green-300) 0%, transparent); }
   64.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes tt-open-shine {

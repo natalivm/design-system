@@ -27,10 +27,12 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 ## Figma: colours and type
 
 - Every colour comes from the library (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-  UI colours use the semantic variables of their screen (`Home/Color`, `Events and Leaderboard/Color`, ...), which point at the shared
-  palette; anything else uses the palette directly. If a colour is missing, add it to the library rather than leaving it loose.
+- **One colour, one name.** The library is one collection, `Palette`: each colour once, with its name (`navy/350`, `green/450`, ...),
+  used wherever it appears, on any screen or feature. No collection per screen or feature, and no second name for a colour that is
+  already there: the same colour on the Home and in the onboarding is the same palette colour. Layers are bound to it directly. If a
+  colour is missing, add it to the palette rather than leaving it loose; a colour nothing uses any more goes.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
-- Dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of the
+- Dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
   only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `48`, `52`, `60`, `72`, `100` for titles

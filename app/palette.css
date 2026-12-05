@@ -1,9 +1,8 @@
-/* The shared palette, the Figma variables of the collection "Palette" (file xx3Wl01iiG5MWSoqtC0vz8, page "Home · Components and screen"),
-   under the CSS names they carry as their code syntax. The screens do not use these directly as a rule: their own colours (--h-... in
-   home.css, --s-..., --ev-... and --ld-... in events.css and leaders.css, --tt-... in trove.css, --tk-... in tasks.css) each point at one of them, as
-   the screens' colour collections point at the palette in Figma. Near-duplicates were merged into one; a colour is added here only
-   when it is added in Figma. Check: python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for
-   shadows and fades. */
+/* The palette: every colour of the app, the Figma variables of the collection "Palette" (file xx3Wl01iiG5MWSoqtC0vz8), under the CSS
+   names they carry as their code syntax. One colour, one name, used wherever it appears: the screens write var(--p-navy-350) and so on
+   directly, as their layers in Figma are bound to the palette directly (there are no colours per screen or per feature). Near-duplicates
+   were merged into one; a colour is added here only when it is added in Figma, and goes when nothing uses it any more. Check:
+   python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for shadows and fades. */
 :root {
   --p-white: #ffffff;
   --p-black: #000000;
@@ -16,7 +15,7 @@
   --p-cyan-550: #0c9abd; --p-cyan-600: #106571; --p-cyan-700: #0d4e57;
   --p-teal-500: #1e9264; --p-teal-600: #0a705c; --p-teal-700: #0a5345;
   --p-green-100: #8eff6f; --p-green-150: #78f293; --p-green-200: #11d933; --p-green-300: #77c826; --p-green-400: #35af64;
-  --p-green-450: #04ae32; --p-green-600: #0a7439; --p-green-650: #205f0e; --p-green-800: #00390c;
+  --p-green-450: #04ae32; --p-green-600: #0a7439; --p-green-800: #00390c;
   --p-yellow-50: #fff3a1; --p-yellow-100: #ffed26; --p-yellow-200: #ffcb10;
   --p-amber-200: #faa83e; --p-amber-400: #ea7e00; --p-amber-600: #a15600; --p-amber-650: #884302; --p-amber-700: #684e0b;
   --p-amber-800: #412d00;

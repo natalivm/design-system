@@ -7,7 +7,7 @@ export default {
   parameters: {
     ...docs(
       "The band under the header picture of Events, the Leaderboard, Tasks and the Money Safe, in the screen's band colour " +
-        "(--s-band). It stays still when the screen opens. What sits on it is the screen's own: a line, or the Leaderboard's timer.",
+        "(--band, which the screen sets). It stays still when the screen opens. What sits on it is the screen's own: a line, or the Leaderboard's timer.",
       "Band",
     ),
     screen: "ev fig",
