@@ -38,15 +38,16 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Colours
 
 - **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-- UI colours use the **semantic variables of their screen** (`Home/Color`, `Events and Leaderboard/Color`,
-  `Trove, Tasks and Money Safe/Color`), which point at the shared **Palette**. Anything else uses the palette directly.
-- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. If a colour is missing, add it to the
-  library rather than leaving it loose.
-- **Text:** dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of
+- **One palette, used directly:** every layer wears a colour of the shared **Palette**. There are no screen colour sets (the old
+  `Home/Color`, `Events and Leaderboard/Color` and `Trove, Tasks and Money Safe/Color` are gone): choose from the palette.
+- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. Add a colour only when a new feature's
+  new state needs one the palette does not have, and add it to the library, never as a loose hex.
+- **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of
   the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
-- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …), and each screen's colours are custom properties named after the
-  variable's WEB code syntax, pointing at the palette: `--h-…` on the Home (`app/home.css`), `--h-ob-…` for the onboarding, `--s-…`
-  and `--ev-…` on Events, `--ld-…` on the Leaderboard, `--tt-…` on the Trove. A stylesheet never writes a hex for a UI colour.
+- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …, each named after the variable's WEB code syntax), and the screens
+  use it directly, as their layers do in Figma: a layer filled with `blue/550` is `var(--p-blue-550)`. No colour names of a screen's own
+  (a custom property for a colour is only a setting that changes: `--s-band`, the band's colour on each screen, or a leaderboard row's
+  `--bg` by kind). A stylesheet never writes a hex for a UI colour.
 
 ## Type
 

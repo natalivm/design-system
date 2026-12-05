@@ -4,19 +4,19 @@
    wide in Figma, the Leaderboard 1080. Pieces are placed with the numbers Figma gives (--x --y --w --h, and --fs for text: .f and .t in
    home.css). The tabs at the bottom are the Home's (.hm-tabs), with their own --u.
 
-   The colours are the Figma variables "Events and Leaderboard/Color", each under its code syntax (screen/band is --s-band);
-   tools/figma_home_sync.py check keeps the two the same. */
+   The colours are the shared palette (palette.css, --p-...), as in Figma. --s-band is the band's colour, set by the screen it is on (Events
+   and the Leaderboard here, Tasks and the Money Safe in tasks.css). */
 
 .screen.fig {
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column; overflow: hidden;
-  --s-page: var(--p-grey-50); --s-ink: var(--p-navy-350); --s-band: var(--p-blue-550);
-  background: var(--s-page); color: var(--s-ink);
+  --s-band: var(--p-blue-550);
+  background: var(--p-grey-50); color: var(--p-navy-350);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
 .screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
-.screen.ev { --u: calc(100cqw / 1074); --ev-card: var(--p-blue-650); --ev-soon: var(--p-blue-300); --ev-pill: var(--p-pink-500); }
+.screen.ev { --u: calc(100cqw / 1074); }
 .screen.ld { --u: calc(100cqw / 1080); }
 .fig .clock { display: block; fill: currentColor; }
 
@@ -49,7 +49,7 @@
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }
-.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: var(--p-white); }
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--p-blue-650); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
 /* August, the Treasure Trove: the Home event banner's pictures, its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.
@@ -58,7 +58,7 @@
 
 /* July, the Lucky Draw */
 .ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }
-.ev-pill { border-radius: calc(107 * var(--u)); background: var(--ev-pill); }   /* Get more tickets */
+.ev-pill { border-radius: calc(107 * var(--u)); background: var(--p-pink-500); }   /* Get more tickets */
 .ev-x2 { border-radius: calc(72 * var(--u)); background: var(--p-purple-800); }
 .ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); letter-spacing: calc(-.62 * var(--u)); }
 
@@ -102,5 +102,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
-.ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
+.ev-art.soon { background: var(--p-blue-300); color: var(--p-white); }
 .ev-art.soon .t { font-weight: 500; line-height: calc(50 * var(--u)); }

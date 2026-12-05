@@ -1,8 +1,7 @@
 /* The shared palette, the Figma variables of the collection "Palette" (file xx3Wl01iiG5MWSoqtC0vz8, page "Home · Components and screen"),
-   under the CSS names they carry as their code syntax. The screens do not use these directly as a rule: their own colours (--h-... in
-   home.css, --s-..., --ev-... and --ld-... in events.css and leaders.css, --tt-... in trove.css, --tk-... in tasks.css) each point at one of them, as
-   the screens' colour collections point at the palette in Figma. Near-duplicates were merged into one; a colour is added here only
-   when it is added in Figma. Check: python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for
+   under the CSS names they carry as their code syntax. The screens use them directly, as their layers do in Figma (navy/350 there is
+   var(--p-navy-350) here): there are no colour names of a screen's own. Near-duplicates were merged into one; a colour is added here only
+   when it is added in Figma, and only when a new feature's new state needs one the palette does not have. Check: python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for
    shadows and fades. */
 :root {
   --p-white: #ffffff;

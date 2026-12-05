@@ -1,18 +1,13 @@
 /* The Leaderboard (screens/leaders.js). Sized like Events (events.css, which also has the title, the band and the entrance): Figma pixels
    times --u, 1080 wide. The header and the band stay; the list (the top 25, you in it) scrolls under them. Your card is pinned over the
    tabs while your row in the list is out of sight; it is the same size and place as the row, so the two hand over without a jump.
-   The colours are the Figma variables "Events and Leaderboard/Color" (leaderboard/gold is --ld-gold). */
+   The colours are the shared palette (palette.css, --p-...), as in Figma. */
 
-.screen.ld {
-  --ld-timer: var(--p-blue-550); --ld-pill: var(--p-grey-50); --ld-pill-text: var(--p-navy-350); --ld-name: var(--p-navy-350); --ld-you-score: var(--p-white);
-  --ld-gold: var(--p-yellow-200); --ld-gold-edge: var(--p-yellow-100); --ld-silver: var(--p-cyan-200); --ld-silver-edge: var(--p-cyan-200); --ld-bronze: var(--p-amber-200); --ld-bronze-edge: var(--p-yellow-200);
-  --ld-plain: var(--p-grey-50); --ld-plain-edge: var(--p-blue-100); --ld-you: var(--p-green-300); --ld-you-edge: var(--p-green-100);
-}
 
 .ld-head { position: relative; flex: none; height: calc(643 * var(--u)); }
-.ld-medals { border-radius: calc(43.5 * var(--u)); background: var(--ld-pill); color: var(--ld-pill-text); font-weight: 700; }
+.ld-medals { border-radius: calc(43.5 * var(--u)); background: var(--p-grey-50); color: var(--p-navy-350); font-weight: 700; }
 .ld-medals img { filter: drop-shadow(0 calc(2 * var(--u)) calc(1.8 * var(--u)) var(--p-alpha-black-75)); }
-.ld-timer { border-radius: calc(82.2 * var(--u)); background: var(--ld-timer); color: var(--p-white); }
+.ld-timer { border-radius: calc(82.2 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
 .ld-mult { font-weight: 500; line-height: 1.4; }
 .ld-mult b { font-weight: 700; font-size: calc(60 * var(--u)); }
 
@@ -26,11 +21,11 @@
 
 /* a row (Figma "Leaderboard row"): its colour, the ring inside its edge and its shadow, by kind */
 .ld-row { position: relative; flex: none; width: calc(1018 * var(--u)); height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--bg); box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--edge), 0 calc(4 * var(--u)) calc(9.2 * var(--u)) var(--p-alpha-black-50); --ring: 3; }
-.ld-row.gold { --bg: var(--ld-gold); --edge: var(--ld-gold-edge); }
-.ld-row.silver { --bg: var(--ld-silver); --edge: var(--ld-silver-edge); }
-.ld-row.bronze { --bg: var(--ld-bronze); --edge: var(--ld-bronze-edge); }
-.ld-row.plain { --bg: var(--ld-plain); --edge: var(--ld-plain-edge); --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
-.ld-row.you { --bg: var(--ld-you); --edge: var(--ld-you-edge); --ring: 4; width: 100%; height: 100%; }
+.ld-row.gold { --bg: var(--p-yellow-200); --edge: var(--p-yellow-100); }
+.ld-row.silver { --bg: var(--p-cyan-200); --edge: var(--p-cyan-200); }
+.ld-row.bronze { --bg: var(--p-amber-200); --edge: var(--p-yellow-200); }
+.ld-row.plain { --bg: var(--p-grey-50); --edge: var(--p-blue-100); --ring: 6; box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--edge), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
+.ld-row.you { --bg: var(--p-green-300); --edge: var(--p-green-100); --ring: 4; width: 100%; height: 100%; }
 
 .ld-row .els { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(47 * var(--u)); padding: 0 calc(34 * var(--u)); }
 .ld-row.you .els { top: calc(50% - .5 * var(--u)); }
@@ -39,10 +34,10 @@
 .ld-row .who { flex: none; display: flex; align-items: center; gap: calc(25 * var(--u)); width: calc(441 * var(--u)); }
 .ld-row .ava { flex: none; box-sizing: border-box; width: calc(131 * var(--u)); height: calc(131 * var(--u)); border-radius: 50%; border: calc(6 * var(--u)) solid var(--p-blue-100); background: linear-gradient(var(--p-cyan-400), var(--p-blue-450)); overflow: hidden; }
 .ld-row .ava img { width: 100%; height: 100%; }
-.ld-row .name { flex: none; width: calc(395 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 500; color: var(--ld-name); white-space: nowrap; }
+.ld-row .name { flex: none; width: calc(395 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 500; color: var(--p-navy-350); white-space: nowrap; }
 .ld-row.you .name { font-size: calc(36 * var(--u)); font-weight: 700; color: var(--p-white); }
 .ld-row .score { flex: none; display: flex; align-items: center; gap: calc(15 * var(--u)); }
 .ld-row .medal { position: relative; flex: none; width: calc(93 * var(--u)); height: calc(93 * var(--u)); }
 .ld-row .medal img { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(94 * var(--u)); height: calc(94 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4.7 * var(--u)) var(--p-black)); }
-.ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 700; color: var(--ld-name); }
-.ld-row.you .score b { color: var(--ld-you-score); }
+.ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 700; color: var(--p-navy-350); }
+.ld-row.you .score b { color: var(--p-white); }
