@@ -13,16 +13,18 @@
    dashboard makes happen (sim) and what a server would tell the app.
 
    What only the screen can do (where something is on the page, flying coins to a place) is set with referral.hooks, as the onboarding's is.
-   The scenarios, the actions and the codes to try are here, and only here: the debug menu lists them (main.js), and the website's web-app
-   page shows that menu. */
+   The scenarios, the actions and the codes to try are here, and only here: the debug menu lists them (referralFeature in screens/referral-ui.js),
+   and the website's web-app page shows that menu. */
 import { toast } from "../ui/toast.js";
 import { cashout } from "./cashout.js";
+import { createStore } from "./store.js";
 
 export const MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
 export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
 export const SHARE = "Join me on BestPlay with my code " + MY_CODE + " and get 200K coins to start!";
 export const SHARE_TITLE = "BestPlay invite";
-export const COIN = "assets/home/coin.webp", CASH = "assets/home/cash.webp";
+const COIN = "assets/home/coin.webp";
+const CASH = "assets/home/cash.webp";
 
 export const nf = new Intl.NumberFormat("en-US");
 export const usd = (n) => "$" + n.toFixed(2);
@@ -122,8 +124,7 @@ const START_COINS = 5900378;
 
 let S = null;                       // this run
 let runs = 0, pushT = 0, sharing = false;   // sharing: the phone's share menu is open
-const subs = new Set();
-const emit = () => subs.forEach((f) => f());
+const store = createStore(), emit = store.emit;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -200,7 +201,8 @@ async function accepted(s) {
 export const referral = {
   get state() { return S; },
   get on() { return !!S; },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 
   start(scn = "invite") {
     referral.stop();

@@ -8,9 +8,10 @@
      nav.go("/referral")        push (adds a history entry)
      nav.back()                 pop (the history entry, or, for a link that opened deep, up one level)
      nav.replace("/")           swap without an animation
-     nav.path / nav.route       where we are; nav.subscribe(fn) hears every change */
+     nav.path / nav.route       where we are; nav.subscribe(fn) hears every change (core/store.js) */
 import { html, render } from "../../vendor/htm-preact.js";
 import { isIOS, installed } from "./platform.js";
+import { createStore } from "./store.js";
 
 function compile(pattern) {
   const names = [], re = pattern.replace(/\/:([a-z]+)/g, (_, n) => { names.push(n); return "/([^/]+)"; });
@@ -20,7 +21,7 @@ function compile(pattern) {
 export function createNav(layersEl, routes) {
   const table = routes.map((r) => ({ ...r, ...compile(r.pattern) }));
   const layers = [];   // [{ path, route, params, el }], bottom first
-  const subs = new Set();
+  const store = createStore();
   let swiped = false;
 
   const match = (path) => {
@@ -81,7 +82,7 @@ export function createNav(layersEl, routes) {
     });
     swiped = false;
     settle();
-    subs.forEach((f) => f(api));
+    store.emit();
   }
 
   // ---- the swipe from the left edge (an installed iPhone app has no back of its own) ----
@@ -120,7 +121,8 @@ export function createNav(layersEl, routes) {
     get path() { return here(); },
     get route() { const l = layers[layers.length - 1]; return l ? l.route : null; },
     get depth() { return layers.length; },
-    subscribe(f) { subs.add(f); return () => subs.delete(f); },
+    subscribe: store.subscribe,
+    get version() { return store.version; },
     go(path) { history.pushState({ app: (history.state && history.state.app || 0) + 1 }, "", "#" + path); sync(); },
     replace(path) { history.replaceState(history.state, "", "#" + path); swiped = true; sync(); },
     back() {

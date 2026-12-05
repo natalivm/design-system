@@ -11,6 +11,7 @@
    referral program (core/referral.js: the invite banner on the Home and its pages). */
 import { onboarding } from "./onboarding.js";
 import { referral } from "./referral.js";
+import { createStore } from "./store.js";
 
 const KEY = "bestplay.player";
 
@@ -21,7 +22,7 @@ export const SCENARIOS = {
 
 let scenario = null;
 try { const s = localStorage.getItem(KEY); if (SCENARIOS[s]) scenario = s; } catch (e) {}
-const subs = new Set();
+const store = createStore();
 
 export const player = {
   get scenario() { return scenario; },
@@ -30,9 +31,10 @@ export const player = {
     if (!SCENARIOS[id]) return;
     scenario = id;
     try { localStorage.setItem(KEY, id); } catch (e) {}
-    subs.forEach((f) => f());
+    store.emit();
   },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 };
 
 export function startAs(nav, id) {

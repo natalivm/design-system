@@ -15,6 +15,9 @@ import { hms } from "../core/clock.js";
 import { press } from "../ui/kit.js";
 import { rectOf, fly } from "../ui/fly.js";
 import { ClockIcon } from "../ui/screen-head.js";
+import { useStore } from "../core/store.js";
+import { debug } from "../core/debug.js";
+import { player } from "../core/player.js";
 
 hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
@@ -30,13 +33,7 @@ const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
 const at = (x, y, w, h, fs) => `--x:${x};--y:${y};--w:${w ?? "initial"};--h:${h ?? "initial"}` + (fs ? `;--fs:${fs}` : "");
 
 export function useOnboarding() {
-  const [, tick] = useState(0);
-  useEffect(() => {
-    const f = () => tick((n) => n + 1);
-    const off = onboarding.subscribe(f);
-    if (onboarding.state) f();   // a run that began before this was listening (the website opens the app in the middle of one)
-    return off;
-  }, []);
+  useStore(onboarding);
   return onboarding.state;
 }
 
@@ -289,7 +286,7 @@ function Wait({ s }) {
    The web-app page (tools/src/webapp.html, through core/embed.js) plays the onboarding by itself, tapping what this says with its finger
    marker: GO! and Claim! on the card, Claim Now! on the welcome reward, Mission complete's Claim! and the 2x offer's. null: wait (the 1, 2, 3,
    coins flying, a video, the App Store, a task coming in). "done" when the onboarding has run its course. A fresh one for every run. */
-export function onboardingStory() {
+function onboardingStory() {
   const q = (sel) => document.querySelector(sel);
   return () => {
     const s = onboarding.state;
@@ -299,6 +296,26 @@ export function onboardingStory() {
     if (s.card === "offer" && !onboarding.videoReady) return "done";   // no video: the offer cannot be taken
     return q(".ob-card .ob-btn:not(:disabled)");
   };
+}
+
+/* ---------- around the screens: the debug dashboard and the website's web-app page ----------
+   The onboarding's groups in the debug dashboard (core/debug.js): where to start it from (the flow's scenarios) and "No ad available": no
+   rewarded video loads (as when the ad network has none), so the video icons go and the 2x coins offer cannot be taken (the states A1 and
+   A2). What it returns is how the web-app page runs it (core/embed.js): a first-time player's onboarding, with the story above. main.js
+   calls it once. */
+export function onboardingFeature(nav) {
+  const start = (scenario) => { player.set("first"); onboarding.start(scenario); if (nav.path !== "/") nav.go("/"); };
+  const groups = () => {
+    const s = onboarding.state;
+    debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: Object.entries(FLOW.scenarios).map(([id, sc]) => ({
+      label: sc.name, pick: !!s && s.scenario === id, run: () => start(id) })) });
+    debug.set("onboarding-ads", { title: "Onboarding: rewarded video", scope: ["/"], items: [
+      { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
+  };
+  groups();
+  onboarding.subscribe(groups);
+  return { id: "onboarding", name: "Onboarding", machine: onboarding, scenario: () => onboarding.state && onboarding.state.scenario,
+    setup: () => player.set("first"), story: onboardingStory };
 }
 
 function Frag({ children }) { return children; }

@@ -18,7 +18,7 @@ export const START = {
 const t0 = Date.now();
 
 /** seconds left on a countdown, now (it goes 2, 1, 0, then back to the full time) */
-export function remaining(which, now = Date.now()) {
+function remaining(which, now = Date.now()) {
   const total = START[which], elapsed = Math.floor((now - t0) / 1000);
   return total - (elapsed % (total + 1));
 }

@@ -17,28 +17,26 @@
    The last argument says whose it is (the start of its groups' ids). An item's run() is called and the menu shuts, so what it did can be
    seen. debug.menu(pattern) is what the menu holds on a screen; the website's web-app page shows a flow's part of it beside the phone
    (core/embed.js). */
-import { html, useState, useEffect } from "../../vendor/htm-preact.js";
+import { html, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../build-info.js";
+import { createStore, useStore } from "./store.js";
 
-const groups = new Map(), subs = new Set();
+const groups = new Map(), store = createStore(), emit = store.emit;
+const shown = (g) => JSON.stringify([g.title, g.scope, g.items.map((it) => [it.label, !!it.pick])]);   // what the menu draws of a group
 let next = null, open = false;
-const emit = () => subs.forEach((f) => f());
 
 export const debug = {
-  set(id, group) { groups.set(id, group); emit(); },
+  // a group set again with the same buttons, lit the same, keeps its new run()s and redraws nothing (a clock ticking under it re-sets it)
+  set(id, group) { const was = groups.get(id); groups.set(id, group); if (!was || shown(was) !== shown(group)) emit(); },
   remove(id) { if (groups.delete(id)) emit(); },
   suggest(text, label, run, from) { next = text ? { text, label, run, from } : null; emit(); },
   /** what the menu holds on the screen of this route pattern: its groups, in the order they were first set, and "Suggested next" */
   menu(pattern) { return { groups: [...groups].filter(([, g]) => !g.scope || g.scope.includes(pattern)).map(([id, g]) => ({ id, ...g })), next }; },
   open(on = true) { open = on; document.getElementById("app").classList.toggle("dbg-open", on); emit(); },
   get isOpen() { return open; },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 };
-
-function useDebug() {
-  const [, tick] = useState(0);
-  useEffect(() => debug.subscribe(() => tick((n) => n + 1)), []);
-}
 
 const icon = (cls, d) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path d=${d} /></svg>`;
 
@@ -51,9 +49,8 @@ function AppSection() {
 }
 
 export function DebugLayer({ nav }) {
-  useDebug();
-  const [, route] = useState(0);
-  useEffect(() => nav.subscribe(() => route((n) => n + 1)), []);
+  useStore(debug);
+  useStore(nav);
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape" && open) debug.open(false); };
     document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);

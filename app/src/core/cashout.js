@@ -5,7 +5,7 @@
    is what happens, in what order.
 
    There is always a run, so the Home always has a balance to show. It starts as the "earned" scenario; the debug dashboard ("Cash out",
-   main.js) and the website's web-app prototype (core/embed.js) start another.
+   cashoutFeature in screens/cashout-ui.js) and the website's web-app page (core/embed.js) start another.
 
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
    waitEnds: when the stars have converted again, after a payout (a time, 0 when not waiting)
@@ -13,6 +13,7 @@
    cashing:  the payout is on its way (the button spins) */
 import { toast } from "../ui/toast.js";
 import { FLOW } from "./cashout-flow.js";
+import { createStore } from "./store.js";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: FLOW.currency });
 /** 2.81 -> "$2.81" */
@@ -30,8 +31,7 @@ const SHOW_PAYOUT_MS = 2500;   // a run opened at "cashing out" (S3) stays there
 
 let S = null;
 let runs = 0;
-const subs = new Set();
-const emit = () => subs.forEach((f) => f());
+const store = createStore(), emit = store.emit;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
 
@@ -82,7 +82,8 @@ begin("earned");
 
 export const cashout = {
   get state() { return S; },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 
   /** a new run as one of the flow's scenarios (earned, limit, empty, waiting), on the Home */
   start(scenario = "earned") { begin(scenario); emit(); },

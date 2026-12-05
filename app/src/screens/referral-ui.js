@@ -5,12 +5,15 @@
    is Home-shaped (sizes are Figma pixels, home.css) and the popups have the design system's Popup's shape. referral.css has all the styles,
    the popups' too. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { referral, hooks, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
-import { money } from "../core/onboarding.js";
+import { referral, hooks, SCENARIOS, LABEL, CODES, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
+import { money, onboarding } from "../core/onboarding.js";
+import { cashout } from "../core/cashout.js";
+import { debug } from "../core/debug.js";
 import { player } from "../core/player.js";
 import { press, BackIcon } from "../ui/kit.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopStrip } from "./home-cards.js";
+import { useStore } from "../core/store.js";
 
 hooks.rect = rectOf;
 hooks.flyTo = flyTo;
@@ -18,10 +21,13 @@ hooks.flyTo = flyTo;
 const R = (f) => "assets/referral/" + f, H = (f) => "assets/home/" + f, O = (f) => "assets/onboarding/" + f;
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
+// which of the program's places is on top: "home", "hub" (the invite hub), "pass" (a friend's page) or "welcome" (the welcome bonus), as
+// referral.hint and tryCode take it. The routes are main.js's.
+const PLACE = { "/referral": "hub", "/referral/friend/:n": "pass", "/referral/welcome": "welcome" };
+const placeOf = (nav) => PLACE[(nav.route && nav.route.pattern) || ""] || "home";
 
 export function useReferral() {
-  const [, tick] = useState(0);
-  useEffect(() => referral.subscribe(() => tick((n) => n + 1)), []);
+  useStore(referral);
   return referral.state;
 }
 // a page of the program starts it when it is opened with none running (a link, a shortcut), never when it is stopped under the page.
@@ -442,7 +448,7 @@ function Fragment({ children }) { return children; }
    It follows the story's chapters (core/referral.js), one goal each, with the same buttons as someone playing by hand. What nobody taps
    (a friend joins, a week passes) Play makes happen itself with act(id), the debug menu's own, after a pause so the screen before it can be
    seen; the toast says what happened. nav says which page is on top. */
-export function referralStory(nav, act) {
+function referralStory(nav, act) {
   const q = (sel) => document.querySelector(".layer.on " + sel) || null;   // on the page on top, not the one sliding away under it
   const top = (sel) => document.querySelector(sel);                       // the layer over every page: the popups, the sheet, the push
   let atCh = -1, at = 0, read = 0;
@@ -452,7 +458,7 @@ export function referralStory(nav, act) {
     if (now - at < 1800) return null;
     at = now; act(id); return null;
   };
-  const route = () => ({ "/referral": "hub", "/referral/friend/:n": "pass", "/referral/welcome": "welcome" })[(nav.route && nav.route.pattern) || ""] || "home";
+  const route = () => placeOf(nav);
   const friendBtn = (n) => [...document.querySelectorAll(".layer.on .rf-fr")].find((b) => b.querySelector(".rf-av").textContent === String(n)) || null;
   return () => {
     const s = referral.state;
@@ -506,5 +512,54 @@ export function referralStory(nav, act) {
     if (r === "hub") return s.hubTab === "friends" ? q(".rf-tab:nth-child(1)") : q(".rf-mine");
     if (r === "welcome") return s.me && readyOf(s.me, ME).length ? q(".rf-row.ready .claim") : fire(c, "week");
     return q(".rf-back");
+  };
+}
+
+/* ---------- around the screens: the debug dashboard and the website's web-app page ----------
+   For a player of a week, on the Home and on the program's pages, the debug dashboard (core/debug.js) has where to start the program from,
+   what makes it happen (a friend joins, time passes: what a server would tell the app) and the codes to try (the three lists are
+   core/referral.js's), with "Suggested next" and its dot on the "i". What it returns is how the website's web-app page runs it
+   (core/embed.js): a player of a week's, with the cash at its start each time (a claim adds to it), and the story above. It has no states
+   to open, only scenarios. main.js calls it once. */
+const SCOPE = ["/", ...Object.keys(PLACE)];
+// from the Home a link or a start slides the page in; from one of the pages it swaps in place (never a second history entry for the same page)
+const goTo = (nav, to) => { if (nav.path === to) return; if (nav.path === "/") nav.go(to); else nav.replace(to); };
+
+export function referralFeature(nav) {
+  const live = () => player.scenario === "week" && referral.on;
+  const where = () => ({ route: placeOf(nav) });
+  const start = (id) => { referral.start(id); goTo(nav, referral.pathFor(id)); };
+  const act = (id) => { const to = referral.sim(id); if (to) goTo(nav, to); };
+  let mine = false;   // is the "Suggested next" on the dashboard the referral's?
+  const refresh = () => {
+    if (!live()) { debug.remove("referral"); debug.remove("referral-act"); debug.remove("referral-codes"); }
+    else {
+      const now = referral.state.scn, hint = referral.hint(where());
+      debug.set("referral", { title: "Referral", scope: SCOPE, items: SCENARIOS.map((x) => ({ label: x.label, pick: now === x.id, run: () => start(x.id) })) });
+      debug.set("referral-act", { title: "Referral: make it happen", scope: SCOPE, items: Object.keys(LABEL).map((id) => ({
+        label: LABEL[id], pick: !!hint && hint.pick === id, run: () => act(id) })) });
+      debug.set("referral-codes", { title: "Referral: try a code", scope: SCOPE, items: CODES.map(([label, code]) => ({ label, run: () => referral.tryCode(code, where()) })) });
+    }
+    const h = live() && SCOPE.includes(nav.route && nav.route.pattern) ? referral.hint(where()) : null;
+    if (h) { mine = true; debug.suggest(h.text, h.label, h.pick ? () => act(h.pick) : null, "referral"); }
+    else if (mine) { mine = false; debug.suggest(null); }
+  };
+  referral.subscribe(refresh);
+  player.subscribe(refresh);
+  nav.subscribe(refresh);
+  refresh();
+  // a player of a week who comes back (the choice is kept) or opens a link straight onto one of the pages has the program running
+  if (player.scenario === "week" && !referral.on) referral.start("invite");
+  return {
+    id: "referral", name: "Referral",
+    machine: {
+      start: (id = "invite") => { if (!SCENARIOS.some((x) => x.id === id)) throw new Error(id); start(id); },
+      show: () => false,
+      stateId: () => null,
+      subscribe: referral.subscribe,
+    },
+    scenario: () => referral.state && referral.state.scn,
+    setup: () => { player.set("week"); onboarding.stop(); cashout.start("earned"); },
+    story: () => referralStory(nav, act),
   };
 }
