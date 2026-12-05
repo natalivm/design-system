@@ -178,7 +178,8 @@ export const FLOW = {
      "to": "I2",
      "via": "after the third dot"
     }
-   ]
+   ],
+   "key": "intro"
   },
   {
    "id": "I2",
@@ -198,7 +199,8 @@ export const FLOW = {
      "to": "R1",
      "via": "GO!"
     }
-   ]
+   ],
+   "key": "coach:0:go"
   },
   {
    "id": "R1",
@@ -218,7 +220,8 @@ export const FLOW = {
      "to": "R2",
      "via": "Claim Now!"
     }
-   ]
+   ],
+   "key": "popup:reward"
   },
   {
    "id": "R2",
@@ -238,7 +241,8 @@ export const FLOW = {
      "to": "R3",
      "via": "the coins land"
     }
-   ]
+   ],
+   "key": "play:reward"
   },
   {
    "id": "R3",
@@ -257,7 +261,8 @@ export const FLOW = {
      "to": "T1",
      "via": "a moment later"
     }
-   ]
+   ],
+   "key": "task:0:claimed"
   },
   {
    "id": "T1",
@@ -276,7 +281,8 @@ export const FLOW = {
      "to": "T2",
      "via": "a moment later"
     }
-   ]
+   ],
+   "key": "task:1:next"
   },
   {
    "id": "T2",
@@ -296,7 +302,8 @@ export const FLOW = {
      "to": "T3",
      "via": "GO!"
     }
-   ]
+   ],
+   "key": "coach:1:go"
   },
   {
    "id": "T3",
@@ -315,7 +322,8 @@ export const FLOW = {
      "to": "T4",
      "via": "a level played"
     }
-   ]
+   ],
+   "key": "wait:store"
   },
   {
    "id": "T4",
@@ -338,7 +346,8 @@ export const FLOW = {
      "to": "A1",
      "via": "no video ready"
     }
-   ]
+   ],
+   "key": "task:1:claim"
   },
   {
    "id": "T5",
@@ -358,7 +367,8 @@ export const FLOW = {
      "to": "T6",
      "via": "the video ends"
     }
-   ]
+   ],
+   "key": "wait:ad"
   },
   {
    "id": "T6",
@@ -378,7 +388,8 @@ export const FLOW = {
      "to": "T7",
      "via": "the coins land"
     }
-   ]
+   ],
+   "key": "play:claim"
   },
   {
    "id": "T7",
@@ -397,7 +408,8 @@ export const FLOW = {
      "to": "T8",
      "via": "a moment later"
     }
-   ]
+   ],
+   "key": "task:1:claimed"
   },
   {
    "id": "T8",
@@ -416,7 +428,8 @@ export const FLOW = {
      "to": "T9",
      "via": "played and claimed"
     }
-   ]
+   ],
+   "key": "task:2:go"
   },
   {
    "id": "T9",
@@ -435,7 +448,8 @@ export const FLOW = {
      "to": "D1",
      "via": "a moment later"
     }
-   ]
+   ],
+   "key": "task:2:claimed"
   },
   {
    "id": "D1",
@@ -453,7 +467,8 @@ export const FLOW = {
      "to": "D2",
      "via": "Claim! and the coins"
     }
-   ]
+   ],
+   "key": "complete"
   },
   {
    "id": "D2",
@@ -475,7 +490,8 @@ export const FLOW = {
      "to": "A2",
      "via": "no video ready"
     }
-   ]
+   ],
+   "key": "offer"
   },
   {
    "id": "D3",
@@ -493,7 +509,8 @@ export const FLOW = {
      "to": "D4",
      "via": "scroll down"
     }
-   ]
+   ],
+   "key": "on"
   },
   {
    "id": "D4",
@@ -512,7 +529,8 @@ export const FLOW = {
      "to": "D3",
      "via": "back at the top"
     }
-   ]
+   ],
+   "key": "on:compact"
   },
   {
    "id": "A1",
@@ -532,7 +550,8 @@ export const FLOW = {
      "to": "T6",
      "via": "Claim!"
     }
-   ]
+   ],
+   "key": "task:1:claim:noad"
   },
   {
    "id": "A2",
@@ -551,7 +570,8 @@ export const FLOW = {
      "to": "D2",
      "via": "a video becomes ready"
     }
-   ]
+   ],
+   "key": "offer:noad"
   }
  ]
 };

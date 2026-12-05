@@ -19,6 +19,7 @@
    (core/embed.js). */
 import { html, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../build-info.js";
+import { Fragment } from "../ui/kit.js";
 import { createStore, useStore } from "./store.js";
 
 const groups = new Map(), store = createStore(), emit = store.emit;
@@ -57,7 +58,9 @@ export function DebugLayer({ nav }) {
   }, []);
   const mine = debug.menu(nav.route && nav.route.pattern).groups;
   const run = (fn) => () => { debug.open(false); setTimeout(fn, 60); };
-  const section = (g) => html`<section class="dbg-sec"><h2>${g.title}</h2><div class="dbg-row">${g.items.map((it) => html`<button class=${"dbg-b" + (it.pick ? " pick" : "")} onClick=${run(it.run)}>${it.label}</button>`)}</div></section>`;
+  // a button does what its group says now: a group set again with the same buttons keeps its new run()s without drawing again
+  const now = (id, i) => () => { const g = groups.get(id), it = g && g.items[i]; if (it && it.run) it.run(); };
+  const section = (g) => html`<section class="dbg-sec"><h2>${g.title}</h2><div class="dbg-row">${g.items.map((it, i) => html`<button class=${"dbg-b" + (it.pick ? " pick" : "")} onClick=${run(now(g.id, i))}>${it.label}</button>`)}</div></section>`;
   return html`<${Fragment}>
     <button class=${"disc dbg-btn" + (next && next.label && !open ? " hint" : "")} aria-label="Debug menu" aria-expanded=${open} onClick=${() => debug.open(!open)}>${icon("i", "M12 11v6M12 7.2v.1")}${icon("x", "M6.5 6.5l11 11M17.5 6.5l-11 11")}</button>
     ${open && html`<div class="dbg-scrim" onClick=${() => debug.open(false)}></div>`}
@@ -69,4 +72,3 @@ export function DebugLayer({ nav }) {
   </${Fragment}>`;
 }
 
-function Fragment({ children }) { return children; }

@@ -11,17 +11,19 @@
    none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
-import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
+import { html, useState, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { embed } from "../core/embed.js";
-import { money } from "../core/onboarding.js";
-import { press } from "../ui/kit.js";
+import { fmt } from "../core/format.js";
+import { press, useCount } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
-import { cashout, cash } from "../core/cashout.js";
+import { cashout } from "../core/cashout.js";
+import { progress } from "../core/progress.js";
+import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
 import { debug } from "../core/debug.js";
@@ -34,7 +36,6 @@ export function homeFeature(nav) {
   player.subscribe(group);
 }
 
-const ONBOARDING_CASH = 5.37;   // what a first-time player's Cash out button shows (the Figma page "Home - Onboarding")
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
 let asked = false;
 
@@ -61,25 +62,6 @@ function StartSheet({ nav, state, close, dismiss }) {
   </div>`;
 }
 
-// the balance in the top bar: the Home's own number, or the onboarding's, which counts up when coins land
-function useBalance(to, run) {
-  const [v, setV] = useState(to), shown = useRef(to), lastRun = useRef(run);
-  shown.current = v;
-  useEffect(() => {
-    if (to == null) { setV(null); return; }
-    const again = lastRun.current !== run; lastRun.current = run;   // a new run starts at its own number at once
-    const from = shown.current == null || again ? to : shown.current;
-    if (from >= to || matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }   // it only counts up; a new run starts at once
-    let raf = 0, t0 = 0;
-    const start = setTimeout(() => {   // the coins take a moment to get there
-      const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / 800); setV(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(f); };
-      raf = requestAnimationFrame(f);
-    }, 700);
-    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
-  }, [to]);
-  return v;
-}
-
 export function Home({ nav }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
   const [sheet, setSheet] = useState(() => { if (embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
@@ -89,22 +71,24 @@ export function Home({ nav }) {
   const go = (path) => () => nav.go(path);
   // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
   // number and count up as coins land). Cash: one wallet, the cash-out's (core/cashout.js), which the Cash out sheet pays out and the
-  // Referral's claims add to; a first-time player's button shows the onboarding's amount, and the sheet says the same.
+  // Referral's claims add to; a first-time player's starts with the onboarding's amount (become() in core/player.js).
   const ob = useOnboarding(), rf = useReferral(), co = useCashout();
+  useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null;
-  const shown = useBalance(own, ob ? ob.id : rf ? rf.id : 0);
-  const balance = ob ? ONBOARDING_CASH : co.balance;
-  const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", amount = cash(balance);
+  // the balance counts up when coins land, once they get there; a new run starts at its own number at once
+  const shown = useCount(own, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
+  const balance = co.balance;
+  const coins = fmt.coins(own == null ? 5900378 : shown == null ? own : shown), amount = fmt.cash(balance);
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open(ob ? ONBOARDING_CASH : null)} />
+    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${go("/trove")} />
       <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
       <${Ad} onOpen=${soon("Watch a video")} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />

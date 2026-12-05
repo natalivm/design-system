@@ -6,6 +6,7 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer } from "./core/debug.js";
 import { embed, startEmbed } from "./core/embed.js";
 import { startUpdates } from "./core/update.js";
+import { reducedMotion } from "./core/platform.js";
 import { Home, homeFeature } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
@@ -52,7 +53,7 @@ if (!embed) startUpdates();   // framed by the website, an update must not reloa
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
 // animation has had its time the splash fades out and Home's parts rise in (#app.launched). A slow start only shortens the wait.
-const SPLASH_MS = embed ? 0 : matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 1300;
+const SPLASH_MS = embed ? 0 : reducedMotion() ? 450 : 1300;
 const painted = performance.getEntriesByType("paint").map((e) => e.startTime).filter(Boolean);
 const since = painted.length ? Math.min(...painted) : performance.now();   // not painted yet (rare): it plays in full from now
 setTimeout(() => {

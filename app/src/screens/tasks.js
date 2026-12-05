@@ -10,8 +10,8 @@
    come up and fade in one after another, as on Events; the header and the band stay still, but for the Money Safe's safe (its own
    picture, cut out of the header's): it lands with a little squash, then wiggles every few seconds (tasks.css).
 
-   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). Figma keeps
-   three states of each (none done, two done, all done); the app draws every step between: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
+   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress`, core/progress.js). Figma keeps
+   three states of each (none done, two done, all done); the app starts where the Home's design is (3 of 5, 9 of 10) and draws every step: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
    on Tasks a dot gets its tick for each, and when the five are done the band says so; on the Money Safe each task
    is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
    jumps to any of them (tasksFeature below). */
@@ -19,7 +19,8 @@ import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, BackButton } from "../ui/kit.js";
 import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
-import { createStore, useStore } from "../core/store.js";
+import { useStore } from "../core/store.js";
+import { progress, TASKS, GEMS } from "../core/progress.js";
 import { debug } from "../core/debug.js";
 
 const A = (f) => "assets/tasks/" + f;
@@ -53,33 +54,16 @@ const SCREENS = {
   },
 };
 
-/* ---------- how far the player is: the tasks finished on each screen, in the order they were played ----------
-   Both start with no task done: Tasks ticks one of its five dots for each task; the Money Safe starts at 5 of 10 gems and adds one for
-   each. Kept while the app is open. */
-const DOTS = 5, GEMS = 10;
-const state = { tasks: [], safe: [] };
-const store = createStore();
-export const progress = {
-  dots: () => Math.min(DOTS, state.tasks.length),
-  gems: () => Math.min(GEMS, 5 + state.safe.length),
-  // a card is done when it was played
-  done: (kind, i) => state[kind].includes(i),
-  finish(kind, i) {
-    if (progress.done(kind, i)) return;
-    state[kind] = [...state[kind], i];
-    const t = SCREENS[kind].list[i];
-    if (kind === "tasks") toast(progress.dots() === DOTS ? "All tasks done: +300k coins" : `+${t.reward} coins`);
-    else toast(progress.gems() === GEMS ? "The safe is ready to open" : "+1 gem");
-    store.emit();
-  },
-  // the debug dashboard: the first n tasks of the list done
-  jump(kind, n) { state[kind] = SCREENS[kind].list.slice(0, n).map((_, i) => i); store.emit(); },
-  subscribe: store.subscribe,
-  get version() { return store.version; },
-};
+/* ---------- how far the player is: core/progress.js (the Home's tiles show it too) ----------
+   PLAY finishes a task: Tasks ticks one of its five dots and a toast says the coins; the Money Safe gets one more gem. */
+function play(kind, i) {
+  if (!progress.finish(kind, i)) return;
+  if (kind === "tasks") toast(progress.dots() === TASKS ? "All tasks done: +300k coins" : `+${SCREENS.tasks.list[i].reward} coins`);
+  else toast(progress.gems() === GEMS ? "The safe is ready to open" : "+1 gem");
+}
 
-// the debug dashboard: Tasks and the Money Safe jump to any of their states (PLAY finishes one task at a time; both start with none
-// done). main.js calls it once.
+// the debug dashboard: Tasks and the Money Safe jump to any of their states (PLAY finishes one task at a time; both start where the
+// Home's design is, 3/5 and 9/10). main.js calls it once.
 export function tasksFeature() {
   const groups = () => {
     debug.set("tasks", { title: "Tasks", scope: ["/tasks"], items: [0, 1, 2, 3, 4, 5].map((n) => ({
@@ -105,7 +89,7 @@ function Card({ t, i, kind }) {
       : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
     ${done
       ? html`<p class="f tk-play done" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Done."}><span class="t c" style="--x:0;--y:21;--w:248;--fs:48">DONE</span></p>`
-      : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Play."} onClick=${press(() => progress.finish(kind, i))}>
+      : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Play."} onClick=${press(() => play(kind, i))}>
       <span class="t c" style="--x:0;--y:21;--w:248;--fs:48">PLAY</span>
     </button>`}
   </section>`;
@@ -115,7 +99,6 @@ function TaskList({ kind, nav, children }) {
   const s = SCREENS[kind];
   const root = useRef(null);
   const ready = useEntered(root);
-  useStore(progress);
   return html`<section class=${`screen fig tk ${s.cls}` + (ready ? " go" : "")} ref=${root}>
     <div class="tk-head">
       <img class="f" style=${`--x:0;--y:0;--w:1080;--h:${s.h}`} src=${A(s.picture)} alt="" />
@@ -136,7 +119,7 @@ export function Tasks({ nav }) {
     <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
     <${Band}>
-      <p class="t" style="--x:79;--y:16;--w:533;--fs:48">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>
+      <p class="t" style="--x:79;--y:16;--w:533;--fs:48">${progress.dots() === TASKS ? "All tasks done" : "Finish all tasks"}</p>
     <//>
     <div class="tk-dots" role="img" aria-label=${`${progress.dots()} of 5 tasks done`}>
       ${[648.1, 726.7, 804.2, 881.6, 959.1].map((x, i) => i < progress.dots()
