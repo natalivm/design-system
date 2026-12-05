@@ -9,12 +9,12 @@
      install.prompt()         open Chrome's install dialog; says "accepted", "dismissed" or "unavailable"
      install.subscribe(fn)    hears every change (the key arriving, the app getting installed) */
 import { isIOS, isAndroid, installed as inApp } from "./platform.js";
+import { createStore } from "./store.js";
 
 const ua = navigator.userAgent;
-const subs = new Set();
+const store = createStore(), emit = store.emit;
 let key = null, done = inApp;
 const phone = matchMedia("(hover: none) and (pointer: coarse)").matches;
-const emit = () => subs.forEach((f) => f());
 
 // keep the key: Chrome's own small bar is not wanted, the sheet shows the button instead
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); key = e; emit(); });
@@ -38,5 +38,6 @@ export const install = {
     emit();
     return outcome;
   },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 };

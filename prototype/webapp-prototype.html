@@ -127,8 +127,8 @@
 </style>
 <style>
 /* A flow of the real web app (app/), in a phone, with the app's own debug menu beside it: the onboarding, the cash out and the referral
-   program, which were prototypes before they were built in the app. Opened as webapp.html?flow=onboarding (any flow the app's embed
-   knows, app/src/main.js). The phone is the old prototypes'; inside it is the app itself, framed at that flow
+   program, which were prototypes before they were built in the app. Opened as webapp.html?flow=onboarding (any flow one of the app's
+   features returns, listed in app/src/main.js). The phone is the old prototypes'; inside it is the app itself, framed at that flow
    (app/index.html?flow=, see app/src/core/embed.js), so what plays here is what ships. This page knows nothing about the flow: its name,
    the groups of buttons beside the phone and "Suggested next" are what the app's debug menu has for that flow on the screen that is open,
    which the app sends ("flow-state"), and a button here presses the same button there (window.flowPlay.run). The group named after the

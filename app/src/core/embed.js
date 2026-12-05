@@ -1,6 +1,6 @@
 /* The app inside a page of the website: the web-app page (prototype/webapp.html?flow=referral, the Onboarding, Cash out and Referral entries
-   of the Prototypes tab) frames it at ?flow=referral. It starts that flow (its start(): core/onboarding.js, core/cashout.js, main.js for the
-   referral), with no launch animation, no "who is playing" sheet, no debug button and no update checks. &scenario=limit starts one of the
+   of the Prototypes tab) frames it at ?flow=referral. It starts that flow on the Home (as its feature says: onboardingFeature, cashoutFeature,
+   referralFeature, next to each one's screens), with no launch animation, no "who is playing" sheet, no debug button and no update checks. &scenario=limit starts one of the
    flow's scenarios instead of the first; &state=H3 opens one state of the flow (its show()), and postMessage({ type: "flow-show",
    state: "H4" }) another: a way to screenshot or test a single state.
 
@@ -18,21 +18,23 @@ import { debug } from "./debug.js";
 const q = new URLSearchParams(location.search);
 export const embed = q.get("flow") ? { flow: q.get("flow"), state: q.get("state"), scenario: q.get("scenario") } : null;
 
-/** start the app at the flow it was opened with, and keep the page told. flows: { id: { name, machine, scenario, setup, story } }, where
-    machine has start(scenario) (none: its first), show(id), stateId() and subscribe(f), scenario() is the one it is on, setup() makes the
-    app the player that flow needs, on the Home (main.js), and story() makes a fresh "what to tap next" for a run (null: wait, "done": the
-    end). nav is the app's navigation (core/nav.js). */
+/** start the app at the flow it was opened with, and keep the page told. flows: [{ id, name, machine, scenario, setup, story }], what the
+    features return (the xxxFeature(nav) next to each flow's screens, listed in main.js), where machine has start(scenario) (none: its first), show(id), stateId() and subscribe(f), scenario() is the
+    one it is on, setup() makes the app the player that flow needs, and story() makes a fresh "what to tap next" for a run (null: wait,
+    "done": the end). nav is the app's navigation (core/nav.js). */
 export function startEmbed(flows, nav) {
-  const id = embed.flow, f = flows[id];
+  const id = embed.flow, f = flows.find((x) => x.id === id);
   if (!f) { console.warn(`the app has no flow "${id}"`); return; }
   document.body.classList.add("embed");
   // in a drawn phone the page puts the iPhone's status bar over the top (?top=54): the app keeps clear of it, as of a real one's
   const top = parseFloat(q.get("top"));
   if (top > 0) document.documentElement.style.setProperty("--safe-t", top + "px");
   let next = () => null;
-  const show = (s) => { f.setup(); if (!f.machine.show(s)) console.warn(`flow "${id}" has no state "${s}" the app can show`); next = f.story(); };
+  // the player the flow needs, on the Home: where every flow starts
+  const setup = () => { f.setup(); if (nav.path !== "/") nav.replace("/"); };
+  const show = (s) => { setup(); if (!f.machine.show(s)) console.warn(`flow "${id}" has no state "${s}" the app can show`); next = f.story(); };
   const start = (s) => {
-    f.setup();
+    setup();
     try { f.machine.start(s || undefined); } catch (e) { console.warn(`flow "${id}" has no scenario "${s}"`); f.machine.start(); }
     next = f.story();
   };

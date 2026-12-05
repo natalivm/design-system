@@ -16,6 +16,7 @@
             taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
 import { FLOW } from "./onboarding-flow.js";
+import { createStore } from "./store.js";
 
 /* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which the native app reads too, and
    tools/build.py copies into onboarding-flow.js. Change the flow there. This file is what happens, in what order. */
@@ -35,8 +36,7 @@ const BASE = FLOW.scenarios.first.coins;   // the balance a first launch starts 
 
 let S = null;                       // this run
 let runs = 0;
-const subs = new Set();
-const emit = () => subs.forEach((f) => f());
+const store = createStore(), emit = store.emit;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
 
@@ -154,7 +154,8 @@ function open(x, scenario) {
 export const onboarding = {
   get state() { return S; },
   get on() { return !!S; },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
   get noAd() { return noAd; },
   setNoAd(on) { noAd = !!on; emit(); },
   get videoReady() { return videoReady(); },

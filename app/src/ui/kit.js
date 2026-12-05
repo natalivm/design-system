@@ -15,7 +15,7 @@ export const BackButton = ({ nav }) => html`<button class="disc scr-back" aria-l
 // settles once the launch splash (index.html, ended in main.js) has faded out: #app gets "launched" when the fade starts, and the fade is
 // 0.4 s. At once when there is no splash left (it is removed after its fade), and never more than 0.5 s after the fade starts.
 let splashGone = null;
-export function afterSplash() {
+function afterSplash() {
   if (splashGone) return splashGone;
   splashGone = new Promise((resolve) => {
     const app = document.getElementById("app");
@@ -54,12 +54,4 @@ export function useEntered(ref) {
     return () => { gone = true; stop(); };
   }, []);
   return ready;
-}
-
-// the bar at the top of a screen that scrolls: the way back, and a title
-export function NavBar({ title, nav }) {
-  return html`<header class="navbar">
-    <button class="disc" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>
-    <h1>${title}</h1>
-  </header>`;
 }

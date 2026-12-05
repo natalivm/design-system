@@ -14,11 +14,13 @@
    three states of each (none done, two done, all done); the app draws every step between: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
    on Tasks a dot gets its tick for each, and when the five are done the band says so; on the Money Safe each task
    is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
-   jumps to any of them (main.js). */
-import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
+   jumps to any of them (tasksFeature below). */
+import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, BackButton } from "../ui/kit.js";
 import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
+import { createStore, useStore } from "../core/store.js";
+import { debug } from "../core/debug.js";
 
 const A = (f) => "assets/tasks/" + f;
 // the coin of the rewards (Figma "icon_coin": the gold coin with its "c"), and the gem (the picture over its black edge)
@@ -56,7 +58,7 @@ const SCREENS = {
    each. Kept while the app is open. */
 const DOTS = 5, GEMS = 10;
 const state = { tasks: [], safe: [] };
-const subs = new Set();
+const store = createStore();
 export const progress = {
   dots: () => Math.min(DOTS, state.tasks.length),
   gems: () => Math.min(GEMS, 5 + state.safe.length),
@@ -68,15 +70,25 @@ export const progress = {
     const t = SCREENS[kind].list[i];
     if (kind === "tasks") toast(progress.dots() === DOTS ? "All tasks done: +300k coins" : `+${t.reward} coins`);
     else toast(progress.gems() === GEMS ? "The safe is ready to open" : "+1 gem");
-    subs.forEach((f) => f());
+    store.emit();
   },
   // the debug dashboard: the first n tasks of the list done
-  jump(kind, n) { state[kind] = SCREENS[kind].list.slice(0, n).map((_, i) => i); subs.forEach((f) => f()); },
-  subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  jump(kind, n) { state[kind] = SCREENS[kind].list.slice(0, n).map((_, i) => i); store.emit(); },
+  subscribe: store.subscribe,
+  get version() { return store.version; },
 };
-function useProgress() {
-  const [, tick] = useState(0);
-  useEffect(() => progress.subscribe(() => tick((n) => n + 1)), []);
+
+// the debug dashboard: Tasks and the Money Safe jump to any of their states (PLAY finishes one task at a time; both start with none
+// done). main.js calls it once.
+export function tasksFeature() {
+  const groups = () => {
+    debug.set("tasks", { title: "Tasks", scope: ["/tasks"], items: [0, 1, 2, 3, 4, 5].map((n) => ({
+      label: n === 0 ? "None done" : n === 5 ? "All 5 done" : `${n} of 5 done`, pick: progress.dots() === n, run: () => progress.jump("tasks", n) })) });
+    debug.set("safe", { title: "Money Safe", scope: ["/safe"], items: [5, 6, 7, 8, 9, 10].map((n) => ({
+      label: `${n}/10` + (n === 5 ? " (none done)" : n === 10 ? ": ready to open" : ""), pick: progress.gems() === n, run: () => progress.jump("safe", n - 5) })) });
+  };
+  groups();
+  progress.subscribe(groups);
 }
 
 function Card({ t, i, kind }) {
@@ -103,7 +115,7 @@ function TaskList({ kind, nav, children }) {
   const s = SCREENS[kind];
   const root = useRef(null);
   const ready = useEntered(root);
-  useProgress();
+  useStore(progress);
   return html`<section class=${`screen fig tk ${s.cls}` + (ready ? " go" : "")} ref=${root}>
     <div class="tk-head">
       <img class="f" style=${`--x:0;--y:0;--w:1080;--h:${s.h}`} src=${A(s.picture)} alt="" />
@@ -118,7 +130,7 @@ function TaskList({ kind, nav, children }) {
 }
 
 export function Tasks({ nav }) {
-  useProgress();
+  useStore(progress);
   return html`<${TaskList} kind="tasks" nav=${nav}>
     <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
     <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
@@ -136,7 +148,7 @@ export function Tasks({ nav }) {
 }
 
 export function Safe({ nav }) {
-  useProgress();
+  useStore(progress);
   const gems = progress.gems();   // the bar: 209 wide at 5 of 10 (the design), 364 at 10, under the gem at 0
   return html`<${TaskList} kind="safe" nav=${nav}>
     <img class="f tk-safe-pic" style="--x:612;--y:129;--w:309;--h:344" src=${A("safe.webp")} alt="" />

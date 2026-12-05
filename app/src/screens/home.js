@@ -9,13 +9,12 @@
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
    its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
    none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
-   The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
+   The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { embed } from "../core/embed.js";
 import { money } from "../core/onboarding.js";
-import { usd } from "../core/referral.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
@@ -25,6 +24,15 @@ import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js"
 import { cashout, cash } from "../core/cashout.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
+import { debug } from "../core/debug.js";
+
+// the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit. main.js calls it once.
+export function homeFeature(nav) {
+  const group = () => debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
+    label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
+  group();
+  player.subscribe(group);
+}
 
 const ONBOARDING_CASH = 5.37;   // what a first-time player's Cash out button shows (the Figma page "Home - Onboarding")
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";

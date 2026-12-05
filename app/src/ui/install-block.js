@@ -1,8 +1,9 @@
 /* The Install button, for under the two players in the Home's start sheet. With Chrome's key (core/install.js) a press opens Chrome's install
    dialog; without it a press shows the steps for this phone, with the one thing that most often gets in the way on Android: the older
    "BestPlay Prototypes" app, whose address covers this one. It shows nothing in the installed app or on a computer. */
-import { html, useState, useEffect } from "../../vendor/htm-preact.js";
+import { html, useState } from "../../vendor/htm-preact.js";
 import { install } from "../core/install.js";
+import { useStore } from "../core/store.js";
 import { press } from "./kit.js";
 
 const STEPS = {
@@ -12,8 +13,8 @@ const STEPS = {
 const DOWN = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>`;
 
 export function InstallBlock() {
-  const [, tick] = useState(0), [steps, setSteps] = useState(false), [copied, setCopied] = useState(false);
-  useEffect(() => install.subscribe(() => tick((n) => n + 1)), []);
+  const [steps, setSteps] = useState(false), [copied, setCopied] = useState(false);
+  useStore(install);
   if (!install.available) return null;
   if (install.installed) return html`<p class="inst-done">BestPlay is installed. Open it from your home screen: that is the full-screen app.</p>`;
 

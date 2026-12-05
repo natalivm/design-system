@@ -5,9 +5,12 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
 import { FLOW } from "../core/cashout-flow.js";
-import { rich } from "../core/onboarding.js";
+import { rich, onboarding } from "../core/onboarding.js";
+import { player } from "../core/player.js";
+import { debug } from "../core/debug.js";
 import { hm, useRemaining } from "../core/clock.js";
 import { press } from "../ui/kit.js";
+import { useStore } from "../core/store.js";
 
 const A = (f) => "assets/cashout/" + f;
 const HERO = { earned: "earned", limit: "earned", empty: "empty", success: "success" };
@@ -15,11 +18,9 @@ const STATUS = { paid: "success", pending: "pending", failed: "failed" };   // t
 const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" /><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="10" cy="14" r="1.1" fill="currentColor" /></svg>`;
 const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
 
-// the state, redrawn on every change. It also redraws once when it starts listening: a change made between the first draw and then (the
-// website opening a scenario as the app starts) would otherwise be missed.
+// the state, redrawn on every change
 export function useCashout() {
-  const [, tick] = useState(0);
-  useEffect(() => { const f = () => tick((n) => n + 1); const off = cashout.subscribe(f); f(); return off; }, []);
+  useStore(cashout);
   return cashout.state;
 }
 
@@ -77,7 +78,7 @@ export function CashoutLayer() {
    out on the Home; on the sheet, a look at the History (where it has one) and Back, then Cash out and, when the money is on its way, Done;
    with nothing to cash out, Back to home. null: wait (the sheet sliding in, the payout spinning). "done" once it is back on the Home. A
    fresh one for every run. */
-export function cashoutStory() {
+function cashoutStory() {
   const q = (sel) => document.querySelector(sel);
   let opened = false, looked = false;
   return () => {
@@ -94,6 +95,19 @@ export function cashoutStory() {
     const m = mode(s);
     return q(m === "earned" || m === "limit" ? ".cox.on .co-btn-filled" : ".cox.on .co-btn:not(.co-btn-filled)");
   };
+}
+
+/* ---------- around the screens: the debug dashboard and the website's web-app page ----------
+   The "Cash out" group in the debug dashboard (core/debug.js) starts any of the flow's scenarios, each on the Home with its balance. What it
+   returns is how the web-app page runs it (core/embed.js): on the Home of a player of a week, with no onboarding over it, and the story
+   above. main.js calls it once. */
+export function cashoutFeature(nav) {
+  const group = () => debug.set("cashout", { title: "Cash out", scope: ["/"], items: Object.entries(FLOW.scenarios).map(([id, sc]) => ({
+    label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); if (nav.path !== "/") nav.go("/"); } })) });
+  group();
+  cashout.subscribe(group);
+  return { id: "cashout", name: "Cash out", machine: cashout, scenario: () => cashout.state.scenario,
+    setup: () => { player.set("week"); onboarding.stop(); }, story: cashoutStory };
 }
 
 /* ---------- the sheet: CashoutSheet, in the state the run is in ---------- */
