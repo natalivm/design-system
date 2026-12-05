@@ -151,7 +151,8 @@ export const FLOW = {
     "D1",
     "D2",
     "D3",
-    "D4"
+    "D4",
+    "D5"
    ]
   },
   {
@@ -486,7 +487,7 @@ export const FLOW = {
    "next": [
     {
      "to": "D3",
-     "via": "Claim! and the video"
+     "via": "Claim!"
     },
     {
      "to": "A2",
@@ -497,25 +498,45 @@ export const FLOW = {
   },
   {
    "id": "D3",
+   "name": "Watching a video",
+   "kind": "wait",
+   "figma": "31917:8172",
+   "native": null,
+   "web": true,
+   "what": "The 2x coins are a rewarded video: Claim! plays it (the same line over the dim as Task 2's), and the boost goes on when it ends.",
+   "at": {
+    "card": "offer",
+    "wait": "ad"
+   },
+   "next": [
+    {
+     "to": "D4",
+     "via": "the video ends"
+    }
+   ],
+   "key": "wait:ad:offer"
+  },
+  {
+   "id": "D4",
    "name": "2x coins on",
    "kind": "card",
    "figma": "31803:14463",
    "native": null,
    "web": true,
-   "what": "It's ON, with the boost's clock counting down. When it ends the card goes.",
+   "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). When the boost ends the card goes.",
    "at": {
     "card": "on"
    },
    "next": [
     {
-     "to": "D4",
+     "to": "D5",
      "via": "scroll down"
     }
    ],
    "key": "on"
   },
   {
-   "id": "D4",
+   "id": "D5",
    "name": "2x coins on, scrolled",
    "kind": "card",
    "figma": "31803:14489",
@@ -528,7 +549,7 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D3",
+     "to": "D4",
      "via": "back at the top"
     }
    ],

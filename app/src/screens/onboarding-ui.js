@@ -101,10 +101,11 @@ export function BoostCard({ s }) {
     sc.addEventListener("scroll", f, { passive: true });
     return () => sc.removeEventListener("scroll", f);
   }, [on]);
-  // each time the folded card opens again the fox comes back with a spring (.fox.back in app/onboarding.css): a new picture, so it plays anew
-  const opens = useRef({ small, n: 0 });
-  if (opens.current.small && !small) opens.current.n++;
-  opens.current.small = small;
+  // the fox pops with a spring (.fox.back in app/onboarding.css) when the boost goes on (back on the Home after its video) and each time
+  // the folded card opens again: a new picture each time, so it plays anew
+  const opens = useRef({ small, on, n: 0 });
+  if ((opens.current.small && !small) || (!opens.current.on && on)) opens.current.n++;
+  opens.current.small = small; opens.current.on = on;
   const back = opens.current.n;
   const offline = navigator.onLine === false;
   return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "")}>
