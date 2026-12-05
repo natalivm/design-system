@@ -42,7 +42,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
 | `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
 | `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
-| `Onboarding/Card` | `Card()` in `app/src/screens/onboarding-ui.js`; `.ob-card` in `app/onboarding.css` (the purple card under every state of the tasks card) |
+| `Onboarding/Card` | `Card()` in `app/src/ui/onboarding-parts.js` (with the other parts down to `Onboarding/2X coins`; the rows below it are in `app/src/screens/onboarding-ui.js`); `.ob-card` in `app/onboarding.css` (the purple card under every state of the tasks card) |
 | `Onboarding/Dots` (`Task 1` to `Task 3`) | `Dots()`; `.ob-dots` (the 1, 2, 3's: `.ob-dots.big`), a done dot with its check |
 | `Onboarding/Button` (set: `Tone` = Go, Claim × `Size` = Card, Big, Popup; `Label`, `Video`) | `Button()` (the welcome reward's: `.claim-now` in `Reward()`); `.ob-btn.go`, `.ob-btn.claim`. `Video` is the nested `Onboarding/Video icon` (`VideoIcon()`, `.ob-vid`), off when no video is ready |
 | `Onboarding/Coins` (`Amount`; one format: the number, then the coin) | `Coins()`; `.ob-coins`, `.ob-num`. `Onboarding/Coin` is the Home strip's coin |
@@ -62,7 +62,8 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 
 ## Figma rules
 
-Kept for every change made here (also in `CLAUDE.md` at the root of the repo):
+Kept for every change made here (also in `CLAUDE.md` at the root of the repo, and in `design-system/rules.md`, which adds the app's
+rules and the steps for a new component, and is the Storybook's Rules page):
 
 - **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
   words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the

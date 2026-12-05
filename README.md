@@ -94,6 +94,15 @@ The phone version installs on a phone's home screen and then opens full screen, 
 
 **Not done yet**: the screens behind the Home's buttons (Profile, the Lucky Draw, opening the Emerald Box, the games of a task (PLAY finishes it at once), opening the safe, the previous rewards, Roulette, the games, the offer wall, the ad, today's goal: they say "coming next"), what the Home looks like for a brand-new player once the onboarding is over (once the boost is over the onboarding's card goes; the numbers are the onboarding's), the shine on the Tasks and Money Safe tiles, self-hosted fonts (they are kept offline after their first use, but the very first launch needs the network for them), and iOS start-up images.
 
+## Storybook: the components and their rules
+
+`storybook/` is the source of truth for the app's components, shared with designers: every repeatable part of the app, drawn by the
+app's own code and stylesheets, each with its Figma link, its properties (as controls) and where it lives in the code, plus the rules
+for making the next one. Live at https://natalivm.github.io/design-system/storybook/, built and deployed with the site.
+
+The rules are one file, `design-system/rules.md` (the Storybook's **Rules** page). To run it locally, or to add a component, see
+`storybook/README.md`.
+
 ## The flows in the web app
 
 The Prototypes tab has **Onboarding**, **Cash out** and **Referral**. They are not prototypes any more: each is **the real web app** (`app/`, live, in a frame) in a phone, with **the app's own debug menu** beside it: the flow's groups on the screen that is open (its scenarios under **Start from**; for Referral also **Make it happen** and **Try a code**, for Onboarding **Rewarded video**), its **Suggested next**, and **Play**, **Pause** and **Reset**. A button there is the same button as in the app's menu, lit when it is lit there (the scenario playing, what the story wants next), and keeps Play playing from where it leaves the app. **Play** and **Reset** restart the scenario that is on, playing or paused. There are no Figma frames beside it: what plays is what ships.
