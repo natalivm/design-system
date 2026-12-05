@@ -128,14 +128,18 @@
 }
 </style>
 <style>
-/* A flow of the real web app (app/), in a phone, with its scenarios beside it: the onboarding and the cash out, which were prototypes
-   before they were built in the app. Opened as webapp.html?flow=onboarding or ?flow=cashout. The phone and the panel are the prototypes'
-   own (tools/src/boost.html, survey.html, referral.html); inside the phone is the app itself, framed at the scenario that is picked
-   (app/index.html?flow=&scenario=, see app/src/core/embed.js), so what plays here is what ships. "Start from" restarts the app at another
-   scenario without a reload. The scenarios and their names are the flow's (design-system/<flow>-flow.json).
-   Play and Pause are the prototypes': Play plays the scenario by itself, tapping the app's own controls with the finger marker (the app
-   says which, its "story"; the kit taps); a touch on the screen takes over; Pause stops. The website's phone version opens it as ?play=auto
-   (it starts by itself) or ?play=manual. */
+/* A flow of the real web app (app/), in a phone, with the app's own debug menu beside it: the onboarding, the cash out and the referral
+   program, which were prototypes before they were built in the app. Opened as webapp.html?flow=onboarding (any flow the app's embed
+   knows, app/src/main.js). The phone is the old prototypes'; inside it is the app itself, framed at that flow
+   (app/index.html?flow=, see app/src/core/embed.js), so what plays here is what ships. This page knows nothing about the flow: its name,
+   the groups of buttons beside the phone and "Suggested next" are what the app's debug menu has for that flow on the screen that is open,
+   which the app sends ("flow-state"), and a button here presses the same button there (window.flowPlay.run). The group named after the
+   flow is where to start from, drawn as a numbered list; the others are rows of buttons (a friend joins, a code to try). A lit button is
+   the one the menu lights: the scenario playing, what the story wants next.
+   Play and Pause: Play restarts the scenario that is on and plays it by itself, tapping the app's own controls with the finger marker
+   (the app says which, its "story"; the kit taps); a touch on the screen takes over; Pause stops; Reset restarts it without playing.
+   The website's phone version opens it as ?play=auto (it starts by itself) or ?play=manual; there the panel is a menu behind an "i",
+   and while the app shows a page with a Back of its own, the website's Back steps aside (tools/src/kit.js, K.chrome). */
 :root {
   --page: #075c46; --panel: rgba(255,255,255,.055); --text: #ffffff; --muted: rgba(255,255,255,.78); --line: rgba(255,255,255,.2);
   --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
@@ -149,13 +153,20 @@ button { font-family: var(--font); }
   padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* panel */
-.panel { width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
+.panel { box-sizing: border-box; width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
 .panel .group { display: flex; flex-direction: column; }
-.panel .group:first-child { padding: 22px 22px 20px; }
-.panel h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.2px; }
+/* The panel's two halves: the title, "Suggested next" and where to start from; then the flow's other groups, Play and Reset. One under
+   the other, as one column; when the panel is taller than the window and there is room beside the phone, side by side (.cols, set by
+   K.fit in tools/src/kit.js, which also sets the width), so the page does not scroll. */
+.side { display: flex; flex-direction: column; min-width: 0; }
+.panel.cols { flex-direction: row; }
+.panel.cols .side { flex: 1 1 0; }
+.panel.cols .side + .side { border-left: 1px solid var(--line); padding-top: 6px; }
+.panel.cols .transport { margin-top: auto; }
+.panel .intro { padding: 22px 22px 4px; }   /* not :first-child: on a phone "Suggested next" goes above it */
+.panel h1 { margin: 0; min-height: 26px; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.2px; }
 .panel h1::before { content: "Web app"; display: block; margin-bottom: 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.panel .about { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
-.panel .label { padding: 0 22px 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.panel .label { padding: 16px 22px 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .chips { counter-reset: sc; border-top: 1px solid var(--line); }
 .chip { counter-increment: sc; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 0 22px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); font: 500 15px/20px var(--font); text-align: left; cursor: pointer; transition: color .15s, background .15s; }
 .chip::before { content: counter(sc, decimal-leading-zero); font: 500 11px/14px var(--mono); letter-spacing: .08em; color: var(--muted); }
@@ -164,7 +175,20 @@ button { font-family: var(--font); }
 .chip[aria-pressed="true"] { background: rgba(255,255,255,.05); color: #fff; font-weight: 700; }
 .chip[aria-pressed="true"]::before { color: #fff; }
 .chip[aria-pressed="true"]::after { opacity: 1; transform: none; }
-.chip:focus-visible, .playbtn:focus-visible, .reset:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.chip:focus-visible, .playbtn:focus-visible, .reset:focus-visible, .sim:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* the menu's other buttons: something that happens, a code to try. The one the story wants next is lit. */
+.sims { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 2px; }
+.sim { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 700 13px/18px var(--font); cursor: pointer; transition: background .15s; }
+.sim:hover { background: rgba(255,255,255,.08); }
+.sim:active { background: rgba(255,255,255,.14); }
+.sim.pick, .kit-story .sim { border-color: #8df06f; background: #8df06f; color: #072c1d; }
+/* "Suggested next": the line the app's menu has for the flow, with its button (tools/src/kit.js, K.suggest). On a phone it is the top
+   of the menu, and a dot on the "i" says it is there. */
+.kit-story { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px; padding: 16px 22px 18px; border-block: 1px solid var(--line); }
+.kit-story[hidden] { display: none; }
+.kit-story small { font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8df06f; }
+.kit-story p { margin: 0; font: 500 16px/22px var(--font); color: #fff; }
+html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
 .transport { margin: 20px 22px 0; padding: 4px; gap: 4px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid var(--line); }
 .playbtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 700 16px/20px var(--font); cursor: pointer; transition: background .18s, color .18s; }
 .playbtn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
@@ -207,43 +231,40 @@ button { font-family: var(--font); }
   </div>
 
   <aside class="panel">
-    <div class="group">
-      <h1 id="title"></h1>
-      <p class="about" id="about"></p>
+    <div class="side">
+      <div class="group intro">
+        <h1 id="title"></h1>
+      </div>
+      <div id="start"></div>
     </div>
-    <div class="group">
-      <span class="label">Start from</span>
-      <div class="chips" id="scenarios"></div>
-    </div>
-    <div class="transport">
+    <div class="side">
+      <div id="more"></div>
+      <div class="transport">
       <button class="playbtn" id="playBtn" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>Play</button>
       <button class="playbtn" id="pauseBtn" aria-label="Pause" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg>Pause</button>
+      </div>
+      <button class="reset" id="reset">Reset</button>
     </div>
-    <button class="reset" id="reset">Reset</button>
   </aside>
 </div>
 
-<script>/* Shared by the three prototypes and the web-app page (tools/src/webapp.html): autoplay, the tap marker, coin flights, counting, overlays and fitting the
-   phone to the window. Source: tools/src/kit.js, copied into each prototype by tools/build.py. */
+<script>/* The web-app page's phone kit (tools/src/webapp.html, where tools/build.py copies it in): Play (autoplay and the tap marker), the menu on a
+   phone, and fitting the phone to the window. It was the prototypes' kit; the app's flows play with it now. */
 var KIT = (function () {
   var $ = function (id) { return document.getElementById(id); };
   var K = { runId: 0, playing: false };
-  // Inside the website's frame, the prototype has no background of its own, so the page reads as one colour.
+  // Inside the website's frame, the page has no background of its own, so the page reads as one colour.
   if (window.self !== window.top) document.documentElement.style.setProperty("--page", "transparent");
-  K.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* ---------- phone mode ----------
-     The website's phone version opens a prototype as <file>?play=auto or ?play=manual. That shows only the screen,
+     The website's phone version opens the page as webapp.html?flow=<flow>&play=auto or &play=manual. That shows only the screen,
      as large as the window allows (see K.fit): no bezel, square corners. It also leaves out the iPhone's own status bar (time,
      signal, battery) and home bar: the phone in the hand has its own, and the website puts its Back button over that top-left
-     corner. The scenario panel is not beside the phone any more: it is a menu that an "i" at the top right opens (see K.debug),
-     with the same buttons: start from a scenario, make something happen, try a code, Play, Reset. Auto starts by itself once the
+     corner. The panel is not beside the phone any more: it is a menu that an "i" at the top right opens (see K.debug), with the
+     same buttons: the app's own menu for the flow (start from a scenario, make something happen...), Play, Reset. Auto starts by itself once the
      page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes over from Auto either way. */
   var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
   K.phone = pm ? pm[1] : null;
-  // Inside the app (see app/src/screens/player.js) it also gets ?app=1: a tick under the finger on a phone that can, and the menu is the app's
-  // own (see K.bridge): the prototype gives the app its buttons and does what the app asks, and draws no "i" of its own.
-  K.app = !!K.phone && /[?&]app=1(?:&|$)/.test(location.search);
   if (K.phone) {
     document.documentElement.classList.add("kit-phone");
     var ps = document.createElement("style");
@@ -259,14 +280,11 @@ var KIT = (function () {
       ".kit-dbg:focus-visible { outline: 0; } .kit-dbg:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }" +
       ".kit-dbg svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }" +
       ".kit-dbg .x { display: none; } html.kit-open .kit-dbg .i { display: none; } html.kit-open .kit-dbg .x { display: block; }" +
-      // a dot on the "i" when the prototype has a next step to suggest
+      // a dot on the "i" when the flow has a next step to suggest
       ".kit-dbg.hint::after { content: ''; position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; border-radius: 50%; background: #8df06f; box-shadow: 0 0 0 2px rgba(0,0,0,.55); animation: kit-pulse 1.6s ease-in-out infinite; }" +
       "html.kit-open .kit-dbg.hint::after { display: none; }" +
       "@keyframes kit-pulse { 50% { transform: scale(1.35); } } @media (prefers-reduced-motion: reduce) { .kit-dbg.hint::after { animation: none; } }" +
       ".kit-scrim { position: fixed; z-index: 290; inset: 0; background: rgba(0,0,0,.25); } .kit-scrim[hidden] { display: none; }" +
-      ".kit-story { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 22px 18px; border-bottom: 1px solid rgba(255,255,255,.14); } .kit-story[hidden] { display: none; }" +
-      ".kit-story small { font: 500 11px/14px ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8df06f; } .kit-story p { margin: 0; font: 600 16px/22px system-ui, sans-serif; color: #fff; }" +
-      ".sim.pick, .kit-story .sim { border-color: #8df06f; background: #8df06f; color: #072c1d; }" +
       "html.kit-phone .page { height: 100%; min-height: 0; padding: 0; gap: 0; align-items: center; justify-content: center; }" +
       "html.kit-phone .device { width: 393px; height: 852px; padding: 0; border-radius: 0; background: none; box-shadow: none; }" +
       "html.kit-phone .screen { border-radius: 0; box-shadow: 0 18px 50px rgba(1,30,22,.35); }";
@@ -340,11 +358,8 @@ var KIT = (function () {
     // comes before Auto has started (see below), so Auto never starts under someone who is already using the screen.
     $("screen").addEventListener("pointerdown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
     if (K.phone) document.addEventListener("keydown", function (e) { if (e.isTrusted) { K.touched = true; K.stopPlay(); } }, true);
-    if (K.phone) { if (K.app && window.parent !== window) K.bridge(); else K.debug(); }
-    if (K.app) document.addEventListener("pointerdown", function (e) {
-      if (e.isTrusted && e.target.closest && e.target.closest("button, a, [data-a], .hot")) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} }
-    }, true);
-    // Phone mode, Auto: let the first screen be seen for a moment, then start. Each prototype's setup runs after
+    if (K.phone) K.debug();
+    // Phone mode, Auto: let the first screen be seen for a moment, then start. The page's setup runs after
     // this call and may stop playback, so it waits for the page to finish loading before pressing Play.
     if (K.phone === "auto") {
       var go = function () { setTimeout(function () { if (!K.playing && !K.touched) start(); }, 700); };
@@ -353,7 +368,7 @@ var KIT = (function () {
   };
 
   /* ---------- the menu on a phone ----------
-     The panel beside the phone is where a prototype's scenarios and "make it happen" buttons live. A phone has no room beside the
+     The panel beside the phone is where a flow's scenarios and "make it happen" buttons live. A phone has no room beside the
      screen, so in phone mode the same panel is a menu: an "i" at the top right opens it over the screen, and it shuts again once
      a button in it is pressed, so what the button did can be seen. Tapping outside it, the "i" again, or Escape also shuts it. */
   K.debug = function () {
@@ -376,73 +391,30 @@ var KIT = (function () {
     panel.addEventListener("click", function (e) { if (e.target.closest("button")) setTimeout(function () { open(false); }, 60); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && h.classList.contains("kit-open")) { e.preventDefault(); open(false); } }, true);
   };
-  /* The app's menu. Inside the app (?app=1, in a frame) the app draws the one debug dashboard, and what is in it depends on what is open: this
-     is the prototype's part. It reads the panel (its title, its groups of buttons, "Suggested next") and posts that to the app whenever it
-     changes; the app shows the buttons and, when one is pressed, posts back its number, and the button is clicked here. Messages are
-     { kit: "model", model: { title, groups: [{ title, items: [{ label, pick, i }] }], next: { text, label } } } up, and
-     { kit: "run", i } (i is -1 for the suggested next) or { kit: "hello" } (send the model again) down. Same origin only. */
-  K.bridge = function () {
-    var panel = document.querySelector(".panel"), els = [], last = "", timer = 0;
-    if (!panel) return;
-    function model() {
-      els = [];
-      var groups = [], head = panel.querySelector("h1");
-      function items(root) {
-        var out = [];
-        Array.prototype.forEach.call(root.querySelectorAll("button"), function (b) {
-          out.push({ label: (b.getAttribute("aria-label") || b.textContent).trim(), pick: b.classList.contains("pick") || b.getAttribute("aria-pressed") === "true", i: els.push(b) - 1 });
-        });
-        return out;
-      }
-      Array.prototype.forEach.call(panel.querySelectorAll(".group"), function (g) {
-        var l = g.querySelector(".label"); if (l) groups.push({ title: l.textContent.trim(), items: items(g) });
-      });
-      var t = panel.querySelector(".transport"), r = $("reset");
-      var play = []; if (t) play = items(t); if (r) play.push({ label: r.textContent.trim(), pick: false, i: els.push(r) - 1 });
-      if (play.length) groups.push({ title: "Playback", items: play });
-      return { title: head ? head.textContent.trim() : "", groups: groups, next: K._next ? { text: K._next.text, label: K._next.label || "" } : null };
-    }
-    function post(force) {
-      var m = JSON.stringify(model());
-      if (m === last && !force) return;
-      last = m; window.parent.postMessage({ kit: "model", model: JSON.parse(m) }, location.origin);
-    }
-    K.post = function () { clearTimeout(timer); timer = setTimeout(post, 60); };
-    window.addEventListener("message", function (e) {
-      var d = e.data;
-      if (e.origin !== location.origin || e.source !== window.parent || !d) return;
-      if (d.kit === "hello") post(true);
-      else if (d.kit === "run") { if (d.i === -1) { if (K._next && K._next.run) K._next.run(); } else if (els[d.i]) els[d.i].click(); }
-    });
-    new MutationObserver(K.post).observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden", "disabled"], characterData: true });
-    post(true);
-  };
-  /* A prototype that draws its own Back (a round arrow in its top-left corner) says so to whatever frames it, so the host does not draw a
-     second Back over it: { kit: "chrome", back: true } up while its own Back is showing, false when it is not. The app (screens/player.js)
-     and the website's phone player fade theirs out while it is true. Only inside a frame, same origin. */
+  /* While the app shows a page with a Back of its own (its top-left corner), the page says so to whatever frames it, so the host does not
+     draw a second Back over it: { kit: "chrome", back: true } up while the app's own Back is showing, false when it is not. The website's
+     phone player fades its own out while it is true. Only inside a frame, same origin. */
   K.chrome = function (o) {
     if (window.parent === window) return;
     try { window.parent.postMessage({ kit: "chrome", back: !!(o && o.back) }, location.origin); } catch (e) {}
   };
-  // A prototype with a story says what to try next: the line goes at the top of the menu with the button for it, and a dot on
-  // the "i" says there is something to try. text "" removes it. Only on a phone, where the menu is how those buttons are reached.
+  // A flow with a story says what to try next ("Suggested next"): the line and the button for it go under the title, on a phone at the
+  // top of the menu, where a dot on the "i" says there is something to try. text "" removes it.
   K.suggest = function (text, label, run) {
-    K._next = text ? { text: text, label: label, run: run } : null;
-    if (K.app && K.post) { K.post(); return; }   // the app shows it (see K.bridge)
-    var btn = $("kitDbg"), panel = document.querySelector(".panel");
-    if (!K.phone || !btn || !panel) return;
-    var box = $("kitStory");
-    if (!text) { if (box) box.hidden = true; btn.classList.remove("hint"); return; }
+    var btn = $("kitDbg"), panel = document.querySelector(".panel"), box = $("kitStory");
+    if (!panel) return;
+    if (btn) btn.classList.toggle("hint", !!(text && label));
+    if (!text) { if (box) box.hidden = true; return; }
     if (!box) {
       box = document.createElement("div"); box.id = "kitStory"; box.className = "kit-story";
       box.innerHTML = '<small>Suggested next</small><p></p><button type="button" class="sim"></button>';
-      panel.insertBefore(box, panel.firstChild);
+      var intro = panel.querySelector(".intro");
+      if (K.phone || !intro) panel.insertBefore(box, panel.firstChild); else intro.parentNode.insertBefore(box, intro.nextSibling);
     }
     var p = box.querySelector("p"), b = box.querySelector("button");
     if (p.textContent !== text) p.textContent = text;
     b.hidden = !label; if (label && b.textContent !== label) b.textContent = label;
     b.onclick = run || null; box.hidden = false;
-    btn.classList.toggle("hint", !!label);
   };
 
   /* ---------- fit the phone to the window (also inside the site's iframe) ---------- */
@@ -456,148 +428,94 @@ var KIT = (function () {
     var s = Math.max(0.25, Math.min(K.phone ? 1.3 : 1, availW / w, availH / h));
     $("device").style.transform = "scale(" + s + ")";
     $("deviceWrap").style.width = (w * s) + "px"; $("deviceWrap").style.height = (h * s) + "px";
-    // The controls panel beside the phone. Referral's is 882px tall (the others 443px), more than most windows: when the panel is
-    // taller than the window and there is room beside the phone for a second column (the phone gets narrower as the window gets
-    // shorter, so this is measured, not a fixed width), it takes two columns instead of making the page scroll.
+    // The controls panel beside the phone. A flow with many buttons (the referral's) is taller than most windows: when the panel is
+    // taller than the window and there is room beside the phone for two columns of at least 280 (the phone gets narrower as the window
+    // gets shorter, so this is measured, not a fixed width), its two halves go side by side (.cols, tools/src/webapp.html), up to 640
+    // wide, instead of making the page scroll.
     var pn = K.phone ? null : document.querySelector(".panel");
     if (pn) {
-      pn.classList.remove("cols");
-      if (pn.offsetHeight > window.innerHeight - 48 && window.innerWidth >= w * s + 32 + 2 * pn.offsetWidth + 32) pn.classList.add("cols");
+      pn.classList.remove("cols"); pn.style.width = "";
+      var room = window.innerWidth - w * s - 32 - 32;   // beside the phone, less the gap and the page's padding
+      if (pn.offsetHeight > window.innerHeight - 48 && room >= 560) { pn.classList.add("cols"); pn.style.width = Math.min(640, Math.floor(room)) + "px"; }
     }
   };
-  if (!K.phone) {
-    var colStyle = document.createElement("style");
-    colStyle.textContent = ".panel.cols { width: 640px; display: block; columns: 2; column-gap: 0; column-rule: 1px solid var(--line, rgba(255,255,255,.2)); } .panel.cols > * { break-inside: avoid; }";
-    document.head.appendChild(colStyle);
-  }
   window.addEventListener("resize", K.fit);
   window.addEventListener("load", K.fit);   // fonts arrive late and change how tall the panel is
 
-  /* ---------- numbers and coins ---------- */
-  // Animate a number into el. Stops as soon as alive() is false, so a reset can't be overwritten.
-  K.countTo = function (el, from, to, ms, format, alive) {
-    var t0 = null;
-    function f(ts) {
-      if (alive && !alive()) return;
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / ms);
-      el.textContent = format(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  };
-  // Coins fly from one element to another; resolves after the last one lands.
-  K.flyCoins = function (fromEl, toEl, n, src) {
-    var a = K.local(fromEl), t = K.local(toEl), scr = $("screen");
-    var sx = a.x + a.w / 2 - 15, sy = a.y + a.h / 2 - 15, tx = t.x + t.w / 2 - 15, ty = t.y + t.h / 2 - 15;
-    for (var i = 0; i < n; i++) (function (i) {
-      var c = document.createElement("img"); c.src = src; c.className = "fly"; c.alt = "";
-      var ox = (Math.random() - .5) * 120, oy = (Math.random() - .5) * 70;
-      c.style.left = sx + "px"; c.style.top = sy + "px"; scr.appendChild(c);
-      var mx = (tx - sx) * 0.35 + ox * 1.6 - 60, my = (ty - sy) * 0.45 + oy;
-      var an = c.animate([
-        { transform: "translate(0,0) scale(.3) rotate(0deg)", opacity: 0 },
-        { transform: "translate(" + ox + "px," + oy + "px) scale(1.15) rotate(120deg)", opacity: 1, offset: .22, easing: "cubic-bezier(.3,0,.4,1)" },
-        { transform: "translate(" + mx + "px," + my + "px) scale(1) rotate(300deg)", opacity: 1, offset: .62, easing: "cubic-bezier(.5,0,.8,.6)" },
-        { transform: "translate(" + (tx - sx) + "px," + (ty - sy) + "px) scale(.55) rotate(540deg)", opacity: 1 }
-      ], { duration: K.reduce ? 1 : 900 + Math.random() * 250, delay: K.reduce ? 0 : i * 45, fill: "both" });
-      an.onfinish = function () { if (!c.isConnected) return; c.remove(); toEl.classList.remove("bump"); void toEl.offsetWidth; toEl.classList.add("bump"); };
-    })(i);
-    return K.sleep(K.reduce ? 300 : 1000 + n * 45 + 450);
-  };
-  K.clearCoins = function () { Array.prototype.forEach.call(document.querySelectorAll(".fly"), function (c) { c.remove(); }); };
-
-  /* ---------- overlays ---------- */
-  // A closed overlay is inert: no tab stops, not read out, can't be pressed. An open one takes focus when
-  // the person is using the prototype (not when it opens on its own in a page they are scrolling).
-  K.overlays = function (ids, opts) {
-    var noFocus = (opts && opts.noFocus) || [];
-    ids.forEach(function (id) {
-      var el = $(id); if (!el) return;
-      function sync() {
-        var open = el.classList.contains("on");
-        el.inert = !open;
-        // The dialog is the element itself, or the card inside a scrim that wraps it.
-        var dlg = el.getAttribute("role") === "dialog" ? el : el.querySelector('[role="dialog"]');
-        if (dlg) { if (open) dlg.setAttribute("aria-modal", "true"); else dlg.removeAttribute("aria-modal"); }
-        if (open && noFocus.indexOf(id) < 0 && document.hasFocus()) setTimeout(function () {
-          if (!el.classList.contains("on") || el.contains(document.activeElement)) return;
-          // The first button that is on screen: a mode can hide the first one in the markup, and display:none cannot take focus.
-          var f = [].filter.call(el.querySelectorAll("button:not([disabled]):not([hidden])"), function (b) { return b.getClientRects().length; })[0];
-          if (f) f.focus({ preventScroll: true });
-        }, 80);
-      }
-      // Tapping the scrim is the same gesture as the overlay's own way out, so an overlay
-      // naming one in data-dismiss gets it for free. Taps inside the card, or on any control,
-      // belong to the card; decorative layers over the scrim (the bokeh canvas) do not.
-      var away = el.getAttribute("data-dismiss");
-      if (away) el.addEventListener("click", function (e) {
-        if (e.target.closest(".pp, .full, .sheet, button, a, [role=\"button\"]")) return;
-        var b = $(away); if (b && !b.hidden && !b.disabled) b.click();
-      });
-      new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class"] });
-      sync();
-    });
-    // Escape is the keyboard's way out: for an open overlay that names a data-dismiss target it does what tapping the scrim does.
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      for (var i = ids.length - 1; i >= 0; i--) {
-        var o = $(ids[i]), name = o && o.classList.contains("on") && o.getAttribute("data-dismiss"), b = name && $(name);
-        if (b && !b.hidden && !b.disabled) { e.preventDefault(); b.click(); return; }
-      }
-    });
-  };
   return K;
 })();
 </script>
 <script>
 (function () {
-  /* the flows the app runs, from design-system/<flow>-flow.json (tools/build.py puts them here): id, name, what it is, its scenarios */
-  var FLOWS = [{"id": "onboarding", "name": "Onboarding", "summary": "A new player's first minutes on the Home: a 1, 2, 3 on the tasks card, the welcome reward with its coins flying into the balance, two games to play, then Mission complete and the 2x coins offer.", "scenarios": [{"id": "first", "name": "First launch"}, {"id": "second", "name": "Second task"}, {"id": "complete", "name": "Mission complete"}, {"id": "boost", "name": "2x coins offer"}]}, {"id": "cashout", "name": "Cash out", "summary": "Turning rewards into money: the Cash out button on the Home, one sheet that says where the player stands, the History of payouts, and the sheet that says the money is on its way.", "scenarios": [{"id": "earned", "name": "Money to cash out"}, {"id": "limit", "name": "At the cap"}, {"id": "empty", "name": "Nothing earned yet"}, {"id": "waiting", "name": "Just cashed out"}]}];
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var flow = FLOWS.filter(function (f) { return f.id === q.get("flow"); })[0] || FLOWS[0];
-  var frame = $("app"), current = flow.scenarios[0].id, opened = current;
-
-  document.title = flow.name + " Web App";
-  $("title").textContent = flow.name;
-  $("about").textContent = flow.summary;
-  var chips = flow.scenarios.map(function (sc) {
-    var b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = sc.name; b.setAttribute("data-s", sc.id);
-    // a scenario picked while it plays goes on playing from there, as the onboarding prototype did; otherwise it waits for a tap
-    b.onclick = function () { var playing = KIT.playing; start(sc.id); if (playing) autoplay(); };
-    $("scenarios").appendChild(b);
-    return b;
-  });
-  function mark() { chips.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === current)); }); }
+  var flow = q.get("flow") || "onboarding", frame = $("app"), shown = "", drawn = [];
 
   // The app's Play hooks (app/src/core/embed.js): it is on the same site, so the page calls them and taps its controls itself.
   // null until the app has started.
   function app() { try { return frame.contentWindow && frame.contentWindow.flowPlay || null; } catch (e) { return null; } }
-  // a scenario starts in the app as its debug menu starts it: on the Home, from the beginning
-  function start(id) {
-    KIT.stopPlay(); current = id; mark();
-    var a = app(); if (a) a.start(id);
+  function play() { KIT.autoplay(function () { var a = app(); return a ? a.next() : null; }); }
+  // a button beside the phone presses the same one in the app's menu; pressed while Play plays, Play goes on from where it leaves the app
+  function press(fn) {
+    var a = app(); if (!a) return;
+    var playing = KIT.playing; KIT.stopPlay();
+    fn(a);
+    if (playing) play();
   }
-  function autoplay() {
-    start(current);
-    KIT.autoplay(function () { var a = app(); return a ? a.next() : null; });
+
+  // The flow's part of the app's debug menu, as the app sends it: { groups: [{ id, title, items: [{ label, pick }] }], next }. Drawn again
+  // only when its buttons change; a lit button changing only lights another. Where to start from goes in the first half of the panel,
+  // the other groups in the second.
+  function draw(menu) {
+    var key = JSON.stringify(menu.groups.map(function (g) { return [g.id, g.title, g.items.map(function (it) { return it.label; })]; }));
+    if (key !== shown) {
+      shown = key;
+      $("start").textContent = ""; $("more").textContent = "";
+      drawn = menu.groups.map(function (g) {
+        var start = g.id === flow, group = document.createElement("div"), label = document.createElement("span"), list = document.createElement("div");
+        group.className = "group";
+        label.className = "label";
+        // "Referral: try a code" is "Try a code" here, beside the Referral's own phone
+        label.textContent = start ? "Start from" : g.title.replace(/^[^:]*:\s*/, "").replace(/^./, function (c) { return c.toUpperCase(); });
+        list.className = start ? "chips" : "sims";
+        g.items.forEach(function (it, i) {
+          var b = document.createElement("button");
+          b.className = start ? "chip" : "sim"; b.type = "button"; b.textContent = it.label;
+          b.onclick = function () { press(function (a) { a.run(g.id, i); }); };
+          list.appendChild(b);
+        });
+        group.appendChild(label); group.appendChild(list); $(start ? "start" : "more").appendChild(group);
+        return group;
+      });
+    }
+    menu.groups.forEach(function (g, gi) {
+      [].forEach.call(drawn[gi].querySelectorAll("button"), function (b, i) {
+        var on = !!g.items[i].pick;
+        b.setAttribute("aria-pressed", String(on)); b.classList.toggle("pick", on && b.classList.contains("sim"));
+      });
+    });
+    var n = menu.next;
+    KIT.suggest(n ? n.text : "", n ? n.label : "", n && n.label ? function () { press(function (a) { a.runNext(); }); } : null);
+    KIT.fit();   // the panel may be taller or shorter now
   }
-  KIT.wire(autoplay, function () { start(current); });
+  // Play restarts the scenario that is on and plays it; Reset restarts it and waits for a tap
+  KIT.wire(function () { var a = app(); if (a) { KIT.stopPlay(); a.start(); play(); } }, function () { KIT.stopPlay(); var a = app(); if (a) a.start(); });
   addEventListener("message", function (e) {
-    if (e.source !== frame.contentWindow || !e.data || e.data.type !== "flow-ready") return;
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === "flow-state") { draw(e.data.menu); KIT.chrome({ back: !!e.data.back }); return; }
+    if (e.data.type !== "flow-ready") return;
+    $("title").textContent = e.data.name; document.title = e.data.name + " Web App";
     var w = frame.contentWindow;
     // a touch in the app takes over from Play, as a touch on a prototype's screen does (the frame keeps its own events)
     var mine = function (ev) { if (ev.isTrusted) { KIT.touched = true; KIT.stopPlay(); } };
     w.addEventListener("pointerdown", mine, true);
     if (KIT.phone) w.addEventListener("keydown", mine, true);
-    if (current !== opened) app().start(current);   // a scenario picked before the app was up
   });
-  // the app, at the first scenario. It keeps the top 54 pt clear, as under a real iPhone's status bar: the one drawn over it here, or in
-  // phone mode (no drawn status bar) the phone's own, which sits over the top of the screen as it does over the other prototypes.
-  frame.src = "../app/index.html?flow=" + encodeURIComponent(flow.id) + "&scenario=" + encodeURIComponent(current) + "&top=54";
-  mark();
+  // The app, at the flow (and a scenario or a state of it, if this page was given one). It keeps the top 54 pt clear, as under a real
+  // iPhone's status bar: the one drawn over it here, or in phone mode (no drawn status bar) the phone's own.
+  var src = "../app/index.html?flow=" + encodeURIComponent(flow);
+  ["scenario", "state"].forEach(function (k) { if (q.get(k)) src += "&" + k + "=" + encodeURIComponent(q.get(k)); });
+  frame.src = src + "&top=54";
   KIT.fit();
 })();
 </script>

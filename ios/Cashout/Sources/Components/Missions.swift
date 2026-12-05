@@ -87,7 +87,7 @@ struct MissionCard: View {
     var body: some View {
         VStack(spacing: 10) {
             ZStack(alignment: .topLeading) {
-                Image("onboarding-fox")
+                Image("fox")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 108)

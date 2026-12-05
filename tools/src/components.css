@@ -17,7 +17,7 @@
 /* RewardCard is a Popup (hero, dark card); only its glowing coin pile needs styles of its own. */
 .ob-reward .pp-card { box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12); }
 .ob-reward .pp-body > :not(.ob-pile) { position: relative; z-index: 3; }
-/* The shared card height lives in popup.css, on every hero and 2x coins pop-up. */
+/* The shared card height lives in popup.css, on every hero pop-up. */
 .ob-reward .pp-title { color: var(--gold); text-shadow: 0 3px 0 rgba(60,20,0,.5); }
 .ob-reward .pp-text { margin-top: 2px; font-weight: 700; }
 .ob-boost-amount { margin-top: 4px; color: var(--gold); }
@@ -26,20 +26,10 @@
 .ob-pile canvas { position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; margin: -255px 0 0 -240px; pointer-events: none; mix-blend-mode: screen; }
 .ob-pile canvas.rays { z-index: 0; } .ob-pile canvas.motes { z-index: 2; }
 .ob-pile img { position: relative; z-index: 1; width: 300px; margin: 0 auto; display: block; filter: drop-shadow(0 10px 18px rgba(60,10,0,.45)); }
-@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn, .bx-flip em, .bx-rays, .bx-ev, .bx-over-title { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ob-coach-hand, .ob .mr-btn { animation: none !important; } }
 /* @include tools/src/popup.css */
 /* Popup preview frame for the Components page */
 .pp-demo { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px 16px; border-radius: 24px; background: #080a1c; font-family: var(--font-sans); }
 .pp-demo.has-dismiss { padding-bottom: 76px; } .pp-demo .pp-dismiss { bottom: 16px; }
 .pp-demo .pp-title { font-family: var(--font-display); }
 .pp-demo-art { display: block; margin: 0 auto; }
-/* ---------- 2x coins: EventBanner, FlipTimer, BoostPopup. Taken from tools/src/boost.html. ---------- */
-.bx { --font: var(--font-sans); --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace; --snappy: var(--easing-snappy); --smooth: var(--easing-smooth); --bouncy: var(--easing-bouncy); font-family: var(--font-sans); }
-/* @include 2x coins from tools/src/boost.html */
-.bx .ev { width: 393px; max-width: 100%; cursor: default; }
-.bx-reset { border: 0; cursor: pointer; font-family: var(--font-sans); }
-.bx-tag { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--violet-400); color: #fff; font: 700 12px/16px var(--font-sans); }
-.bx-over { padding-top: 110px; }
-.bx-swatch { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 20px; border-radius: 16px; background: linear-gradient(180deg, var(--pink-400), var(--pink-600)); font-family: var(--font-sans); color: #fff; }
-.bx-swatch.light { background: #fff; }
-.bx-swatch.fill { display: flex; }  /* for a preview of a button that fills its body */

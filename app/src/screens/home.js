@@ -3,12 +3,12 @@
 
    What opens what: the event banner and the Events tab open Events (screens/events.js), the Leaderboard tab the Leaderboard
    (screens/leaders.js); Cash out opens the cash-out sheet over this Home (core/cashout.js, screens/cashout-ui.js: the Figma page "Home -
-   Cash out"), and its amount is the cash-out's balance, grey at $0.00; today's goal ("Double Your Coins") opens the 2x coins prototype; the
-   rest says what is coming next (ui/toast.js) until its screen is built. The tabs are ui/tab-bar.js, shared with Events and the Leaderboard.
+   Cash out"), and its amount is the cash-out's balance, grey at $0.00; the rest, today's goal ("Double Your Coins") too, says what is
+   coming next (ui/toast.js) until its screen is built. The tabs are ui/tab-bar.js, shared with Events and the Leaderboard.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
    its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
-   none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link or a shortcut into a prototype goes straight there).
+   none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", main.js) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
@@ -93,7 +93,7 @@ export function Home({ nav }) {
 
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${go("/trove")} />
-      <${Goal} onOpen=${go("/prototypes/boost/manual")} />
+      <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
       <${Missions} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />

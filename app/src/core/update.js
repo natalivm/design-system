@@ -2,37 +2,19 @@
    at once. The pages come from the network first, so the new files are what loads; this file only decides WHEN to pick them up:
 
      - it asks for an update every time the app comes back to the front, not only at launch
-     - when a new worker takes over while the app is open, the app reloads itself on the next screen that is not a prototype, so a
-       prototype that is being watched is never pulled away
-     - every prototype is downloaded in the background, so all of them work offline (a new one appears here as soon as it is in the list) */
-import { prototypes } from "../registry.js";
+     - when a new worker takes over while the app is open, the app reloads itself, so what is on screen is the new build */
+let hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
 
-let reg = null, pending = false, nav = null, hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
-
-function reloadIfIdle() {
-  if (!pending) return;
-  const r = nav && nav.route;
-  if (r && r.watching) return;          // a prototype is open: wait until it is closed
-  pending = false; location.reload();
-}
-
-export function startUpdates(navigation) {
-  nav = navigation;
-  nav.subscribe(reloadIfIdle);
+export function startUpdates() {
   if (!("serviceWorker" in navigator)) return;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController) { hadController = true; return; }   // the first install taking control is not an update
-    pending = true; reloadIfIdle();
+    location.reload();
   });
   addEventListener("load", async () => {
+    let reg;
     try { reg = await navigator.serviceWorker.register("sw.js"); } catch (e) { return; }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
     reg.update().catch(() => {});
-    const conn = navigator.connection;
-    if (conn && conn.saveData) return;                       // data saver: only what is opened is kept
-    const w = await navigator.serviceWorker.ready;
-    setTimeout(() => { if (w.active) w.active.postMessage("warm"); }, 3000);
   });
 }
-
-export const count = prototypes.length;

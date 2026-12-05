@@ -1,28 +1,26 @@
-/* The service worker of the app. Source: app/sw.js; `python3 tools/build.py --site` writes dist/app/sw.js with the three lines marked
+/* The service worker of the app. Source: app/sw.js; `python3 tools/build.py --site` writes dist/app/sw.js with the two lines marked
    "stamped" filled in. VERSION is a hash of every file the app is made of, so a deploy that changes any of them changes this file and the
    phone installs the new worker (which takes over at once; see src/core/update.js for when the app picks the new files up).
 
    - Every file of the app is fetched from the network first and the answer is kept. With no network, or none within four seconds, the
      kept copy is used. So an update shows on the next launch, an old copy is only ever a fallback, and the app opens offline.
-   - SHELL is kept when the worker installs; the prototypes in PROTOTYPES are kept when the app asks ("warm"), one at a time, and each
-     one the first time it is opened.
+   - SHELL is kept when the worker installs.
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
    - Nothing else is touched. */
 var VERSION = "dev";                    // stamped
 var SHELL = ["./"];                     // stamped: the app's own files, as paths from this file
-var PROTOTYPES = [];                    // stamped: the prototype pages, as paths from this file
 var CACHE = "bestplay-native", FONTS = "bestplay-fonts";
 var TIMEOUT = 4000;
 var scope = new URL("./", self.location).pathname;   // "/design-system/app/" on Pages
 
-// The cache key of a request: its path, without the query (a prototype opens as p/boost.html?play=auto) or the hash, and the app's own
-// index.html is the same page as the folder.
+// The cache key of a request: its path, without the query (the website frames the app as index.html?flow=referral&scenario=invite) or the
+// hash, and the app's own index.html is the same page as the folder.
 function keyFor(url) {
   var u = new URL(url); u.search = ""; u.hash = "";
   if (u.pathname === scope + "index.html") u.pathname = scope;
   return u.href;
 }
-var KEPT = SHELL.concat(PROTOTYPES).map(function (p) { return keyFor(new URL(p, self.location)); });
+var KEPT = SHELL.map(function (p) { return keyFor(new URL(p, self.location)); });
 
 self.addEventListener("install", function (e) {
   // best effort: a file that is missing must not stop the worker from installing
@@ -33,15 +31,9 @@ self.addEventListener("install", function (e) {
 
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 
-// "warm": keep the prototypes, one at a time and only the ones not kept yet. "version": which build this worker belongs to.
+// "version": which build this worker belongs to.
 self.addEventListener("message", function (e) {
   if (e.data === "version" && e.source) e.source.postMessage(VERSION);
-  if (e.data !== "warm") return;
-  e.waitUntil(caches.open(CACHE).then(function (c) {
-    return PROTOTYPES.reduce(function (p, u) {
-      return p.then(function () { return c.match(keyFor(new URL(u, self.location))).then(function (hit) { if (!hit) return c.add(u).catch(function () {}); }); });
-    }, Promise.resolve());
-  }));
 });
 
 function networkFirst(e, req, key) {

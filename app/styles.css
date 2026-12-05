@@ -1,4 +1,4 @@
-/* The app's own styles: the frame (layers and their transitions, safe areas, the launch animation, the player and the debug layer). The
+/* The app's own styles: the frame (layers and their transitions, safe areas, the launch animation and the debug layer). The
    Home has its own, in home.css. Colours, type and spacing for real screens come from tokens.css (design-system/tokens.css, copied in by
    tools/build.py). */
 :root {
@@ -88,18 +88,6 @@ h1, h2, h3, p { margin: 0; }
 .disc svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .scr-back { position: absolute; z-index: 4; top: calc(var(--safe-t) + 4px); left: calc(var(--safe-l) + 4px); }
 
-/* ---------- a prototype, full screen ---------- */
-.player { container-type: size; display: flex; align-items: center; justify-content: center; background: var(--proto-bg, var(--app-bg)); }
-.stage { position: relative; align-self: stretch; flex: 1; min-height: 0; }
-@supports (width: 1cqw) { .stage { align-self: auto; flex: none; width: min(100cqw, 100cqh * 393 / 852); aspect-ratio: 393 / 852; } }
-.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .25s; }
-.stage iframe.ready { opacity: 1; }
-.stage .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 400 13px/1 var(--mono); color: var(--app-muted); }
-.player .back { position: absolute; z-index: 3; top: var(--safe-t); left: var(--safe-l); transition: opacity .2s ease; }
-/* a prototype with a Back of its own in this corner (the Referral's pages after its Home) is the one Back: this one steps aside, and cannot be hit through it */
-.player .back.away { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
-/* on an iPhone the status bar is see-through over the app: a soft shade behind its white clock keeps it readable on a light screen */
-.player::after { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: calc(var(--safe-t) + 6px); pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .32), rgba(0, 0, 0, 0)); opacity: calc(var(--safe-t) / 1px); }
 /* the swipe from the left edge that goes back (iPhone: an installed app has no back button or gesture of its own) */
 #edge { position: absolute; z-index: 800; top: 0; bottom: 0; left: 0; width: 18px; touch-action: pan-y; }
 #edge[hidden] { display: none; }
@@ -129,9 +117,6 @@ h1, h2, h3, p { margin: 0; }
 .dbg-b { min-height: 36px; padding: 0 14px; border: 1px solid var(--app-line); border-radius: 999px; background: none; font: 700 13px/18px var(--font-sans); }
 .dbg-b:active { background: rgba(255, 255, 255, .14); }
 .dbg-b.pick { border-color: var(--app-spark); background: var(--app-spark); color: #072c1d; }
-.dbg-feature { padding-bottom: 0 !important; }
-.dbg-feature h2 { margin-bottom: 4px; color: var(--app-spark); }
-.dbg-feature .name { margin-bottom: 14px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; }
 .dbg-next { padding: 16px 20px 18px; border-bottom: 1px solid var(--app-line); }
 .dbg-next small { display: block; margin-bottom: 6px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--app-spark); }
 .dbg-next p { margin-bottom: 10px; font-size: 16px; line-height: 22px; font-weight: 700; }

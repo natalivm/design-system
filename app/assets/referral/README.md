@@ -1,6 +1,6 @@
 # Referral artwork
 
-The pictures of the Referral screens (`app/src/screens/referral-ui.js`), re-encoded as WebP from the prototype's art in `tools/assets/referral/`
+The pictures of the Referral screens (`app/src/screens/referral-ui.js`), re-encoded as WebP from the masters in `tools/assets/referral/`
 (`fox-duo.png`, `fox-phone.png`, `head.png`). The coin, the cash picture, the pile of coins, the coins that fall over a popup and the fox in the
 notification are the Home's and the onboarding's (`app/assets/home/`, `app/assets/onboarding/`).
 
