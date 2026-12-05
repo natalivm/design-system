@@ -144,11 +144,8 @@
 /* One card height for every pop-up built on this frame, so a dismiss link under a card never
    makes it come out shorter than its siblings. The cash-out sheet is a separate component on a
    different frame and keeps its own heights. */
-.pp[data-size="hero"] .pp-card, .bpop .pp-card { min-height: 544px; display: flex; flex-direction: column; }
-.pp[data-size="hero"] .pp-body, .bpop .pp-body { flex: 1; justify-content: center; }
-/* Progress and Time over show the same earned block in cards whose heads differ in height.
-   Bottom-aligning it puts the amount at the same place on both. */
-.bpop[data-mode="progress"] .pp-body, .bpop[data-mode="over"] .pp-body { justify-content: flex-end; }
+.pp[data-size="hero"] .pp-card { min-height: 544px; display: flex; flex-direction: column; }
+.pp[data-size="hero"] .pp-body { flex: 1; justify-content: center; }
 .pp-card { position: relative; border-radius: 26px; overflow: hidden; background: var(--pp-bg, #fff); color: var(--pp-ink, #02266e); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); transition: background .3s; }
 .pp[data-card="dark"] .pp-card { --pp-ink: var(--on-accent, #fff); background: var(--pp-bg, var(--overlay, #0a0c1e)); }
 .pp[data-card="dark"] .pp-head[data-curve]::after { background: var(--pp-bg, var(--overlay, #0a0c1e)); }
@@ -162,12 +159,11 @@
 .pp-text { margin: 8px 0 0; font-size: var(--text-popup-body-size); line-height: var(--text-popup-body-line); font-weight: var(--text-popup-body-weight); text-wrap: balance; }
 .pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); letter-spacing: var(--text-amount-track); font-variant-numeric: tabular-nums; }
 /* the pinned button plus the 20 above and below it, so it follows the control height */
-.pp[data-size="hero"] .pp-body, .bpop[data-mode="intro"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
-.pp[data-size="hero"] .pp-btn, .bpop[data-mode="intro"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
+.pp[data-size="hero"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
+.pp[data-size="hero"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
 .pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 62px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pp-btn:active { transform: scale(.97); }
 .pp-btn, .pp-btn[data-tone="claim"] { background: var(--claim-fill, #77c926); color: var(--claim-ink, #ffffff); }
-.pp-btn[data-tone="boost"] { background: var(--violet-400, #9b51e0); color: var(--on-accent, #fff); }
 .pp-btn[data-tone="offer"] { background: var(--orange-500, #ff7a1a); color: var(--on-accent, #fff); }
 .pp-btn:focus-visible { outline: 3px solid var(--blue-500, #1464ff); outline-offset: 2px; }
 /* A button that plays an ad ends with this icon, after the label. It carries its own label for screen

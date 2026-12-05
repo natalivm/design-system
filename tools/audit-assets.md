@@ -8,9 +8,7 @@ The catalog puts each file in the 2x slot, which is the closest honest declarati
 | --- | --- | --- | --- | --- |
 | `prototype/home-body.jpg` | 514 x 800 | 393pt | 1.3x | 1179px wide |
 | `prototype/fox-briefcase.png` | 560 x 472 | 284pt | 2.0x | 852px wide |
-| `boost/banner.jpg` | 786 x 226 | 393pt | 2.0x | 1179px wide |
 | `boost/body.jpg` | 786 x 1207 | 393pt | 2.0x | 1179px wide |
-| `boost/tabbar.jpg` | 786 x 171 | 393pt | 2.0x | 1179px wide |
 | `onboarding/banner.jpg` | 786 x 226 | 393pt | 2.0x | 1179px wide |
 | `onboarding/below.jpg` | 786 x 896 | 393pt | 2.0x | 1179px wide |
 | `onboarding/handshake.png` | 240 x 160 | 120pt | 2.0x | 360px wide |
@@ -18,7 +16,6 @@ The catalog puts each file in the 2x slot, which is the closest honest declarati
 | `prototype/home-top.jpg` | 800 x 369 | 393pt | 2.0x | 1179px wide |
 | `prototype/success-art.jpg` | 800 x 521 | 393pt | 2.0x | 1179px wide |
 | `prototype/tabbar.jpg` | 800 x 170 | 393pt | 2.0x | 1179px wide |
-| `boost/pile.png` | 700 x 467 | 300pt | 2.3x | 900px wide |
 | `onboarding/pile.png` | 700 x 467 | 300pt | 2.3x | 900px wide |
 | `onboarding/fox.png` | 300 x 285 | 128pt | 2.3x | 384px wide |
 | `onboarding/hand.png` | 160 x 160 | 64pt | 2.5x | 192px wide |

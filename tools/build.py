@@ -10,13 +10,11 @@ tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the
                                           detached from the flow: the cash out is kept in Figma, app/cashout.css and the native app)
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
-tools/src/boost.html                 ->   prototype/boost-prototype.html
-tools/src/survey.html                ->   prototype/survey-prototype.html
 tools/src/referral.html              ->   prototype/referral-prototype.html
 tools/src/webapp.html,
 design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in the prototypes' phone, with a flow's
                                           scenarios beside it (the Onboarding and Cash out entries of the website's Prototypes tab)
-tools/src/popup.css, tools/src/kit.js       are shared by the prototypes (popup.css also by components.css)
+tools/src/popup.css, tools/src/kit.js       are shared by the prototype pages (popup.css also by components.css)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
                                           (the onboarding and the cash out are no longer prototypes: they are flows, see design-system/*-flow.json)
 tools/src/DesignTokens.swift,
@@ -284,8 +282,8 @@ def ios_assets():
 
 
 # Image("name") draws nothing, and says nothing, when the catalog has no imageset by that name. The names are
-# not always the file names: a file name that exists in two folders is prefixed with its folder (fox became
-# onboarding-fox and survey-fox), so a name that was right goes stale when art is added or removed.
+# not always the file names: a file name that exists in two folders is prefixed with its folder (tabbar became
+# onboarding-tabbar and prototype-tabbar), so a name that was right goes stale when art is added or removed.
 SWIFT_PIECE = re.compile(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)    # a string literal, or a comment
 IMAGE_ARG = re.compile(r'\b(?:Image|UIImage|NSImage)\s*\(\s*(?:decorative:\s*|named:\s*)?$')   # what precedes a name
 
@@ -360,28 +358,22 @@ def mission_css():
     return read(P('tools', 'src', 'missions.css'))
 
 
-def boost_css():
-    b = read(P('tools', 'src', 'boost.html'))
-    return b[b.index('/* ---------- EventBanner'):b.index('/* rewarded video and game stand-in */')].replace('{{popup_css}}\n', '')
-
-
 def glow_js():
     """The God rays and light motes (tools/src/glow.js), as the components draw them; app/src/ui/glow.js is the app's copy."""
     return read(P('tools', 'src', 'glow.js'))
 
 
 def components():
-    ob, bo = P('tools', 'assets', 'onboarding'), P('tools', 'assets', 'boost')
+    ob = P('tools', 'assets', 'onboarding')
     js = read(P('tools', 'src', 'onboarding-components.src.js'))
     js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the app (tools/src/glow.js). */' + glow_js())
     js = fill(js, {'COIN': os.path.join(ob, 'coin.svg'), 'FOX': os.path.join(ob, 'fox.png'), 'HAND': os.path.join(ob, 'hand.png'),
                    'PILE': os.path.join(ob, 'pile.png'), 'CLOCK': os.path.join(ob, 'clock.svg'),
-                   'LOGO': os.path.join(bo, 'logo.png'), 'TOPCOINS': os.path.join(bo, 'topcoins.png')}, '__%s__')
+                   'TOPCOINS': P('tools', 'assets', 'boost', 'topcoins.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'onboarding.js'), js)
     css = read(P('tools', 'src', 'components.css'))
-    for name, text in (('mission rows from tools/src/missions.css', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css'))),
-                       ('2x coins from tools/src/boost.html', boost_css())):
+    for name, text in (('mission rows from tools/src/missions.css', mission_css()), ('tools/src/popup.css', read(P('tools', 'src', 'popup.css')))):
         marker = '/* @include %s */\n' % name
         assert css.count(marker) == 1, marker
         css = css.replace(marker, text)
@@ -412,10 +404,6 @@ def prototype(src, out, assets, extra=None):
 
 def assets_map(folder):
     return {
-        'boost': {'banner': 'banner.jpg', 'body': 'body.jpg', 'tabbar': 'tabbar.jpg', 'logo': 'logo.png', 'topcoins': 'topcoins.png',
-                  'pile': 'pile.png', 'coin': 'coin.svg', 'clock': 'clock.svg'},
-        'survey': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'fox': 'fox.png',
-                   'head': 'head.png', 'body_pattern': 'body-pattern.png', 'coin': 'coin.svg'},
         'referral': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'cash': 'cash.png', 'coin': 'coin.svg',
                      'fox_duo': 'fox-duo.png', 'fox_phone': 'fox-phone.png', 'fox': 'fox.png', 'head': 'head.png', 'pile': 'pile.png',
                      'topcoins': '../boost/topcoins.png'},

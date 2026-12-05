@@ -28,7 +28,7 @@ The hand-written part of the Swift file lives in `tools/src/DesignTokens.swift`.
 `CashoutFlow.swift` does the same for the cash-out (`CashoutFlow.Sheets`, `.History`, `.Scenarios`, `money(_:)`, `clock(_:)`), from `design-system/cashout-flow.json`; CashoutSheet and CashoutHistory draw from it.
 The build also stops if a Swift file names an image the catalog does not have, because `Image("x")`
 draws nothing, with no error, when there is no such imageset. A file name that exists in two folders of
-`tools/assets` is prefixed with its folder, so the art called `fox` is `onboarding-fox` and `survey-fox`.
+`tools/assets` is prefixed with its folder, so the art called `tabbar` is `onboarding-tabbar` and `prototype-tabbar`.
 
 ## Before it builds
 

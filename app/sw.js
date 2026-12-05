@@ -15,7 +15,7 @@ var CACHE = "bestplay-native", FONTS = "bestplay-fonts";
 var TIMEOUT = 4000;
 var scope = new URL("./", self.location).pathname;   // "/design-system/app/" on Pages
 
-// The cache key of a request: its path, without the query (a prototype opens as p/boost.html?play=auto) or the hash, and the app's own
+// The cache key of a request: its path, without the query (a prototype opens as p/referral.html?play=auto) or the hash, and the app's own
 // index.html is the same page as the folder.
 function keyFor(url) {
   var u = new URL(url); u.search = ""; u.hash = "";

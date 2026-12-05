@@ -9,6 +9,6 @@ Two formats. The test is whether the number counts:
 
 | | Use | Where |
 |---|---|---|
-| Clock | `3:14:03` | It counts in front of the player: Countdown, FlipTimer, the TimePill on the boost, the event banner’s "Ends in" (`23:14:00`), the 15:00 boost. No padding on the first unit, no unit letters, tabular digits, and `role="timer"` with the spoken form as its label (Countdown puts the label on the `<time>` inside). |
+| Clock | `3:14:03` | It counts in front of the player: Countdown, the 15:00 boost on the missions card. No padding on the first unit, no unit letters, tabular digits, and `role="timer"` with the spoken form as its label (Countdown puts the label on the `<time>` inside). |
 | Time left | `3h 45m`, `3d 8h` | It is a span that sits still: InfoRow, the missions card. Two units at most, largest first, no padding, no colons. |
 

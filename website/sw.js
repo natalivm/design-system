@@ -11,13 +11,13 @@
    - Everything else (the web app the onboarding and the cash out frame, the scripts of the full site) goes straight to the network:
      this is the phone app. */
 var VERSION = "dev";                    // stamped
-var PROTOTYPES = ["prototype/boost.html", "prototype/referral.html", "prototype/survey.html"];   // stamped: the prototype pages, as paths from this file
+var PROTOTYPES = ["prototype/referral.html", "prototype/webapp.html"];   // stamped: the prototype pages, as paths from this file
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";
 var SHELL = ["./"];
 var TIMEOUT = 4000;
 var scope = new URL("./", self.location).pathname;   // "/design-system/" on Pages, "/" on a server's root
 
-// The cache key of a request: its path, without the query (a prototype opens as boost.html?play=auto) or the hash, and
+// The cache key of a request: its path, without the query (a prototype opens as referral.html?play=auto) or the hash, and
 // the site's own index.html is the same page as the folder.
 function keyFor(url) {
   var u = new URL(url); u.search = ""; u.hash = "";
