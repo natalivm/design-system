@@ -270,7 +270,10 @@ export const FLOW = {
  },
  "video": {
   "title": "Rewarded video",
-  "note": "Your reward unlocks when it ends"
+  "note": "Your reward unlocks when it ends",
+  "claim": "Claim",
+  "noBoost": "No video is ready right now, so the boost is not available.",
+  "offline": "You’re offline. Check your internet connection to get the boost."
  },
  "phases": [
   {
@@ -327,6 +330,8 @@ export const FLOW = {
    "states": [
     "F1",
     "F2",
+    "F4",
+    "F5",
     "F3"
    ]
   },
@@ -344,7 +349,7 @@ export const FLOW = {
    "name": "Terms and conditions",
    "kind": "screen",
    "what": "The first screen of all. The player has to accept the terms before anything else.",
-   "figma": "28227:9343",
+   "figma": null,
    "native": "OnboardingStep.swift · Step.terms",
    "web": true,
    "step": "terms",
@@ -361,7 +366,7 @@ export const FLOW = {
    "name": "Trusted by 10M+ users",
    "kind": "screen",
    "what": "Proof that other people use the app: ratings, two player reviews and how they cash out. Continue and Skip both go on.",
-   "figma": "28227:11566",
+   "figma": null,
    "native": "OnboardingStep.swift · Step.trustedBy",
    "web": true,
    "step": "trust",
@@ -674,6 +679,10 @@ export const FLOW = {
     {
      "to": "F2",
      "via": "Get double (video) or Claim"
+    },
+    {
+     "to": "F4",
+     "via": "no video ready"
     }
    ]
   },
@@ -691,6 +700,54 @@ export const FLOW = {
     {
      "to": "F3",
      "via": "Boost now (video) or Skip"
+    },
+    {
+     "to": "F5",
+     "via": "no video ready"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "name": "Missions complete · no ad",
+   "kind": "popup",
+   "what": "Missions complete when no rewarded video is ready: one Claim button for the plain bonus, no ad chip, no x2 and no link under the card.",
+   "figma": "31809:6483",
+   "native": null,
+   "web": true,
+   "popup": "congrats",
+   "noAd": true,
+   "card": "M8",
+   "next": [
+    {
+     "to": "F2",
+     "via": "Claim, a video ready by then"
+    },
+    {
+     "to": "F5",
+     "via": "Claim, still no video"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "2x boost offer · no ad",
+   "kind": "popup",
+   "what": "No boost without a video: the button is gone and a line says why (another line when offline). Skip is the only way on. If a video becomes ready while it is open, Boost now comes back.",
+   "figma": "31809:6653",
+   "native": null,
+   "web": true,
+   "popup": "boost",
+   "noAd": true,
+   "card": "M8",
+   "next": [
+    {
+     "to": "F3",
+     "via": "Skip"
+    },
+    {
+     "to": "F2",
+     "via": "a video becomes ready"
     }
    ]
   },

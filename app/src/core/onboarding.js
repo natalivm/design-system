@@ -8,6 +8,8 @@
                  | "first"                      claim the welcome bonus
                  | "second"                     start the second task (the hand keeps pointing after the dim has gone)
    popup:   null | "reward" | "congrats" | "boost"
+   no video ready (the debug switch noAd, or offline): the congrats popup offers Claim alone (F4), and the boost is not offered: a line says
+            why and only Skip closes it, so a player reconnecting keeps it; when a video is ready again, Boost now comes back (F5)
    m[i]:    "claim" | "go" | "progress" | "claimed"      each of the three missions
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
 import { toast } from "../ui/toast.js";
@@ -32,7 +34,8 @@ const BOOST_SECONDS = FLOW.boost.minutes * 60;
 const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
 const byKind = (kind) => FLOW.states.filter((x) => x.kind === kind);
 const STEP = Object.fromEntries(FLOW.states.filter((x) => x.web && x.kind !== "card" && (x.step || x.hint)).map((x) => [x.step || x.hint, x.id]));
-const POPUP = Object.fromEntries(byKind("popup").filter((x) => x.web).map((x) => [x.popup, x.id]));
+const POPUP = Object.fromEntries(byKind("popup").filter((x) => x.web && !x.noAd).map((x) => [x.popup, x.id]));
+const NOAD = Object.fromEntries(byKind("popup").filter((x) => x.web && x.noAd).map((x) => [x.popup, x.id]));   // the same popups with no video ready
 const CARD = Object.fromEntries(byKind("card").map((x) => [x.missions.join(), x.id]));
 
 let S = null;                       // this run
@@ -41,6 +44,12 @@ const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
+
+// is a rewarded video ready? Not when the debug switch says the ad network has none, nor offline. Coming back online redraws the popups.
+let noAd = false;
+const videoReady = () => !noAd && navigator.onLine !== false;
+addEventListener("online", emit);
+addEventListener("offline", emit);
 
 // what only the screen can do: where something is (a rect in the page, or null) and flying coins from there to the balance
 export const hooks = { rect: () => null, fly: () => Promise.resolve() };
@@ -96,12 +105,16 @@ export const onboarding = {
   get state() { return S; },
   get on() { return !!S; },
   subscribe(f) { subs.add(f); return () => subs.delete(f); },
+  get noAd() { return noAd; },
+  setNoAd(on) { noAd = !!on; emit(); },
+  get videoReady() { return videoReady(); },
 
   /** Start the run at one of the flow's states (N1 ... M8, as in onboarding-flow.json), still a live run: the player goes on from there. */
   show(id) {
     const x = STATE[id];
     if (!x || !x.web) return false;
     const card = STATE[x.kind === "card" ? id : x.card], play = x.show && x.show.play, s = fresh("first");
+    if (x.popup && FLOW.popups[x.popup].ad) noAd = !!x.noAd;   // F4 and F5 are F1 and F2 with no video ready
     onboarding.stop();
     Object.assign(s, {
       m: [...card.missions],
@@ -119,7 +132,7 @@ export const onboarding = {
     const s = S;
     if (!s) return null;
     if (s.step && STEP[s.step]) return STEP[s.step];
-    if (s.popup) return POPUP[s.popup] || null;
+    if (s.popup) return (!videoReady() && NOAD[s.popup]) || POPUP[s.popup] || null;
     if (s.push) return byKind("push")[0].id;
     if (s.bonus) return byKind("home")[0].id;
     return CARD[s.m.join()] || null;
@@ -192,6 +205,7 @@ export const onboarding = {
   },
   async finish(mult) {
     const s = S; if (!s || s.busy || s.popup !== "congrats") return;
+    if (mult === 2 && !videoReady()) mult = 1;   // no video: Claim takes the plain bonus
     s.busy = true; emit();
     if (mult === 2) await watchVideo(s);
     if (!alive(s)) return;
@@ -205,6 +219,7 @@ export const onboarding = {
   },
   async boost(taken) {
     const s = S; if (!s || s.busy || s.popup !== "boost") return;
+    if (taken && !videoReady()) return;   // no boost without a video
     s.busy = true; emit();
     if (taken) await watchVideo(s);
     if (!alive(s)) return;

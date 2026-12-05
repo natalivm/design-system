@@ -624,7 +624,7 @@ FLOW_VARS = {'onboarding': ('time', 'bonus', 'minutes'),   # {time} is the app's
 
 def flow_load(name='onboarding'):
     """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
-    states (unique ids, a kind, a Figma node, where they go, the native file and symbol they name) and
+    states (unique ids, a kind, a Figma node or null when the page does not draw it, where they go, the native file and symbol they name) and
     its phases (every state once). What only one flow has is checked by its own function below. Everything the web app and the native app
     have to agree on is in the file; the layout is not."""
     W = 'design-system/%s-flow.json' % name
@@ -639,7 +639,7 @@ def flow_load(name='onboarding'):
     for x in f['states']:
         where = 'state %s' % x['id']
         if x['kind'] not in kinds: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(kinds)))
-        if not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667' % (where, x['figma']))
+        if x['figma'] is not None and not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667 (or null)' % (where, x['figma']))
         for nx in x['next']:
             if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
         if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
@@ -682,6 +682,7 @@ def _onboarding_checks(f, bad, byid):
         where = 'state %s' % x['id']
         if x.get('hint') and x['hint'] not in f['hints']: bad('%s: hint "%s" does not exist' % (where, x['hint']))
         if x.get('popup') and x['popup'] not in f['popups']: bad('%s: popup "%s" does not exist' % (where, x['popup']))
+        if x.get('noAd') and not (x.get('popup') in f['popups'] and f['popups'][x['popup']]['ad']): bad('%s: noAd is for a popup that plays a video' % where)
         if x.get('card') and byid.get(x['card'], {}).get('kind') != 'card': bad('%s: card "%s" is not a card state' % (where, x['card']))
         if x['kind'] == 'card' and (len(x['missions']) != n or any(st not in FLOW_STATUSES for st in x['missions'])):
             bad('%s: needs %d mission states from %s' % (where, n, ', '.join(FLOW_STATUSES)))
@@ -836,7 +837,9 @@ def onboarding_flow():
     pu = f['push']
     out += [I + 'enum Push {', I * 2 + _swift_text('app', pu['app']), I * 2 + _swift_text('when', pu['when']), I * 2 + _swift_text('text', pu['text']), I + '}', '']
     v = f['video']
-    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']), I + '}', '}', '']
+    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']),
+            I * 2 + '/// when no rewarded video is ready: the congrats button, and the line that replaces the boost button (online, offline)',
+            I * 2 + _swift_text('claim', v['claim']), I * 2 + _swift_text('noBoost', v['noBoost']), I * 2 + _swift_text('offline', v['offline']), I + '}', '}', '']
     write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
 
 

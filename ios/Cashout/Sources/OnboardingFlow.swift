@@ -80,5 +80,9 @@ enum OnboardingFlow {
     enum Video {
         static let title = "Rewarded video"
         static let note = "Your reward unlocks when it ends"
+        /// when no rewarded video is ready: the congrats button, and the line that replaces the boost button (online, offline)
+        static let claim = "Claim"
+        static let noBoost = "No video is ready right now, so the boost is not available."
+        static let offline = "You’re offline. Check your internet connection to get the boost."
     }
 }

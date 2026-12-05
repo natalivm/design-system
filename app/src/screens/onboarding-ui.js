@@ -157,7 +157,7 @@ export function onboardingStory() {
     if (s.push) return q(".push.on");
     if (s.step === "terms" || s.step === "trust") return q(".full.on .primary");
     if (s.popup === "boost") offered = true;
-    if (s.popup) return q(".pp-scrim.on .pp-btn");
+    if (s.popup) return q(".pp-scrim.on .pp-btn") || q(".pp-scrim.on .pp-dismiss");   // the boost with no video ready has only Skip
     if (s.step && s.dim && COACH[s.step] && COACH[s.step].next) return q(".ob-catch");
     if (s.bonus) return offered || s.boosted ? "done" : null;
     if (s.m.includes("progress")) return null;
@@ -264,12 +264,15 @@ function Popup({ s, kind, live }) {
   }, [kind]);
   const AD = html`<span class="pp-adtag" role="img" aria-label="Watch ad" title="Watch ad"></span>`;
   const C = FLOW.popups[kind];   // the words; what the buttons do is below
+  // no rewarded video ready: the congrats offers Claim alone (no ad chip, no x2, no link); the boost is not offered, a line says why and only
+  // Skip closes it (not a tap on the dim), so a player reconnecting keeps it; when a video is ready again it is the offer as usual
+  const noAd = C.ad && !onboarding.videoReady, noBoost = noAd && kind === "boost";
   const P = {
     reward: { pile: "rewardPile", main: () => onboarding.rewardOk(), back: () => onboarding.rewardOk() },
     congrats: { pile: "congratsPile", main: () => onboarding.finish(2), back: () => onboarding.finish(1) },
     boost: { pile: "boostPile", main: () => onboarding.boost(true), back: () => onboarding.boost(false) },
   }[kind];
-  return html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${C.title} onClick=${(e) => { if (e.target === e.currentTarget && live && !s.busy) P.back(); }}>
+  return html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${C.title} onClick=${(e) => { if (e.target === e.currentTarget && live && !s.busy && !noBoost) P.back(); }}>
     <div class="pp ob-pop" data-size="hero" data-card="dark">
       <div class="pp-over"><img class="bx-coins" src=${A("topcoins.webp")} alt="" /></div>
       <div class="pp-card"><div class="pp-body">
@@ -277,12 +280,13 @@ function Popup({ s, kind, live }) {
         ${C.subtitle && html`<p class="pp-text">${C.subtitle}</p>`}
         <div class="pile" data-fly=${P.pile}><span class="glow" ref=${glow}></span><img src=${A("pile.webp")} alt="" /></div>
         ${kind === "reward" && html`<div class="pp-amount">${C.amount.prefix}${nf.format(reward)}</div><p class="pp-text">${C.text}</p>`}
-        ${kind === "congrats" && html`<div class="amount-row"><div class="pp-amount">${nf.format(C.amount.value)}</div><span class="x2" aria-label="times two">x2</span></div>`}
+        ${kind === "congrats" && html`<div class="amount-row"><div class="pp-amount">${nf.format(C.amount.value)}</div>${!noAd && html`<span class="x2" aria-label="times two">x2</span>`}</div>`}
         ${kind === "boost" && html`<div class="boost-row">${C.text}</div>`}
-        <button class="pp-btn" data-tone=${kind === "boost" ? "offer" : "claim"} disabled=${s.busy} onClick=${press(P.main)}>${C.action}${C.ad ? AD : null}</button>
+        ${noBoost ? html`<p class="pp-text pp-novideo" role="status">${navigator.onLine === false ? FLOW.video.offline : FLOW.video.noBoost}</p>`
+          : html`<button class="pp-btn" data-tone=${kind === "boost" ? "offer" : "claim"} disabled=${s.busy} onClick=${press(P.main)}>${noAd ? FLOW.video.claim : C.action}${C.ad && !noAd ? AD : null}</button>`}
       </div></div>
     </div>
-    ${C.dismiss && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(P.back)}>${C.dismiss}</button>`}
+    ${C.dismiss && !(noAd && kind === "congrats") && html`<button class="pp-dismiss" disabled=${s.busy} onClick=${press(P.back)}>${C.dismiss}</button>`}
   </div>`;
 }
 

@@ -58,7 +58,9 @@ player.subscribe(scenarios);
 
 // where to start the first-time player's onboarding from, as the prototype's menu had it
 const ob = (label, scenario) => ({ label, pick: onboarding.on && onboarding.state.scenario === scenario, run: () => { player.set("first"); onboarding.start(scenario); if (nav.path !== "/") nav.go("/"); } });
-const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete")] });
+// "No ad available": no rewarded video loads (as when the ad network has none), for the popups' no-video states (F4, F5 on the Figma page)
+const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete"),
+  { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
 onboardingGroup();
 onboarding.subscribe(onboardingGroup);
 
