@@ -6,6 +6,9 @@
    frame is 1080 wide (--u is one of its pixels here); the title keeps to the top and the rest to the bottom, as in Figma, and on a shorter
    phone the wheel gets smaller rather than run into them.
 
+   A spin by video (Spin it! with the video icon) plays the rewarded video first: Rewarded video over the dim (Onboarding/Wait line, as
+   the onboarding's claims show it) until it ends, then the wheel turns. A free spin turns it at once.
+
    The spin is the app's own motion, and it only ever ends where core/roulette.js says: a short pull back, a fast turn that slows down
    over five and a half seconds, a little past the stop and back. The pin gives as each section goes by (and the phone ticks, where it can),
    the rim's lights chase while it turns and flash when it stops, and the section that won lights up while its prize flies to where it
@@ -17,6 +20,8 @@ import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { tick, reducedMotion } from "../core/platform.js";
 import { HeadTitle } from "../ui/screen-head.js";
+import { WaitLine } from "../ui/onboarding-parts.js";
+import { FLOW } from "../core/onboarding-flow.js";
 import { rectOf, fly, flyTo } from "../ui/fly.js";
 import { Wheel, Rim, Pin, SuperSpin, Footer, G } from "./roulette-parts.js";
 
@@ -149,6 +154,7 @@ export function RouletteLayer() {
         <${Footer} x=${0} y=${270} spins=${held == null ? s.spins : held} pop=${bump} button=${button} onClose=${() => roulette.close()} />
       </div>
     </div>
+    ${s.ad && html`<${WaitLine} line=${FLOW.video.title} />`}
   </div>`;
 }
 

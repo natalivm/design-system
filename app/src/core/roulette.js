@@ -3,11 +3,13 @@
    R2 · Free spin and R3 · Spinning, in the design of "Cash Roulette main v1", and the wheel's sections are components (Roulette/Section).
 
    The wheel has ten sections, clockwise from the pin at the top (SECTIONS). A spin is a free one while there are spins available (a 2 Spins
-   or 3 Spins section gives them), otherwise it is the one a rewarded video pays for (the button with the video icon). Every spin counts
-   towards the Super Spin, ten of them (the bar under the wheel); the eleventh starts the count again.
+   or 3 Spins section gives them), otherwise it is the one a rewarded video pays for (the button with the video icon): the video plays
+   first (ad: Rewarded video over the dim, as in the onboarding), then the wheel turns. Every spin counts towards the Super Spin, ten of
+   them (the bar under the wheel); the eleventh starts the count again.
 
      open:     the layer is up                    spins:   free spins available
      count:    spins towards the Super Spin, 0..10 spinning: the wheel is turning (the button says Spinning…)
+     ad:       the rewarded video of a spin by video is playing; the wheel turns when it ends
      angle:    where the wheel rests, in degrees clockwise (section i is under the pin at -36 * i)
      to:       where the turning wheel stops        win:     the section it stopped on, until the next spin
      coins:    the coins the wheel has paid (the Home adds them to its balance; $2 goes to the cash-out's wallet, core/cashout.js)
@@ -45,6 +47,8 @@ export const SCENARIOS = {
 
 // the spin: a few whole turns, then it slows down onto the section, never quite on its middle
 export const SPIN = { turns: 6, ms: 5600, wobble: SLICE / 2 - 6 };
+// the rewarded video a spin by video plays first stands in for the ad: as long as the onboarding's (T.video in core/onboarding.js)
+export const VIDEO_MS = 1900;
 
 const store = createStore(), emit = store.emit;
 let S = null;
@@ -52,7 +56,16 @@ S = fresh("video");
 
 function fresh(scenario) {
   const sc = SCENARIOS[scenario];
-  return { scenario, open: false, spins: sc.spins, count: sc.count, spinning: false, angle: 0, to: 0, win: null, coins: 0, next: null, run: (S ? S.run : 0) + 1 };
+  return { scenario, open: false, spins: sc.spins, count: sc.count, spinning: false, ad: false, angle: 0, to: 0, win: null, coins: 0, next: null, run: (S ? S.run : 0) + 1 };
+}
+
+// the wheel turns: onto the section the debug dashboard picked, or a random one
+function turn(s) {
+  const i = s.next != null ? s.next : Math.floor(Math.random() * SECTIONS.length);
+  s.next = null;
+  s.to = stopAt(i, s.angle);
+  s.spinning = true;
+  emit();
 }
 
 /** where the wheel stops to show section i under the pin, turning clockwise from `from` */
@@ -75,22 +88,20 @@ export const roulette = {
   reset() { S = fresh("video"); emit(); },
   /** the Home's Roulette tile */
   open() { if (!S.open) { S.open = true; emit(); } },
-  /** Close x, the phone's back. Not while it turns: the prize is on its way */
-  close() { if (S.open && !S.spinning) { S.open = false; S.win = null; emit(); } },
+  /** Close x, the phone's back. Not while the video plays or the wheel turns: the prize is on its way */
+  close() { if (S.open && !S.spinning && !S.ad) { S.open = false; S.win = null; emit(); } },
   /** the next spin stops on this section (the debug dashboard); null: a random one */
   rig(i) { S.next = i; emit(); },
 
-  /** Spin it!: a free spin while there are some, otherwise the one the video pays for */
+  /** Spin it!: a free spin turns the wheel at once; with none left, the rewarded video plays first and the wheel turns when it ends */
   spin() {
     const s = S;
-    if (!s.open || s.spinning) return false;
-    if (s.spins > 0) s.spins--;
-    const i = s.next != null ? s.next : Math.floor(Math.random() * SECTIONS.length);
-    s.next = null;
+    if (!s.open || s.spinning || s.ad) return false;
     s.win = null;
-    s.to = stopAt(i, s.angle);
-    s.spinning = true;
+    if (s.spins > 0) { s.spins--; turn(s); return true; }
+    s.ad = true;
     emit();
+    setTimeout(() => { if (S === s && s.ad) { s.ad = false; turn(s); } }, VIDEO_MS);
     return true;
   },
   /** the wheel has stopped (the layer calls it when its turn ends): count the spin and pay what it stopped on */

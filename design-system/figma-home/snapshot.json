@@ -1313,7 +1313,7 @@
     },
     "Onboarding/Wait line": {
       "id": "31833:5593", "size": [900, 66],
-      "code": "Wait() in app/src/screens/onboarding-ui.js; .ob-wait in app/onboarding.css",
+      "code": "WaitLine({line}) in app/src/ui/onboarding-parts.js, shown by Wait() in app/src/screens/onboarding-ui.js and by the Cash Roulette's spin by video (RouletteLayer in app/src/screens/roulette-ui.js); .ob-wait in app/onboarding.css",
       "props": {"Line": "Opening Domino in the App Store…"},
       "layers": [
         {"k": "text", "name": "Line", "chars": "Opening Domino in the App Store…", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 900, 66]}

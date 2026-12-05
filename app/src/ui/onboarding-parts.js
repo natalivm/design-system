@@ -1,7 +1,7 @@
 /* The onboarding's parts, drawn once and used wherever they appear (screens/onboarding-ui.js puts them together; the Storybook shows each).
    Each is a Figma component in the section "Onboarding components" (page "Home · Components and screen"), with the same properties:
    Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount), Pill (Show time, Time), Starburst (Kind,
-   Word), TwoX (2X COINS), NoWifi, Countdown (Seconds) and CloseIcon (Figma icon_close). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
+   Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close) and WaitLine (Line). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
    and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
 import { html } from "../../vendor/htm-preact.js";
 import { FLOW } from "../core/onboarding-flow.js";
@@ -85,6 +85,10 @@ export const Countdown = ({ x, y, n, of }) => {
 
 /** the X (Figma icon_close, 62 x 62) */
 export const CloseIcon = () => html`<svg viewBox="-2.53 -2.53 62 62" aria-hidden="true"><path d="M46.49 1.79C48.88-.6 52.75-.6 55.14 1.79C57.53 4.18 57.53 8.05 55.14 10.44L37.11 28.47L55.14 46.49C57.53 48.88 57.53 52.75 55.14 55.14C52.75 57.53 48.88 57.53 46.49 55.14L28.46 37.12L10.44 55.14C8.05 57.53 4.18 57.53 1.79 55.14C-.6 52.75-.6 48.88 1.79 46.49L19.81 28.47L1.79 10.44C-.6 8.06-.6 4.18 1.79 1.79C4.18-.6 8.05-.6 10.44 1.79L28.46 19.82Z" /></svg>`;
+
+/** a wait (Figma Onboarding/Wait line, over the dim): the game opening in the App Store, a rewarded video playing. The Cash Roulette's
+    spin by video shows it too (screens/roulette-ui.js) */
+export const WaitLine = ({ line }) => html`<div class="ob-wait" role="status"><p>${line}</p></div>`;
 
 /** the purple card everything in the onboarding sits on */
 export const Card = ({ h, cls = "", children }) => html`<div class=${"ob-card " + cls} style=${`--ch:${h}`} data-ob="card">${children}</div>`;
