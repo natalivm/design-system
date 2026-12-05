@@ -1279,7 +1279,7 @@
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
       "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "No video is ready yet. Try again soon."},
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection."},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
         {"k": "text", "name": "Title", "chars": "Limited Offer", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/onboarding/text #ffffff", "box": [406, 27, 234, 45]},
@@ -1301,7 +1301,7 @@
     "Onboarding/Boost card / Size=Compact": {
       "id": "31833:5570", "size": [1038, 164],
       "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "No video is ready yet. Try again soon."},
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection."},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 164]},
         {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [45, 30, 293, 113]},
