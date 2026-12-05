@@ -159,7 +159,7 @@ var KIT = (function () {
       box = document.createElement("div"); box.id = "kitStory"; box.className = "kit-story";
       box.innerHTML = '<small>Suggested next</small><p></p><button type="button" class="sim"></button>';
       var intro = panel.querySelector(".intro");
-      panel.insertBefore(box, K.phone || !intro ? panel.firstChild : intro.nextSibling);
+      if (K.phone || !intro) panel.insertBefore(box, panel.firstChild); else intro.parentNode.insertBefore(box, intro.nextSibling);
     }
     var p = box.querySelector("p"), b = box.querySelector("button");
     if (p.textContent !== text) p.textContent = text;
@@ -179,19 +179,16 @@ var KIT = (function () {
     $("device").style.transform = "scale(" + s + ")";
     $("deviceWrap").style.width = (w * s) + "px"; $("deviceWrap").style.height = (h * s) + "px";
     // The controls panel beside the phone. A flow with many buttons (the referral's) is taller than most windows: when the panel is
-    // taller than the window and there is room beside the phone for a second column (the phone gets narrower as the window gets
-    // shorter, so this is measured, not a fixed width), it takes two columns instead of making the page scroll.
+    // taller than the window and there is room beside the phone for two columns of at least 280 (the phone gets narrower as the window
+    // gets shorter, so this is measured, not a fixed width), its two halves go side by side (.cols, tools/src/webapp.html), up to 640
+    // wide, instead of making the page scroll.
     var pn = K.phone ? null : document.querySelector(".panel");
     if (pn) {
-      pn.classList.remove("cols");
-      if (pn.offsetHeight > window.innerHeight - 48 && window.innerWidth >= w * s + 32 + 2 * pn.offsetWidth + 32) pn.classList.add("cols");
+      pn.classList.remove("cols"); pn.style.width = "";
+      var room = window.innerWidth - w * s - 32 - 32;   // beside the phone, less the gap and the page's padding
+      if (pn.offsetHeight > window.innerHeight - 48 && room >= 560) { pn.classList.add("cols"); pn.style.width = Math.min(640, Math.floor(room)) + "px"; }
     }
   };
-  if (!K.phone) {
-    var colStyle = document.createElement("style");
-    colStyle.textContent = ".panel.cols { width: 640px; display: block; columns: 2; column-gap: 0; column-rule: 1px solid var(--line, rgba(255,255,255,.2)); } .panel.cols > * { break-inside: avoid; }";
-    document.head.appendChild(colStyle);
-  }
   window.addEventListener("resize", K.fit);
   window.addEventListener("load", K.fit);   // fonts arrive late and change how tall the panel is
 

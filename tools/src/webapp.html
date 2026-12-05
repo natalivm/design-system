@@ -29,8 +29,16 @@ button { font-family: var(--font); }
   padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* panel */
-.panel { width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
+.panel { box-sizing: border-box; width: 320px; max-width: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; }
 .panel .group { display: flex; flex-direction: column; }
+/* The panel's two halves: the title, "Suggested next" and where to start from; then the flow's other groups, Play and Reset. One under
+   the other, as one column; when the panel is taller than the window and there is room beside the phone, side by side (.cols, set by
+   K.fit in tools/src/kit.js, which also sets the width), so the page does not scroll. */
+.side { display: flex; flex-direction: column; min-width: 0; }
+.panel.cols { flex-direction: row; }
+.panel.cols .side { flex: 1 1 0; }
+.panel.cols .side + .side { border-left: 1px solid var(--line); padding-top: 6px; }
+.panel.cols .transport { margin-top: auto; }
 .panel .intro { padding: 22px 22px 4px; }   /* not :first-child: on a phone "Suggested next" goes above it */
 .panel h1 { margin: 0; min-height: 26px; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.2px; }
 .panel h1::before { content: "Web app"; display: block; margin-bottom: 8px; font: 500 11px/14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -99,15 +107,20 @@ html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
   </div>
 
   <aside class="panel">
-    <div class="group intro">
-      <h1 id="title"></h1>
+    <div class="side">
+      <div class="group intro">
+        <h1 id="title"></h1>
+      </div>
+      <div id="start"></div>
     </div>
-    <div id="menu"></div>
-    <div class="transport">
+    <div class="side">
+      <div id="more"></div>
+      <div class="transport">
       <button class="playbtn" id="playBtn" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.7.7 0 0 0 1.06.6l9-5.4a.7.7 0 0 0 0-1.2l-9-5.4A.7.7 0 0 0 3 1.6z"/></svg>Play</button>
       <button class="playbtn" id="pauseBtn" aria-label="Pause" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg>Pause</button>
+      </div>
+      <button class="reset" id="reset">Reset</button>
     </div>
-    <button class="reset" id="reset">Reset</button>
   </aside>
 </div>
 
@@ -116,7 +129,7 @@ html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var flow = q.get("flow") || "onboarding", frame = $("app"), shown = "";
+  var flow = q.get("flow") || "onboarding", frame = $("app"), shown = "", drawn = [];
 
   // The app's Play hooks (app/src/core/embed.js): it is on the same site, so the page calls them and taps its controls itself.
   // null until the app has started.
@@ -131,13 +144,14 @@ html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
   }
 
   // The flow's part of the app's debug menu, as the app sends it: { groups: [{ id, title, items: [{ label, pick }] }], next }. Drawn again
-  // only when its buttons change; a lit button changing only lights another.
+  // only when its buttons change; a lit button changing only lights another. Where to start from goes in the first half of the panel,
+  // the other groups in the second.
   function draw(menu) {
     var key = JSON.stringify(menu.groups.map(function (g) { return [g.id, g.title, g.items.map(function (it) { return it.label; })]; }));
     if (key !== shown) {
       shown = key;
-      var box = $("menu"); box.textContent = "";
-      menu.groups.forEach(function (g) {
+      $("start").textContent = ""; $("more").textContent = "";
+      drawn = menu.groups.map(function (g) {
         var start = g.id === flow, group = document.createElement("div"), label = document.createElement("span"), list = document.createElement("div");
         group.className = "group";
         label.className = "label";
@@ -150,12 +164,12 @@ html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
           b.onclick = function () { press(function (a) { a.run(g.id, i); }); };
           list.appendChild(b);
         });
-        group.appendChild(label); group.appendChild(list); box.appendChild(group);
+        group.appendChild(label); group.appendChild(list); $(start ? "start" : "more").appendChild(group);
+        return group;
       });
     }
-    var groups = $("menu").children;
     menu.groups.forEach(function (g, gi) {
-      [].forEach.call(groups[gi].querySelectorAll("button"), function (b, i) {
+      [].forEach.call(drawn[gi].querySelectorAll("button"), function (b, i) {
         var on = !!g.items[i].pick;
         b.setAttribute("aria-pressed", String(on)); b.classList.toggle("pick", on && b.classList.contains("sim"));
       });

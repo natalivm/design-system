@@ -352,7 +352,7 @@ def components():
     js = js.replace('__GLOW__', '  /* God rays and light motes: shared with the app (tools/src/glow.js). */' + glow_js())
     js = fill(js, {'COIN': os.path.join(ob, 'coin.svg'), 'FOX': os.path.join(ob, 'fox.png'), 'HAND': os.path.join(ob, 'hand.png'),
                    'PILE': os.path.join(ob, 'pile.png'), 'CLOCK': os.path.join(ob, 'clock.svg'),
-                   'TOPCOINS': P('tools', 'assets', 'boost', 'topcoins.png')}, '__%s__')
+                   'TOPCOINS': os.path.join(ob, 'topcoins.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'onboarding.js'), js)
     css = read(P('tools', 'src', 'components.css'))
