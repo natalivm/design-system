@@ -3,10 +3,11 @@
    scaled to this screen. What they say is not written here: it is FLOW (design-system/cashout-flow.json, shared with the native app); this
    file is how it is put together. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
+import { cashout, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
+import { fmt } from "../core/format.js";
 import { FLOW } from "../core/cashout-flow.js";
-import { rich, onboarding } from "../core/onboarding.js";
-import { player } from "../core/player.js";
+import { rich } from "../core/onboarding.js";
+import { become } from "../core/player.js";
 import { debug } from "../core/debug.js";
 import { hm, useRemaining } from "../core/clock.js";
 import { press } from "../ui/kit.js";
@@ -99,22 +100,22 @@ function cashoutStory() {
 
 /* ---------- around the screens: the debug dashboard and the website's web-app page ----------
    The "Cash out" group in the debug dashboard (core/debug.js) starts any of the flow's scenarios, each on the Home with its balance. What it
-   returns is how the web-app page runs it (core/embed.js): on the Home of a player of a week, with no onboarding over it, and the story
+   returns is how the web-app page runs it (core/embed.js): on the Home of a player of a week (become() in core/player.js), and the story
    above. main.js calls it once. */
 export function cashoutFeature(nav) {
   const group = () => debug.set("cashout", { title: "Cash out", scope: ["/"], items: Object.entries(FLOW.scenarios).map(([id, sc]) => ({
-    label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); if (nav.path !== "/") nav.go("/"); } })) });
+    label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); nav.home(); } })) });
   group();
   cashout.subscribe(group);
   return { id: "cashout", name: "Cash out", machine: cashout, scenario: () => cashout.state.scenario,
-    setup: () => { player.set("week"); onboarding.stop(); }, story: cashoutStory };
+    setup: () => become("week"), story: cashoutStory };
 }
 
 /* ---------- the sheet: CashoutSheet, in the state the run is in ---------- */
 function Sheet({ s }) {
   const m = mode(s), sh = sheetOf(s), success = s.view === "success";
   const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
-  const amount = success ? cash(s.paid || 0) : cash(s.balance);
+  const amount = success ? fmt.cash(s.paid || 0) : fmt.cash(s.balance);
   const primary = success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames();
   const secondary = success ? () => cashout.done() : () => cashout.close();
   return html`<div class="cox-body co-anim-fade">
@@ -158,7 +159,7 @@ function History({ s }) {
     </div>
     <div class="co-list" role="list">${rows.map((r, i) => html`<div class="co-list-row" role="listitem" key=${i}>
       <div class="co-list-main"><span class="co-list-title">${r.date}</span><span class=${"co-list-meta is-" + STATUS[r.status]}>${h.status[r.status]}</span></div>
-      <span class="co-list-amount">${cash(r.amount)}</span>
+      <span class="co-list-amount">${fmt.cash(r.amount)}</span>
     </div>`)}</div>
   </div>`;
 }

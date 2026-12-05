@@ -8,6 +8,7 @@
      nav.go("/referral")        push (adds a history entry)
      nav.back()                 pop (the history entry, or, for a link that opened deep, up one level)
      nav.replace("/")           swap without an animation
+     nav.home()                 back to the Home, through the history entries that led here (never a new one)
      nav.path / nav.route       where we are; nav.subscribe(fn) hears every change (core/store.js) */
 import { html, render } from "../../vendor/htm-preact.js";
 import { isIOS, installed } from "./platform.js";
@@ -29,6 +30,8 @@ export function createNav(layersEl, routes) {
     return null;
   };
   const here = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") || "/";
+  // the paths of the history entries the app made, up to this one (each entry carries its own), so home() knows how far back the Home is
+  const trail = () => (history.state && history.state.trail) || [here()];
   // the stack for a path: every prefix of it that is a screen
   function stackFor(path) {
     const parts = path.split("/").filter(Boolean), out = [];
@@ -123,8 +126,13 @@ export function createNav(layersEl, routes) {
     get depth() { return layers.length; },
     subscribe: store.subscribe,
     get version() { return store.version; },
-    go(path) { history.pushState({ app: (history.state && history.state.app || 0) + 1 }, "", "#" + path); sync(); },
-    replace(path) { history.replaceState(history.state, "", "#" + path); swiped = true; sync(); },
+    go(path) { history.pushState({ app: (history.state && history.state.app || 0) + 1, trail: [...trail(), path] }, "", "#" + path); sync(); },
+    replace(path) { history.replaceState({ ...history.state, trail: [...trail().slice(0, -1), path] }, "", "#" + path); swiped = true; sync(); },
+    home() {
+      const t = trail(), k = t.length - 1 - t.lastIndexOf("/");
+      if (k > 0 && k < t.length) history.go(-k);                                       // the Home is k entries back: go there, as Back would
+      else if (here() !== "/") { history.replaceState(null, "", "#/"); sync(); }       // opened deep, by a link: the Home in its place
+    },
     back() {
       if (history.state && history.state.app) { history.back(); return; }          // we pushed it: step back through history
       const up = stackFor(here()); const parent = up.length > 1 ? up[up.length - 2].path : "/";   // opened by a link: up one level

@@ -20,9 +20,6 @@ import { createStore } from "./store.js";
 
 /* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which the native app reads too, and
    tools/build.py copies into onboarding-flow.js. Change the flow there. This file is what happens, in what order. */
-const nf = new Intl.NumberFormat("de-DE");   // the Home writes its balance with dots
-export const money = (n) => nf.format(n);
-
 /** a flow string with its emphasis: "Play **10 levels** in *Kitchen Ninja*" is [["Play "], ["10 levels", "strong"], [" in "], ["Kitchen Ninja", "em"]] */
 export function rich(str) {
   return str.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map((t) =>
@@ -32,6 +29,7 @@ export function rich(str) {
 export const MISSIONS = FLOW.missions;
 const BOOST_SECONDS = FLOW.boost.minutes * 60;
 const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
+const BY_KEY = Object.fromEntries(FLOW.states.map((x) => [x.key, x.id]));   // the build gave every state a key of its own (onboarding_key)
 const BASE = FLOW.scenarios.first.coins;   // the balance a first launch starts from; a state's is this plus what has been claimed by then
 
 let S = null;                       // this run
@@ -151,6 +149,17 @@ function open(x, scenario) {
   return true;
 }
 
+// where the player is, as the build's key for a state (onboarding_key in tools/build.py works it out the same way); null while coins fly
+// anywhere but the tasks card
+function key(s) {
+  if (s.step === "intro") return "intro";
+  if (s.wait) return "wait:" + s.wait;
+  if (s.popup) return "popup:" + s.popup;
+  if (s.flying) return s.card === "tasks" ? "play:" + (MISSIONS[s.t].game ? "claim" : "reward") : null;   // the welcome bonus, or a game's coins
+  if (s.card !== "tasks") return s.card + (s.compact ? ":compact" : "");
+  return (s.step || "task") + ":" + s.t + ":" + s.m[s.t];
+}
+
 export const onboarding = {
   get state() { return S; },
   get on() { return !!S; },
@@ -165,29 +174,13 @@ export const onboarding = {
   show(id) {
     const x = STATE[id];
     if (!x || !x.web) return false;
-    if (x.at.noAd || ["T4", "D2"].includes(id)) noAd = !!x.at.noAd;
+    if (x.at.noAd || BY_KEY[x.key + ":noad"]) noAd = !!x.at.noAd;
     return open(x, "first");
   },
-  /** which of the flow's states the player is in now (null between two) */
+  /** which of the flow's states the player is in now (null between two): with no video ready, its twin for that (A1, A2) where it has one */
   stateId() {
-    const s = S;
-    if (!s) return null;
-    if (s.step === "intro") return "I1";
-    if (s.wait === "store") return "T3";
-    if (s.wait === "ad") return "T5";
-    if (s.popup) return "R1";
-    if (s.flying) return s.card === "tasks" && s.t === 0 ? "R2" : s.card === "tasks" ? "T6" : null;
-    if (s.card === "complete") return "D1";
-    if (s.card === "offer") return videoReady() ? "D2" : "A2";
-    if (s.card === "on") return s.compact ? "D4" : "D3";
-    if (s.card !== "tasks") return null;
-    const st = s.m[s.t];
-    if (s.step === "coach") return s.t === 0 ? "I2" : s.t === 1 ? "T2" : null;
-    if (st === "claimed") return ["R3", "T7", "T9"][s.t];
-    if (st === "next") return s.t === 1 ? "T1" : null;
-    if (st === "claim") return videoReady() ? "T4" : "A1";
-    if (st === "go") return s.t === 2 ? "T8" : null;
-    return null;
+    const k = S && key(S);
+    return (k && ((!videoReady() && BY_KEY[k + ":noad"]) || BY_KEY[k])) || null;
   },
 
   start(scenario = "first") {

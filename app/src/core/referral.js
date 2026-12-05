@@ -18,6 +18,8 @@
 import { toast } from "../ui/toast.js";
 import { cashout } from "./cashout.js";
 import { createStore } from "./store.js";
+import { fmt } from "./format.js";
+import { reducedMotion } from "./platform.js";
 
 export const MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
 export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
@@ -26,9 +28,6 @@ export const SHARE_TITLE = "BestPlay invite";
 const COIN = "assets/home/coin.webp";
 const CASH = "assets/home/cash.webp";
 
-export const nf = new Intl.NumberFormat("en-US");
-export const usd = (n) => "$" + n.toFixed(2);
-export const kfmt = (n) => (n >= 1e6 ? n / 1e6 + "M" : n >= 1e3 ? n / 1e3 + "K" : String(n));
 const round2 = (n) => Math.round(n * 100) / 100;
 
 /* ---------- the 7 milestones ----------
@@ -67,7 +66,7 @@ export const nextTarget = (p, list) => { for (let i = 2; i < 7; i++) if (!p.done
 export const readyCash = (s) => s.friends.reduce((a, f) => a + readyOf(f, FR).reduce((b, i) => b + FR[i].cash, 0), 0);
 export const readyCount = (s) => s.friends.reduce((a, f) => a + readyOf(f, FR).length, 0);
 export const earnedCash = (s) => s.friends.reduce((a, f) => a + FR.reduce((b, m, i) => b + (m.cash && f.done[i] ? m.cash : 0), 0), 0);
-export const earnedCoins = (s) => s.friends.reduce((a, f) => a + (f.done[0] ? 25000 : 0) + (f.done[1] ? 50000 : 0), 0);
+export const earnedCoins = (s) => s.friends.reduce((a, f) => a + FR.reduce((n, m, i) => n + (f.done[i] && m.coins || 0), 0), 0);
 export const ago = (d) => (d === 0 ? "today" : d === 1 ? "yesterday" : d < 14 ? d + " days ago" : Math.floor(d / 7) + " weeks ago");
 export const frStatus = (f) => (f.inactive ? "Inactive for " + f.inactive + " days" : "Joined " + ago(f.age));
 export const frRank = (f) => (readyOf(f, FR).length ? 0 : f.inactive ? 3 : nDone(f) === 7 ? 2 : 1);   // ready first, then in progress, done, inactive
@@ -118,7 +117,7 @@ export const SCENARIOS = [
   { id: "many", label: "Many friends", at: "/", ch: 3 },
   { id: "welcome", label: "Welcome bonus", at: "/", ch: 7 },
 ];
-// the coins are the Home's own for a player of a week (5.900.378). The cash is not kept here: there is one wallet, the cash-out's
+// the coins are the Home's own for a player of a week (5,900,378). The cash is not kept here: there is one wallet, the cash-out's
 // (core/cashout.js), which the Home's Cash out shows; a claim adds to it (recapGo).
 const START_COINS = 5900378;
 
@@ -127,7 +126,6 @@ let runs = 0, pushT = 0, sharing = false;   // sharing: the phone's share menu i
 const store = createStore(), emit = store.emit;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
-const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // what only the screen can do: where something is (a rect in the page, or null) and flying coins from there to something
 export const hooks = { rect: () => null, flyTo: () => Promise.resolve() };
@@ -179,7 +177,7 @@ const somethingReady = (s) => readyCash(s) > 0 || !!(s.me && readyOf(s.me, ME).l
 function chapter(s) { while (s.ch < CH.length && CH[s.ch].done(s)) s.ch++; return s.ch; }
 
 function pushReady(s, f, i) {
-  s.push = { title: "Your friend reached milestone " + (i + 1), body: "Claim " + usd(FR[i].cash) + " now.", n: f.n };
+  s.push = { title: "Your friend reached milestone " + (i + 1), body: "Claim " + fmt.cash(FR[i].cash) + " now.", n: f.n };
   emit();
   clearTimeout(pushT);
   pushT = setTimeout(() => { if (alive(s) && s.push) { s.push = null; emit(); } }, 6000);
@@ -189,12 +187,12 @@ async function accepted(s) {
   s.busy = true; s.redeemed = true; s.me = person({ earned: 0.22, days: 1, played: true }); s.did.redeem = true;
   s.won = { coins: s.coins, amt: 200000, ready: false };   // the +200K lands on a clean screen and flies to its own balance
   emit();
-  await sleep(reduce() ? 200 : 1300);
+  await sleep(reducedMotion() ? 200 : 1300);
   if (!alive(s)) return;
   await hooks.flyTo(hooks.rect('[data-rf="wonPile"]'), '[data-rf="wonBal"]', 14, COIN);
   if (!alive(s)) return;
   s.coins += 200000; s.won.coins = s.coins; s.busy = false; emit();
-  await sleep(reduce() ? 100 : 700);
+  await sleep(reducedMotion() ? 100 : 700);
   if (alive(s) && s.won) { s.won.ready = true; emit(); }
 }
 
@@ -235,7 +233,7 @@ export const referral = {
   async redeem() {
     const s = S; if (!s || s.busy || s.checking || s.redeemed || s.field.length < 9) return;
     s.checking = true; s.err = ""; emit();
-    await sleep(reduce() ? 80 : 700);
+    await sleep(reducedMotion() ? 80 : 700);
     if (!alive(s)) return;
     s.checking = false;
     const r = checkCode(s, s.field);
@@ -265,7 +263,7 @@ export const referral = {
     const after = nextTarget(f, FR);   // what is next, once this one is done
     const recap = { k: "Milestone " + (i + 1) + " reached!", amt: m.cash, at: m.at, next: after > -1 ? { t: FR[after].t, v: FR[after].cash } : null };
     emit();
-    await sleep(reduce() ? 60 : 250);
+    await sleep(reducedMotion() ? 60 : 250);
     if (!alive(s)) return;
     s.recap = recap; s.busy = false; emit();
   },
@@ -275,10 +273,10 @@ export const referral = {
     s.busy = true;
     const amt = s.claim.amount, was = cashout.state.balance;
     s.recap = null; emit();
-    await sleep(reduce() ? 40 : 300);
+    await sleep(reducedMotion() ? 40 : 300);
     if (!alive(s)) return;
     s.cf = { coins: s.coins, cash: was, amt, plus: false }; emit();
-    await sleep(reduce() ? 80 : 420);
+    await sleep(reducedMotion() ? 80 : 420);
     if (!alive(s)) return;
     await hooks.flyTo(from, '[data-rf="cfCash"]', 8, CASH);
     if (!alive(s)) return;

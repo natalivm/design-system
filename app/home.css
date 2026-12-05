@@ -70,6 +70,7 @@
 .hm-tile .count { position: absolute; margin: 0; font-size: calc(36 * var(--u)); line-height: normal; color: var(--p-navy-350); white-space: nowrap; }
 .hm-tile .bar { position: absolute; height: calc(24 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-100); border-radius: calc(54 * var(--u)); background: var(--p-blue-300); }
 .hm-tile .bar i { position: absolute; left: calc(-3 * var(--u)); top: calc(-3 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(54 * var(--u)) 0 0 calc(54 * var(--u)); background: var(--p-blue-750); }
+.hm-tile .bar i.full { border-radius: calc(54 * var(--u)); }   /* all done: the Fill is the Track's length, round at both ends */
 .hm-tile.spin { filter: none; }
 .hm-tile.spin .group { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); filter: drop-shadow(0 calc(10 * var(--u)) calc(9.5 * var(--u)) var(--p-alpha-navy-350-15)); }
 .hm-tile.spin .sky { top: calc(-1 * var(--u)); height: calc(383 * var(--u)); border-radius: calc(54 * var(--u)); }

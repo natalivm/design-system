@@ -6,6 +6,7 @@
      kept copy is used. So an update shows on the next launch, an old copy is only ever a fallback, and the app opens offline.
    - SHELL is kept when the worker installs.
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
+   - A new worker drops the kept copies of files the app no longer has (removed or renamed in a deploy), so they do not pile up.
    - Nothing else is touched. */
 var VERSION = "dev";                    // stamped
 var SHELL = ["./"];                     // stamped: the app's own files, as paths from this file
@@ -29,7 +30,13 @@ self.addEventListener("install", function (e) {
   }).then(function () { return self.skipWaiting(); }));
 });
 
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (cache) {
+    return cache.keys().then(function (reqs) {
+      return Promise.all(reqs.filter(function (r) { return KEPT.indexOf(r.url) < 0; }).map(function (r) { return cache.delete(r); }));
+    });
+  }).catch(function () {}).then(function () { return self.clients.claim(); }));
+});
 
 // "version": which build this worker belongs to.
 self.addEventListener("message", function (e) {

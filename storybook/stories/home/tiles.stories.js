@@ -9,7 +9,12 @@ export default {
       "and the Roulette with Spin!. Each is a Figma component; the app draws the three in one row.",
     ["Home/Tile - Tasks", "Home/Tile - Money Safe", "Home/Tile - Roulette", "Home/Progress bar"],
   ),
-  render: () => html`<${Missions} onTasks=${() => {}} onSafe=${() => {}} onSpin=${() => {}} />`,
+  argTypes: {
+    tasks: { name: "Tasks done", control: { type: "range", min: 0, max: 5, step: 1 }, description: "The Tasks tile's count and bar (of 5)" },
+    gems: { name: "Gems", control: { type: "range", min: 5, max: 10, step: 1 }, description: "The Money Safe tile's count and bar (of 10)" },
+  },
+  args: { tasks: 3, gems: 9 },
+  render: ({ tasks, gems }) => html`<${Missions} tasks=${tasks} gems=${gems} onTasks=${() => {}} onSafe=${() => {}} onSpin=${() => {}} />`,
 };
 
 export const Default = {};
