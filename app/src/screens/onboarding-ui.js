@@ -61,6 +61,8 @@ function TaskRow({ s, i }) {
   // the button names the task (Task 2, blue) while it comes in and while its coins fly; otherwise GO!, or Claim! once it is played
   const m = MISSIONS[i], st = s.m[i], naming = st === "next" || (st === "go" && s.busy) || (s.flying && st !== "claimed");
   const claim = st === "claim" && !naming, ad = claim && onboarding.videoReady;
+  // a task with "hint" in the flow (Task 2) lights its Claim! with the video icon up on a loop until it is pressed
+  const hint = ad && !s.busy && !!m.hint;
   const label = naming ? fill(FLOW.card.label, { n: i + 1 }) : claim ? FLOW.card.claim : FLOW.card.go;
   return html`<div class=${"ob-row " + st}>
     <span class="f ob-panel" style=${at(14, 112, 1009, 215)}></span>
@@ -69,7 +71,7 @@ function TaskRow({ s, i }) {
       <span class="t ob-what" style=${at(258, 141, null, null, 48)}>${m.title}</span>
       ${m.game && html`<span class="t ob-game" style=${at(258, 215, null, null, 42)}>in ${m.game}</span>`}
       <${Coins} x=${717} y=${121} n=${m.coins} flyId=${"task" + i} />
-      <${Button} x=${678} y=${221} tone=${claim ? "claim" : "go"} label=${label} ad=${ad} coach="go"
+      <${Button} x=${678} y=${221} tone=${claim ? "claim" : "go"} label=${label} ad=${ad} hint=${hint} coach="go"
         disabled=${s.busy || st === "next" || st === "claimed"} onClick=${() => onboarding.pressTask()} />
     </span>
     ${st === "claimed" && html`<span class="t c ob-claimed" style=${at(14, 181, 1009, null, 60)} role="status">${FLOW.card.claimed}</span>`}
@@ -99,9 +101,15 @@ export function BoostCard({ s }) {
     sc.addEventListener("scroll", f, { passive: true });
     return () => sc.removeEventListener("scroll", f);
   }, [on]);
+  // the fox pops with a spring (.fox.back in app/onboarding.css) when the boost goes on (back on the Home after its video) and each time
+  // the folded card opens again: a new picture each time, so it plays anew
+  const opens = useRef({ small, on, n: 0 });
+  if ((opens.current.small && !small) || (!opens.current.on && on)) opens.current.n++;
+  opens.current.small = small; opens.current.on = on;
+  const back = opens.current.n;
   const offline = navigator.onLine === false;
   return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "")}>
-    <img class="f ob-art fox" style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
+    <img class=${"f ob-art fox" + (back ? " back" : "")} key=${"fox" + back} style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
     <span class="ob-mv twox" style=${small ? "--mx:45;--my:30" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
     <span class="ob-mv star" style=${small ? "--mx:380;--my:-63" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} word=${on ? B.on : B.offer} /></span>
@@ -124,9 +132,6 @@ export function OnboardingLayer({ scroller }) {
   </div>`;
 }
 
-// the Home's Figma pixel, in CSS pixels
-const unit = () => { const r = document.querySelector(".screen.home"); return r ? r.getBoundingClientRect().width / 1074 : 1; };
-
 /** the dim with the card lit, a line above it and the hand on the button; during the 1, 2, 3 the card is big, with the fox, over the dim */
 function Coach({ s, scroller }) {
   const [g, setG] = useState(null), intro = s.step === "intro";
@@ -140,12 +145,14 @@ function Coach({ s, scroller }) {
       setG({ x: (r.left - R.left) / u, y: (r.top - R.top) / u, w: r.width / u, h: r.height / u, H: R.height / u,
         bx: br ? (br.left - R.left) / u : 0, by: br ? (br.top - R.top) / u : 0 });
     };
-    // the card in view with room for the line above it (the top bar stays where it is), then everything placed
+    // the Home scrolls so the card is in the middle of the screen (the top bar stays where it is), then everything is placed. The 1, 2, 3
+    // and the coach lines need not be where the card rests on the Home: in the middle, the line above it and the hand under it have room
     let wait = 40;
-    const c = card();
-    if (sc && c) {
-      const r = c.getBoundingClientRect(), b = sc.getBoundingClientRect(), room = 300 * unit();
-      if (r.top < b.top + room || r.bottom > b.bottom - 6) { sc.scrollTo({ top: sc.scrollTop + r.top - b.top - room, behavior: reducedMotion() ? "auto" : "smooth" }); wait = reducedMotion() ? 40 : 480; }
+    const c = card(), root = document.querySelector(".screen.home");
+    if (sc && c && root) {
+      const r = c.getBoundingClientRect(), R = root.getBoundingClientRect();
+      const top = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + (r.top + r.bottom) / 2 - (R.top + R.bottom) / 2));
+      if (Math.abs(top - sc.scrollTop) > 2) { sc.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" }); wait = reducedMotion() ? 40 : 480; }
       sc.style.overflowY = "hidden";   // what is lit must not move
     }
     t = setTimeout(place, wait);
