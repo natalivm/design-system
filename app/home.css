@@ -17,7 +17,7 @@
   --h-ob-dim: var(--p-alpha-black-90); --h-ob-card: var(--p-purple-600); --h-ob-card-top: var(--p-purple-500); --h-ob-shadow: var(--p-alpha-navy-350-50);
   --h-ob-text: var(--p-white); --h-ob-ink: var(--p-navy-350); --h-ob-panel: var(--p-cyan-50); --h-ob-pill: var(--p-grey-50); --h-ob-pile: var(--p-blue-550);
   --h-ob-dot: var(--p-purple-800); --h-ob-dot-rim: var(--p-purple-600); --h-ob-dot-on: var(--p-cyan-150); --h-ob-dot-done: var(--p-green-150);
-  --h-ob-go: var(--p-blue-650); --h-ob-claim: var(--p-green-300); --h-ob-claimed: var(--p-green-400); --h-ob-claimed-edge: var(--p-orange-800);
+  --h-ob-go: var(--p-blue-650); --h-ob-claim: var(--p-green-300); --h-ob-claimed: var(--p-green-400);
   --h-ob-accent: var(--p-green-150); --h-ob-outline: var(--p-black); --h-ob-time: var(--p-purple-600);
   --h-ob-star: var(--p-red-500); --h-ob-star-rim: var(--p-white); --h-ob-star-shadow: var(--p-alpha-black-25);
   --h-ob-gold: var(--p-yellow-100); --h-ob-gold-deep: var(--p-amber-200); --h-ob-gold-edge: var(--p-yellow-200); --h-ob-gold-shadow: var(--p-alpha-amber-650-40);

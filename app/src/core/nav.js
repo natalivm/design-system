@@ -1,11 +1,11 @@
-/* Navigation: screens are layers that slide over each other, the way a native app's do, and the address (#/prototypes/referral/auto) says
+/* Navigation: screens are layers that slide over each other, the way a native app's do, and the address (#/referral/friend/2) says
    where you are, so a link, a home-screen shortcut and the system back all work.
 
-   A path is a stack: /prototypes/referral/auto is Home, then Prototypes, then the player, so back from the player lands on the list even
+   A path is a stack: /referral/friend/2 is Home, then the invite hub, then the friend's page, so back from the friend lands on the hub even
    when the app was opened straight onto it. Screens are Preact components; a route is { pattern, screen }, and pattern may have :params.
 
      const nav = createNav(layersEl, routes)
-     nav.go("/prototypes")      push (adds a history entry)
+     nav.go("/referral")        push (adds a history entry)
      nav.back()                 pop (the history entry, or, for a link that opened deep, up one level)
      nav.replace("/")           swap without an animation
      nav.path / nav.route       where we are; nav.subscribe(fn) hears every change */

@@ -181,7 +181,7 @@ export interface PopupProps {
   text?: string;
   amount?: string;
   action?: string;
-  tone?: "claim" | "boost" | "offer";
+  tone?: "claim" | "offer";
   /** Adds the Watch ad tag to the button. */
   ad?: boolean;
   dismiss?: string;
@@ -189,40 +189,6 @@ export interface PopupProps {
   onDismiss?: () => void;
   className?: string;
   children?: ReactNode;
-}
-
-/* ---------- 2x coins ---------- */
-export interface FlipTimerProps {
-  /** Seconds left, or six digits "hhmmss". */
-  value?: number | string;
-  size?: "large" | "small";
-}
-export interface TimePillProps { children?: ReactNode; }
-export interface BoostButtonProps {
-  size?: "popup" | "banner";
-  onAction?: () => void;
-  children?: ReactNode;
-}
-export interface EventBannerProps {
-  state?: "offer" | "active";
-  value?: number | string;
-  label?: string;
-  endsIn?: string;
-  /** Offer: Start now. */
-  onAction?: () => void;
-  /** Active: tapping the banner opens the progress pop-up. */
-  onOpen?: () => void;
-}
-export interface BoostPopupProps {
-  state?: "offer" | "active" | "progress" | "over";
-  value?: number | string;
-  left?: string;
-  base?: string;
-  total?: string;
-  label?: string;
-  dismiss?: string;
-  onAction?: () => void;
-  onDismiss?: () => void;
 }
 
 type C<P> = (props: P) => JSX.Element;
@@ -244,13 +210,7 @@ export interface CashoutComponents {
   CoachMark: C<CoachMarkProps>;
   RewardCard: C<RewardCardProps>;
   Popup: C<PopupProps> & { art: Record<string, string> };
-  FlipTimer: C<FlipTimerProps>;
-  TimePill: C<TimePillProps>;
   AdTag: C<{}>;
-  BoostTag: C<{}>;
-  BoostButton: C<BoostButtonProps>;
-  EventBanner: C<EventBannerProps>;
-  BoostPopup: C<BoostPopupProps>;
   /** Docs helpers. */
   Copy: C<{ label?: string; code: string }>;
   Demo: C<{ caption?: string; children?: ReactNode }>;

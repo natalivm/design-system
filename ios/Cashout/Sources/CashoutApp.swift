@@ -11,13 +11,8 @@ struct CashoutApp: App {
 /// Tap one to open it full screen; tap the screen to come back.
 struct Gallery: View {
     @State private var open: Screen?
-    @State private var secondsLeft = 86_399
-
-    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     enum Screen: String, CaseIterable, Identifiable {
-        case boostOffer, boostActive, boostProgress, boostTimeOver
-        case bannerOffer, bannerActive
         case rewardWelcome, rewardCongrats, rewardBoost
         case missionCard, coachMark
         case terms, trustedBy
@@ -28,8 +23,6 @@ struct Gallery: View {
 
         var group: String {
             switch self {
-            case .boostOffer, .boostActive, .boostProgress, .boostTimeOver, .bannerOffer, .bannerActive:
-                "2x coins"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark, .terms, .trustedBy:
                 "Onboarding"
             case .titleEvents, .titleLeaderboard:
@@ -41,12 +34,6 @@ struct Gallery: View {
 
         var title: String {
             switch self {
-            case .boostOffer: "Pop-up · Offer"
-            case .boostActive: "Pop-up · Active"
-            case .boostProgress: "Pop-up · Progress"
-            case .boostTimeOver: "Pop-up · Time over"
-            case .bannerOffer: "Banner · Offer"
-            case .bannerActive: "Banner · Active"
             case .rewardWelcome: "Welcome reward"
             case .rewardCongrats: "Missions complete"
             case .rewardBoost: "2x boost reward"
@@ -69,10 +56,9 @@ struct Gallery: View {
         /// Which prototype backdrop this sits on, if any.
         var backdrop: String? {
             switch self {
-            case .boostOffer, .boostActive, .boostProgress, .boostTimeOver, .bannerActive: "body"
             case .rewardWelcome, .rewardCongrats, .rewardBoost, .missionCard, .coachMark: "below"
-            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory, .cashSuccess: "prototype-home-body"
-            case .bannerOffer, .terms, .trustedBy, .titleEvents, .titleLeaderboard: nil
+            case .cashEarned, .cashEmpty, .cashLimit, .cashLoading, .cashPending, .cashHistory, .cashSuccess: "home-body"
+            case .terms, .trustedBy, .titleEvents, .titleLeaderboard: nil
             }
         }
     }
@@ -80,7 +66,7 @@ struct Gallery: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(["Cash out", "Onboarding", "2x coins", "Events and Leaderboard"], id: \.self) { group in
+                ForEach(["Cash out", "Onboarding", "Events and Leaderboard"], id: \.self) { group in
                     Section(group) {
                         ForEach(Screen.allCases.filter { $0.group == group }) { screen in
                             Button(screen.title) { open = screen }
@@ -105,25 +91,10 @@ struct Gallery: View {
             .contentShape(Rectangle())
             .onTapGesture { open = nil }
         }
-        .onReceive(tick) { _ in
-            guard open == .boostActive || open == .bannerActive, secondsLeft > 0 else { return }
-            secondsLeft -= 1
-        }
     }
 
     @ViewBuilder private func view(for screen: Screen) -> some View {
-        let clock = Self.digits(from: secondsLeft)
         switch screen {
-        case .boostOffer: BoostPopup(state: .offer, onDismiss: { open = nil })
-        case .boostActive: BoostPopup(state: .active, left: clock, onDismiss: { open = nil })
-        case .boostProgress: BoostPopup(state: .progress, onDismiss: { open = nil })
-        case .boostTimeOver: BoostPopup(state: .timeOver, onDismiss: { open = nil })
-
-        case .bannerOffer:
-            VStack { EventBanner(state: .offer); Spacer() }.ignoresSafeArea(edges: .top)
-        case .bannerActive:
-            VStack { EventBanner(state: .active, left: clock); Spacer() }.ignoresSafeArea(edges: .top)
-
         case .rewardWelcome: RewardCard(tone: .welcome, onDismiss: { open = nil })
         case .rewardCongrats: RewardCard(tone: .congrats, onDismiss: { open = nil })
         case .rewardBoost: RewardCard(tone: .boost, onDismiss: { open = nil })
@@ -183,12 +154,6 @@ struct Gallery: View {
             content
         }
         .ignoresSafeArea(edges: .bottom)
-    }
-
-    /// 86_399 -> "235959", the six digits the flip clock takes.
-    static func digits(from seconds: Int) -> String {
-        let s = max(0, seconds)
-        return String(format: "%02d%02d%02d", s / 3600, (s % 3600) / 60, s % 60)
     }
 }
 

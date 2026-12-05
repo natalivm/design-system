@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import snap from "../../../design-system/figma-home/snapshot.json";
+
+{/* The colours are read from the snapshot (design-system/figma-home/snapshot.json), so this page shows what the Figma file has. */}
+
+export const group = (entries, keyOf) => entries.reduce((g, [name, c]) => { const k = keyOf(name); (g[k] = g[k] || []).push([name, c]); return g; }, {});
+export const families = group(Object.entries(snap.palette), (n) => (n.includes("/") ? n.split("/")[0] : "white and black"));
+export const screens = group(Object.entries(snap.variables), (n) => { const p = n.split("/"); return p.slice(0, p.length > 2 ? 2 : 1).join("/"); });
+export const css = (hex) => hex.replace(/@(\d+)$/, (m, a) => Math.round((a / 100) * 255).toString(16).padStart(2, "0"));
+export const checks = "repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 12px 12px";
+
+export const Swatch = ({ name, hex, lines }) => (
+  <div style={{ width: 150, fontSize: 12, lineHeight: 1.35 }}>
+    <div style={{ height: 52, borderRadius: 8, background: `linear-gradient(${css(hex)}, ${css(hex)}), ${checks}`, boxShadow: "inset 0 0 0 1px rgba(5, 49, 131, .14)" }} />
+    <div style={{ fontWeight: 700, marginTop: 6 }}>{name}</div>
+    {lines.map((l, i) => <div key={i} style={{ fontFamily: "ui-monospace, monospace", fontSize: 11, color: "#4a5a7a", overflowWrap: "anywhere" }}>{l}</div>)}
+  </div>
+);
+export const Group = ({ title, children }) => (
+  <div style={{ margin: "20px 0 28px" }}>
+    <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 10 }}>{title}</div>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 14px" }}>{children}</div>
+  </div>
+);
+
+<Meta title="Foundations/Colours" />
+
+# Colours
+
+Every colour is a variable of the Figma library: fills, strokes, text, gradient stops and shadows. The **palette** is the shared one; a
+screen's UI wears its own **semantic** variables, each pointing at a palette colour. Near-duplicates are merged: add a colour only when
+none of these is close.
+
+In the app the palette is `app/palette.css` (`--p-…`), and each semantic variable is the custom property named on its swatch (its WEB
+code syntax in Figma), set in its screen's stylesheet to the palette colour it points at.
+
+## Palette
+
+{Object.entries(families).map(([fam, list]) => (
+  <Group key={fam} title={`${fam} (${list.length})`}>
+    {list.map(([n, c]) => <Swatch key={n} name={n} hex={c.hex} lines={[c.css, c.hex]} />)}
+  </Group>
+))}
+
+## The screens' colours
+
+Each swatch: the Figma variable, the app's custom property, and the palette colour it points at.
+
+{Object.entries(screens).map(([g, list]) => (
+  <Group key={g} title={`${g} (${list.length})`}>
+    {list.map(([n, v]) => <Swatch key={n} name={n.slice(g.length + 1) || n} hex={v.hex} lines={[v.css, "→ " + (v.pal || "its own value"), v.hex]} />)}
+  </Group>
+))}

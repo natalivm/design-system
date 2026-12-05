@@ -1,4 +1,4 @@
-/* The referral program, built natively: the same program as the Referral prototype (tools/src/referral.html), on the real Home, for a player
+/* The referral program, built natively, on the real Home, for a player
    of a week (a first-time player has none of it, see core/player.js). It is a small state machine, as core/onboarding.js is: the screens
    (screens/referral-ui.js, the invite banner on the Home) only draw what it says and call its actions. A run starts with referral.start(scenario)
    and ends with stop(). Everything that waits checks that its run is still the current one, so starting again cancels the old.
@@ -12,7 +12,9 @@
    Claiming is the only thing a player does to a milestone; everything else (a friend joins, time passes, a streak breaks) is what the debug
    dashboard makes happen (sim) and what a server would tell the app.
 
-   What only the screen can do (where something is on the page, flying coins to a place) is set with referral.hooks, as the onboarding's is. */
+   What only the screen can do (where something is on the page, flying coins to a place) is set with referral.hooks, as the onboarding's is.
+   The scenarios, the actions and the codes to try are here, and only here: the debug menu lists them (main.js), and the website's web-app
+   page shows that menu. */
 import { toast } from "../ui/toast.js";
 import { cashout } from "./cashout.js";
 
@@ -74,8 +76,19 @@ export function bannerKind(s) {
   return s.friends.length ? "friends" : "hero";
 }
 
-/* ---------- what happens to the code a player types ---------- */
-const checkCode = (s, c) => (c === "NET0-0000" ? "offline" : c === MY_CODE ? "own" : s.redeemed ? "used" : c === "OLD1-0000" ? "old" : c === FRIEND_CODE ? "ok" : "bad");
+/* ---------- what happens to the code a player types ----------
+   A code for each answer a server could give, to try from the debug menu: [name, code]. No connection and your own code come first; after
+   a code is used, every other one is "used". */
+const ANSWERS = {
+  ok: ["Valid", FRIEND_CODE],
+  own: ["Your own", MY_CODE],
+  bad: ["Unknown", "ZZZZ-0000"],
+  old: ["Too old", "OLD1-0000"],
+  offline: ["No connection", "NET0-0000"],
+};
+export const CODES = Object.values(ANSWERS);
+const answer = (c) => Object.keys(ANSWERS).find((k) => ANSWERS[k][1] === c) || "bad";
+const checkCode = (s, c) => { const r = answer(c); return r === "offline" || r === "own" ? r : s.redeemed ? "used" : r; };
 export const MSG = {
   bad: "That code doesn't exist. Check it and try again.",
   own: "That's your own code. Share it with a friend instead.",
@@ -92,7 +105,8 @@ export function tidy(text) {
 }
 
 /* ---------- the scenarios ----------
-   where each starts (a path), and the chapter of the story it belongs to (for "Suggested next") */
+   where each starts (a path), and the chapter of the story it belongs to (for "Suggested next": 0 share your code, 1 a friend joins, 2 time
+   passes, 3 claim, 4 more friends, 5 a streak breaks, 6 a friend's code, 7 the welcome bonus) */
 export const SCENARIOS = [
   { id: "invite", label: "Invite a friend", at: "/", ch: 0 },
   { id: "redeem", label: "Got an invite code", at: "/referral", ch: 6 },
@@ -156,7 +170,8 @@ const CH = [
   { hint: "Now the other side: a friend's link", pick: "link2", done: (s) => !!s.did.redeemed },
   { hint: "Let time pass to earn your bonus", pick: "week", done: (s) => !!s.did.mine },
 ];
-export const LABEL = { join: "A friend joins", week: "A week passes", break: "A streak breaks", link2: "Open an invite link" };
+// what the debug menu makes happen (sim): what a server would tell the app
+export const LABEL = { join: "A friend joins", day: "A day passes", week: "A week passes", break: "A streak breaks", link2: "Open an invite link" };
 const anyStreak = (s) => s.friends.concat(s.me ? [s.me] : []).some((p) => p.days > 0);
 const chipOk = (s, id) => (id === "join" ? s.friends.length < 5 : id === "break" ? anyStreak(s) : id === "link2" ? !s.redeemed : true);
 const somethingReady = (s) => readyCash(s) > 0 || !!(s.me && readyOf(s.me, ME).length);
@@ -369,6 +384,12 @@ export const referral = {
     toast((spawned ? "Friend #" + spawned + " joined. " : "") + (a === "week" ? "A week passes" : "A day passes"));
     emit(); return null;
   },
+
+  /** which part of the story the run is in (Play follows it, screens/referral-ui.js): 0 to chapters - 1, or chapters once it is over */
+  chapter() { return S ? chapter(S) : 0; },
+  chapters: CH.length,
+  /** move on to the next part of the story without it happening (Play, when there is nothing for it to show: no streak to break) */
+  skip() { if (S && S.ch < CH.length) { S.ch++; emit(); } },
 
   /** the line for "Suggested next" and the button that makes it happen; where = { route: "home" | "hub" | "pass" | "welcome" } */
   hint(where = {}) {

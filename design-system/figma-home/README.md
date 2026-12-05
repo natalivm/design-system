@@ -42,18 +42,18 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
 | `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
 | `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
-| `Onboarding/Card` | `Card()` in `app/src/screens/onboarding-ui.js`; `.ob-card` in `app/onboarding.css` (the purple card under every state of the tasks card) |
+| `Onboarding/Card` | `Card()` in `app/src/ui/onboarding-parts.js` (with the other parts down to `Onboarding/2X coins`; the rows below it are in `app/src/screens/onboarding-ui.js`); `.ob-card` in `app/onboarding.css` (the purple card under every state of the tasks card) |
 | `Onboarding/Dots` (`Task 1` to `Task 3`) | `Dots()`; `.ob-dots` (the 1, 2, 3's: `.ob-dots.big`), a done dot with its check |
 | `Onboarding/Button` (set: `Tone` = Go, Claim × `Size` = Card, Big, Popup; `Label`, `Video`) | `Button()` (the welcome reward's: `.claim-now` in `Reward()`); `.ob-btn.go`, `.ob-btn.claim`. `Video` is the nested `Onboarding/Video icon` (`VideoIcon()`, `.ob-vid`), off when no video is ready |
-| `Onboarding/Coins` (set: `Coin` = After, Before; `Amount`) | `Coins()`; `.ob-num`. `Onboarding/Coin` is the Home strip's coin |
-| `Onboarding/Timer pill` (set: `Kind` = Length, Clock; `Time`) | `TimerPill()`; `.ob-clock`, `.ob-time`, on the light `Onboarding/Pill` (`Pill()`, `.ob-pill`) |
+| `Onboarding/Coins` (`Amount`; one format: the number, then the coin) | `Coins()`; `.ob-coins`, `.ob-num`. `Onboarding/Coin` is the Home strip's coin |
+| `Onboarding/Pill` (`Show time`, `Time`; one layout: the clock, then the time) | `Pill()` (`time`); `.ob-pill`, `.ob-pill.timed`, `.ob-clock`, `.ob-time`. Plain (Show time off) under the coins of Mission complete and the no-video line; 15 min on the offer, the boost's live clock once it is on |
 | `Onboarding/Starburst` (`Word`) | `Starburst()`; `.ob-star` (Boost!, It’s ON) |
 | `Onboarding/2X coins` | `TwoX()`; `.ob-2x` |
 | `Onboarding/Task row` (`Title`, `Game`, `Game line`, `Icon`, `Claimed`; `Coins` and `Button` exposed) | `TaskRow()`; `.ob-row`, `.ob-panel`, `.ob-claimed`. `Icon` swaps `Onboarding/Task icon/Welcome`, `/Domino`, `/WaterSort` (`ICON`) |
 | `Onboarding/Tasks card` (`Dots` and `Task row` exposed) | `TasksCard()` |
 | `Onboarding/Mission complete` (`Coins` and `Button` exposed) | `CompleteCard()`; `.ob-card.done` |
 | `Onboarding/Intro card` (`Dots` exposed) | `IntroCard()`; `.ob-intro`, `.ob-intro-bg` |
-| `Onboarding/Boost card` (set: `Size` = Full, Compact; `Length`, `Claim`, `Clock`, `No video`, `Message`) | `BoostCard()`; `.ob-card.boost`, `.ob-card.small` (folded), `.ob-novideo` |
+| `Onboarding/Boost card` (set: `Size` = Full, Compact; `Length`, `Claim`, `Clock`, `No video`, `Message`; the length and the clock are `Onboarding/Pill`) | `BoostCard()`; `.ob-card.boost`, `.ob-card.small` (folded), `.ob-novideo` |
 | `Onboarding/Coach line` (`Accent`, `Accent text`, `Line`), `Onboarding/Intro line`, `Onboarding/Wait line` (`Line`) | the line in `Coach()` (`.ob-line`, `.ob-line.intro`) and `Wait()` (`.ob-wait`) |
 | `Onboarding/Welcome reward` (`Amount`; `Button` exposed) | `Reward()`; `.ob-pop` (the coins and sparks are pictures) |
 | `Onboarding/Hand`, `Onboarding/Dim`, `Onboarding/Flying coins` | the hand in `Coach()` (`.ob-hand`); the dim `.ob-hole`, `.ob-block`; the flying coins are the app's own, `fly()` in `app/src/ui/fly.js` |
@@ -62,7 +62,8 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 
 ## Figma rules
 
-Kept for every change made here (also in `CLAUDE.md` at the root of the repo):
+Kept for every change made here (also in `CLAUDE.md` at the root of the repo, and in `design-system/rules.md`, which adds the app's
+rules and the steps for a new component, and is the Storybook's Rules page):
 
 - **Components:** one component per thing, with properties for what changes: booleans for what turns on or off, text properties for
   words and numbers. A variant only where the layout changes. A small part that varies is a small nested component, exposed on the

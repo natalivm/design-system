@@ -2,7 +2,7 @@
 
 The one frame for every centered pop-up: offers, rewards, summaries and confirmations. The cash-out sheet slides up from the bottom and is a separate component (`CashoutSheet`); it does not follow these rules.
 
-Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.css` and the 2x coins and referral prototypes by `tools/build.py`, and by hand, with `.rfx ` in front of each selector, into the app's `app/referral.css`). Colours come from tokens. RewardCard and BoostPopup are built on it.
+Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.css` by `tools/build.py`). Colours come from tokens. RewardCard is built on it. The app's popups (`app/referral.css`) started from it and are the app's own now: a change here does not need to be made there.
 
 ## Fixed for every pop-up
 
@@ -25,7 +25,7 @@ Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.
 ## Free per feature
 
 - **Header**: colour or gradient (`--pp-head`), an illustration or logo, an optional curved bottom edge (`data-curve`).
-- **Art above the card**: anything in `.pp-over` may poke out past the top edge (the coins on the 2x coins pop-up).
+- **Art above the card**: anything in `.pp-over` may poke out past the top edge (the coins on the reward pop-ups).
 - **Effects**: rays, particles and confetti, behind the card or inside the header. Keep them slow and soft.
 - **Card colour**: `--pp-bg`. For a dark card set `data-card="dark"` (the `card="dark"` prop): text turns white and, without a `--pp-bg`, the card uses the `overlay` token. Cards stay light in the app's dark mode unless you ask for a dark card.
 - **Body content**: a timer, a coin pile, an amount, a short list. It goes between the title and the button.
@@ -37,7 +37,6 @@ Pick the tone that fits the action and stands out from the card.
 | Tone | Use for | Looks like |
 |---|---|---|
 | `claim` | Collecting or confirming something earned | Flat `claim-fill` (#77C926), `claim-ink` label (#0B2A00) |
-| `boost` | Starting a multiplier, on light cards | Flat violet-400, white text |
 | `offer` | An optional extra, on dark cards | Flat orange-500, white text |
 
 Buttons are flat: one solid colour, no gradient, no drop shadow. The label is white, except on `claim`, where it is `claim-ink`: `claim-fill` is too light to carry white (2.07:1). A button that plays an ad ends with the ad icon: a 32 × 22pt rounded rectangle (`chip-dark`, 7pt corners) holding a play triangle, 10pt after the label, with the label and icon centred together. The icon carries "Watch ad" as its accessibility label, so the button still announces the ad with nothing written on it.
@@ -47,10 +46,10 @@ Buttons are flat: one solid colour, no gradient, no drop shadow. The label is wh
 | Size | Contains | Use for |
 |---|---|---|
 | `compact` | Title, one or two lines, button | Confirmations |
-| `standard` | Header art, text, button | The 2x coins pop-up in all four moments: offer ("Start ahead"), active, progress and time over. Its `.bpop` rules give it the same 544pt card as `hero` |
+| `standard` | Header art, text, button | Explanations with a header, such as the referral's "How it works" |
 | `hero` | Big art and a big number | Rewards and congrats |
 
 ## Where it is used
 
 - Onboarding: Welcome reward, Congrats, 2x boost offer.
-- 2x coins: offer, "Bonus is active", progress, time over.
+- Referral: "How it works", "Code accepted!" (the welcome coins) and the milestone recap.

@@ -1,0 +1,22 @@
+import { html } from "../../../app/vendor/htm-preact.js";
+import { TopStrip } from "../../../app/src/screens/home-cards.js";
+import { docs } from "../figma.js";
+
+export default {
+  title: "Home/Top strip",
+  parameters: docs(
+    "The top of the Home: the game coins, the time to the next conversion (a live countdown) and Cash out with the cash you have. With " +
+      "nothing to cash out the button is grey.",
+    "Home/Top strip",
+  ),
+  argTypes: {
+    coins: { name: "Balance", control: "text" },
+    cash: { name: "Cash amount", control: "text" },
+    zero: { name: "Nothing to cash out", control: "boolean" },
+  },
+  args: { coins: "5.900.378", cash: "$99.99", zero: false },
+  render: ({ coins, cash, zero }) => html`<${TopStrip} coins=${coins} cash=${cash} zero=${zero} onCash=${() => {}} />`,
+};
+
+export const Default = {};
+export const NothingToCashOut = { name: "Nothing to cash out", args: { coins: "0", cash: "$0.00", zero: true } };

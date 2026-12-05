@@ -78,7 +78,7 @@ export const FLOW = {
  "video": {
   "title": "Rewarded video",
   "note": "Your reward unlocks when it ends",
-  "noBoost": "No video is ready yet. Try again soon.",
+  "noBoost": "Video is not ready, check your connection.",
   "offline": "You’re offline. Check your connection."
  },
  "scenarios": {
