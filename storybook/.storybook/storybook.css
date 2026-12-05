@@ -8,6 +8,8 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-stage > .ob-card { animation: none; }
 /* the Cash Roulette's parts sit over the dimmed Home: Roulette/Dim (alpha/black 75%) behind them */
 .sb-stage.sb-dim { background: var(--p-alpha-black-75); }
+/* the Home's streak row cards sit side by side in the app (Double your coins at left 253); on its own stage a card is at the left */
+.sb-stage > .hm-card { left: 0; }
 /* the band sits under a header in the app (top 433); on its own stage it is at the top */
 .sb-stage > .band { top: 0; }
 /* the app's overlay covers its frame; here it covers the page, for a toast */

@@ -13,7 +13,7 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 - What varies in a small part of a big component goes in a small nested component, exposed on the instance (example:
   `Money Safe/Gem bar` inside `Money Safe/Header`), so the big component is not copied once per state.
 - A progress bar is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`, `Trove/Progress bar`,
-  `Roulette/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there
+  `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there
   changes every bar of that feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an
   override stops it following).
 - The event's emerald bar (the emerald, the Trove bar and the count) is one component, `Trove/Emerald bar`, shared by the Home event
@@ -22,6 +22,9 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 ## Figma: screens and states
 
 - Screens are built only from instances of the components.
+- A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left
+  offset as left padding), the tab bar absolute at the bottom. Switching a variant or hiding a section then moves everything under it,
+  as the app's scroll does (the Home screen frames: Thin to Full on the Boost card pushes the rest down).
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 
@@ -36,11 +39,11 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 - Dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
-  only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `48`, `52`, `60`, `72`, `100` for titles
+  only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100` for titles
   and emphasis; `Baloo/Regular/52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
   comes in Medium (500) and Bold (700) only; no Regular, SemiBold, ExtraBold or italic, and no Nunito. QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
-  Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 36). Every time a feature is added or
+  Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). Every time a feature is added or
   changed, unify its type, in Figma and in the app: every text on one of these styles, and the app's sizes on them too: `--fs` and
   `font-size: calc(N * var(--u))` on the 1080-wide screens; on the 393-point screens (cash out, referral) the type tokens of
   `design-system/tokens.json`, each of which names its style (`"figma": "Jakarta/Bold/100"`, points = Figma size x 393/1080).

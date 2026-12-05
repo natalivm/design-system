@@ -1,14 +1,18 @@
-/* The Home, from the Figma design: coins, the convert timer and Cash out on top; the event, today's goal, the three tiles, the ad and the
-   games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the parts that scroll.
+/* The Home, from the Figma design (the frames "Home screen" and "Home screen - Convert sooner"): coins, the time to the next conversion
+   and Cash out on top; Convert sooner (while boosts are left), the event, the Streak and Double your coins, the 2x coins, Watch & Earn, the
+   three tiles, the ad and the games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the
+   parts that scroll, core/home.js what the Home keeps (the boosts, the videos watched, when the Trove was last opened).
 
    What opens what: the event banner and the Events tab open Events (screens/events.js), the Leaderboard tab the Leaderboard
    (screens/leaders.js); Cash out opens the cash-out sheet over this Home (core/cashout.js, screens/cashout-ui.js: the Figma page "Home -
-   Cash out"), and its amount is the cash-out's balance, grey at $0.00; the rest, today's goal ("Double Your Coins") too, says what is
-   coming next (ui/toast.js) until its screen is built. The tabs are ui/tab-bar.js, shared with Events and the Leaderboard.
+   Cash out"), and its amount is the cash-out's balance, grey at $0.00. Convert sooner's -1h and Watch & Earn's Go! play a rewarded video
+   (Rewarded video over the dim, as in the onboarding): -1h takes an hour off the conversion, Go! fills one more of the ten, and ten open the
+   giftbox. The rest (the Streak, Double your coins, the giftbox) says what is coming next (ui/toast.js) until its screen is built. The tabs
+   are ui/tab-bar.js, shared with Events and the Leaderboard.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
-   its missions card sits above the Tasks and Money Safe tiles, and its coach marks and popups come over this Home), a player of a week gets
-   none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
+   its missions card sits under the Streak and Double your coins, where a player of a week has the 2x coins on as a thin bar (Size=Thin), and its coach marks and
+   popups come over this Home), a player of a week gets none of it, and gets Convert sooner and the 2x coins bar instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useRef } from "../../vendor/htm-preact.js";
@@ -19,8 +23,8 @@ import { press, useCount } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { TabBar } from "../ui/tab-bar.js";
-import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
-import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
+import { TopStrip, ConvertSooner, Banner, StreakRow, WatchEarn, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
+import { MissionCard, BoostCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
 import { cashout } from "../core/cashout.js";
 import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
@@ -29,13 +33,30 @@ import { InviteBanner, useReferral } from "./referral-ui.js";
 import { roulette } from "../core/roulette.js";
 import { RouletteLayer, useRoulette } from "./roulette-ui.js";
 import { debug } from "../core/debug.js";
+import { home, BOOSTS, VIDEOS } from "../core/home.js";
+import { FLOW } from "../core/onboarding-flow.js";
+import { WaitLine } from "../ui/onboarding-parts.js";
 
-// the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit. main.js calls it once.
+// the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit; and the Home's own states: Convert
+// sooner with its boosts or gone (the two Figma frames), Watch & Earn empty, as designed and full (three states of progress), and the
+// Tap bubble on the banner. main.js calls it once.
 export function homeFeature(nav) {
-  const group = () => debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
-    label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
+  const group = () => {
+    debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
+      label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
+    const st = home.state;
+    debug.set("home-sooner", { title: "Convert sooner", scope: ["/"], items: [
+      { label: `${BOOSTS} boosts left`, pick: st.boosts === BOOSTS, run: () => home.setBoosts(BOOSTS) },
+      { label: "1 boost left", pick: st.boosts === 1, run: () => home.setBoosts(1) },
+      { label: "None left (no strip)", pick: st.boosts === 0, run: () => home.setBoosts(0) }] });
+    debug.set("home-watch", { title: "Watch & Earn", scope: ["/"], items: [0, 6, VIDEOS].map((n) => (
+      { label: `${n}/${VIDEOS}`, pick: st.watched === n, run: () => home.setWatched(n) })) });
+    debug.set("home-tap", { title: "Event banner", scope: ["/"], items: [
+      { label: "Tap bubble", pick: home.tap, run: () => home.setTap(!home.tap) }] });
+  };
   group();
   player.subscribe(group);
+  home.subscribe(group);
 }
 
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
@@ -76,6 +97,8 @@ export function Home({ nav }) {
   // (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
   // starts with the onboarding's amount (become() in core/player.js).
   const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
+  useStore(home);
+  const hs = home.state, week = !ob;   // a player of a week: Convert sooner and the 2x coins bar; a first-time player has the onboarding's card
   const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
@@ -88,10 +111,12 @@ export function Home({ nav }) {
     <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
 
     <div class="hm-scroll" ref=${scroller}>
-      <${Banner} onOpen=${go("/trove")} />
-      <${Goal} onOpen=${soon("Double Your Coins")} />
+      ${week && hs.boosts > 0 && html`<${ConvertSooner} boosts=${hs.boosts} busy=${!!hs.ad} onBoost=${() => home.boost()} />`}
+      <${Banner} tap=${home.tap} onOpen=${() => { home.sawTrove(); nav.go("/trove"); }} />
+      <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
-      <${MissionCard} />
+      ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} size="thin" /></section>` : html`<${MissionCard} />`}
+      <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
       <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} />
       <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
       <${Recent} onOpen=${(name) => soon(name)()} />
@@ -102,6 +127,7 @@ export function Home({ nav }) {
     <${TabBar} nav=${nav} on="home" onTop=${() => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" })} />
 
     <${OnboardingLayer} scroller=${scroller} />
+    ${hs.ad && html`<div class="ob-layer"><${WaitLine} line=${FLOW.video.title} /></div>`}
     <${CashoutLayer} />
     <${RouletteLayer} />
     ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}

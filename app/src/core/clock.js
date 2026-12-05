@@ -4,22 +4,25 @@
    They all start when the app opens, from the sample times of the design (the text in the Figma components), and run while it is open: going
    to another screen and back does not restart them. At 00:00:00 a countdown shows that for a second and then starts again from its full time,
    so there is always one running. One interval serves them all, and it stops while the page is hidden; each countdown works its text out from
-   the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left. */
+   the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left.
+   shift("convert", 3600) takes an hour off one (Convert sooner on the Home); at 00:00:00 it starts again from its full time, as always. */
 import { useState, useEffect } from "../../vendor/htm-preact.js";
 
 // where each one starts, in seconds
 export const START = {
-  convert: 3 * 3600 + 45 * 60,        // "Convert in" in the top bar (design: 3h 45m)
-  event: 22 * 3600 + 30 * 60,         // "Starts in" on the event banner (design: 22h:30m)
-  goal: 4 * 3600 + 15 * 60 + 25,      // today's goal (design: 04:15:25)
+  convert: 2 * 3600 + 25 * 60 + 15,   // "Converts to cash in" in the top bar (design: 02:25:15)
+  event: 22 * 3600 + 30 * 60,         // "Starts in" on the Events August card and the Treasure Trove (design: 22h:30m)
+  banner: 4 * 3600 + 15 * 60 + 25,    // the event banner's timer on the Home (design: 04:15:25)
+  boost: 15 * 60 + 25,                // the 2x coins, It's ON, on the Home of a player of a week (design: 00:15:25)
   july: 4 * 3600 + 15 * 60 + 25,      // the July event on Events, running now (design: 04:15:25)
   tournament: 22 * 3600 + 15 * 60 + 22,   // the weekly tournament on the Leaderboard (design: 22:15:22)
 };
 const t0 = Date.now();
+const ahead = {};   // seconds taken off a countdown (shift)
 
 /** seconds left on a countdown, now (it goes 2, 1, 0, then back to the full time) */
 function remaining(which, now = Date.now()) {
-  const total = START[which], elapsed = Math.floor((now - t0) / 1000);
+  const total = START[which], elapsed = Math.floor((now - t0) / 1000) + (ahead[which] || 0);
   return total - (elapsed % (total + 1));
 }
 
@@ -64,5 +67,8 @@ export function useRemaining(which, grain = 1) {
   return value;
 }
 
-/** the text of a countdown: <${Countdown} id="goal" /> */
+/** take secs off a countdown, now: every one on screen shows it at once */
+export function shift(which, secs) { ahead[which] = (ahead[which] || 0) + secs; tick(); }
+
+/** the text of a countdown: <${Countdown} id="banner" /> */
 export function Countdown({ id }) { return hms(useRemaining(id)); }

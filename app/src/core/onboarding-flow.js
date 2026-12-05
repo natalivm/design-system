@@ -636,7 +636,7 @@ export const FLOW = {
    "figma": "31803:14489",
    "native": null,
    "web": true,
-   "what": "Scrolled down, the card folds into one line (2X COINS, It's ON, the clock); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
+   "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
    "at": {
     "card": "on",
     "compact": true
@@ -701,7 +701,7 @@ export const FLOW = {
    "figma": "31920:111952",
    "native": null,
    "web": true,
-   "what": "Scrolled down, the offer with no video folds into one line, as the boost does: the no-wifi sign and Connecting… on the light pill. Back at the top it opens again.",
+   "what": "Scrolled down, the offer with no video folds into the thin bar, as the boost does: the no-wifi sign, the message and Connecting… on the light pill. Back at the top it opens again.",
    "at": {
     "card": "offer",
     "compact": true,
