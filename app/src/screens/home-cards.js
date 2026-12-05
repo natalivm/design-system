@@ -120,9 +120,9 @@ function WheelLights({ on }) {
    the Track at its full length and the Fill as long as the progress. The Roulette's wheel lights up once the Home is in place (WheelLights).
    boost: the onboarding's 2x coins are on, and the Tasks and Roulette tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7),
    as the ad does.
-   refresh: no free spins are left (core/roulette.js), and this is when the next comes back (ms, as Date.now()): the Roulette tile is still
-   (no lights) and its button says how long is left, the clock and the time, in place of Spin! (Figma No spins, Spin label). It still
-   opens the Roulette, where a spin by video is there. */
+   refresh: no spins are left (core/roulette.js: the round's spins by video and any free ones are gone), and this is when the next round
+   comes (ms, as Date.now()): the Roulette tile is still (no lights) and its button says how long is left, the clock and the time, in
+   place of Spin! (Figma No spins, Spin label). It still opens the Roulette, which says the same on its button. */
 export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost, refresh = null }) {
   const root = useRef(null);
   const ready = useEntered(root);
@@ -147,7 +147,7 @@ export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost, 
       <span class="count" style=${pos({ left: 220, top: 356 })}>${gems}/10</span>
       ${bar(34.84, 377, 165, gems, 10)}
     </button>
-    <button class=${"hm-btn hm-tile spin" + (out ? " out" : "")} style=${pos({ left: 706, width: 325 })} aria-label=${out ? `Roulette. A free spin in ${words(left)}.` : "Roulette. Spin!"} onClick=${press(onSpin)}>
+    <button class=${"hm-btn hm-tile spin" + (out ? " out" : "")} style=${pos({ left: 706, width: 325 })} aria-label=${out ? `Roulette. No spins left, more in ${words(left)}.` : "Roulette. Spin!"} onClick=${press(onSpin)}>
       <span class="ttl" style=${pos({ left: .5, width: 315 })}>Roulette</span>
       <span class="group">
         <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,var(--p-amber-400) 23.121%,var(--p-pink-450) 58.969%)"></span>

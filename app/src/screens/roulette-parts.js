@@ -9,7 +9,8 @@
      Pin       the pin at the top that says which section won; it ticks as the sections go by
      SuperSpin Spin 10 times for a SUPER SPIN, its Bar (SpinBar) and the flame
      SpinBar   Roulette/Super Spin bar (Spins = 0 to 10): the Progress bar (Part = Track, Fill) and the count inside it
-     Button    Spin it! (Video: the video icon; Free: the ribbon; Spinning: grey, it does not answer)
+     Button    Spin it! (Video: the video icon; Free: the ribbon; Spinning: grey, it does not answer; Clock: no spins left, the time
+               until the next round, and it does not answer)
      Footer    SPINS AVAILABLE, the Button and Close x
 
    They are in the Home's own system (home.css): Figma pixels times --u, placed with the numbers Figma gives (--x --y --w --h --fs on .f and
@@ -18,6 +19,7 @@
 import { html } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
 import { at, VideoIcon } from "../ui/onboarding-parts.js";
+import { ClockIcon } from "../ui/screen-head.js";
 import { SECTIONS, SLICE, SUPER, label } from "../core/roulette.js";
 
 const R = (f) => "assets/roulette/" + f;
@@ -136,19 +138,22 @@ export function SuperSpin({ x = 0, y = 0, count = 3 }) {
 
 /* ---------- Roulette/Button ----------
    Spin it!, 817 x 184. label: Label; video: Video, the video icon after the words (a spin a rewarded video pays for); free: Free, the
-   green ribbon on its left (a free spin); spinning: Spinning, grey, and it does not answer. One component in Figma, no variants */
-export function Button({ x = 0, y = 0, label: words = "Spin it!", video = false, free = false, spinning = false, onClick }) {
-  return html`<button class=${"f rl-btn" + (spinning ? " spinning" : "")} style=${at(x, y, 817, 184)} disabled=${spinning}
-      aria-label=${spinning ? words : words + (video ? ", watch a video" : free ? ", free spin" : "")} onClick=${spinning ? null : press(onClick || (() => {}))}>
+   green ribbon on its left (a free spin); spinning: Spinning, grey, and it does not answer; clock: Clock, no spins left: the clock before
+   the words, which are the time until the next round (02:45:35), and it does not answer. One component in Figma, no variants */
+export function Button({ x = 0, y = 0, label: words = "Spin it!", video = false, free = false, spinning = false, clock = false, onClick }) {
+  const off = spinning || clock;
+  return html`<button class=${"f rl-btn" + (spinning ? " spinning" : "") + (clock ? " wait" : "")} style=${at(x, y, 817, 184)} disabled=${off}
+      aria-label=${spinning ? words : clock ? "No spins left. More in " + words : words + (video ? ", watch a video" : free ? ", free spin" : "")} onClick=${off ? null : press(onClick || (() => {}))}>
     ${free && html`<span class="f rl-free" style=${at(-11, 60, 254, 64)}><svg viewBox="0 0 254 64" aria-hidden="true"><path d="M0 0H220L254 32L220 64H0Z" /></svg><span class="t c" style=${at(0, 1, 222, 62, 48)}>Free</span></span>`}
-    <span class="t c rl-lbl" style=${at(0, 54, 817, null, 60)}>${words}</span>
+    ${clock ? html`<span class="t rl-lbl rl-wait tick" style=${at(0, 54, 817, 76, 60)}><${ClockIcon} />${words}</span>` : html`<span class="t c rl-lbl" style=${at(0, 54, 817, null, 60)}>${words}</span>`}
     ${video && html`<${VideoIcon} x=${640} y=${61} w=${96} h=${62.57} />`}
   </button>`;
 }
 
 /* ---------- Roulette/Footer: SPINS AVAILABLE, the Button and Close x ----------
-   pop: a number that, when it changes, makes SPINS AVAILABLE pop (free spins have landed on it) */
-export function Footer({ x = 0, y = 0, spins = 0, button = {}, pop = 0, onClose }) {
+   spins: Spins, the spins left (free ones and those by video); pop: a number that, when it changes, makes SPINS AVAILABLE pop (free
+   spins have landed on it) */
+export function Footer({ x = 0, y = 0, spins = 3, button = {}, pop = 0, onClose }) {
   return html`<div class="f rl-foot" style=${at(x, y, 1080, 400)}>
     <p class=${"t c rl-spins" + (pop ? " pop" : "")} key=${"s" + pop} style=${at(0, 0, 1080, null, 48)}>SPINS AVAILABLE: ${spins}</p>
     <${Button} x=${131.5} y=${85} ...${button} />

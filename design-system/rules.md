@@ -87,7 +87,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   component is how they look.
 - **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion. The one that keeps
   going is the Roulette tile's wheel, lit as at a fair: its sections one after another and the bulbs on its rim in turns (`WheelLights`),
-  while there are free spins; with none left it is still and the tile counts down to the next (`No spins`).
+  while there are spins left; with none (the round is over) it is still and the tile counts down to the next round (`No spins`).
 - **Don't add elements that are not in the design.**
 
 ## Making a new component
