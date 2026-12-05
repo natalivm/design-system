@@ -12,7 +12,7 @@ export default {
     ...docs(
       "The sheet that comes up over the dimmed Home from its Cash out button, one per state: Earned (the money, Cash out and Keep " +
         "playing; at the cap, Limit message adds the red message), Pending (the Countdown while the last payout converts), Empty " +
-        "(nothing yet: Play games) and Success (the money on its way). Built of AmountHero or Countdown, InfoRow and the buttons; the " +
+        "(nothing yet: Play games) and Success (the money on its way, with Done alone). Built of AmountHero or Countdown, InfoRow and the buttons; the " +
         "words are the flow's.",
       "CashoutSheet",
     ),

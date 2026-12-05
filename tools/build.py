@@ -680,8 +680,9 @@ def _cashout_checks(f, bad, byid):
         if sc['wait'] > f['timers']['wait']: bad('%s: wait is longer than timers.wait (%d s)' % (where, f['timers']['wait']))
     if tuple(f['sheets']) != CASHOUT_SHEETS: bad('sheets must be %s, in that order' % ', '.join(CASHOUT_SHEETS))
     for k, sh in f['sheets'].items():
-        for field in ('eyebrow', 'amount', 'primary', 'secondary'):
+        for field in ('eyebrow', 'amount', 'primary'):
             if not sh.get(field): bad('sheets.%s needs %s' % (k, field))
+        if 'secondary' not in sh or sh['secondary'] == '': bad('sheets.%s: secondary is the second button\'s words, or null for none' % k)
         if sh['amount'] not in ('{amount}', '{wait}'): bad('sheets.%s: amount is {amount} or {wait}' % k)
     for i, e in enumerate(f['history']['entries']):
         if e['status'] not in f['history']['status']: bad('history entry %d: status "%s" is not one of %s' % (i, e['status'], ', '.join(f['history']['status'])))
@@ -807,11 +808,11 @@ def cashout_flow():
            '/// The cash-out\'s words and numbers, the same ones the web app reads (app/src/core/cashout-flow.js). The Figma page',
            '/// "%s" draws every state; this is what the screens say in them.' % f['figma']['page'], 'enum CashoutFlow {']
     out += [I + '/// What one sheet says. The amount is money, or the clock (3:14:03) when showsClock.',
-            I + 'struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }',
+            I + 'struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String?; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }',
             I + 'enum Sheets {']
     for k, sh in f['sheets'].items():
         out.append(I * 2 + 'static let %s = Sheet(eyebrow: %s, sub: %s, primary: %s, secondary: %s, showsHistory: %s, showsInfo: %s, showsClock: %s)'
-                   % (k, _swift_str(sh['eyebrow']), opt(sh['sub']), _swift_str(sh['primary']), _swift_str(sh['secondary']),
+                   % (k, _swift_str(sh['eyebrow']), opt(sh['sub']), _swift_str(sh['primary']), opt(sh['secondary']),
                       'true' if sh['history'] else 'false', 'true' if sh['info'] else 'false', 'true' if sh['amount'] == '{wait}' else 'false'))
     out += [I + '}'] + txt(I, 'cashing', f['cashing'], 'The Cash out button while the payout is on its way.') + [I + _swift_text('historyPill', f['historyPill'])]
     out += txt(I, 'info', f['info'], 'The info row; convert is the Home\'s Convert in time as a phrase, "3h 45m".') + txt(I, 'limit', f['limit'], 'The red message at the cap.') + ['']

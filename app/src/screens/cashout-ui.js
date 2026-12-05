@@ -180,7 +180,7 @@ export function SheetFrame({ label, layer = false, children }) {
 }
 
 /** CashoutSheet: what the sheet holds. State = Earned (the money: Cash out), Pending (the Countdown card while the last payout converts),
-    Empty (nothing yet: Play games) or Success (the money on its way: Done); limit: the cap's message (Figma's Limit message), on Earned.
+    Empty (nothing yet: Play games) or Success (the money on its way: Done, its one button); limit: the cap's message (Figma's Limit message), on Earned.
     The words are the flow's (FLOW.sheets[state]); amount, time and left, and convert (the Home's "Convert in", "3h 45m") are given.
     cashing: Cash out spins and the rest does not answer. */
 export function CashoutSheet({ state, limit = false, amount, time, left, convert, cashing = false, onHistory = nop, onPrimary = nop, onSecondary = nop }) {
@@ -193,7 +193,7 @@ export function CashoutSheet({ state, limit = false, amount, time, left, convert
       <button type="button" class="co-btn co-btn-filled co-btn-full" disabled=${cashing} aria-busy=${cashing ? "true" : null} onClick=${press(onPrimary)}>
         ${cashing ? html`<span class="co-spinner" aria-hidden="true"></span>${FLOW.cashing}` : sh.primary}
       </button>
-      <button type="button" class="co-btn" aria-disabled=${cashing ? "true" : null} onClick=${cashing ? null : press(onSecondary)}>${sh.secondary}</button>
+      ${sh.secondary && html`<button type="button" class="co-btn" aria-disabled=${cashing ? "true" : null} onClick=${cashing ? null : press(onSecondary)}>${sh.secondary}</button>`}
     </div>
   </div>`;
 }
@@ -214,5 +214,5 @@ function Sheet({ s }) {
   return html`<${CashoutSheet} state=${m === "limit" ? "earned" : m} limit=${m === "limit"} amount=${fmt.cash(success ? s.paid || 0 : s.balance)}
     time=${clock(left)} left=${left} convert=${hm(convert)} cashing=${s.cashing}
     onHistory=${() => cashout.history()} onPrimary=${success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames()}
-    onSecondary=${success ? () => cashout.done() : () => cashout.close()} />`;
+    onSecondary=${() => cashout.close()} />`;
 }

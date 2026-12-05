@@ -19,7 +19,7 @@
     "CashoutSheet / State=Earned": { "id": "31324:2649", "size": [1080, 1320], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
     "CashoutSheet / State=Pending": { "id": "31324:2679", "size": [1080, 1135], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
     "CashoutSheet / State=Empty": { "id": "31324:2694", "size": [1080, 1210], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
-    "CashoutSheet / State=Success": { "id": "31324:2710", "size": [1080, 968], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "CashoutSheet / State=Success": { "id": "31324:2710", "size": [1080, 826], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
     "HistorySheet": { "id": "31630:830", "size": [1080, 1077], "props": {}, "code": "HistorySheet() in a SheetFrame() in app/src/screens/cashout-ui.js; .co-sheet, .co-hh, .co-list in app/cashout.css" }
   }
 }
