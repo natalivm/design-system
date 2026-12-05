@@ -15,7 +15,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 
 | Component | In the app |
 |---|---|
-| `Home/Top strip` | `TopStrip()`, `app/src/screens/home-cards.js` (the Home's header, and the still copy the referral's "cash lands" popup shows); `.hm-head`, `.hm-strip`, `.hm-cash` |
+| `Home/Top strip` (`Zero`: the grey Cash out button at $0.00, nothing to cash out) | `TopStrip()` (`zero`), `app/src/screens/home-cards.js` (the Home's header, and the still copy the referral's "cash lands" popup shows); `.hm-head`, `.hm-strip`, `.hm-cash`, `.hm-cash.zero` (in `app/cashout.css`) |
 | `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` (the timer pill), the box hops (`.box-hop` in `app/trove.css`) |
 | `Trove/Emerald bar` (`Count`) | `EmeraldBar()` in `app/src/ui/emerald-bar.js`, on the Home event banner and the Events August card; `.emb` in `app/trove.css` |
 | `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` |

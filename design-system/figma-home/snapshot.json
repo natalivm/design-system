@@ -220,11 +220,11 @@
     },
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "TopStrip() in app/src/screens/home-cards.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
-      "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
+      "code": "TopStrip() in app/src/screens/home-cards.js (zero: Zero); .hm-head, .hm-strip, .hm-cash in app/home.css, .hm-cash.zero (the grey button at $0.00, blue/100 with an alpha/navy-350 50% shadow) in app/cashout.css; Convert in counts down from START.convert in app/src/core/clock.js",
+      "props": {"Balance": "5,900,378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out", "Zero": false},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:home/surface/page #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 46, "box": [0, 22, 1038, 170]},
-        {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #053183", "box": [15, 51, 270, 66]},
+        {"k": "text", "name": "balance", "chars": "5,900,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:home/text/ink #053183", "box": [15, 51, 268, 66]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:amber/400 #ea7e00", "box": [250.3, 108.5, 26, 82]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [248.9, 108.5, 26, 82]},
         {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:home/text/ink #053183", "box": [15, 121, 254, 56]},
