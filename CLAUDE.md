@@ -13,6 +13,8 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
 - A progress bar is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`, `Trove/Progress bar`)
   with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part, so changing it there changes every bar of that
   feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an override stops it following).
+- The event's emerald bar (the emerald, the Trove bar and the count) is one component, `Trove/Emerald bar`, shared by the Home event
+  banner and the Events August card (`EmeraldBar` in `app/src/ui/emerald-bar.js`).
 
 ## Figma: screens and states
 
@@ -30,7 +32,11 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
   100), not one-off sizes. Plus Jakarta Sans comes in two weights only: Medium (500) for running text and Bold (700) for
-  emphasis; no Regular, SemiBold, ExtraBold or italic.
+  emphasis; no Regular, SemiBold, ExtraBold or italic. Titles and big numbers are Baloo, on the `Display` styles; QUARTZO is gone from the file.
+- **No new font sizes.** A text takes the nearest size of the scale, never one in between or a new one. Every time a feature is added
+  or changed, unify its type, in Figma and in the app: every text on a text style of the scale, Plus Jakarta Sans only Medium or Bold,
+  and the app's sizes (`--fs`, `font-size: calc(N * var(--u))`) on the scale too. `python3 tools/figma_home_sync.py check` fails on a
+  size off the scale.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
   (`python3 tools/figma_home_sync.py check`).

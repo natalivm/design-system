@@ -16,7 +16,7 @@
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
 .screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
-.screen.ev { --u: calc(100cqw / 1074); --ev-card: var(--p-blue-650); --ev-soon: var(--p-blue-300); }
+.screen.ev { --u: calc(100cqw / 1074); --ev-card: var(--p-blue-650); --ev-soon: var(--p-blue-300); --ev-pill: var(--p-pink-500); }
 .screen.ld { --u: calc(100cqw / 1080); }
 .fig .clock { display: block; fill: currentColor; }
 
@@ -52,45 +52,20 @@
 .ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
-/* August, the Treasure Trove (Figma "The $4,000 Treasure Trove 1" is a picture under a radial gradient that covers it: the gradient is all
-   that shows) */
-.ev-art.aug { background: radial-gradient(calc(760.6 * var(--u)) calc(422 * var(--u)) at calc(548 * var(--u)) calc(207.5 * var(--u)), var(--p-green-400), var(--p-teal-500) 50%, var(--p-teal-600)); }
-.ev-box-shadow { border-radius: 50%; background: var(--p-teal-600); }
-.ev-shade, .ev-more { filter: drop-shadow(0 calc(2.2 * var(--u)) calc(4.34 * var(--u)) var(--p-alpha-black-40)); }
-.ev-more { white-space: pre; }
-.ev-track { border-radius: calc(36 * var(--u)); background: var(--tt-ink); }
-.ev-fill { border-radius: calc(36 * var(--u)) 0 0 calc(36 * var(--u)); background: var(--tt-fill); }
-/* white with a 3 px teal/700 outline outside the letters (a stroke twice as wide, drawn under the fill) */
-.ev-art .ev-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--tt-ink); paint-order: stroke fill; }
+/* August, the Treasure Trove: the Home event banner's pictures, its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.
+   The words in bold on the cards: Get more emeralds, Get more tickets */
+.ev-art .t.bold { font-weight: 700; }
 
 /* July, the Lucky Draw */
 .ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }
-.ev-line { line-height: 1.05; }
+.ev-pill { border-radius: calc(107 * var(--u)); background: var(--ev-pill); }   /* Get more tickets */
 .ev-x2 { border-radius: calc(72 * var(--u)); background: var(--p-purple-800); }
 .ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); letter-spacing: calc(-.62 * var(--u)); }
 
 /* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
-   The mystery box hops now and then: a crouch, up, down with a squash, a little bounce, then still for a while; its shadow shrinks and
-   fades while it is up. The Lucky Draw tickets are drawn every few seconds: a crouch, a jump with a full flip, a landing with a squash
-   and a wobble; as they land the x2 pops, and a shine runs over the tickets (a light band, cut to their shape by their own picture).
-   Both keep Figma's place, size and turn (the box is turned 5.25 degrees), the motion is on top. */
-.ev-box { rotate: -5.25deg; }   /* the turn, about the middle as in Figma; the hop is on the picture inside, from its bottom */
-.ev-box > img { width: 100%; height: 100%; transform-origin: 50% 100%; }
-.fig.go .ev-box > img { animation: ev-hop 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
-.fig.go .ev-box-shadow { animation: ev-hop-shadow 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
-@keyframes ev-hop {
-  0%, 58%, 100% { translate: 0 0; scale: 1 1; }
-  64% { translate: 0 0; scale: 1.05 .94; }
-  74% { translate: 0 calc(-34 * var(--u)); scale: .97 1.04; }
-  83% { translate: 0 0; scale: 1.06 .93; }
-  89% { translate: 0 calc(-9 * var(--u)); scale: .99 1.01; }
-  95% { translate: 0 0; scale: 1.01 .99; }
-}
-@keyframes ev-hop-shadow {
-  0%, 58%, 64%, 83%, 95%, 100% { scale: 1; opacity: 1; }
-  74% { scale: .8; opacity: .7; }
-  89% { scale: .95; opacity: .92; }
-}
+   The Lucky Draw tickets are drawn every few seconds: a crouch, a jump with a full flip, a landing with a squash and a wobble; as they
+   land the x2 pops, and a shine runs over the tickets (a light band, cut to their shape by their own picture). They keep Figma's place
+   and size, the motion is on top. The August box hops as on the Home banner (.box-hop, trove.css). */
 .ev-tickets { transform-origin: 50% 75%; }
 .ev-tickets > img, .ev-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ev-shine {
@@ -98,33 +73,34 @@
   background: linear-gradient(110deg, transparent 42%, var(--p-alpha-white-40) 47%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 53%, transparent 58%) 100% 0 / 300% 100% no-repeat;
   opacity: 0;
 }
-.fig.go .ev-tickets { animation: ev-draw 3.6s linear .9s infinite; }
-.fig.go .ev-shine { animation: ev-shine 3.6s linear .9s infinite; }
-.fig.go .ev-x2, .fig.go .ev-x2-text { animation: ev-x2-pop 3.6s linear .9s infinite; }
+/* the draw plays first at 2.3s, then every 7s: 2s of motion (flip, shine, x2) and 5s of rest */
+.fig.go .ev-tickets { animation: ev-draw 7s linear 2.3s infinite; }
+.fig.go .ev-shine { animation: ev-shine 7s linear 2.3s infinite; }
+.fig.go .ev-x2, .fig.go .ev-x2-text { animation: ev-x2-pop 7s linear 2.3s infinite; }
 .ev-x2 { transform-origin: 50% 50%; }
 .ev-x2-text { transform-origin: 50% calc(45.5 * var(--u)); }
 @keyframes ev-draw {
-  0%, 40% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: ease-in-out; }
-  47% { translate: 0 calc(10 * var(--u)); scale: 1.05 .94; rotate: 2deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  59% { translate: 0 calc(-52 * var(--u)); scale: .97 1.04; rotate: -4deg; transform: perspective(calc(1400 * var(--u))) rotateY(180deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  70% { translate: 0 0; scale: 1.08 .91; rotate: -2deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
-  76% { translate: 0 calc(-12 * var(--u)); scale: .98 1.03; rotate: 2.5deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-in; }
-  82% { translate: 0 0; scale: 1.03 .97; rotate: -1deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
-  88%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); }
+  0% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: ease-in-out; }
+  3.6% { translate: 0 calc(10 * var(--u)); scale: 1.05 .94; rotate: 2deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  9.8% { translate: 0 calc(-52 * var(--u)); scale: .97 1.04; rotate: -4deg; transform: perspective(calc(1400 * var(--u))) rotateY(180deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  15.4% { translate: 0 0; scale: 1.08 .91; rotate: -2deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  18.5% { translate: 0 calc(-12 * var(--u)); scale: .98 1.03; rotate: 2.5deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-in; }
+  21.6% { translate: 0 0; scale: 1.03 .97; rotate: -1deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  24.7%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); }
 }
 @keyframes ev-shine {
-  0%, 74% { opacity: 0; background-position: 100% 0; }
-  76% { opacity: 1; background-position: 100% 0; }
-  92% { opacity: 1; background-position: 0 0; }
-  94%, 100% { opacity: 0; background-position: 0 0; }
+  0%, 17.5% { opacity: 0; background-position: 100% 0; }
+  18.5% { opacity: 1; background-position: 100% 0; }
+  26.7% { opacity: 1; background-position: 0 0; }
+  27.8%, 100% { opacity: 0; background-position: 0 0; }
 }
 @keyframes ev-x2-pop {
-  0%, 68%, 86%, 100% { scale: 1; }
-  73% { scale: 1.22; animation-timing-function: ease-out; }
-  79% { scale: .94; }
-  83% { scale: 1.04; }
+  0%, 14.4%, 23.7%, 100% { scale: 1; }
+  17% { scale: 1.22; animation-timing-function: ease-out; }
+  20.1% { scale: .94; }
+  22.1% { scale: 1.04; }
 }
-@media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
 .ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
 .ev-art.soon .t { font-weight: 500; line-height: calc(50 * var(--u)); }

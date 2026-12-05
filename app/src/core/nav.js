@@ -106,7 +106,10 @@ export function createNav(layersEl, routes) {
       if (!on) return; on = false;
       const done = dx > w() * .33;
       top.classList.remove("drag"); below.classList.remove("drag");
-      top.style.transform = done ? "translateX(100%)" : ""; below.style.transform = ""; below.style.filter = "";
+      top.style.transform = done ? "translateX(100%)" : "";
+      // let go far enough: the screen below goes on to its place from where the finger left it (not back under, to slide in again)
+      if (done) below.classList.remove("under");
+      below.style.transform = ""; below.style.filter = "";
       if (done) { swiped = true; setTimeout(() => history.back(), 360); }
     };
     edge.addEventListener("touchend", end); edge.addEventListener("touchcancel", end);
@@ -126,7 +129,8 @@ export function createNav(layersEl, routes) {
       history.replaceState(null, "", "#" + parent); sync();
     },
   };
-  window.addEventListener("popstate", sync);
+  // a back the browser has already animated (Safari's swipe, Chrome's back gesture) is not slid a second time
+  window.addEventListener("popstate", (e) => { if (e.hasUAVisualTransition) swiped = true; sync(); });
   sync();
   return api;
 }
