@@ -6,6 +6,7 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer, debug } from "./core/debug.js";
 import { SCENARIOS, player, startAs } from "./core/player.js";
 import { onboarding } from "./core/onboarding.js";
+import { FLOW as FLOW_OB } from "./core/onboarding-flow.js";
 import { cashout } from "./core/cashout.js";
 import { FLOW as CASHOUT } from "./core/cashout-flow.js";
 import { embed, startEmbed } from "./core/embed.js";
@@ -56,7 +57,11 @@ player.subscribe(scenarios);
 
 // where to start the first-time player's onboarding from, as the prototype's menu had it
 const ob = (label, scenario) => ({ label, pick: onboarding.on && onboarding.state.scenario === scenario, run: () => { player.set("first"); onboarding.start(scenario); if (nav.path !== "/") nav.go("/"); } });
-const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [ob("First launch", "first"), ob("Second task", "progress"), ob("Push notification", "push"), ob("All missions done", "complete")] });
+// the flow's scenarios (design-system/onboarding-flow.json). "No ad available": no rewarded video loads (as when the ad network has none):
+// the video icons go and the 2x coins offer cannot be taken (the states A1 and A2)
+const onboardingGroup = () => debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: [
+  ...Object.entries(FLOW_OB.scenarios).map(([id, sc]) => ob(sc.name, id)),
+  { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
 onboardingGroup();
 onboarding.subscribe(onboardingGroup);
 

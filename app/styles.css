@@ -94,10 +94,10 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- the debug dashboard: the "i" at the bottom left, above the Home's tab bar and its Home icon, on every screen; its menu opens above it ----------
    --hu is one Figma pixel of the Home (home.css, which is 1074 wide and at most 560 px), --dbg-y the height of the Home's tab bar: 2 + 10 + 141.64
-   of those and the home-bar room under it (at least 75). The "i" is out of the way while the "Who is playing?" sheet or one of the onboarding's two full screens is up. */
+   of those and the home-bar room under it (at least 75). The "i" is out of the way while the "Who is playing?" sheet is up. */
 :root { --hu: calc(min(100vw, 560px) / 1074); --dbg-y: calc(153.64 * var(--hu) + max(var(--safe-b), 75 * var(--hu))); }
 .dbg-btn { position: absolute; z-index: 700; left: calc(max(0px, (100vw - 560px) / 2) + 132.5 * var(--hu) - 22px); bottom: var(--dbg-y); padding: 0; }
-#app:has(.sheet-wrap) .dbg-btn, #app:has(.obx .full) .dbg-btn { visibility: hidden; }
+#app:has(.sheet-wrap) .dbg-btn { visibility: hidden; }
 /* the Leaderboard pins your row over its tabs (226 tall, 5 above them, leaders.css): while it is the screen in front, the "i" and its menu
    sit 14 above that row instead of on it */
 #app:has(.layer.on:not(.under, .hide, .leave) .screen.ld) { --dbg-y: calc((153.64 + 245) * var(--hu) + max(var(--safe-b), 75 * var(--hu))); }
