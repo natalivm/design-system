@@ -23,10 +23,11 @@ export const VideoIcon = ({ x, y, w = 56, h = 37 }) => html`<svg class="f ob-vid
   <path class="play" d="M39.13 15.57C40.81 16.77 40.81 19.27 39.13 20.46L27.81 28.51C25.82 29.92 23.07 28.5 23.07 26.06V9.97C23.07 7.54 25.82 6.12 27.81 7.53Z" />
 </svg>`;
 
-/** the one action button: blue GO!, green Claim! (with the video icon when it plays one); the tasks' size (307 x 91) or the big one (324 x 107) */
-export function Button({ x, y, big, tone, label, ad, onClick, disabled, coach, flyId }) {
+/** the one action button: blue GO!, green Claim! (with the video icon when it plays one); the tasks' size (307 x 91) or the big one (324 x 107).
+    hint: it lights up every few seconds to say tap it (a pop, a ring and a shine: .ob-btn.hint in app/onboarding.css) */
+export function Button({ x, y, big, tone, label, ad, hint, onClick, disabled, coach, flyId }) {
   const w = big ? 324 : 307, h = big ? 107 : 91;
-  return html`<button class=${"f ob-btn " + tone + (ad ? " ad" : "")} style=${at(x, y, w, h)} data-coach=${coach} data-fly=${flyId}
+  return html`<button class=${"f ob-btn " + tone + (ad ? " ad" : "") + (hint ? " hint" : "")} style=${at(x, y, w, h)} data-coach=${coach} data-fly=${flyId}
       disabled=${disabled} aria-label=${ad ? label + ", watch a video" : label} onClick=${press(onClick)}>
     <span class="lbl">${label}</span>${ad ? html`<${VideoIcon} x=${0} y=${0} />` : null}
   </button>`;

@@ -33,6 +33,13 @@
 .ob-btn:disabled { cursor: default; }
 .ob-btn:focus-visible { outline: 2px solid var(--h-ob-text); outline-offset: 2px; }
 .ob-btn .ob-vid { position: relative; left: auto; top: auto; flex: none; }
+/* the hint: Task 2's Claim! with the video icon lights up to say tap it, as the Treasure Trove's Open button does (tt-open-pop and
+   tt-open-shine in trove.css): a pop, a ring going out and a light running across, the same motion at the same speed, here every 3.4s
+   (1.36s of it, then rest) from .6s after it shows */
+.ob-btn.hint { overflow: hidden; animation: ob-hint-pop 3.4s linear .6s infinite; }
+.ob-btn.hint::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  animation: ob-hint-shine 3.4s linear .6s infinite; }
 .ob-vid { overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) 0 var(--h-ob-video-shadow)); }
 .ob-vid .bg { fill: var(--p-white); stroke: var(--h-ob-video-rim); stroke-width: 2; }
 .ob-vid .play { fill: var(--h-ob-video-play); }
@@ -133,8 +140,24 @@
 @keyframes ob-tap { 0%, 100% { transform: none; } 45% { transform: translate(calc(-12 * var(--u)), calc(-16 * var(--u))) scale(.94); } }
 @keyframes ob-throb { 0%, 100% { transform: none; } 50% { transform: scale(1.04) rotate(-2deg); } }
 @keyframes ob-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes ob-hint-pop {
+  0% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--h-ob-claim) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  8% { scale: 1.08; animation-timing-function: ease-in-out; }
+  16% { scale: .98; animation-timing-function: ease-in-out; }
+  24% { scale: 1.03; animation-timing-function: ease-in-out; }
+  32% { scale: 1; }
+  40% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--h-ob-claim) 0%, transparent); }
+  40.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes ob-hint-shine {
+  0%, 4% { opacity: 0; background-position: 100% 0; }
+  6% { opacity: 1; background-position: 100% 0; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  34% { opacity: 1; background-position: 0 0; }
+  36%, 100% { opacity: 0; background-position: 0 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .ob-card, .ob-art, .ob-dots i, .ob-dots img, .ob-in, .ob-claimed, .ob-star, .ob-star .word, .ob-hole, .ob-line, .ob-hand, .ob-intro, .ob-wait, .ob-pop-art .sparks { animation: none !important; }
+  .ob-card, .ob-art, .ob-dots i, .ob-dots img, .ob-in, .ob-claimed, .ob-star, .ob-star .word, .ob-hole, .ob-line, .ob-hand, .ob-intro, .ob-wait, .ob-pop-art .sparks,
+  .ob-btn.hint, .ob-btn.hint::after { animation: none !important; }
   .ob-card, .ob-mv, .ob-pop, .ob-pop-body, .ob-in { transition: none; }
 }
 

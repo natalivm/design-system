@@ -40,7 +40,8 @@ export const FLOW = {
    "icon": "domino",
    "coins": 1000,
    "fly": 12,
-   "coach": true
+   "coach": true,
+   "hint": true
   },
   {
    "id": "watersort",
@@ -49,7 +50,8 @@ export const FLOW = {
    "icon": "watersort",
    "coins": 1000,
    "fly": 12,
-   "coach": false
+   "coach": false,
+   "hint": false
   }
  ],
  "store": "Opening {game} in the App Store…",
@@ -332,7 +334,7 @@ export const FLOW = {
    "figma": "31803:14514",
    "native": null,
    "web": true,
-   "what": "Back on the Home the task is done: Claim! with the video icon.",
+   "what": "Back on the Home the task is done: Claim! with the video icon, lighting up every few seconds (a pop, a ring and a shine, as the Treasure Trove's Open button) to say tap it.",
    "at": {
     "task": 1,
     "status": "claim"
