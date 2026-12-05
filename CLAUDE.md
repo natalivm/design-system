@@ -40,7 +40,7 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
   only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100` for titles
-  and emphasis; `Baloo/Regular/52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
+  and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
   comes in Medium (500) and Bold (700) only; no Regular, SemiBold, ExtraBold or italic, and no Nunito. QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
   Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). Every time a feature is added or

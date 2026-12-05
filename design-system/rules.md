@@ -57,14 +57,14 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Type
 
 - **Every text layer uses a text style** from the library. The styles are named font / weight / size (Figma pixels), not by feature,
-  and there are only these sixteen: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`,
-  `60`, `72`, `100` for titles and emphasis; `Baloo/Regular/52`, `60`, `72`, `100` for the big Baloo titles and numbers (the app draws
+  and there are only these seventeen: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`,
+  `60`, `72`, `100` for titles and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers (the app draws
   them with Baloo 2 ExtraBold); `Pixelify/Bold/28`.
 - **Plus Jakarta Sans in two weights only:** Medium (500) and Bold (700). No Regular, SemiBold, ExtraBold or italic, and no Nunito.
   QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
   Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). A style is added only when a new
-  design needs one the scale cannot give (Bold 42 came with the new Home).
+  design needs one the scale cannot give (Bold 42 and Baloo 48 came with the new Home).
 - **A smaller copy keeps its style:** an instance drawn smaller has its shapes scaled and its words on a smaller style of the scale
   (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/52`), never a scaled text off the scale.
 - **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
