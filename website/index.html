@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>BestPlay Design System</title>
-<meta name="description" content="The BestPlay design system: the referral prototype and the onboarding and the cash out state by state, in Figma, the web app and the native app. Kept in sync with Figma.">
+<meta name="description" content="The BestPlay design system: the onboarding, the cash out and the referral program, played in the web app, in Figma and the native app. Kept in sync with Figma.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075c46'/%3E%3Cpath d='M11 20.5c0 1.9 2.2 3.2 5 3.2s5-1.3 5-3.4c0-2.2-1.8-3-4.6-3.6-2.4-.5-3.6-1-3.6-2.3 0-1.4 1.5-2.3 3.4-2.3 2 0 3.4.9 3.7 2.4m-4.2-4.6v-2m0 16v-2' stroke='%238df06f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <!-- The phone version installs as an app (manifest.webmanifest, sw.js, icons/): Chrome's menu, "Install app". The theme colour is
@@ -993,7 +993,7 @@ main { padding-top: 28px; }
 .m-back::before { content: ""; position: absolute; top: 5px; left: 5px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .m-back:active::before { background: rgba(0, 0, 0, .62); }
 .m-back { transition: opacity .2s ease; }
-/* a prototype with a Back of its own in this corner is the one Back (tools/src/kit.js, K.chrome): this one steps aside */
+/* while the app shows a Back of its own in this corner (a page after its Home), that is the one Back (tools/src/kit.js, K.chrome): this one steps aside */
 .m-back.away { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
 .m-back:focus-visible { outline: none; }
 .m-back:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
@@ -1060,7 +1060,7 @@ main { padding-top: 28px; }
     <div>
       <p class="eyebrow" id="synced">Synced with Figma</p>
       <h1>One system for every BestPlay screen.</h1>
-      <p class="lede">The onboarding and the cash out, played in the web app itself, and the referral prototype. Kept in sync with Figma.</p>
+      <p class="lede">The onboarding, the cash out and the referral program, played in the web app itself. Kept in sync with Figma.</p>
       <ul class="counts" id="counts"></ul>
       <div class="acts hero-acts" style="margin-left:0;margin-top:28px">
         <a class="gobtn" href="#onboarding">Prototypes</a>
@@ -1352,8 +1352,8 @@ main { padding-top: 28px; }
     <a href="#referral" data-sub="referral">Referral</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding and the cash out are the web app itself (app/), framed in the prototypes' phone with the flow's scenarios and Play
-     beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html; a flow in FLOW_FILES in tools/build.py needs its section here). -->
+<!-- The onboarding, the cash out and the referral program are the web app itself (app/), framed in a phone with the flow's scenarios
+     and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html; a flow in FLOW_FILES in tools/build.py needs its section here). -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
   <article class="panel proto-panel">
     <div class="proto-head">
@@ -1372,13 +1372,13 @@ main { padding-top: 28px; }
     <iframe class="proto-frame" title="Cash out in the web app" src="prototype/webapp.html?flow=cashout" loading="lazy"></iframe>
   </article>
 </section>
-<section class="page proto-sec" data-page="referral" data-label="Referral flow" data-phone-desc="The $20 invite banner on Home, the invite hub with a code to copy, and the share sheet." hidden>
+<section class="page proto-sec" data-page="referral" data-label="Referral flow" hidden>
   <article class="panel proto-panel">
     <div class="proto-head">
       <h2>Referral</h2>
-      <p class="desc">$20 per friend through 7 milestones: share a code, redeem a friend's, claim cash as friends play, collect the welcome bonus.</p>
+      <p class="desc">The web app itself. $20 per friend through 7 milestones: share a code, redeem a friend's, claim cash as friends play, collect the welcome bonus.</p>
     </div>
-    <iframe class="proto-frame" title="Referral prototype" src="prototype/referral.html" loading="lazy"></iframe>
+    <iframe class="proto-frame" title="Referral in the web app" src="prototype/webapp.html?flow=referral" loading="lazy"></iframe>
   </article>
 </section>
   </div>
@@ -1395,15 +1395,14 @@ main { padding-top: 28px; }
 
 <!-- ============================ PHONE VERSION ============================
      Shown instead of everything above on a phone (see "Phone version" in the styles). The list is drawn from the
-     .proto-sec sections of the Prototypes page: their heading, their description (or data-phone-desc, where the phone
-     covers less than the page does) and the src of their frame.
+     .proto-sec sections of the Prototypes page: their heading, their description and the src of their frame.
      Auto and Manual are links to #<page>/auto and #<page>/manual; that opens the prototype full screen as
      prototype/<file>?play=auto|manual, which tools/src/kit.js reads. Back is the browser's back, or the button over the prototype's top-left corner. -->
 <div class="m-app" id="m-app" role="main" aria-labelledby="m-h">
   <header class="m-head">
     <p class="eyebrow">BestPlay Design System</p>
     <h1 id="m-h">Prototypes</h1>
-    <p class="m-lede">Auto plays one by itself. Manual lets you tap through it. The onboarding and the cash out are the web app itself.</p>
+    <p class="m-lede">Auto plays one by itself. Manual lets you tap through it. Each one is the web app itself.</p>
   </header>
   <ul class="m-items" id="m-items"></ul>
 </div>
@@ -1433,13 +1432,12 @@ main { padding-top: 28px; }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  // one row per prototype section: its name, its sentence, and the file its frame loads. The sentence is the page's own,
-  // unless the section says the phone version covers less (data-phone-desc): there is no scenario panel on a phone.
+  // one row per prototype section: its name, its sentence (the page's own), and the file its frame loads
   [].forEach.call(document.querySelectorAll(".proto-sec"), function (sec) {
     var id = sec.getAttribute("data-page"), h = sec.querySelector("h2"), d = sec.querySelector(".desc"), f = sec.querySelector("iframe");
     if (!id || !h || !f || !f.getAttribute("src")) return;
     var p = byId[id] = { id: id, name: h.textContent.trim(), src: f.getAttribute("src") };
-    var li = el("li", "m-item"), txt = el("div"), sentence = sec.getAttribute("data-phone-desc") || (d ? d.textContent.trim() : "");
+    var li = el("li", "m-item"), txt = el("div"), sentence = d ? d.textContent.trim() : "";
     txt.appendChild(el("h2", null, p.name));
     if (sentence) txt.appendChild(el("p", null, sentence));
     var btns = el("div", "m-btns");
@@ -1471,7 +1469,7 @@ main { padding-top: 28px; }
   }
   // Removing the frame ends the prototype, so an Auto run stops with it.
   function clear() { if (frame) { frame.remove(); frame = null; } back.classList.remove("away"); }
-  // a prototype that draws its own Back says so (K.chrome in tools/src/kit.js): this one steps aside while it does
+  // while the app in the frame shows a Back of its own, the page says so (K.chrome in tools/src/kit.js): this one steps aside
   window.addEventListener("message", function (e) {
     if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data && e.data.kit === "chrome") back.classList.toggle("away", !!e.data.back);
   });

@@ -1,11 +1,11 @@
 /* What the referral program looks like in the app (the logic is core/referral.js, a small state machine; these only draw what it says and
    call its actions): the invite banner on the Home, the three pages (the invite hub with My referrals, a friend's page, the welcome bonus)
-   and the layer over everything with the share sheet (only where the browser has no share menu of its own), the popups and the notification. It is the Referral prototype's own design
-   (tools/src/referral.html) built from the design system's tokens, at real size: the pages are fluid like any native screen, the banner
+   and the layer over everything with the share sheet (only where the browser has no share menu of its own), the popups and the notification, and
+   the story Play taps through (referralStory). It is the Figma page "Referral Program v2", built from the design system's tokens, at real size: the pages are fluid like any native screen, the banner
    is Home-shaped (sizes are Figma pixels, home.css) and the popups are the design system's Popup (the rules in app/referral.css are
    popup.css with `.rfx ` in front). referral.css has all the styles. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { referral, hooks, FR, ME, MY_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
+import { referral, hooks, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
 import { money } from "../core/onboarding.js";
 import { player } from "../core/player.js";
 import { press, BackIcon } from "../ui/kit.js";
@@ -436,3 +436,75 @@ function Push({ s, nav }) {
 }
 
 function Fragment({ children }) { return children; }
+
+/* ---------- Play: the story, tapped through ----------
+   What a player would tap now, for the website's web-app page (core/embed.js, tools/src/kit.js taps it): a control, null to wait, or "done".
+   It follows the story's chapters (core/referral.js), one goal each, with the same buttons as someone playing by hand. What nobody taps
+   (a friend joins, a week passes) Play makes happen itself with act(id), the debug menu's own, after a pause so the screen before it can be
+   seen; the toast says what happened. nav says which page is on top. */
+export function referralStory(nav, act) {
+  const q = (sel) => document.querySelector(".layer.on " + sel) || null;   // on the page on top, not the one sliding away under it
+  const top = (sel) => document.querySelector(sel);                       // the layer over every page: the popups, the sheet, the push
+  let atCh = -1, at = 0, read = 0;
+  const fire = (c, id) => {
+    const now = Date.now();
+    if (atCh !== c) { atCh = c; at = now; }
+    if (now - at < 1800) return null;
+    at = now; act(id); return null;
+  };
+  const route = () => ({ "/referral": "hub", "/referral/friend/:n": "pass", "/referral/welcome": "welcome" })[(nav.route && nav.route.pattern) || ""] || "home";
+  const friendBtn = (n) => [...document.querySelectorAll(".layer.on .rf-fr")].find((b) => b.querySelector(".rf-av").textContent === String(n)) || null;
+  return () => {
+    const s = referral.state;
+    if (!s) return "done";
+    if (s.busy) return null;
+    if (s.info) return top(".pp-scrim.on .rf-how .pp-btn");
+    if (s.won) { const b = top(".pp-scrim.on .pp-btn"); return b && !b.disabled ? b : null; }
+    if (s.recap) { const b = top(".pp-scrim.on .pp-btn"); return b && !b.disabled ? b : null; }
+    if (s.cf) return top(".rf-ov.cf.on");
+    if (s.share) return top(".rf-ov.on .rf-sheet .app");
+    const r = route(), onFriends = r === "hub" && s.hubTab === "friends";
+    // the list of friends: back out of a page, open the tab, or open the hub from the banner
+    const toFriends = () => (r === "pass" || r === "welcome" ? q(".rf-back") : r === "hub" ? q(".rf-tab:nth-child(2)") : q(".hm-invite"));
+    // a friend's page after a streak broke: scroll to what it says about it and let it be read
+    if (s.did.broke && s.did.seen && r === "pass" && read < 7) {
+      if (!read++) { const note = q(".rf-foot.warn"); if (note) note.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); }
+      return null;
+    }
+    const c = referral.chapter();
+    if (c >= referral.chapters) return "done";
+    if (c === 0) return r === "home" ? q(".hm-invite") : r === "hub" ? q(".rf-cta") : q(".rf-back");   // share the code
+    if (c === 1 || c === 4) return onFriends ? fire(c, "join") : toFriends();                           // a friend joins
+    if (c === 2) return onFriends ? fire(c, "week") : toFriends();                                      // time passes: a reward is ready
+    if (c === 3) {                                                                                        // claim it, from the push or the list
+      if (s.push) return top(".rf-push.on");
+      if (r === "pass") return q(".rf-row.ready .claim") || q(".rf-back");
+      if (r === "welcome") return q(".rf-back");
+      if (onFriends) { const f = s.friends.find((x) => readyOf(x, FR).length); return f ? friendBtn(f.n) : null; }
+      return toFriends();
+    }
+    if (c === 5) {                                                                                        // a streak breaks
+      if (!s.did.broke) {
+        if (!s.friends.concat(s.me ? [s.me] : []).some((p) => p.days > 0)) { referral.skip(); return null; }   // nothing to break
+        return onFriends ? fire(c, "break") : toFriends();
+      }
+      if (onFriends) { const f = s.friends.find((x) => x.streakBroke) || s.friends[0]; return f ? friendBtn(f.n) : null; }
+      return toFriends();
+    }
+    if (c === 6) {                                                                                        // the other side: a friend's code
+      if (s.redeemed) return null;
+      if (s.field !== FRIEND_CODE) {
+        if (s.scn !== "redeem") return fire(c, "link2");                     // opened from the friend's link, which fills it in
+        if (r !== "hub") return r === "home" ? q(".hm-invite") : q(".rf-back");
+        if (s.hubTab !== "hub") return q(".rf-tab:nth-child(1)");
+        referral.setField(FRIEND_CODE); return null;                         // typed, as in the scenario
+      }
+      return r === "hub" && s.hubTab === "hub" ? q(".rf-redeem .go") : r === "hub" ? q(".rf-tab:nth-child(1)") : r === "home" ? q(".hm-invite") : q(".rf-back");
+    }
+    // c === 7: the welcome bonus, which needs time to pass before there is something to claim
+    if (r === "home") return q(".hm-invite");
+    if (r === "hub") return s.hubTab === "friends" ? q(".rf-tab:nth-child(1)") : q(".rf-mine");
+    if (r === "welcome") return s.me && readyOf(s.me, ME).length ? q(".rf-row.ready .claim") : fire(c, "week");
+    return q(".rf-back");
+  };
+}

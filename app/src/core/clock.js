@@ -2,7 +2,7 @@
    and counts down while the app is open; one that counts in days ("3d 8h" on the missions card) is plain text and does not move.
 
    They all start when the app opens, from the sample times of the design (the text in the Figma components), and run while it is open: going
-   to a prototype and back does not restart them. At 00:00:00 a countdown shows that for a second and then starts again from its full time,
+   to another screen and back does not restart them. At 00:00:00 a countdown shows that for a second and then starts again from its full time,
    so there is always one running. One interval serves them all, and it stops while the page is hidden; each countdown works its text out from
    the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left. */
 import { useState, useEffect } from "../../vendor/htm-preact.js";

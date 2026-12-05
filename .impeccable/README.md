@@ -48,5 +48,6 @@ python3 -m http.server 4177 --directory dist
 Scan each route separately (`#overview`, `#onboarding`, `#referral`; `#foundations`
 and `#components` are parked and have no route, see the main README) and the pages under
 `/prototype/`. The detector does not follow hash routes' content into iframes, so
-`/prototype/referral.html` and `webapp.html?flow=onboarding` need their own scans (and
-`/app/index.html?flow=onboarding&scenario=first` and `?flow=cashout&scenario=earned`, the live app the web-app page frames).
+`webapp.html?flow=onboarding`, `?flow=cashout` and `?flow=referral` need their own scans (and
+`/app/index.html?flow=onboarding&scenario=first`, `?flow=cashout&scenario=earned` and `?flow=referral&scenario=invite`, the live app
+the web-app page frames).

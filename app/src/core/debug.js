@@ -1,8 +1,8 @@
-/* The debug dashboard: an "i" at the bottom left (above the Home tab, on every screen) opens a menu of things to make happen, the way the prototypes' own menu does. What is in it
-   depends on what is open:
+/* The debug dashboard: an "i" at the bottom left (above the Home tab, on every screen) opens a menu of things to make happen. What is in it depends on what is open:
 
-     - the top screen's own groups (Home: the two players to Start from), shown only while that screen is on top
-     - the open feature's groups (Referral: friend joins, a week passes...; Cash out: its own), and "Suggested next" when it has one
+     - "Suggested next", when a feature has one (the referral program's story)
+     - the top screen's own groups (Home: the two players to Start from; Referral: a friend joins, a week passes...), shown only while that
+       screen is on top
      - the App section, always: which build is running
 
    A screen puts its own actions in, and takes them out when it goes:
@@ -10,24 +10,21 @@
      debug.set("home", { title: "Start from", scope: ["/"], items: [{ label: "A friend joins", run: () => ..., pick: true }] })
      debug.remove("home")
 
-   scope lists the route patterns the group is for (none: every screen). A feature that is open (a prototype in a frame today, a native one
-   later) gives its groups with debug.feature and takes them away with debug.feature(null):
+   scope lists the route patterns the group is for (none: every screen).
 
-     debug.feature({ title: "Referral program", groups: [{ title: "Make it happen", items: [{ label: "A week passes", run: () => ... }] }] })
      debug.suggest("Nobody has joined yet", "A friend joins", () => ...)     the "Suggested next" block, and a dot on the "i"
 
    An item's run() is called and the menu shuts, so what it did can be seen. */
 import { html, useState, useEffect } from "../../vendor/htm-preact.js";
-import { build } from "../registry.js";
+import { build } from "../build-info.js";
 
 const groups = new Map(), subs = new Set();
-let next = null, feature = null, open = false;
+let next = null, open = false;
 const emit = () => subs.forEach((f) => f());
 
 export const debug = {
   set(id, group) { groups.set(id, group); emit(); },
   remove(id) { if (groups.delete(id)) emit(); },
-  feature(f) { feature = f; emit(); },
   suggest(text, label, run) { next = text ? { text, label, run } : null; emit(); },
   open(on = true) { open = on; document.getElementById("app").classList.toggle("dbg-open", on); emit(); },
   get isOpen() { return open; },
@@ -66,8 +63,6 @@ export function DebugLayer({ nav }) {
     ${open && html`<div class="dbg-scrim" onClick=${() => debug.open(false)}></div>`}
     ${open && html`<div class="dbg-menu" tabindex="-1" role="dialog" aria-label="Debug menu" ref=${(el) => el && el.focus({ preventScroll: true })}>
       ${next && html`<div class="dbg-next"><small>Suggested next</small><p>${next.text}</p>${next.label && html`<button class="dbg-b pick" onClick=${run(next.run)}>${next.label}</button>`}</div>`}
-      ${feature && html`<section class="dbg-sec dbg-feature"><h2>Open now</h2><p class="name">${feature.title}</p></section>`}
-      ${feature && feature.groups.map(section)}
       ${mine.map(section)}
       <${AppSection} />
     </div>`}

@@ -1,6 +1,6 @@
 """Build everything generated in this repo from its sources.
 
-  python3 tools/build.py           tokens.css, components, prototypes, previews and the home page
+  python3 tools/build.py           tokens.css, components, the flows, the web-app page, previews and the home page
   python3 tools/build.py --site    the same, then the published site in dist/ (what GitHub Pages serves)
   python3 tools/build.py --check   rebuild, then fail if a committed file changed (CI runs this)
 
@@ -10,18 +10,19 @@ tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the
                                           detached from the flow: the cash out is kept in Figma, app/cashout.css and the native app)
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
-tools/src/referral.html              ->   prototype/referral-prototype.html
-tools/src/webapp.html,
-design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in the prototypes' phone, with a flow's
-                                          scenarios beside it (the Onboarding and Cash out entries of the website's Prototypes tab)
-tools/src/popup.css, tools/src/kit.js       are shared by the prototype pages (popup.css also by components.css)
+tools/src/webapp.html, tools/src/kit.js,
+design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
+                                          beside it (the Onboarding, Cash out and Referral entries of the website's Prototypes tab)
+tools/src/popup.css                  ->   the Popup in design-system/components/onboarding.css (app/onboarding.css and app/referral.css copy it)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
-                                          (the onboarding and the cash out are no longer prototypes: they are flows, see design-system/*-flow.json)
+                                          (the onboarding, the cash out and the referral are no longer prototypes: they are flows of the
+                                          web app, see design-system/*-flow.json)
 tools/src/DesignTokens.swift,
 design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
 design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
 design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift
+design-system/referral-flow.json     ->   app/src/core/referral-flow.js (the scenarios, actions and codes of the app's referral program)
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -37,42 +38,21 @@ MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'i
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
              'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift',
-             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html',
-             'prototype/webapp-prototype.html']   # and prototype/<generated> for each prototype in tools/prototypes.json
-
-
-def registry():
-    """tools/prototypes.json: the one list of the prototypes. It drives the generated pages, dist/prototype/, the app's Prototypes
-    screen (and its offline file list and home-screen shortcuts), so a new prototype is one entry here plus its
-    source in tools/src/ and its section on the website's Prototypes page (the build says if that is missing)."""
-    with open(P('tools', 'prototypes.json'), encoding='utf-8') as f:
-        items = json.load(f)['prototypes']
-    seen = set()
-    for p in items:
-        for k in ('id', 'name', 'description', 'page', 'source', 'generated', 'dist', 'assets'):
-            if not p.get(k):
-                sys.exit('tools/prototypes.json: the entry %r has no "%s".' % (p.get('id', '?'), k))
-        if p['id'] in seen:
-            sys.exit('tools/prototypes.json: the id "%s" is used twice.' % p['id'])
-        seen.add(p['id'])
-        if not os.path.isfile(P('tools', 'src', p['source'])):
-            sys.exit('tools/prototypes.json: "%s" lists tools/src/%s, which does not exist.' % (p['id'], p['source']))
-    return items
+             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'app/src/core/referral-flow.js', 'website/index.html',
+             'prototype/webapp-prototype.html']
 
 
 def check_website_sections():
-    """Every prototype in the list, and every flow the web app runs (FLOW_FILES), needs its section on the website's Prototypes page, and
-    every section needs an entry in one of them."""
+    """Every flow the web app runs (FLOW_FILES) needs its section on the website's Prototypes page, and every section needs a flow."""
     page = read(P('website', 'index.html'))
     found = {m.group(1): m.group(2) for m in re.finditer(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)}
     want = {n: 'prototype/webapp.html?flow=' + n for n in FLOW_FILES}
-    want.update({p['page']: 'prototype/' + p['dist'] for p in registry()})
     for pg, src in want.items():
         if found.get(pg) != src:
             sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s. Add the section.' % (pg, src))
     for pg in found:
         if pg not in want:
-            sys.exit('website/index.html has a Prototypes section "%s" that neither tools/prototypes.json nor FLOW_FILES lists. Add it there.' % pg)
+            sys.exit('website/index.html has a Prototypes section "%s" that FLOW_FILES does not list. Add the flow there.' % pg)
 
 
 def uri(path):
@@ -380,50 +360,33 @@ def components():
     write(P('design-system', 'components', 'onboarding.css'), css)
 
 
-# ---------- prototypes ----------
+# ---------- the web-app page ----------
 def tokens_vars():
-    """The token custom properties for the prototypes: light values and layout, without the type classes."""
+    """The token custom properties for the web-app page: light values and layout, without the type classes."""
     blocks = read(P('design-system', 'tokens.css')).split('\n}\n')
     keep = [b for b in blocks if b.lstrip().startswith((':root', '/*')) and '.%s {' not in b]
     return '\n}\n'.join(b.split('*/\n', 1)[-1] if b.startswith('/*') else b for b in keep[:2]) + '\n}\n'
 
 
 def html_document(fragment):
-    """A prototype's source is a fragment (title, styles, markup, script). Wrap it as a complete page: opened from disk
+    """The page's source is a fragment (title, styles, markup, script). Wrap it as a complete page: opened from disk
     without a doctype and a charset, a browser uses quirks mode and guesses the encoding (garbled text, 8 px of extra height)."""
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<style>html,body{margin:0}</style>\n</head>\n<body>\n' + fragment + '\n</body>\n</html>\n')
 
 
-def prototype(src, out, assets, extra=None):
-    h = read(P('tools', 'src', src)).replace('{{tokens_css}}', tokens_vars()).replace('{{popup_css}}', read(P('tools', 'src', 'popup.css'))).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
-    files = {k: P('tools', 'assets', assets, f) for k, f in assets_map(assets).items()}
-    files.update(extra or {})
-    write(P('prototype', out), html_document(fill(h, files)))
-
-
-def assets_map(folder):
-    return {
-        'referral': {'home_top': 'home-top.jpg', 'home_body': 'home-body.jpg', 'tabbar': 'tabbar.jpg', 'cash': 'cash.png', 'coin': 'coin.svg',
-                     'fox_duo': 'fox-duo.png', 'fox_phone': 'fox-phone.png', 'fox': 'fox.png', 'head': 'head.png', 'pile': 'pile.png',
-                     'topcoins': '../boost/topcoins.png'},
-    }[folder]
-
-
-def prototypes():
-    for p in registry():
-        prototype(p['source'], p['generated'], p['assets'], {k: P('tools', 'assets', v) for k, v in p.get('extraAssets', {}).items()})
-
-
 def webapp_page():
-    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in the prototypes' phone, with "Start from" beside it,
-    for each flow in FLOW_FILES (?flow=onboarding, ?flow=cashout). The flows' names, sentences and scenarios come from their files, so a
-    scenario added there is on the page with the next build. It is not in tools/prototypes.json, which also lists what the app offers."""
+    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in a phone, with "Start from" beside it, for each flow
+    in FLOW_FILES (?flow=onboarding, ?flow=cashout, ?flow=referral). The flows' names, sentences, scenarios, actions and codes come from
+    their files, so a scenario added there is on the page with the next build."""
     flows = []
     for n in FLOW_FILES:
         f = json.load(open(P('design-system', '%s-flow.json' % n), encoding='utf-8'))
         flows.append({'id': f['id'], 'name': f['name'], 'summary': f['summary'],
-                      'scenarios': [{'id': k, 'name': sc['name']} for k, sc in f['scenarios'].items()]})
+                      'scenarios': [{'id': k, 'name': sc['name']} for k, sc in f['scenarios'].items()],
+                      # what can be made to happen and the codes to try (the referral's): two more groups of buttons beside the phone
+                      'actions': [{'id': k, 'name': v} for k, v in f.get('actions', {}).items()],
+                      'codes': [{'code': c['code'], 'name': c['name']} for c in f.get('codes', {}).values()]})
     h = read(P('tools', 'src', 'webapp.html')).replace('{{tokens_css}}', tokens_vars()).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
     assert h.count('/*@flows*/[]') == 1, 'tools/src/webapp.html: the /*@flows*/[] placeholder must appear once'
     h = h.replace('/*@flows*/[]', json.dumps(flows, ensure_ascii=True).replace('</', '<\\/'))
@@ -484,24 +447,24 @@ def home_page():
 
 
 def site():
-    """dist/: the home page at the root, the prototypes and the web-app page under prototype/ (and a page for each retired prototype's old
-    link, sending it to its flow there), the installable app's manifest, icons and service worker, and the web app under app/, as GitHub
+    """dist/: the home page at the root, the web-app page under prototype/ (and a page for each retired prototype's old link, sending it to
+    its flow there), the installable app's manifest, icons and service worker, and the web app under app/, as GitHub
     Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
-    for p in registry():
-        shutil.copyfile(P('prototype', p['generated']), os.path.join(out, 'prototype', p['dist']))   # already a complete page: see html_document()
-    shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))
+    shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))   # already a complete page: see html_document()
     site_install(out)
     retired(out)
     build_app(out)
 
 
 # prototypes that became flows of the web app: their old page in dist/prototype/, and where it goes now (the flow's entry on the Prototypes
-# tab, the web app with its scenarios). The cash out was the site's first prototype, so its page was prototype/index.html.
-RETIRED = {'onboarding.html': '../index.html#onboarding', 'index.html': '../index.html#cashout'}
+# tab, the web app with its scenarios). The cash out was the site's first prototype, so its page was prototype/index.html. The 2x coins and
+# the Quick Survey were prototypes too, never built: their old pages go to the Prototypes tab.
+RETIRED = {'onboarding.html': '../index.html#onboarding', 'index.html': '../index.html#cashout', 'referral.html': '../index.html#referral',
+           'boost.html': '../index.html#onboarding', 'survey.html': '../index.html#onboarding'}
 
 
 def retired(out):
@@ -518,8 +481,8 @@ def retired(out):
 
 def site_install(out):
     """The website's phone version as an installable app: website/manifest.webmanifest and website/icons/ as they are, and website/sw.js with
-    its two "stamped" lines filled in: the prototype pages (the worker keeps them for offline use) and a hash of every file the app is
-    made of, so a deploy that changes any of them changes sw.js and the phone installs the new worker."""
+    its two "stamped" lines filled in: the pages under prototype/ (today the web-app page; the worker keeps them for offline use) and a hash
+    of every file the app is made of, so a deploy that changes any of them changes sw.js and the phone installs the new worker."""
     with open(P('website', 'manifest.webmanifest'), encoding='utf-8') as f:
         manifest = json.load(f)
     for icon in manifest.get('icons', []):   # a wrong path would quietly make the app not installable
@@ -536,7 +499,7 @@ def site_install(out):
     with open(P('website', 'sw.js'), encoding='utf-8') as f:
         sw = f.read()
     sw, n1 = re.subn(r'^var VERSION = .*$', lambda m: 'var VERSION = %s;                    // stamped' % json.dumps(h.hexdigest()[:12]), sw, flags=re.M)
-    sw, n2 = re.subn(r'^var PROTOTYPES = .*$', lambda m: 'var PROTOTYPES = %s;   // stamped: the prototype pages, as paths from this file' % json.dumps(protos), sw, flags=re.M)
+    sw, n2 = re.subn(r'^var PROTOTYPES = .*$', lambda m: 'var PROTOTYPES = %s;   // stamped: the pages under prototype/, as paths from this file' % json.dumps(protos), sw, flags=re.M)
     if (n1, n2) != (1, 1):
         sys.exit('website/sw.js has lost its `var VERSION = ...` or `var PROTOTYPES = ...` line: tools/build.py fills them in.')
     with open(os.path.join(out, 'sw.js'), 'w', encoding='utf-8', newline='\n') as f:
@@ -560,10 +523,9 @@ def build_info():
 
 
 def build_app(out):
-    """The app (app/) as dist/app/: its own page, manifest, worker and icons, the design tokens (tokens.css), the prototype list as a module
-    (src/registry.js, from tools/prototypes.json) and the prototype pages as p/<id>.html. They are copies on purpose: the app's worker only
-    keeps files under the app's own folder offline. The manifest gets a home-screen shortcut per prototype, and sw.js its three "stamped"
-    lines: the app's files, the prototype pages, and a hash of all of them, so a deploy that changes any file changes the worker."""
+    """The app (app/) as dist/app/: its own page, manifest, worker and icons, the design tokens (tokens.css), which build it is as a module
+    (src/build-info.js, for the debug menu), and sw.js with its two "stamped" lines: the app's files, and a hash of all of them, so a deploy
+    that changes any file changes the worker."""
     dst = os.path.join(out, 'app')
     shutil.copytree(P('app'), dst, ignore=shutil.ignore_patterns('*.md'))
     shutil.copyfile(P('design-system', 'tokens.css'), os.path.join(dst, 'tokens.css'))
@@ -571,38 +533,28 @@ def build_app(out):
     # the History pill's icon (as bundle.js has it) and the info row's bulb (Figma's Icon/Tip, 18 x 28.2 pt, exported at 4x)
     for src, name in (('history.svg', 'history.svg'), ('tip-bulb.png', 'tip.png')):
         shutil.copyfile(P('tools', 'assets', 'icons', src), os.path.join(dst, 'assets', 'cashout', name))
-    protos = registry()
-    os.makedirs(os.path.join(dst, 'p'))
-    for p in protos:
-        shutil.copyfile(P('prototype', p['generated']), os.path.join(dst, 'p', p['id'] + '.html'))
-    items = [{k: p[k] for k in ('id', 'name', 'description', 'bg') if k in p} for p in protos]
-    write(os.path.join(dst, 'src', 'registry.js'), '/* generated by tools/build.py from tools/prototypes.json */\nexport const prototypes = %s;\nexport const build = %s;\n'
-          % (json.dumps(items, indent=1, ensure_ascii=False), json.dumps(build_info())))
+    write(os.path.join(dst, 'src', 'build-info.js'), '/* generated by tools/build.py */\nexport const build = %s;\n' % json.dumps(build_info()))
     with open(P('app', 'manifest.webmanifest'), encoding='utf-8') as f:
         m = json.load(f)
     for icon in m.get('icons', []):   # a wrong path would quietly make the app not installable
         if not os.path.isfile(P('app', icon['src'])):
             sys.exit('app/manifest.webmanifest lists %s, which is not in app/. Run `node tools/make_icons.js`.' % icon['src'])
-    m['shortcuts'] = [{'name': p['name'], 'short_name': p['name'], 'description': p['description'], 'url': './#/prototypes/%s/manual' % p['id'],
-                       'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]} for p in protos]
-    write(os.path.join(dst, 'manifest.webmanifest'), json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     files = sorted(os.path.relpath(os.path.join(d, f), dst).replace(os.sep, '/') for d, _, fs in os.walk(dst) for f in fs)
     files = [f for f in files if f != 'sw.js']
-    shell = ['./'] + [f for f in files if f != 'index.html' and not f.startswith('p/')]
-    pages = [f for f in files if f.startswith('p/')]
+    shell = ['./'] + [f for f in files if f != 'index.html']
     h = hashlib.sha256()
     for rel in files:
         with open(os.path.join(dst, rel), 'rb') as f:
             h.update(rel.encode() + b'\0' + f.read() + b'\0')
     sw = read(P('app', 'sw.js'))
-    for name, value, tail in (('VERSION', h.hexdigest()[:12], ''), ('SHELL', shell, ': the app\'s own files, as paths from this file'), ('PROTOTYPES', pages, ': the prototype pages, as paths from this file')):
+    for name, value, tail in (('VERSION', h.hexdigest()[:12], ''), ('SHELL', shell, ': the app\'s own files, as paths from this file')):
         sw, n = re.subn(r'^var %s = .*$' % name, lambda mo: 'var %s = %s;  // stamped%s' % (name, json.dumps(value), tail), sw, flags=re.M)
         if n != 1:
             sys.exit('app/sw.js has lost its `var %s = ...` line: tools/build.py fills it in.' % name)
     write(os.path.join(dst, 'sw.js'), sw)
 
 # ---------- the flows: design-system/<name>-flow.json ----------
-FLOW_FILES = ['onboarding', 'cashout']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
+FLOW_FILES = ['onboarding', 'cashout', 'referral']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
 FLOW_KINDS = {'onboarding': ('screen', 'coach', 'popup', 'motion', 'card', 'home', 'push'),
               'cashout': ('home', 'sheet', 'history')}
 FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')
@@ -885,8 +837,52 @@ def cashout_flow():
     write(P('ios', 'Cashout', 'Sources', 'CashoutFlow.swift'), '\n'.join(out))
 
 
+REFERRAL_ROUTES = ('/', '/referral')                  # where a referral scenario can begin (app/src/main.js has the routes)
+REFERRAL_CODES = ('ok', 'own', 'bad', 'old', 'offline')   # what the app can answer to a code (checkCode in app/src/core/referral.js)
+
+
+def referral_flow():
+    """design-system/referral-flow.json, checked, as app/src/core/referral-flow.js. It has no states: the program is a story the app tells
+    (app/src/core/referral.js), not a list of screens, so this file is only what the app's debug menu and the web-app page both list."""
+    W = 'design-system/referral-flow.json'
+    f = json.load(open(P(W), encoding='utf-8'))
+    def bad(msg): sys.exit('%s: %s' % (W, msg))
+    if f.get('id') != 'referral':
+        bad('the id must be "referral"')
+    for k in ('name', 'summary', 'about'):
+        if not isinstance(f.get(k), str) or not f[k]:
+            bad('"%s" is missing' % k)
+    if not f.get('scenarios'):
+        bad('there are no scenarios')
+    for k, sc in f['scenarios'].items():
+        if not re.fullmatch(r'[a-z][a-z0-9]*', k):
+            bad('the scenario id "%s" must be lowercase letters and digits' % k)
+        if not sc.get('name'):
+            bad('the scenario "%s" has no name' % k)
+        if sc.get('at') not in REFERRAL_ROUTES:
+            bad('the scenario "%s" begins at %r: it must be one of %s' % (k, sc.get('at'), ', '.join(REFERRAL_ROUTES)))
+        if not isinstance(sc.get('chapter'), int) or not 0 <= sc['chapter'] <= 7:
+            bad('the scenario "%s" needs a chapter from 0 to 7' % k)
+    for k, label in f.get('actions', {}).items():
+        if not re.fullmatch(r'[a-z][a-z0-9]*', k) or not isinstance(label, str) or not label:
+            bad('the action "%s" needs a lowercase id and a label' % k)
+    if sorted(f.get('codes', {})) != sorted(REFERRAL_CODES):
+        bad('"codes" must have one code for each answer: %s' % ', '.join(REFERRAL_CODES))
+    seen = set()
+    for k, c in f['codes'].items():
+        if not c.get('name') or not re.fullmatch(r'[A-Z0-9]{4}-[A-Z0-9]{4}', c.get('code', '')):
+            bad('the code "%s" needs a name and a code like R4XB-82TN' % k)
+        if c['code'] in seen:
+            bad('the code %s is listed twice' % c['code'])
+        seen.add(c['code'])
+    write(P('app', 'src', 'core', 'referral-flow.js'),
+          '/* The referral program\'s scenarios, actions and codes, for the debug menu and the web-app page.\n   generated by tools/build.py from '
+          'design-system/referral-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`. */\nexport const FLOW = %s;\n'
+          % json.dumps(f, indent=1, ensure_ascii=False))
+
+
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); prototypes(); webapp_page(); previews(); home_page(); check_website_sections()
+    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); referral_flow(); images, stale = ios_assets(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 
@@ -895,9 +891,9 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     build_all('--site' in args)
     if '--check' in args:
-        r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED + ['prototype/' + p['generated'] for p in registry()], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:   # git could not say (no .git, "dubious ownership", ...): an empty answer would read as "up to date"
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, %d prototypes, the web-app page, previews, website/index.html' % len(registry()) + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, the flows, the web-app page, previews, website/index.html' + (', dist/' if '--site' in args else ''))

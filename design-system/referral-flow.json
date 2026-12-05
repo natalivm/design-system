@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "id": "referral",
+ "name": "Referral",
+ "summary": "$20 per friend through 7 milestones: the invite banner on the Home, the invite hub with a code to share and a box for a friend's, My referrals, a friend's milestones to claim as they play, and the welcome bonus of a friend's code.",
+ "about": "The referral program's scenarios, what can be made to happen and the codes to try, once. tools/build.py turns it into app/src/core/referral-flow.js; the app's debug menu (main.js) and the website's web-app page (tools/src/webapp.html) both read it, so a scenario, an action or a code added here is in both with the next `python3 tools/build.py`. The program itself (the 7 milestones, what each pays, the story behind Suggested next) is app/src/core/referral.js; the screens are app/src/screens/referral-ui.js. A scenario's `at` is where it begins in the app (a path), `chapter` the part of the story it belongs to (0 share your code, 1 a friend joins, 2 time passes, 3 claim, 4 more friends, 5 a streak breaks, 6 a friend's code, 7 the welcome bonus). An action is something that happens rather than something a player taps (a server would tell the app). A code's key is what the app answers when it is redeemed.",
+ "figma": {"fileKey": "xx3Wl01iiG5MWSoqtC0vz8", "page": "Referral Program v2"},
+ "scenarios": {
+  "invite": {"name": "Invite a friend", "at": "/", "chapter": 0},
+  "redeem": {"name": "Got an invite code", "at": "/referral", "chapter": 6},
+  "link": {"name": "Opened an invite link", "at": "/referral", "chapter": 6},
+  "reward": {"name": "Reward ready to claim", "at": "/", "chapter": 3},
+  "push": {"name": "Push notification", "at": "/", "chapter": 3},
+  "many": {"name": "Many friends", "at": "/", "chapter": 3},
+  "welcome": {"name": "Welcome bonus", "at": "/", "chapter": 7}
+ },
+ "actions": {
+  "join": "A friend joins",
+  "day": "A day passes",
+  "week": "A week passes",
+  "break": "A streak breaks",
+  "link2": "Open an invite link"
+ },
+ "codes": {
+  "ok": {"name": "Valid", "code": "R4XB-82TN"},
+  "own": {"name": "Your own", "code": "7K2Q-X9PM"},
+  "bad": {"name": "Unknown", "code": "ZZZZ-0000"},
+  "old": {"name": "Too old", "code": "OLD1-0000"},
+  "offline": {"name": "No connection", "code": "NET0-0000"}
+ }
+}

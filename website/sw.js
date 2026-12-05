@@ -5,19 +5,19 @@
 
    - The pages of the app are fetched from the network first, and the answer is kept. With no network, or none within
      four seconds, the kept copy is used. So an update shows on the next launch, and an old copy is only ever a fallback.
-   - A prototype is kept the first time it is opened. When the app is installed the page also asks for the rest to be kept
-     ("warm"), so they work offline; a visitor to the site in a browser tab only downloads what they open.
+   - The pages under prototype/ (the web-app page) are kept the first time one is opened. When the app is installed the page also asks
+     for them to be kept ("warm"); a visitor to the site in a browser tab only downloads what they open.
    - Google Fonts (a stylesheet and font files, from other origins) are kept the first time they are used.
-   - Everything else (the web app the onboarding and the cash out frame, the scripts of the full site) goes straight to the network:
+   - Everything else (the web app that page frames, the scripts of the full site) goes straight to the network:
      this is the phone app. */
 var VERSION = "dev";                    // stamped
-var PROTOTYPES = ["prototype/referral.html", "prototype/webapp.html"];   // stamped: the prototype pages, as paths from this file
+var PROTOTYPES = ["prototype/webapp.html"];   // stamped: the pages under prototype/, as paths from this file
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";
 var SHELL = ["./"];
 var TIMEOUT = 4000;
 var scope = new URL("./", self.location).pathname;   // "/design-system/" on Pages, "/" on a server's root
 
-// The cache key of a request: its path, without the query (a prototype opens as referral.html?play=auto) or the hash, and
+// The cache key of a request: its path, without the query (the web-app page opens as webapp.html?flow=referral&play=auto) or the hash, and
 // the site's own index.html is the same page as the folder.
 function keyFor(url) {
   var u = new URL(url); u.search = ""; u.hash = "";
@@ -37,7 +37,7 @@ self.addEventListener("activate", function (e) {
   e.waitUntil(self.clients.claim());
 });
 
-// The page asks for the prototypes to be kept ("warm"), one at a time and only the ones not kept yet. "version" says which
+// The page asks for the pages under prototype/ to be kept ("warm"), one at a time and only the ones not kept yet. "version" says which
 // build of the app this worker belongs to.
 self.addEventListener("message", function (e) {
   if (e.data === "version" && e.source) e.source.postMessage(VERSION);

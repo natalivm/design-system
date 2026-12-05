@@ -1,4 +1,4 @@
-/* Coins that fly from where a reward is to a balance, the way the prototype flies them (tools/src/kit.js, K.flyCoins): a burst, an arc, a
+/* Coins that fly from where a reward is to a balance, the way the referral prototype flew them: a burst, an arc, a
    turn, and a bump of the balance as each one lands. They are drawn in #overlay, above every screen, and take themselves away; the returned
    promise is kept when the last has landed. With reduced motion nothing flies. rectOf(selector) says where an element is, as a rect in the
    page.
