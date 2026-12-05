@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Onboarding components' and 'Roulette components' held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components', and page 'Home - Roulette', section 'Roulette components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - Convert sooner": "31995:8764", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -101,65 +101,44 @@
     },
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "TopStrip() in app/src/screens/home-cards.js (zero: Zero); .hm-head, .hm-strip, .hm-cash in app/home.css, .hm-cash.zero (the grey button at $0.00, blue/100 with an alpha/navy-350 50% shadow) in app/cashout.css; Convert in counts down from START.convert in app/src/core/clock.js",
-      "props": {"Balance": "5,900,378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out", "Zero": false},
+      "code": "TopStrip() in app/src/screens/home-cards.js (zero: Zero); .hm-head, .hm-strip, .hm-convert-line, .hm-cash (the green gradient, green/200 to green/450) in app/home.css, .hm-cash.zero (blue/300 at $0.00, nothing to cash out) in app/cashout.css; Converts to cash in counts down from START.convert in app/src/core/clock.js, an hour sooner for each boost of Home/Convert sooner (shift)",
+      "props": {"Balance": "5,900,378", "Convert time": "02:25:15", "Convert label": "Converts to cash in", "Cash amount": "$99.99", "Cash label": "Cash out", "Zero": false},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 22, 1038, 170]},
-        {"k": "shape", "name": "Rectangle 7561", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [467, 10.3, 78.6, 22.7]},
-        {"k": "text", "name": "balance", "chars": "5,900,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [15, 51, 268, 66]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [235, 123.2, 55, 55]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [241.2, 129.3, 41.8, 41.8]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [242.3, 130.5, 41.2, 41.2]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:amber/400 #ea7e00", "box": [250.3, 108.5, 26, 82]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [248.9, 108.5, 26, 82]},
-        {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [15, 121, 254, 56]},
-        {"k": "text", "name": "convert time", "chars": "3h 45m", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/450 #04ae32", "box": [419, 54, 200, 49.6]},
-        {"k": "shape", "name": "Rectangle", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "stroke": "", "weight": 0, "radius": 46, "box": [702, 35, 321, 144]},
-        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [777, 121, 171.1, 41]},
-        {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [760, 50, 204.1, 69]},
-        {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [392, 124, 254, 56]}
+        {"k": "text", "name": "balance", "chars": "5,900,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [100, 50, 268, 66]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [32, 56.7, 55, 55]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [38.2, 62.8, 41.8, 41.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [39.3, 64, 41.2, 41.2]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:amber/400 #ea7e00", "box": [47.3, 42, 26, 82]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [45.9, 42, 26, 82]},
+        {"k": "shape", "name": "Rectangle", "fill": "GLINEAR[var:green/200 #11d933 0, var:green/450 #04ae32 100]", "stroke": "", "weight": 0, "radius": 46, "box": [702, 35, 321, 144]},
+        {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [777, 121, 171.1, 41]},
+        {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [760, 50, 204.1, 69]},
+        {"k": "text", "name": "convert label", "chars": "Converts to cash in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [38, 122, 332, 45]},
+        {"k": "text", "name": "convert time", "chars": "02:25:15", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [380, 122, 155, 45]}
       ]
     },
     "Home/Event banner": {
-      "id": "31504:1058", "size": [1028, 485],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css (\"Win the $4,000 Prize\" is text, .prize; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; the timer counts down from START.event in app/src/core/clock.js",
-      "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false},
+      "id": "31504:1058", "size": [1028, 505],
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner, .hm-box-shadow, .hm-more in app/home.css (\"Win the $4,000 Prize\" is text, .prize; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); Tap is Home/Tap bubble (home.tap, core/home.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; Timer counts down from START.banner in app/src/core/clock.js",
+      "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false, "Tap": true, "Timer": "04:15:25"},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 485]},
-        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 138, 323, 157]},
-        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [106, 253, 137, 94]},
-        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 85, 208, 94]},
-        {"k": "text", "name": "goal timer", "chars": "22:30:25", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [324, 288, 123, 35]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [276, 285, 40, 40]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [281, 290, 30, 30]},
-        {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1000 /  2000"}, "box": [480, 342, 486, 109]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [546, 366.8, 420, 59.5]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [546, 367, 220, 59]},
-        {"k": "text", "name": "Count", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [633.4, 370, 271, 53]},
-        {"k": "text", "name": "Get more emeralds", "chars": "Get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [101, 375, 335, 45]}
-      ]
-    },
-    "Home/Goal card": {
-      "id": "31507:1755", "size": [1038, 258],
-      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal in app/home.css; the clock is ClockIcon in app/src/ui/screen-head.js; art app/assets/home/dyc-target.png, dyc-2x.png; the timer counts down from START.goal in app/src/core/clock.js",
-      "props": {"Card title": "Double Your Coins!", "Goal title": "Double your coins!", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
-      "layers": [
-        {"k": "shape", "name": "card top", "fill": "GRADIAL[var:cyan/450 #05b8fa 0, var:blue/450 #5487de 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 66, 1038, 192]},
-        {"k": "text", "name": "goal title", "chars": "Double your coins!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [20, 13, 327, 45]},
-        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [847, 12, 157, 45]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [774, 4, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [781.7, 11.7, 46.5, 46.5]},
-        {"k": "shape", "name": "progress track", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 247.30418395996094, "box": [92, 127, 893, 68]},
-        {"k": "shape", "name": "progress fill", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 260, "box": [92, 127, 444, 68]},
-        {"k": "text", "name": "progress label", "chars": "200/400k", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [415, 127, 248, 60]},
-        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [899, 73.8, 60.3, 130.4]},
-        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 72, "fill": "var:navy/350 #053183", "box": [942.9, 92.8, 60.3, 130.4]},
-        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 59.6, var:amber/200 #faa83e 100] + GLINEAR[var:yellow/50 #fff3a1 0, var:alpha/white 0% #ffffff@0 85.2]", "box": [897.6, 68, 60.3, 130.4]},
-        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 59.6, var:amber/200 #faa83e 100] + GLINEAR[var:yellow/50 #fff3a1 0, var:alpha/white 0% #ffffff@0 85.2]", "box": [942, 86.9, 60.3, 130.4]},
-        {"k": "shape", "name": "Ellipse 1356", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [12, 94, 134, 133]},
-        {"k": "shape", "name": "Vector 1984", "fill": "var:cyan/700 #0d4e57", "stroke": "", "weight": 0, "radius": 0, "box": [126.1, 116, 48, 33.1]},
-        {"k": "shape", "name": "Vector 1985", "fill": "var:cyan/600 #106571", "stroke": "", "weight": 0, "radius": 0, "box": [119, 100.7, 45.7, 33.8]},
-        {"k": "shape", "name": "Rectangle 7324", "fill": "var:cyan/700 #0d4e57", "stroke": "", "weight": 0, "radius": 6, "box": [91.8, 112.9, 72.7, 43.8]}
+        {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 505]},
+        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 124.2, 323, 163.5]},
+        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [106, 243.9, 137, 97.9]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 69, 208, 97.9]},
+        {"k": "text", "name": "timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [331, 264, 157, 45]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [276, 264, 45, 45]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [281.6, 269.6, 33.8, 33.8]},
+        {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [621, 330, 313, 32]},
+        {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1000 /  2000"}, "box": [487, 355, 486, 109]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [553, 379.8, 420, 59.5]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [553, 380, 220, 59]},
+        {"k": "text", "name": "Count", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [640.4, 381, 271, 53]},
+        {"k": "text", "name": "Get more emeralds", "chars": "Get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [103, 381, 335, 45]},
+        {"k": "instance", "name": "Tap bubble", "main": "Home/Tap bubble", "props": {"Word": "Tap"}, "box": [705, 38, 222, 131]},
+        {"k": "shape", "name": "Rectangle 7684", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 47, "box": [707.3, 38, 218.8, 113.8]},
+        {"k": "text", "name": "Tap", "chars": "Tap", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:teal/700 #0a5345", "box": [777.5, 59.2, 79.6, 62.5]}
       ]
     },
     "Home/Keep Playing": {
@@ -931,6 +910,137 @@
         {"k": "shape", "name": "(itself)", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 54, "box": [0, 0, 140, 24]}
       ]
     },
+    "Home/Convert sooner": {
+      "id": "31989:8559", "size": [1035, 96],
+      "code": "ConvertSooner() in app/src/screens/home-cards.js (boosts: home.state.boosts in app/src/core/home.js; -1h plays a rewarded video, then takes an hour off Converts to cash in); .hm-sooner, .hm-sooner-line, .hm-sooner-btn in app/home.css. Shown to a player of a week while a boost is left (frame \"Home screen - Convert sooner\")",
+      "props": {"Label": "Convert sooner", "Boosts": "2 Boost", "Left": "left", "Button label": "-1h", "Video": true},
+      "layers": [
+        {"k": "shape", "name": "strip", "fill": "var:blue/450 #5487de", "stroke": "", "weight": 0, "radius": 26, "box": [0, 0, 1035, 96]},
+        {"k": "text", "name": "label", "chars": "Convert sooner", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [35, 24, 272, 45]},
+        {"k": "text", "name": "boosts", "chars": "2 Boost", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:yellow/100 #ffed26", "box": [317, 24, 134, 45]},
+        {"k": "text", "name": "left", "chars": "left", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [461, 24, 62, 45]},
+        {"k": "text", "name": "button label", "chars": "-1h", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [791.9, 25, 58, 45]},
+        {"k": "instance", "name": "Video", "main": "Onboarding/Video icon", "props": {}, "box": [872.9, 29.2, 56.1, 36.6]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [872.9, 29.2, 56.1, 36.6]}
+      ]
+    },
+    "Home/Tap bubble": {
+      "id": "31989:8572", "size": [222, 131],
+      "code": "TapBubble() in app/src/screens/home-cards.js, on Banner() while home.tap (the Treasure Trove not opened for a day, app/src/core/home.js); .hm-tap in app/home.css (it bobs)",
+      "props": {"Word": "Tap"},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7684", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 47, "box": [2.3, 0, 218.8, 113.8]},
+        {"k": "text", "name": "Tap", "chars": "Tap", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:teal/700 #0a5345", "box": [72.5, 21.2, 79.6, 62.5]}
+      ]
+    },
+    "Home/Streak": {
+      "id": "31991:8683", "size": [237, 255],
+      "code": "Streak() in app/src/screens/home-cards.js (in StreakRow()); .hm-card, .hm-streak in app/home.css; art app/assets/home/streak-fire.webp",
+      "props": {"Day": "Day 25"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 29, "box": [0, 0, 237, 255]},
+        {"k": "text", "name": "Day", "chars": "Day 25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [0, 180, 237, 45]}
+      ]
+    },
+    "Double coins/Progress bar / Part=Track": {
+      "id": "31991:8686", "size": [611, 60],
+      "code": ".hm-dc-track in app/home.css (DoubleCoins() in app/src/screens/home-cards.js)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/500 #0b7abf", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 611, 60]}
+      ]
+    },
+    "Double coins/Progress bar / Part=Fill": {
+      "id": "31991:8687", "size": [304, 60],
+      "code": ".hm-dc-fill in app/home.css (DoubleCoins(): its width is done)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 304, 60]}
+      ]
+    },
+    "Home/Double coins": {
+      "id": "31991:8689", "size": [777, 255],
+      "code": "DoubleCoins() in app/src/screens/home-cards.js (in StreakRow(); title, progress, done); .hm-double, .hm-dc-track, .hm-dc-fill in app/home.css; art app/assets/home/dc-coins.webp, dyc-2x.png",
+      "props": {"Title": "Double your coins", "Progress": "200k/400k"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 29, "box": [0, 0, 777, 255]},
+        {"k": "text", "name": "Title", "chars": "Double your coins", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [49, 41, 366, 53]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [46, 127, 611, 60]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [46, 127, 304, 60]},
+        {"k": "text", "name": "Progress", "chars": "200k/400k", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [46, 130, 611, 53]},
+        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [587.1, 76.8, 60.3, 130.4]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 72, "fill": "var:navy/350 #053183", "box": [630.9, 95.8, 60.3, 130.4]},
+        {"k": "text", "name": "2", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 59.6, var:amber/200 #faa83e 100] + GLINEAR[var:yellow/50 #fff3a1 0, var:alpha/white 0% #ffffff@0 85.2]", "box": [585.7, 71, 60.3, 130.4]},
+        {"k": "text", "name": "x", "chars": "x", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 59.6, var:amber/200 #faa83e 100] + GLINEAR[var:yellow/50 #fff3a1 0, var:alpha/white 0% #ffffff@0 85.2]", "box": [630.1, 89.9, 60.3, 130.4]}
+      ]
+    },
+    "Watch & Earn/Progress bar / Part=Track": {
+      "id": "31992:8683", "size": [721, 34],
+      "code": "pills(\"track\", of) in WatchEarn(), app/src/screens/home-cards.js; .hm-we-bar i in app/home.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Video 1", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [0, 0, 65, 34]},
+        {"k": "shape", "name": "Video 2", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [72.9, 0, 65, 34]},
+        {"k": "shape", "name": "Video 3", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [145.8, 0, 65, 34]},
+        {"k": "shape", "name": "Video 4", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [218.7, 0, 65, 34]},
+        {"k": "shape", "name": "Video 5", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [291.6, 0, 65, 34]},
+        {"k": "shape", "name": "Video 6", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [364.4, 0, 65, 34]},
+        {"k": "shape", "name": "Video 7", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [437.3, 0, 65, 34]},
+        {"k": "shape", "name": "Video 8", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [510.2, 0, 65, 34]},
+        {"k": "shape", "name": "Video 9", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [583.1, 0, 65, 34]},
+        {"k": "shape", "name": "Video 10", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [656, 0, 65, 34]}
+      ]
+    },
+    "Watch & Earn/Progress bar / Part=Fill": {
+      "id": "31992:8694", "size": [429.4, 34],
+      "code": "pills(\"done\", watched) in WatchEarn(); .hm-we-bar.done i in app/home.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Video 1", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [0, 0, 65, 34]},
+        {"k": "shape", "name": "Video 2", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [72.9, 0, 65, 34]},
+        {"k": "shape", "name": "Video 3", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [145.8, 0, 65, 34]},
+        {"k": "shape", "name": "Video 4", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [218.7, 0, 65, 34]},
+        {"k": "shape", "name": "Video 5", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [291.6, 0, 65, 34]},
+        {"k": "shape", "name": "Video 6", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [364.4, 0, 65, 34]},
+        {"k": "shape", "name": "Video 7", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [437.3, 0, 65, 34]},
+        {"k": "shape", "name": "Video 8", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [510.2, 0, 65, 34]},
+        {"k": "shape", "name": "Video 9", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [583.1, 0, 65, 34]},
+        {"k": "shape", "name": "Video 10", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [656, 0, 65, 34]}
+      ]
+    },
+    "Home/Watch & Earn": {
+      "id": "31992:8706", "size": [986, 257],
+      "code": "WatchEarn() in app/src/screens/home-cards.js (watched: home.state.watched in app/src/core/home.js; Go! plays a rewarded video, at 10 of 10 it opens the giftbox); .hm-we, .hm-we-title, .hm-we-bar, .hm-go, .hm-gift (it wiggles) in app/home.css; art app/assets/home/we-gift.webp",
+      "props": {"Title": "Watch & Earn", "Count": "6/10", "Line": "4 more to open the giftbox", "Button label": "Go!"},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "Watch & Earn", "font": "Baloo Regular", "size": 52, "fill": "var:blue/550 #1364ff", "box": [1, 57, 314, 82]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 151, 721, 34]},
+        {"k": "shape", "name": "Video 1", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [0, 151, 65, 34]},
+        {"k": "shape", "name": "Video 2", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [72.9, 151, 65, 34]},
+        {"k": "shape", "name": "Video 3", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [145.8, 151, 65, 34]},
+        {"k": "shape", "name": "Video 4", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [218.7, 151, 65, 34]},
+        {"k": "shape", "name": "Video 5", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [291.6, 151, 65, 34]},
+        {"k": "shape", "name": "Video 6", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [364.4, 151, 65, 34]},
+        {"k": "shape", "name": "Video 7", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [437.3, 151, 65, 34]},
+        {"k": "shape", "name": "Video 8", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [510.2, 151, 65, 34]},
+        {"k": "shape", "name": "Video 9", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [583.1, 151, 65, 34]},
+        {"k": "shape", "name": "Video 10", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [656, 151, 65, 34]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 151, 429.4, 34]},
+        {"k": "shape", "name": "Video 1", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [0, 151, 65, 34]},
+        {"k": "shape", "name": "Video 2", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [72.9, 151, 65, 34]},
+        {"k": "shape", "name": "Video 3", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [145.8, 151, 65, 34]},
+        {"k": "shape", "name": "Video 4", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [218.7, 151, 65, 34]},
+        {"k": "shape", "name": "Video 5", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [291.6, 151, 65, 34]},
+        {"k": "shape", "name": "Video 6", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [364.4, 151, 65, 34]},
+        {"k": "shape", "name": "Video 7", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [437.3, 151, 65, 34]},
+        {"k": "shape", "name": "Video 8", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [510.2, 151, 65, 34]},
+        {"k": "shape", "name": "Video 9", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [583.1, 151, 65, 34]},
+        {"k": "shape", "name": "Video 10", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [656, 151, 65, 34]},
+        {"k": "text", "name": "Count", "chars": "6/10", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [1, 212, 80, 45]},
+        {"k": "text", "name": "Line", "chars": "4 more to open the giftbox", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [115, 212, 466, 45]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [820.5, 177.5, 88, 60]}
+      ]
+    },
     "Tasks/Progress bar / Part=Track": {
       "id": "31753:3377", "size": [388, 33],
       "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450); placed by Card() in app/src/screens/tasks.js",
@@ -986,7 +1096,7 @@
       "layers": [
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [66, 24.8, 420, 59.5]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [66, 25, 220, 59]},
-        {"k": "text", "name": "Count", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [153.4, 28, 271, 53]}
+        {"k": "text", "name": "Count", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [153.4, 26, 271, 53]}
       ]
     },
     "Onboarding/Card": {
@@ -1142,7 +1252,7 @@
     },
     "Onboarding/Starburst / Kind=Word": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON); .ob-star in app/onboarding.css",
+      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON; w and fs for the Boost card's Size=Thin: 205 wide, the word on Baloo 48); .ob-star in app/onboarding.css",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [32.5, 78.9, 235, 132.3]}
@@ -1261,8 +1371,8 @@
     },
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small (folded: It’s ON, or the offer with no video), .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, the line (Message) or folded Connecting… (Short message)",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…"},
+      "code": "BoostCard() in app/src/screens/onboarding-ui.js (BoostOffer(): the offer and It’s ON, from the onboarding's state; folded, while the Home is scrolled down, it is Size=Thin); .ob-card.boost, .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, and the line (Message) in white",
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
         {"k": "text", "name": "Title", "chars": "Limited Offer", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [406, 27, 234, 45]},
@@ -1281,17 +1391,17 @@
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [890.9, 235.2, 56.1, 36.6]}
       ]
     },
-    "Onboarding/Boost card / Size=Compact": {
-      "id": "31833:5570", "size": [1038, 164],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js; .ob-card.boost, .ob-card.small (folded: It’s ON, or the offer with no video), .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, the line (Message) or folded Connecting… (Short message)",
-      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…"},
+    "Onboarding/Boost card / Size=Thin": {
+      "id": "32002:9373", "size": [1038, 121],
+      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostOffer() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv); a player of a week's boost on the Home: BoostCard() with size \"thin\" (BoostThin()), app/src/screens/home.js. .ob-card.thin, .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 48 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left, or START.boost in app/src/core/clock.js); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
+      "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
-        {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 164]},
-        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [45, 30, 293, 113]},
-        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [45, 30, 81, 113]},
-        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [136, 30, 202, 113]},
-        {"k": "instance", "name": "Starburst", "main": "Kind=Word", "props": {"Word": "It’s ON", "Kind": "Word"}, "box": [380, -63, 300, 290]},
-        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [412.5, 15.9, 235, 132.3]}
+        {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 121]},
+        {"k": "instance", "name": "2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [85, 7, 293, 113]},
+        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [85, 7, 81, 113]},
+        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [176, 7, 202, 113]},
+        {"k": "instance", "name": "Starburst", "main": "Kind=Word", "props": {"Word": "It’s ON", "Kind": "Word"}, "box": [453, -39, 205.2, 198.4]},
+        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [439.7, 12.5, 231.8, 95.4]}
       ]
     },
     "Onboarding/Coach line": {

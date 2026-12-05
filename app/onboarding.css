@@ -69,7 +69,7 @@
 .ob-claimed { color: var(--p-white);
   animation: ob-stamp .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
 
-/* ---------- the 2x coins: the offer, It's ON, and folded into one line while the Home is scrolled down ---------- */
+/* ---------- the 2x coins: the offer, It's ON, and folded into the thin bar (Size=Thin) while the Home is scrolled down ---------- */
 .ob-card.small { overflow: hidden; }
 .ob-card .fox, .ob-card .lim { transition: opacity .3s, transform .45s var(--push); }
 .ob-card.small .fox, .ob-card.small .lim { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
@@ -79,8 +79,9 @@
 .ob-card.small .fox.back { animation: none; }
 .ob-mv { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform .45s var(--push);
   transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))) scale(var(--ms, 1)); }
-/* 2X COINS at --fs: 72 on the boost card, 100 on Double Time (Figma scales the 2X coins there), everything in step with the size */
-.ob-2x { display: flex; gap: calc(var(--fs) * .139 * var(--u)); font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .93 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+/* 2X COINS at --fs: 72 on the boost card, 100 on Double Time (Figma scales the 2X coins there), everything in step with the size. Its line
+   is Figma's auto line height (113 for 72, 157 for 100), so the letters sit where Figma draws them at the Figma y: centred in the thin bar */
+.ob-2x { display: flex; gap: calc(var(--fs) * .139 * var(--u)); font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * 1.57 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
  color: var(--p-white); }
 .ob-2x.c { justify-content: center; }
 .ob-2x b { font-weight: inherit; color: transparent;
@@ -89,18 +90,26 @@
 .ob-star { pointer-events: none; }
 .ob-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(9 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
 .ob-star path { fill: var(--p-red-500); stroke: var(--p-white); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
-.ob-star .word { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transform: rotate(-5deg);
-  font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
-.ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; }
+.ob-star .word { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transform: rotate(-5deg); color: var(--p-white);
+  --fs: 72; font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .9583 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; }
+.ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; transition: width .45s var(--push), height .45s var(--push); }
+.ob-card.boost .ob-star .word { transition: font-size .45s var(--push), line-height .45s var(--push); }
 /* the 2x coins badge (Starburst Kind=2x coins) on the Tasks and Roulette tiles and the ad while the boost is on: it pops in, then throbs */
 .ob-star.badge { z-index: 2; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both, ob-throb 2.4s .5s ease-in-out infinite; }
 .ob-star.badge svg { filter: drop-shadow(0 calc(5.28 * var(--u)) calc(2.35 * var(--u)) var(--p-alpha-black-25)); }
 .ob-star.badge path { stroke-width: 3.52; }
 .ob-star.badge .t { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-/* no video ready: the offer cannot be taken; the no-wifi sign is where the fox and the starburst were and the light pill says why where the
-   length and the button were. Folded: the sign and Connecting… (the 2X COINS goes, as the fox does) */
+/* Size=Thin: the folded card (.small), and a player of a week's boost on the Home (.thin: no fade in, it is there from the start). The
+   starburst 205 wide with its word on 48 (Starburst w, fs), cut at the bar's edges (in Figma it is in the variant's Clip), the clock
+   white with no pill */
+.ob-card.thin { animation: none; overflow: hidden; }
+.ob-card .ob-thin-time { color: var(--p-white); font-variant-numeric: tabular-nums; }
+/* no video ready: the offer cannot be taken; the no-wifi sign is where the fox and the starburst were and the message says why, white on the
+   purple, where the length and the button were. Folded: the sign, the message and Connecting… in the light pill (the 2X COINS goes, as the
+   fox does) */
 .ob-card .ob-novideo { display: flex; align-items: center; white-space: normal; line-height: 1.2; font-weight: 500; color: var(--p-navy-350); }
+.ob-card .ob-novideo.msg { color: var(--p-white); }
 .ob-card .ob-novideo.c { justify-content: center; }
 .ob-card .twox { transition: transform .45s var(--push), opacity .3s; }
 .ob-card.small.novideo .twox { opacity: 0; }

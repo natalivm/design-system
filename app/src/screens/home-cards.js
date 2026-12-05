@@ -1,18 +1,19 @@
-/* The parts of the Home that scroll, one function each, in the order they appear: the event banner, today's goal (Double Your Coins), the
-   three tiles, the ad, Keep Playing, Browse New Games and the offer wall. The numbers are Figma pixels, placed with --x --y --w --h and
-   --fs (see home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
+/* The parts of the Home that scroll, one function each, in the order they appear: Convert sooner, the event banner (with the Tap bubble),
+   the Streak and Double your coins, Watch & Earn, the three tiles, the ad, Keep Playing, Browse New Games and the offer wall (the 2x coins
+   card between them is Onboarding/Boost card, in screens/onboarding-ui.js). The numbers are Figma pixels, placed with --x --y --w --h and --fs (see
+   home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
-import { Starburst } from "../ui/onboarding-parts.js";
+import { Starburst, VideoIcon } from "../ui/onboarding-parts.js";
 
 const A = (f) => "assets/home/" + f;
 const u = (n) => `calc(${n} * var(--u))`;
 const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";");   // pos({ left: 7, width: 324 }) -> left:calc(7 * var(--u));...
 
-/* ---------- the top: coins, the convert timer and Cash out, over the bar ----------
+/* ---------- the top: coins, the time to the next conversion and Cash out (Figma "Home/Top strip") ----------
    `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
    the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
 // zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2)
@@ -21,17 +22,13 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
   return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
     <div class="hm-strip">
       ${!still && html`<${Fragment}>
-        <span class="f" data-coach="coins" style="--x:6;--y:28;--w:330;--h:188;pointer-events:none"></span>
-        <span class="f" data-coach="convert" style="--x:392;--y:-12;--w:674;--h:230;pointer-events:none"></span>
+        <span class="f" data-coach="coins" style="--x:30;--y:30;--w:560;--h:96;pointer-events:none"></span>
+        <span class="f" data-coach="convert" style="--x:30;--y:112;--w:560;--h:70;pointer-events:none"></span>
       </${Fragment}>`}
-      <img class="f" style="--x:485;--y:0;--w:105;--h:44.14" src=${A("top-arrow.svg")} alt="" />
-      <p class="t mid" style="--x:33;--y:51;--w:270;--h:66;--fs:52">${coins}</p>
-      <p class="t mid" style="--x:33;--y:121;--w:254;--h:56;--fs:36">Game coins</p>
-      <img class="f" data-fly=${still ? null : "balance"} style="--x:253.1;--y:110.4;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
-      <p class="t c green tick" style="--x:407;--y:54;--w:260;--fs:52"><${Countdown} id="convert" /></p>
-      <p class="t mid c" style="--x:410;--y:124;--w:254;--h:56;--fs:36">Convert in</p>
+      <img class="f" data-fly=${still ? null : "balance"} style="--x:50;--y:43.7;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
+      <p class="t" style="--x:118;--y:50;--fs:52">${coins}</p>
+      <p class="t hm-convert-line" style="--x:56;--y:122;--fs:36">Converts to cash in <span class="tick"><${Countdown} id="convert" /></span></p>
       <${Cash} class=${"hm-btn hm-cash" + (zero ? " zero" : "")} data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
-        <img class="bg" src=${A("top-cash.svg")} alt="" />
         <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
         <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
       </${Cash}>
@@ -39,40 +36,92 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
   </header>`;
 }
 
+/* ---------- Convert sooner (Figma "Home/Convert sooner") ----------
+   Over the event banner while boosts are left: -1h plays a rewarded video and takes an hour off "Converts to cash in" (core/home.js). */
+export function ConvertSooner({ boosts, busy, onBoost }) {
+  return html`<div class="hm-sec hm-sooner">
+    <p class="t hm-sooner-line" style="--x:35;--y:24;--fs:36">Convert sooner <b>${boosts} Boost</b> left</p>
+    <button class="hm-btn f hm-sooner-btn" style="--x:714;--y:13;--w:293;--h:69" disabled=${busy} aria-label="Convert an hour sooner: watch a video" onClick=${press(onBoost)}>
+      <span>-1h</span><${VideoIcon} x=${0} y=${0} w=${56.1} h=${36.6} />
+    </button>
+  </div>`;
+}
+
+/* ---------- the Tap bubble on the event banner (Figma "Home/Tap bubble") ----------
+   The Treasure Trove has not been opened for a while: a white bubble, tilted, says Tap, and nudges now and then (.hm-tap, home.css). */
+const BUBBLE = "M172.737 17.2644C196.261 20.5184 212.694 42.2265 209.44 65.7507C206.196 89.2008 184.615 105.601 161.176 102.481L147.678 115.679C145.808 117.506 142.716 117.079 141.413 114.812L132.006 98.4491L39.1133 85.5996C15.5891 82.3456 -0.843208 60.6375 2.41081 37.1132C5.66483 13.589 27.3729 -2.8433 50.8972 0.410722L172.737 17.2644Z";
+export function TapBubble({ x, y, word = "Tap" }) {
+  return html`<span class="f hm-tap" style=${`--x:${x};--y:${y};--w:222;--h:131`} aria-hidden="true">
+    <svg class="f" style="--x:5.74;--y:5.48;--w:212;--h:121" viewBox="0 0 212 121"><path d=${BUBBLE} /></svg>
+    <span class="t" style="--x:79.75;--y:21.2;--fs:42">${word}</span>
+  </span>`;
+}
+
 /* ---------- the event banner (Figma "Home/Event banner") ----------
-   The forest, the title (Win the $4,000 Prize: text, Baloo in yellow with a navy outline), the timer beside Prize, the mystery box and the
-   event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box). Once the Home is in
-   place (.go) the box hops now and then (.box-hop, trove.css). */
-export function Banner({ onOpen }) {
+   The forest, the title (Win the $4,000 Prize: text, Baloo in yellow with a navy outline), the timer beside Prize, the mystery box on its
+   shadow, the event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box) and, when
+   the Trove has not been opened for a while, the Tap bubble. Once the Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
+export function Banner({ onOpen, tap }) {
   const root = useRef(null);
   const ready = useEntered(root);
-  const left = useRemaining("event", 60);   // the label is kept to the minute; the timer counts the seconds
-  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
+  const left = useRemaining("banner", 60);   // the label is kept to the minute; the timer counts the seconds
+  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. ${words(left)} left.${tap ? " Tap to open it." : ""}`} onClick=${press(onOpen)}>
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
-    <span class="t prize" style="--x:98;--y:85;--fs:60">Win the</span>
-    <span class="t prize" style="--x:93;--y:138;--fs:100">$4,000</span>
-    <span class="t prize" style="--x:106;--y:253;--fs:60">Prize</span>
-    <${ClockIcon} cls="f" style="--x:276;--y:285;--w:40;--h:40;color:var(--p-grey-50)" />
-    <span class="t timer tick" style="--x:324;--y:288;--fs:28"><${Countdown} id="event" /></span>
-    <span class="f box-hop" style="--x:599;--y:110;--w:304.94;--h:277"><img src=${A("banner-box.webp")} alt="" /></span>
-    <${EmeraldBar} x=${480} y=${342} />
-    <span class="t bold" style="--x:101;--y:375;--w:335;--fs:36">Get more emeralds</span>
+    <span class="t prize" style="--x:98;--y:69;--fs:60">Win the</span>
+    <span class="t prize" style="--x:93;--y:124.2;--fs:100">$4,000</span>
+    <span class="t prize" style="--x:106;--y:243.9;--fs:60">Prize</span>
+    <${ClockIcon} cls="f" style="--x:276;--y:264;--w:45;--h:45;color:var(--p-grey-50)" />
+    <span class="t tick" style="--x:331;--y:264;--fs:36"><${Countdown} id="banner" /></span>
+    <span class="f hm-box-shadow" style="--x:621;--y:330;--w:313;--h:32"></span>
+    <span class="f box-hop" style="--x:640;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
+    <${EmeraldBar} x=${487} y=${355} />
+    <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>
+    ${tap && html`<${TapBubble} x=${705} y=${38} />`}
   </button>`;
 }
 
-/* ---------- today's goal and Double Your Coins ---------- */
-export function Goal({ onOpen }) {
-  const left = useRemaining("goal", 60);
-  return html`<button class="hm-btn hm-sec hm-goal" aria-label=${`Double your coins: 200 of 400k. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
-    <span class="t navy" style="--x:20;--y:13;--fs:36">Double your coins!</span>
-    <span class="t r navy tick" style="--x:0;--y:12;--w:1004;--fs:36"><${Countdown} id="goal" /></span>
-    <${ClockIcon} cls="f navy" style="--x:774;--y:4;--w:62;--h:62" />
-    <span class="top"></span>
-    <span class="track"></span><span class="done"></span>
-    <span class="t c navy" style="--x:415;--y:127;--w:248;--fs:48">200/400k</span>
-    <img class="f" style="--x:12.6;--y:93.3;--w:164;--h:133" src=${A("dyc-target.png")} alt="" />
-    <img class="f" style="--x:894.8;--y:67.9;--w:126;--h:155.5" src=${A("dyc-2x.png")} alt="" />
+/* ---------- the Streak and Double your coins, side by side (Figma "Home/Streak", "Home/Double coins") ----------
+   The streak's day; today's goal with its bar (Double coins/Progress bar: the Track at its full length, the Fill as long as the progress). */
+export function Streak({ day = "Day 25", onOpen }) {
+  return html`<button class="hm-btn hm-card hm-streak" aria-label=${"Streak: " + day} onClick=${press(onOpen)}>
+    <img class="f" style="--x:60;--y:15;--w:115.6;--h:150.67" src=${A("streak-fire.webp")} alt="" />
+    <span class="t c" style="--x:0;--y:180;--w:237;--fs:36">${day}</span>
   </button>`;
+}
+
+export function DoubleCoins({ title = "Double your coins", progress = "200k/400k", done = 304 / 611, onOpen }) {
+  return html`<button class="hm-btn hm-card hm-double" aria-label=${title + ": " + progress} onClick=${press(onOpen)}>
+    <img class="f" style="--x:456;--y:0;--w:321;--h:255" src=${A("dc-coins.webp")} alt="" />
+    <span class="t" style="--x:49;--y:41;--fs:42">${title}</span>
+    <span class="f hm-dc-track" style="--x:46;--y:127;--w:611;--h:60"></span>
+    <span class="f hm-dc-fill" style=${`--x:46;--y:127;--w:${611 * Math.min(1, done)};--h:60`}></span>
+    <span class="t c" style="--x:46;--y:130;--w:611;--fs:42">${progress}</span>
+    <img class="f" style="--x:579.4;--y:70.85;--w:126;--h:155.5" src=${A("dyc-2x.png")} alt="" />
+  </button>`;
+}
+
+export const StreakRow = ({ onStreak, onDouble }) => html`<div class="hm-sec hm-row">
+  <${Streak} onOpen=${onStreak} />
+  <${DoubleCoins} onOpen=${onDouble} />
+</div>`;
+
+/* ---------- Watch & Earn (Figma "Home/Watch & Earn") ----------
+   Ten videos open the giftbox: the bar is Watch & Earn/Progress bar, ten pills (the Track all grey, the Fill blue over as many as are
+   watched); Go! plays a rewarded video and fills one more (core/home.js). The giftbox wiggles now and then (.hm-gift, home.css). */
+export function WatchEarn({ watched = 6, of = 10, busy, onGo, title = "Watch & Earn", label = "Go!" }) {
+  const n = Math.min(watched, of), left = of - n;
+  const line = left ? `${left} more to open the giftbox` : "Open the giftbox";
+  const pills = (cls, k) => html`<span class=${"f hm-we-bar " + cls} style=${`--x:0;--y:151;--w:${k ? 65 * k + 7.89 * (k - 1) : 0};--h:34`}>
+    ${Array.from({ length: of }, (_, i) => html`<i style=${pos({ left: 72.89 * i })}></i>`)}
+  </span>`;
+  return html`<div class=${"hm-sec hm-we" + (left ? "" : " full")}>
+    <h2 class="t hm-we-title" style="--x:1;--y:57;--fs:52">${title}</h2>
+    ${pills("track", of)}${pills("done", n)}
+    <span class="t" style="--x:1;--y:212;--fs:36">${n}/${of}</span>
+    <span class="t hm-we-line" style="--x:115;--y:212;--fs:36">${line}</span>
+    <img class="f hm-gift" style="--x:754;--y:0;--w:220;--h:220" src=${A("we-gift.webp")} alt="" />
+    <button class="hm-btn f hm-go" style="--x:743;--y:166;--w:243;--h:83" disabled=${busy} aria-label=${left ? `${title}: watch a video, ${line}` : `${title}: open the giftbox`} onClick=${press(onGo)}><span>${label}</span></button>
+  </div>`;
 }
 
 /* ---------- the Roulette's lights (the app's own: in Figma the tile is the picture) ----------

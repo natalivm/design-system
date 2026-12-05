@@ -12,7 +12,7 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS, rich } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { hms } from "../core/clock.js";
+import { hms, Countdown as CountdownText } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
@@ -92,9 +92,28 @@ export function CompleteCard({ s }) {
 }
 
 /** the 2x coins: the offer (for a video), then It's ON with the boost's clock; scrolled down it folds into one line, at the top it opens.
-    With no video ready the offer cannot be taken: the no-wifi sign is where the fox and the starburst were, and the light pill says why;
-    it folds too, to the sign and Connecting… */
-export function BoostCard({ s }) {
+    With no video ready the offer cannot be taken: the no-wifi sign is where the fox and the starburst were, and the message says why, on
+    the purple (Figma A2); it folds too, to the sign, the message and Connecting… (A3). Folded, the card is the thin bar, Size=Thin (Figma
+    D8, A3), as is the boost of a player of a week on the Home (size "thin"). */
+export function BoostCard({ s, size, time }) {
+  return size === "thin" ? html`<${BoostThin} time=${time} />` : html`<${BoostOffer} s=${s} />`;
+}
+
+/** Size=Thin: the boost on, as a thin bar (a player of a week's, on the Home): 2X COINS, the It's ON starburst at its Figma size (205 of
+    300), cut at the bar's edges as the variant's Clip cuts it, and the time left, white on the purple. time: the text of Figma's Time; left out, the live countdown
+    (START.boost in core/clock.js) */
+function BoostThin({ time }) {
+  return html`<${Card} h=${121} cls="boost on thin">
+    <${TwoX} x=${85} y=${7} />
+    <${Starburst} x=${453} y=${-39} w=${205.24} fs=${48} word=${FLOW.boost.on} />
+    <${ClockIcon} cls="f" style="--x:717;--y:29.5;--w:62;--h:62;color:var(--p-white)" />
+    <span class="t ob-thin-time" style="--x:783;--y:34;--fs:42">${time || html`<${CountdownText} id="boost" />`}</span>
+  </${Card}>`;
+}
+
+/** the onboarding's offer and boost, from its state s: Size=Full, and folded (s.compact, the Home scrolled down) Size=Thin, 121 tall: its
+    parts move to the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its pill */
+function BoostOffer({ s }) {
   const on = s.card === "on", ad = onboarding.videoReady, small = s.compact && (on || !ad), ref = useRef(null), B = FLOW.boost;
   const art = on || ad;   // the fox and the starburst
   useEffect(() => {
@@ -112,19 +131,23 @@ export function BoostCard({ s }) {
   if ((opens.current.small && !small) || (!opens.current.on && on)) opens.current.n++;
   opens.current.small = small; opens.current.on = on;
   const back = opens.current.n;
-  const offline = navigator.onLine === false;
-  return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo")}>
+  const why = navigator.onLine === false ? FLOW.video.offline : FLOW.video.noBoost;
+  return html`<div ref=${ref}><${Card} h=${small ? 121 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo")}>
     ${art ? html`<img class=${"f ob-art fox" + (back ? " back" : "")} key=${"fox" + back} style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />`
-      : html`<span class="ob-mv wifi" style=${small ? "--mx:50;--my:40;--ms:.48" : "--mx:80;--my:84"}><${NoWifi} x=${0} y=${0} w=${200} /></span>`}
+      : html`<span class="ob-mv wifi" style=${small ? "--mx:50;--my:18.9;--ms:.48" : "--mx:80;--my:84"}><${NoWifi} x=${0} y=${0} w=${200} /></span>`}
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
-    <span class="ob-mv twox" style=${small ? "--mx:45;--my:30" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
-    ${art && html`<span class="ob-mv star" style=${small ? "--mx:380;--my:-63" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} word=${on ? B.on : B.offer} /></span>`}
-    ${on ? html`<span class="ob-mv clock" style=${small ? "--mx:636;--my:29" : "--mx:356;--my:203"}><${Pill} x=${0} y=${0} w=${373} time=${hms(s.left)} /></span>`
+    <span class="ob-mv twox" style=${small ? "--mx:85;--my:7" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
+    ${art && html`<span class="ob-mv star" style=${small ? "--mx:453;--my:-39" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} w=${small ? 205.24 : 300} fs=${small ? 48 : 72} word=${on ? B.on : B.offer} /></span>`}
+    ${on ? html`<span class="ob-mv clock" style=${small ? "--mx:717;--my:29.5" : "--mx:356;--my:203"}>${small
+        ? html`<${ClockIcon} cls="f" style="--x:0;--y:0;--w:62;--h:62;color:var(--p-white)" /><span class="t ob-thin-time" style="--x:66;--y:4.5;--fs:42">${hms(s.left)}</span>`
+        : html`<${Pill} x=${0} y=${0} w=${373} time=${hms(s.left)} />`}</span>`
       : ad ? html`
         <${Pill} x=${356} y=${203} w=${648} time=${fill(B.length, {})} />
         <${Button} x=${694} y=${200} big tone="claim" label=${B.claim} ad hint=${!s.busy} disabled=${s.busy} onClick=${() => onboarding.takeBoost()} />`
-      : small ? html`<${Pill} x=${636} y=${29} w=${373}><span class="t c ob-novideo" style=${at(0, 0, 373, 102, 36)} role="status">${FLOW.video.connecting}</span></${Pill}>`
-      : html`<${Pill} x=${356} y=${203} w=${648}><span class="t ob-novideo" style=${at(40, 0, 568, 102, 36)} role="status">${offline ? FLOW.video.offline : FLOW.video.noBoost}</span></${Pill}>`}
+      : small ? html`
+        <span class="t ob-novideo msg" style=${at(190, 9.5, 411, 102, 36)} role="status">${why}</span>
+        <${Pill} x=${636} y=${9.5} w=${373}><span class="t c ob-novideo" style=${at(0, 0, 373, 102, 36)}>${FLOW.video.connecting}</span></${Pill}>`
+      : html`<span class="t ob-novideo msg" style=${at(396, 203, 568, 102, 36)} role="status">${why}</span>`}
   </${Card}></div>`;
 }
 

@@ -9,9 +9,10 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 |---|---|
 | `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`): the emerald forest, the whole 1033 x 529 picture, placed with Figma's numbers (the banner and the Events August card crop it differently) |
 | `banner-box.webp` | `31775:11090`, the mystery box, at twice its size (it hops) |
-| `top-coin.png`, `top-arrow.svg`, `top-cash.svg` | `31486:6001`, `31486:5995`, `31486:6012` |
-| `dyc-target.png`, `dyc-2x.png`, `dyc-fire.png` | `31486:6433`, `31486:6399`, `31486:6441` (cut out) |
-| `dyc-check.svg` | the check in `31486:4941` (the day circles are drawn in CSS from the Figma variables `home/surface/day-off` and `day-done`, see `.hm-goal .day`; the clock is the shared `ClockIcon` in `app/src/ui/screen-head.js`, in the text's colour). A colour baked into the picture changes only when it is exported again |
+| `top-coin.png` | `31486:6001`, the coin of the top strip (the Cash out button is drawn in CSS: the green gradient of `Home/Top strip`) |
+| `streak-fire.webp` | `31991:8684` in `Home/Streak` (`31991:8683`), the fire (cut out) |
+| `dc-coins.webp`, `dyc-2x.png` | `31991:8690` in `Home/Double coins` (`31991:8689`), the coin pile (cut out); the gold 2x, `31486:6399`, as before |
+| `we-gift.webp` | `31992:8732` in `Home/Watch & Earn` (`31992:8706`), the giftbox (cut out; it wiggles in the app) |
 | `coin.webp`, `cash.webp` | the coin and the cash picture used all over the Home |
 | `m-tasks.webp`, `m-safe.webp`, `m-wheel.webp` | the pictures in the three tiles (`31486:5097`) |
 | `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out); the "50,000" now from Home/Ad banner's `31503:1048` (Baloo, `Display/100`), at twice its size |

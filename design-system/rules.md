@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the Cash Roulette on its own page, "Home - Roulette") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
@@ -24,7 +24,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Small nested components** for what varies in a small part of a big one, exposed on the instance (`Money Safe/Gem bar` inside
   `Money Safe/Header`), so the big component is not copied once per state.
 - **A progress bar** is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`,
-  `Trove/Progress bar`, `Roulette/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
+  `Trove/Progress bar`, `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
   length and a Fill resized to the progress; never recolour an instance (an override stops it following).
 - **Shared things are one component.** The event's emerald bar is `Trove/Emerald bar`, used by the Home event banner and the Events
   August card; the tab bar is one set for the Home, Events and the Leaderboard.
@@ -32,6 +32,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Figma: screens and states
 
 - Screens are built **only from instances** of the components.
+- A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left offset
+  as left padding; cards side by side in one row with their gap), the tab bar absolute at the bottom. Switching a variant or hiding a
+  section moves everything under it, as the app's scroll does.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 
@@ -53,14 +56,21 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 
 ## Type
 
-- **Every text layer uses a text style** from the library, on the scale: **28, 36, 42, 48, 52, 60, 72, 82, 100** (Figma pixels).
-- **No new font sizes.** A text takes the nearest size of the scale, never one in between.
-- **Plus Jakarta Sans in two weights only:** Medium (500) for running text, Bold (700) for emphasis. No Regular, SemiBold, ExtraBold or
-  italic. Styles `Text/<size> Medium` and `Text/<size> Bold`.
-- **Titles and big numbers are Baloo**, on the `Display/<size>` styles (the app draws them with Baloo 2 ExtraBold).
-- **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on the scale.
+- **Every text layer uses a text style** from the library. The styles are named font / weight / size (Figma pixels), not by feature,
+  and there are only these seventeen: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`,
+  `60`, `72`, `100` for titles and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers (the app draws
+  them with Baloo 2 ExtraBold); `Pixelify/Bold/28`.
+- **Plus Jakarta Sans in two weights only:** Medium (500) and Bold (700). No Regular, SemiBold, ExtraBold or italic, and no Nunito.
+  QUARTZO is gone from the file.
+- **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
+  Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). A style is added only when a new
+  design needs one the scale cannot give (Bold 42 and Baloo 48 came with the new Home).
+- **A smaller copy keeps its style:** an instance drawn smaller has its shapes scaled and its words on a smaller style of the scale
+  (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/48`, the size nearest its scaled 49), never a scaled text off the scale.
+- **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
+  393-point screens (cash out, referral) the type tokens of `design-system/tokens.json`, each naming its style.
 - Every time a feature is added or changed, unify its type, in Figma and in the app. `python3 tools/figma_home_sync.py check` fails on
-  a size off the scale.
+  a size off its weight's scale.
 
 ## Placing: Figma pixels in the app
 
@@ -109,7 +119,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Before it ships
 
 - [ ] Every colour a palette variable in Figma (a new one only if none is close), and the same `var(--p-…)` in the app
-- [ ] Every text on a text style of the scale; Plus Jakarta Sans only Medium or Bold; titles on `Display`
+- [ ] Every text on a text style of the scale (font / weight / size); Plus Jakarta Sans only Medium or Bold; big titles on `Baloo`
 - [ ] Properties, not a variant per state; small nested components for small parts that vary
 - [ ] The screens built from instances, three states for progress
 - [ ] Pictures for illustrations, no baked corners, nothing added that is not in the design

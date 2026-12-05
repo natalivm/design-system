@@ -5,7 +5,7 @@ import { docs } from "../figma.js";
 export default {
   title: "Home/Tiles",
   parameters: docs(
-    "The three tiles under the goal: Tasks and the Money Safe with their count and progress bar (Home/Progress bar, Track and Fill), " +
+    "The three tiles under Watch & Earn: Tasks and the Money Safe with their count and progress bar (Home/Progress bar, Track and Fill), " +
       "and the Roulette with Spin!. Each is a Figma component; the app draws the three in one row. The Roulette's wheel lights up as at a " +
       "fair, the app's own (in Figma the tile is the picture): its sections one after another, clockwise, and the bulbs on its rim in turns. " +
       "None with reduced motion. With no spins left (No spins: the round's spins by video and any free ones are gone) the wheel is still " +

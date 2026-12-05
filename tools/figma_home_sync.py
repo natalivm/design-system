@@ -23,7 +23,7 @@ CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css",
 TOL = 0.6   # Figma pixels
 # the type scale, in Figma pixels (the screens are 1080 wide), one set per font and weight, as the library's text styles are named
 # (Jakarta/Medium/28, Jakarta/Bold/36, Baloo/Regular/72, ...): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
-SCALES = {"Jakarta Medium": {28, 36, 42, 48}, "Jakarta Bold": {36, 48, 52, 60, 72, 100}, "Baloo": {52, 60, 72, 100}, "Pixelify": {28}}
+SCALES = {"Jakarta Medium": {28, 36, 42, 48}, "Jakarta Bold": {36, 42, 48, 52, 60, 72, 100}, "Baloo": {48, 52, 60, 72, 100}, "Pixelify": {28}}
 SCALE = set().union(*SCALES.values())   # every size of some style: what a size in the app is held to when its weight is not on the same line
 SRC = ROOT / "app/src"
 
