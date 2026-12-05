@@ -6,7 +6,9 @@
   python3 tools/build.py                                     rebuild without reading Figma
 
 The snapshot comes from tools/figma_snapshot.js run in the Figma file. Figma is the source of truth for
-colours (Cashout/Color, both modes), spacing, radii and sizes (Cashout/Layout) and text styles (Cashout/*).
+colours (Cashout/Color, both modes), spacing, radii and sizes (Cashout/Layout) and text styles: each text token in
+tokens.json names its library style in "figma" (Jakarta/Bold/100, Jakarta/Medium/48, ...), drawn on the 1080 wide
+Figma canvas, so its size in points is the style's size x 393/1080.
 A change is written to tokens.json, and a colour's old hex is replaced in the prototype and component
 sources, unless another token still uses that hex (then it is reported for a person to place). Then
 tools/build.py regenerates everything else from those: tokens.css, ios/Cashout/Sources/DesignTokens.swift,
@@ -24,11 +26,8 @@ _spec = importlib.util.spec_from_file_location('build', P('tools', 'build.py'))
 build = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(build)
 WEB = re.compile(r'var\(--([\w-]+)\)')
 WEIGHT = {'Regular': 400, 'Medium': 500, 'SemiBold': 600, 'Bold': 700, 'ExtraBold': 800}
-# Figma text style (the last part of its name) -> token name. A style with no entry here is not synced.
-TEXT_NAME = {'Amount': 'amount', 'Large Title': 'large-title', 'Popup Title': 'popup-title', 'Title 1': 'title1',
-             'Title 2': 'title2', 'Title 3': 'title3', 'Headline': 'headline', 'Body': 'body', 'Callout': 'callout',
-             'Subheadline': 'subheadline', 'Footnote': 'footnote', 'Caption': 'caption', 'Tab Label': 'tab-label',
-             'Button Large': 'button-large', 'Popup Body': 'popup-body'}
+# The Figma text styles are drawn on a 1080 wide canvas; the tokens are points on a 393 wide one.
+TO_PT = 393 / 1080
 # Sources that hard-code token hex values. Generated files are rebuilt from these.
 SOURCES = ['tools/src/*.html', 'tools/src/*.css', 'tools/src/*.js',
            'design-system/components/bundle.css', 'design-system/components/*/preview.html']
@@ -83,13 +82,16 @@ def diff(snap, tok):
         elif layout[name][1]['value'] != val: out['layout'].append({'name': name, 'family': layout[name][0], 'old': layout[name][1]['value'], 'new': val})
     out['code_only'] += [n for n in layout if n not in seen_layout]
     styles = {s['name']: s for g in tok['type']['groups'] for s in g['styles']}
-    for s in snap.get('textStyles', []):
-        key = TEXT_NAME.get(s['name'].split('/')[-1])
-        if not key or key not in styles: continue
-        want = {'fontSize': '%gpx' % s['size'], 'lineHeight': ('%gpx' % s['lineHeight']) if isinstance(s['lineHeight'], (int, float)) else styles[key]['lineHeight'],
-                'fontWeight': WEIGHT.get(s['style'], styles[key]['fontWeight'])}
+    figma_styles = {s['name']: s for s in snap.get('textStyles', [])}
+    for key, st in styles.items():
+        s = figma_styles.get(st.get('figma'))
+        if not s: out['code_only'].append('%s (text style %r is not in the Figma library)' % (key, st.get('figma'))); continue
+        if s['family'] != 'Plus Jakarta Sans': out['figma_only'].append('%s is %s, the tokens are Plus Jakarta Sans' % (s['name'], s['family'])); continue
+        size = round(s['size'] * TO_PT, 2)
+        line = round(s['lineHeight'] * TO_PT) if isinstance(s['lineHeight'], (int, float)) else round(size * 1.26)
+        want = {'fontSize': '%gpx' % size, 'lineHeight': '%dpx' % line, 'fontWeight': WEIGHT.get(s['style'], st['fontWeight'])}
         want['letterSpacing'] = s['letterSpacing'] if s.get('letterSpacing') else None
-        changes = {k: (styles[key].get(k), v) for k, v in want.items() if styles[key].get(k) != v}
+        changes = {k: (st.get(k), v) for k, v in want.items() if st.get(k) != v}
         if changes: out['text'].append({'name': key, 'figma': s['name'], 'changes': changes})
     return out
 

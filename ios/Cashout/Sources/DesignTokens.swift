@@ -64,7 +64,7 @@ extension ShapeStyle where Self == LinearGradient {
     }
 }
 
-// MARK: Type — Plus Jakarta Sans for UI, Nunito ExtraBold for titles, scaled like the system text styles
+// MARK: Type — Plus Jakarta Sans, Medium for running text and Bold for titles, scaled like the system text styles
 enum DSTextStyle {
 /* @gen type-cases */
     case amount, largeTitle, popupTitle, title1, title2, title3, headline, body, callout, subheadline, footnote, caption, tabLabel, buttonLarge, popupBody
@@ -73,34 +73,27 @@ enum DSTextStyle {
     var spec: (size: CGFloat, weight: Font.Weight, relativeTo: Font.TextStyle) {
         switch self {
 /* @gen type-spec */
-        case .amount:      (54, .bold, .largeTitle)
-        case .largeTitle:  (34, .heavy, .largeTitle)
-        case .popupTitle:  (37, .heavy, .largeTitle)
-        case .title1:      (28, .heavy, .title)
-        case .title2:      (22, .heavy, .title2)
-        case .title3:      (20, .heavy, .title3)
-        case .headline:    (17, .bold, .headline)
-        case .body:        (17, .medium, .body)
-        case .callout:     (16, .medium, .callout)
-        case .subheadline: (15, .medium, .subheadline)
-        case .footnote:    (13, .medium, .footnote)
-        case .caption:     (12, .bold, .caption)
-        case .tabLabel:    (10, .bold, .caption2)
-        case .buttonLarge: (22, .bold, .title2)
-        case .popupBody:   (19, .medium, .body)
+        case .amount:      (36.39, .bold, .largeTitle)
+        case .largeTitle:  (36.39, .bold, .largeTitle)
+        case .popupTitle:  (36.39, .bold, .largeTitle)
+        case .title1:      (26.2, .bold, .title)
+        case .title2:      (21.83, .bold, .title2)
+        case .title3:      (18.92, .bold, .title3)
+        case .headline:    (17.47, .bold, .headline)
+        case .body:        (17.47, .medium, .body)
+        case .callout:     (15.28, .medium, .callout)
+        case .subheadline: (15.28, .medium, .subheadline)
+        case .footnote:    (13.1, .medium, .footnote)
+        case .caption:     (13.1, .bold, .caption)
+        case .tabLabel:    (10.19, .medium, .caption2)
+        case .buttonLarge: (21.83, .bold, .title2)
+        case .popupBody:   (17.47, .medium, .body)
 /* @end type-spec */
         }
     }
 
-    /// Titles are set in Nunito ExtraBold; everything else is Plus Jakarta Sans.
-    var family: String {
-        switch self {
-/* @gen type-family */
-        case .largeTitle, .popupTitle, .title1, .title2, .title3: "Nunito-ExtraBold"
-        case .amount, .headline, .body, .callout, .subheadline, .footnote, .caption, .tabLabel, .buttonLarge, .popupBody: "PlusJakartaSans"
-/* @end type-family */
-        }
-    }
+    /// Every style is Plus Jakarta Sans; the weight comes from the spec.
+    var family: String { "PlusJakartaSans" }
 }
 
 extension Font {

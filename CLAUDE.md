@@ -30,13 +30,16 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
 - Dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
-- Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
-  100), not one-off sizes. Plus Jakarta Sans comes in two weights only: Medium (500) for running text and Bold (700) for
-  emphasis; no Regular, SemiBold, ExtraBold or italic. Titles and big numbers are Baloo, on the `Display` styles; QUARTZO is gone from the file.
-- **No new font sizes.** A text takes the nearest size of the scale, never one in between or a new one. Every time a feature is added
-  or changed, unify its type, in Figma and in the app: every text on a text style of the scale, Plus Jakarta Sans only Medium or Bold,
-  and the app's sizes (`--fs`, `font-size: calc(N * var(--u))`) on the scale too. `python3 tools/figma_home_sync.py check` fails on a
-  size off the scale.
+- Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
+  only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `48`, `52`, `60`, `72`, `100` for titles
+  and emphasis; `Baloo/Regular/52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
+  comes in Medium (500) and Bold (700) only; no Regular, SemiBold, ExtraBold or italic, and no Nunito. QUARTZO is gone from the file.
+- **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
+  Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 36). Every time a feature is added or
+  changed, unify its type, in Figma and in the app: every text on one of these styles, and the app's sizes on them too: `--fs` and
+  `font-size: calc(N * var(--u))` on the 1080-wide screens; on the 393-point screens (cash out, referral) the type tokens of
+  `design-system/tokens.json`, each of which names its style (`"figma": "Jakarta/Bold/100"`, points = Figma size x 393/1080).
+  `python3 tools/figma_home_sync.py check` fails on a size off its weight's scale.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
   (`python3 tools/figma_home_sync.py check`).

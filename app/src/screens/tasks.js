@@ -124,7 +124,7 @@ export function Tasks({ nav }) {
     <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
     <${Band}>
-      <p class="t" style="--x:79;--y:16;--w:533;--fs:52">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>
+      <p class="t" style="--x:79;--y:16;--w:533;--fs:48">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>
     <//>
     <div class="tk-dots" role="img" aria-label=${`${progress.dots()} of 5 tasks done`}>
       ${[648.1, 726.7, 804.2, 881.6, 959.1].map((x, i) => i < progress.dots()
@@ -141,7 +141,7 @@ export function Safe({ nav }) {
   return html`<${TaskList} kind="safe" nav=${nav}>
     <img class="f tk-safe-pic" style="--x:612;--y:129;--w:309;--h:344" src=${A("safe.webp")} alt="" />
     <${Band}>
-      <p class="t" style="--x:75;--y:16;--w:439;--fs:52">${gems === GEMS ? "Safe is ready" : "Open a safe"}</p>
+      <p class="t" style="--x:75;--y:16;--w:439;--fs:48">${gems === GEMS ? "Safe is ready" : "Open a safe"}</p>
       <p class="t c tk-of" style="--x:442;--y:16;--w:200;--fs:52">${gems}/10</p>
     <//>
     <div class="tk-safe-bar" role="img" aria-label=${`${gems} of 10 gems to open the safe`}>

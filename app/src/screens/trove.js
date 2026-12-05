@@ -48,22 +48,22 @@ export function Trove({ nav }) {
         <span class="f tt-shadow" style="--x:36;--y:1153;--w:376;--h:35"></span>
         <img class="f tt-box" style="--x:20;--y:852;--w:415;--h:336" src=${A("box.webp")} alt="A mystery box" />
         <p class="t r tt-n" style="--x:0;--y:1224;--w:278;--fs:60" aria-label="0 of 2 boxes open">0/2</p>
-        <h2 class="t c tt-h" style="--x:536;--y:852;--w:398;--fs:60">Emerald Box</h2>
-        <p class="t c tt-p" style="--x:473;--y:954;--w:515;--fs:42">Open the box to collect your emeralds that you need to enter the draw</p>
+        <h2 class="t c tt-h" style="--x:531;--y:836;--w:408;--fs:72">Emerald Box</h2>
+        <p class="t c tt-p" style="--x:473;--y:954;--w:515;--fs:36">Open the box to collect your emeralds that you need to enter the draw</p>
         <button class="hm-btn f tt-open" style="--x:515;--y:1156;--w:431;--h:106" aria-label="Open the box: watch a video" onClick=${press(soon("Open the Emerald Box"))}>
           <span class="t" style="--x:147;--y:21;--fs:48">Open</span>
           <img class="f" style="--x:305.3;--y:19.3;--w:99.4;--h:71.1" src=${A("video.svg")} alt="" />
         </button>
         <p class="t c tt-more" style="--x:89;--y:1382;--w:902;--fs:48">Play games to get more emeralds</p>
         <div class="f tt-boost" style="--x:0;--y:1470;--w:1080;--h:349">
-          <p class="t c" style="--x:56;--y:90;--w:603;--fs:42">The more you earn, the bigger your share of the $4000.</p>
+          <p class="t c" style="--x:56;--y:90;--w:603;--fs:36">The more you earn, the bigger your share of the $4000.</p>
           <img class="f" style="--x:729;--y:31;--w:282;--h:288" src=${A("crystal.webp")} alt="" />
         </div>
-        <h2 class="t tt-browse" style="--x:56;--y:1884;--fs:42">Browse Games</h2>
+        <h2 class="t tt-browse" style="--x:56;--y:1884;--fs:36">Browse Games</h2>
         ${GAMES.map((g, i) => html`<${GameCard} key=${i} g=${g} i=${i} onOpen=${play} />`)}
         <button class="hm-btn f tt-prev" style=${`--x:148;--y:${END + 93};--w:784;--h:153`} onClick=${press(soon("Previous rewards"))}>
           <span class="f tt-prev-pic" style="--x:52.5;--y:20.4;--w:111.8;--h:111.8"><img src=${A("rewards.webp")} alt="" /></span>
-          <span class="t c" style="--x:0;--y:47;--w:831;--fs:42">See previous rewards</span>
+          <span class="t c" style="--x:0;--y:47;--w:831;--fs:36">See previous rewards</span>
           <img class="f" style="--x:687.6;--y:54.9;--w:44;--h:44.2" src=${A("arrow.svg")} alt="" />
         </button>
       </div>
@@ -80,7 +80,7 @@ export function Trove({ nav }) {
       <p class="t c tt-h" style="--x:0;--y:559;--w:1081;--fs:52">Your Emeralds</p>
       <span class="f tt-track" style="--x:157;--y:641;--w:767;--h:62.9"></span>
       <span class="f tt-fill" style="--x:184;--y:641;--w:375;--h:62.9"></span>
-      <span class="t c tt-count" style="--x:405.5;--y:647.7;--w:271;--fs:42" aria-label="1000 of 2000 emeralds">1000 /  2000</span>
+      <span class="t c tt-count" style="--x:405.5;--y:647.7;--w:271;--fs:36" aria-label="1000 of 2000 emeralds">1000 /  2000</span>
       <img class="f" style="--x:80;--y:602;--w:164;--h:138" src=${A("emerald.webp")} alt="" />
     </div>
     <${BackButton} nav=${nav} />

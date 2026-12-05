@@ -40,7 +40,7 @@ h1, h2, h3, p { margin: 0; }
 #splash .stroke { stroke-dasharray: 100; stroke-dashoffset: 101; animation: splash-draw .65s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
 #splash .tick { opacity: 0; animation: splash-tick .25s ease .85s forwards; }
 #splash .ring { position: absolute; inset: 0; border-radius: 28px; border: 2px solid var(--app-spark); opacity: 0; animation: splash-ring .9s ease-out .75s both; }
-#splash .word { font: 800 30px/1 var(--font-display, var(--font-sans, system-ui)); letter-spacing: -.03em; opacity: 0; transform: translateY(10px); animation: splash-rise .5s ease .8s forwards; }
+#splash .word { font: 700 26.2px/1 var(--font-sans, system-ui); letter-spacing: -.03em; opacity: 0; transform: translateY(10px); animation: splash-rise .5s ease .8s forwards; }
 @keyframes splash-pop { from { transform: scale(.78); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes splash-draw { to { stroke-dashoffset: 0; } }
 @keyframes splash-tick { to { opacity: 1; } }

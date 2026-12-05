@@ -106,11 +106,11 @@
 .pp-head[data-curve]::after { content: ""; position: absolute; left: -45%; right: -45%; bottom: -190px; height: 220px; border-radius: 50%; background: var(--pp-bg, #fff); transition: background .3s; }
 .pp-body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 24px 20px 20px; }
 /* subheadline, but held at 600: this sits on the pink gradient, where 500 goes soft. */
-.pp-eyebrow { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
-.pp-title { margin: 0; font-family: var(--font-display); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
+.pp-eyebrow { font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); }
+.pp-title { margin: 0; font-family: var(--font-sans); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
 .pp[data-size="hero"] .pp-title { font-size: var(--text-popup-title-size); line-height: var(--text-popup-title-line); }
 .pp-text { margin: 8px 0 0; font-size: var(--text-popup-body-size); line-height: var(--text-popup-body-line); font-weight: var(--text-popup-body-weight); text-wrap: balance; }
-.pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); letter-spacing: var(--text-amount-track); font-variant-numeric: tabular-nums; }
+.pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); font-variant-numeric: tabular-nums; }
 /* the pinned button plus the 20 above and below it, so it follows the control height */
 .pp[data-size="hero"] .pp-body, .bpop[data-mode="intro"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
 .pp[data-size="hero"] .pp-btn, .bpop[data-mode="intro"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
@@ -128,7 +128,6 @@
 /* Popup preview frame for the Components page */
 .pp-demo { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px 16px; border-radius: 24px; background: #080a1c; font-family: var(--font-sans); }
 .pp-demo.has-dismiss { padding-bottom: 76px; } .pp-demo .pp-dismiss { bottom: 16px; }
-.pp-demo .pp-title { font-family: var(--font-display); }
 .pp-demo-art { display: block; margin: 0 auto; }
 /* ---------- 2x coins: EventBanner, FlipTimer, BoostPopup. Taken from tools/src/boost.html. ---------- */
 .bx { --font: var(--font-sans); --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace; --snappy: var(--easing-snappy); --smooth: var(--easing-smooth); --bouncy: var(--easing-bouncy); font-family: var(--font-sans); }

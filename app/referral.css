@@ -10,12 +10,12 @@
   --tint-warn: color-mix(in srgb, var(--orange-500) 16%, #fff);
   --tint-violet: color-mix(in srgb, var(--violet-500) 12%, #fff);
   --ink-warn: color-mix(in srgb, var(--orange-500) 55%, #3a1500);
-  --font: var(--font-sans); --display: var(--font-display);
+  --font: var(--font-sans);
   --snappy: var(--easing-snappy); --smooth: var(--easing-smooth); --bouncy: var(--easing-bouncy);
   --f-amount: var(--text-amount-weight) var(--text-amount-size)/var(--text-amount-line) var(--font-sans);
-  --f-title1: var(--text-title1-weight) var(--text-title1-size)/var(--text-title1-line) var(--font-display);
-  --f-title2: var(--text-title2-weight) var(--text-title2-size)/var(--text-title2-line) var(--font-display);
-  --f-title3: var(--text-title3-weight) var(--text-title3-size)/var(--text-title3-line) var(--font-display);
+  --f-title1: var(--text-title1-weight) var(--text-title1-size)/var(--text-title1-line) var(--font-sans);
+  --f-title2: var(--text-title2-weight) var(--text-title2-size)/var(--text-title2-line) var(--font-sans);
+  --f-title3: var(--text-title3-weight) var(--text-title3-size)/var(--text-title3-line) var(--font-sans);
   --f-headline: var(--text-headline-weight) var(--text-headline-size)/var(--text-headline-line) var(--font-sans);
   --f-body: var(--text-body-weight) var(--text-body-size)/var(--text-body-line) var(--font-sans);
   --f-callout: var(--text-callout-weight) var(--text-callout-size)/var(--text-callout-line) var(--font-sans);
@@ -35,16 +35,16 @@
 @keyframes rf-bnin { from { transform: scale(.94); opacity: .2; } to { transform: none; opacity: 1; } }
 .hm-invite .in { --p: calc(100cqw / 381); position: absolute; inset: 0; display: flex; align-items: center; padding-left: calc(20 * var(--p)); font-weight: 500; }
 .hm-invite .tx { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(2 * var(--p)); min-width: 0; max-width: calc(218 * var(--p)); }
-.hm-invite .k { font-size: calc(15 * var(--p)); line-height: calc(20 * var(--p)); font-weight: 700; }
+.hm-invite .k { font-size: calc(13.1 * var(--p)); line-height: calc(17 * var(--p)); font-weight: 700; }
 .hm-invite .big { display: flex; align-items: center; gap: calc(8 * var(--p)); }
-.hm-invite .amt { font-size: calc(46 * var(--p)); line-height: calc(50 * var(--p)); font-weight: 700; letter-spacing: calc(-.5 * var(--p)); color: var(--ink); text-shadow: 0 calc(2 * var(--p)) 0 rgba(255, 255, 255, .7); }
-.hm-invite .pf { font-family: var(--font-display); font-size: calc(14 * var(--p)); line-height: calc(15 * var(--p)); font-weight: 800; text-transform: uppercase; }
-.hm-invite .s { display: flex; align-items: center; gap: calc(5 * var(--p)); font-size: calc(13 * var(--p)); line-height: calc(18 * var(--p)); font-weight: 700; }
+.hm-invite .amt { font-size: calc(36.39 * var(--p)); line-height: calc(46 * var(--p)); font-weight: 700; color: var(--ink); text-shadow: 0 calc(2 * var(--p)) 0 rgba(255, 255, 255, .7); }
+.hm-invite .pf { font-size: calc(13.1 * var(--p)); line-height: calc(15 * var(--p)); font-weight: 700; text-transform: uppercase; }
+.hm-invite .s { display: flex; align-items: center; gap: calc(5 * var(--p)); font-size: calc(13.1 * var(--p)); line-height: calc(17 * var(--p)); font-weight: 700; }
 .hm-invite .s img { width: calc(20 * var(--p)); height: auto; }
 .hm-invite .duo { position: absolute; right: calc(-4 * var(--p)); bottom: calc(-2 * var(--p)); width: calc(142 * var(--p)); height: auto; pointer-events: none; }
-.hm-invite h4 { margin: 0; font-family: var(--font-display); font-size: calc(22 * var(--p)); line-height: calc(28 * var(--p)); font-weight: 800; text-wrap: balance; }
-.hm-invite p { margin: 0; max-width: calc(190 * var(--p)); font-size: calc(15 * var(--p)); line-height: calc(20 * var(--p)); font-weight: 700; }
-.hm-invite .dot { display: inline-block; min-width: calc(22 * var(--p)); height: calc(22 * var(--p)); margin-right: calc(8 * var(--p)); padding: 0 calc(6 * var(--p)); vertical-align: calc(3 * var(--p)); border-radius: calc(11 * var(--p)); background: var(--pink-ink); color: var(--on-accent); font-size: calc(13 * var(--p)); line-height: calc(22 * var(--p)); font-weight: 700; text-align: center; }
+.hm-invite h4 { margin: 0; font-size: calc(21.83 * var(--p)); line-height: calc(28 * var(--p)); font-weight: 700; text-wrap: balance; }
+.hm-invite p { margin: 0; max-width: calc(190 * var(--p)); font-size: calc(13.1 * var(--p)); line-height: calc(17 * var(--p)); font-weight: 700; }
+.hm-invite .dot { display: inline-block; min-width: calc(22 * var(--p)); height: calc(22 * var(--p)); margin-right: calc(8 * var(--p)); padding: 0 calc(6 * var(--p)); vertical-align: calc(3 * var(--p)); border-radius: calc(11 * var(--p)); background: var(--pink-ink); color: var(--on-accent); font-size: calc(13.1 * var(--p)); line-height: calc(22 * var(--p)); font-weight: 700; text-align: center; }
 
 /* ---------- the pages ---------- */
 /* The pages are laid out for a 393 wide screen under a 54 high status bar, as the prototype is. --rf-pad is how much more room a taller
@@ -73,19 +73,19 @@
 .rf-back:focus-visible, .rf-info:focus-visible { outline: 0; }
 .rf-back:focus-visible::before, .rf-info:focus-visible::before { box-shadow: 0 0 0 2px #fff; }
 .rf-head .tx { position: absolute; left: 24px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
-.rf-head .k { font: var(--f-sub); font-weight: 700; }
+.rf-head .k { font: var(--f-caption); }
 .rf-head .big { display: flex; align-items: center; gap: 8px; }
-.rf-head .amt { font: var(--f-title1); font-size: 40px; line-height: 44px; color: var(--gold-400); text-shadow: 0 2px 0 rgba(0, 20, 90, .45); }
-.rf-head .pf { font: var(--f-caption); font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 15px; text-transform: uppercase; }
-.rf-head h1 { font: var(--f-title1); font-size: 30px; line-height: 32px; }
+.rf-head .amt { font: var(--f-amount); color: var(--gold-400); text-shadow: 0 2px 0 rgba(0, 20, 90, .45); }
+.rf-head .pf { font: var(--f-caption); line-height: 15px; text-transform: uppercase; }
+.rf-head h1 { font: var(--f-title1); }
 .rf-head > img { position: absolute; right: -6px; bottom: -4px; width: 176px; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.rf-bal { color: var(--on-accent); right: 14px; top: calc(48px + var(--rf-pad)); display: flex; align-items: center; gap: 5px; height: var(--pill-height); padding: 0 10px 0 12px; border-radius: 999px; background: rgba(0, 0, 0, .28); font: var(--f-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rf-bal { color: var(--on-accent); right: 14px; top: calc(48px + var(--rf-pad)); display: flex; align-items: center; gap: 5px; height: var(--pill-height); padding: 0 10px 0 12px; border-radius: 999px; background: rgba(0, 0, 0, .28); font: var(--f-caption); font-variant-numeric: tabular-nums; }
 .rf-bal img { position: static; width: 18px; height: 18px; object-fit: contain; }
 .rf-scroll { position: absolute; left: 0; right: 0; top: calc(168px + var(--rf-pad)); bottom: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 var(--space-4) calc(130px + var(--rf-bot)); }
 .rf-head.compact + .rf-scroll { top: calc(172px + var(--rf-pad)); }
 .rf-scroll::-webkit-scrollbar { display: none; }
 .rf-tabs { display: flex; gap: 4px; margin: 14px 0; padding: 4px; border-radius: 999px; background: var(--separator); }
-.rf-tab { position: relative; flex: 1; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink-secondary); font: var(--f-callout); font-weight: 700; cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth); }
+.rf-tab { position: relative; flex: 1; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink-secondary); font: var(--f-headline); cursor: pointer; transition: background .2s var(--smooth), color .2s var(--smooth); }
 .rf-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
 .rf-tab:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 1px; }
 .rf-tab .pip { position: absolute; top: 6px; right: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink-ink); box-shadow: 0 0 0 2px var(--separator); }
@@ -99,24 +99,24 @@
 /* the hub card is the AmountHero: money is green */
 .rf-hub { position: relative; overflow: hidden; border-radius: var(--radius-xl); padding: var(--space-6) var(--space-5) var(--space-5); text-align: center; color: var(--on-accent); background: linear-gradient(196deg, var(--green-700) 0%, var(--green-800) 55%); }
 .rf-hub .k { display: block; font: var(--f-callout); }
-.rf-hub .amt { display: block; margin: 2px 0 0; font: var(--f-amount); letter-spacing: var(--text-amount-track); }
+.rf-hub .amt { display: block; margin: 2px 0 0; font: var(--f-amount); }
 .rf-hub .s { margin: 0; font: var(--f-callout); opacity: .9; }
-.rf-hub .gets { display: inline-flex; align-items: center; gap: 6px; height: var(--pill-height); margin: var(--space-3) 0 0; padding: 0 var(--space-4); border-radius: 999px; background: rgba(255, 255, 255, .2); font: var(--f-caption); font-size: 13px; }
+.rf-hub .gets { display: inline-flex; align-items: center; gap: 6px; height: var(--pill-height); margin: var(--space-3) 0 0; padding: 0 var(--space-4); border-radius: 999px; background: rgba(255, 255, 255, .2); font: var(--f-caption); }
 .rf-hub .gets b { font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (max-width: 350px) { .rf-hub .gets { gap: 4px; padding: 0 var(--space-3); font-size: 12px; white-space: nowrap; } }   /* a 320 wide phone: the pill keeps to one line */
+@media (max-width: 350px) { .rf-hub .gets { gap: 4px; padding: 0 var(--space-3); white-space: nowrap; } }   /* a 320 wide phone: the pill keeps to one line */
 .rf-hub .gets img { width: 16px; height: 16px; object-fit: contain; }
 .rf-ticket { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); box-sizing: border-box; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
 .rf-ticket:active { transform: scale(.98); opacity: .85; }
 .rf-ticket:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
 .rf-ticket small { display: block; font: var(--f-caption); color: var(--ink-secondary); }
-.rf-ticket b { display: block; font: var(--f-title2); font-family: var(--font-sans); font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rf-ticket b { display: block; font: var(--f-title2); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .rf-ticket .cp { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); }
 .rf-ticket .cp svg { width: 22px; height: 22px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 .rf-card { margin-top: 14px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
 .rf-redeem p { margin: 0 0 10px; font: var(--f-headline); color: var(--ink); }
 .rf-redeem .fld { display: flex; gap: 8px; }
-.rf-redeem input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; box-sizing: border-box; border: 1.5px solid var(--separator); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); font: var(--f-headline); font-size: 19px; letter-spacing: .08em; font-variant-numeric: tabular-nums; text-transform: uppercase; outline: none; transition: border-color .15s, background .15s; }
+.rf-redeem input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; box-sizing: border-box; border: 1.5px solid var(--separator); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); font: var(--f-title3); letter-spacing: .08em; font-variant-numeric: tabular-nums; text-transform: uppercase; outline: none; transition: border-color .15s, background .15s; }
 .rf-redeem input::placeholder { color: var(--ink-secondary); opacity: .7; font: var(--f-body); letter-spacing: 0; text-transform: none; }
 .rf-redeem input:focus { border-color: var(--blue-500); background: var(--surface); }
 .rf-redeem.bad input { border-color: var(--danger); background: var(--danger-surface); }
@@ -124,7 +124,7 @@
 .rf-redeem button.go:disabled { opacity: .4; cursor: default; }
 .rf-redeem button.go:not(:disabled):active { transform: scale(.97); opacity: .7; }
 .rf-redeem button.go:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
-.rf-redeem .err { display: flex; gap: 7px; align-items: flex-start; margin: 10px 2px 0; font: var(--f-sub); font-weight: 700; color: var(--danger); }
+.rf-redeem .err { display: flex; gap: 7px; align-items: flex-start; margin: 10px 2px 0; font: var(--f-caption); color: var(--danger); }
 .rf-redeem .err svg { flex: none; width: 18px; height: 18px; margin-top: 1px; stroke: var(--danger); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .rf-redeem .note { display: flex; gap: 7px; align-items: center; margin: 10px 2px 0; font: var(--f-foot); color: var(--ink-secondary); }
 .rf-redeem .note svg { flex: none; width: 16px; height: 16px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -132,7 +132,7 @@
 /* a link that cannot be used: one inline notice, as for a wrong code */
 .rf-notice { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--danger-surface); color: var(--danger); font: var(--f-sub); }
 .rf-notice svg { flex: none; width: 20px; height: 20px; stroke: var(--danger); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-.rf-notice b { font-weight: 700; }
+.rf-notice b { font-size: var(--text-caption-size); font-weight: var(--text-caption-weight); }   /* Figma: a Bold 36 run inside a Medium 42 line */
 
 /* the 7 segments that show how far a person is */
 .rf-seg { display: flex; gap: 4px; }
@@ -147,7 +147,7 @@
 .rf-mine .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .rf-mine .row { display: flex; align-items: baseline; justify-content: space-between; }
 .rf-mine b { font: var(--f-headline); color: var(--ink); }
-.rf-mine .n { font: var(--f-foot); font-weight: 700; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.rf-mine .n { font: var(--f-caption); color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
 .rf-mine .chev, .rf-fr .chev { flex: none; width: 20px; height: 20px; stroke: var(--ink-secondary); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rf-card.tight { padding: 0; overflow: hidden; }
 .rf-mine.fresh { animation: rf-rise .5s var(--bouncy) both; }
@@ -158,7 +158,7 @@
 .rf-earn small { font: var(--f-caption); letter-spacing: .02em; color: var(--ink-secondary); }
 .rf-earn .two { display: flex; align-items: center; }
 .rf-earn .c { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.rf-earn .c b { display: flex; align-items: center; gap: 6px; font: var(--f-title1); font-family: var(--font-sans); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rf-earn .c b { display: flex; align-items: center; gap: 6px; font: var(--f-title1); color: var(--ink); font-variant-numeric: tabular-nums; }
 .rf-earn .c b img { width: 24px; height: 24px; object-fit: contain; }
 .rf-earn .c span { font: var(--f-foot); color: var(--ink-secondary); }
 .rf-earn .sep { width: 1px; height: 46px; margin: 0 14px; background: var(--separator); }
@@ -168,13 +168,13 @@
 .rf-fr:active { transform: scale(.99); opacity: .85; }
 .rf-fr:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 .rf-fr .top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.rf-av { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); color: var(--blue-500); font: var(--f-headline); font-weight: 700; }
+.rf-av { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--surface-info); color: var(--blue-500); font: var(--f-headline); }
 .rf-fr.done .rf-av { background: var(--tint-success); color: var(--success); }
 .rf-fr.idle .rf-av { background: var(--surface-grouped); color: var(--ink-secondary); }
 .rf-fr .nm { flex: 1; min-width: 0; }
 .rf-fr .nm b { display: block; font: var(--f-headline); color: var(--ink); }
 .rf-fr .nm small { display: block; font: var(--f-foot); color: var(--ink-secondary); }
-.rf-pill { flex: none; display: inline-flex; align-items: center; height: var(--pill-height); padding: 0 14px; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-sub); font-weight: 700; }
+.rf-pill { flex: none; display: inline-flex; align-items: center; height: var(--pill-height); padding: 0 14px; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-caption); }
 .rf-pill.soft { background: var(--tint-success); color: var(--success); }
 .rf-pill.mute { background: var(--surface-grouped); color: var(--ink-secondary); }
 .rf-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 34px; padding: 8px 18px 0; text-align: center; }
@@ -190,27 +190,27 @@
 .rf-who .upto { flex: none; text-align: right; font: var(--f-caption); color: var(--ink-secondary); }
 .rf-who .upto b { display: block; font: var(--f-title2); color: var(--success); }
 .rf-prog { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
-.rf-prog small { font: var(--f-foot); font-weight: 700; color: var(--ink-secondary); }
-.rf-prog .v { font: var(--f-title1); font-family: var(--font-sans); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rf-prog small { font: var(--f-caption); color: var(--ink-secondary); }
+.rf-prog .v { font: var(--f-title1); color: var(--ink); font-variant-numeric: tabular-nums; }
 .rf-bar { height: 10px; border-radius: 5px; background: var(--separator); overflow: hidden; margin: 4px 0 6px; }
 .rf-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--green-400), var(--lime-400)); transition: width .6s var(--snappy); }
-.rf-prog p { font: var(--f-sub); font-weight: 700; color: var(--ink); }
+.rf-prog p { font: var(--f-caption); color: var(--ink); }
 .rf-prog em { display: block; margin-top: 2px; font: var(--f-foot); font-style: normal; color: var(--ink-secondary); }
 .rf-wb { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .rf-wb .ic { display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--tint-violet); }
 .rf-wb .ic svg { width: 24px; height: 24px; }
-.rf-wb b { flex: 1; font: var(--f-headline); font-weight: 700; color: var(--ink); }
-.rf-wb .n { font: var(--f-foot); font-weight: 700; color: var(--success); }
+.rf-wb b { flex: 1; font: var(--f-headline); color: var(--ink); }
+.rf-wb .n { font: var(--f-caption); color: var(--success); }
 .rf-ms { display: flex; flex-direction: column; gap: 8px; }
 .rf-row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow .3s; }
-.rf-row .no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-grouped); color: var(--ink-secondary); font: var(--f-sub); font-weight: 700; transition: background .3s, color .3s; }
+.rf-row .no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-grouped); color: var(--ink-secondary); font: var(--f-caption); transition: background .3s, color .3s; }
 .rf-row.done .no { background: var(--green-400); color: var(--on-accent); }
 .rf-row.done .no svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rf-row.ready { box-shadow: 0 0 0 2px var(--orange-500), var(--shadow-card); }
 .rf-row.ready .no { background: var(--orange-500); color: var(--on-accent); }
 .rf-row.locked { opacity: .82; }
 .rf-row .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.rf-row .tx b { font: var(--f-sub); font-weight: 700; color: var(--ink); text-wrap: balance; }
+.rf-row .tx b { font: var(--f-caption); color: var(--ink); text-wrap: balance; }
 .rf-row .chips2 { display: flex; flex-wrap: wrap; gap: 5px; }
 .rf-row .chips2 span { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: var(--surface-grouped); font: var(--f-caption); color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
 .rf-row .chips2 span.ok { background: var(--tint-success); color: var(--success); }
@@ -220,14 +220,14 @@
 .rf-row .rw em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 700; color: var(--success); font-variant-numeric: tabular-nums; }
 .rf-row .rw em.coins { color: var(--ink); }
 .rf-row .rw em img { width: 15px; height: 15px; object-fit: contain; }
-.rf-row .claim { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-sub); font-weight: 700; cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
+.rf-row .claim { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--claim-fill); color: var(--claim-ink); font: var(--f-caption); cursor: pointer; transition: transform .15s var(--snappy), opacity .15s; }
 .rf-row .claim:active { transform: scale(.97); opacity: .7; }
 .rf-row .claim:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 .rf-row.final { background: linear-gradient(120deg, var(--surface) 0%, color-mix(in srgb, var(--gold-400) 22%, #fff) 100%); }
 .rf-foot { margin: 14px 8px 0 !important; text-align: center; font: var(--f-foot); color: var(--ink-secondary); }
 .rf-foot.warn { color: var(--ink-warn); }
 .rf-note { display: flex; align-items: center; gap: var(--space-3); margin-top: 14px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-info); color: var(--ink); font: var(--f-sub); }
-.rf-note b { font-weight: 700; }
+.rf-note b { font-size: var(--text-caption-size); font-weight: var(--text-caption-weight); }   /* Figma: a Bold 36 run inside a Medium 42 line */
 .rf-note .tile { flex: none; display: grid; place-items: center; width: var(--icon-tile); height: var(--icon-tile); border-radius: 50%; background: var(--green-700); }
 .rf-note .tile img { width: 28px; height: 28px; object-fit: contain; }
 
@@ -246,12 +246,12 @@
 .rf-sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: var(--grabber); }
 .rf-sheet h2 { margin: 0 0 12px; font: var(--f-title2); color: var(--ink); text-align: center; }
 .rf-sheet .sharecard { padding: 14px var(--space-4); border-radius: var(--radius-lg); background: var(--surface-grouped); }
-.rf-sheet .sharecard b { display: block; font: var(--f-sub); font-weight: 700; color: var(--ink); }
+.rf-sheet .sharecard b { display: block; font: var(--f-caption); color: var(--ink); }
 .rf-sheet .sharecard p { margin: 4px 0 0; font: var(--f-sub); color: var(--ink); word-break: break-word; }
 .rf-sheet .sharecard p u { color: var(--link); text-decoration: none; }
 .rf-sheet .apps { display: flex; justify-content: space-between; gap: 6px; margin: 18px 0 14px; padding: 0 2px; overflow-x: auto; scrollbar-width: none; }
 .rf-sheet .apps::-webkit-scrollbar { display: none; }
-.rf-sheet .app { flex: none; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font: var(--f-caption); font-weight: 500; color: var(--ink); }
+.rf-sheet .app { flex: none; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font: var(--f-foot); color: var(--ink); }
 .rf-sheet .app i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 15px; transition: transform .15s var(--snappy); }
 .rf-sheet .app:active i { transform: scale(.94); }
 .rf-sheet .app:focus-visible i { outline: 3px solid var(--blue-500); outline-offset: 2px; }
@@ -280,11 +280,11 @@
 .rfx .pp-head { position: relative; box-sizing: border-box; min-height: 150px; padding: 22px 20px 0; color: #fff; background: var(--pp-head, linear-gradient(180deg, var(--violet-500, #a712f1), var(--indigo-800, #0017aa))); }
 .rfx .pp-head[data-curve]::after { content: ""; position: absolute; left: -45%; right: -45%; bottom: -190px; height: 220px; border-radius: 50%; background: var(--pp-bg, #fff); transition: background .3s; }
 .rfx .pp-body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 24px 20px 20px; }
-.rfx .pp-eyebrow { font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
-.rfx .pp-title { margin: 0; font-family: var(--font-display); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
+.rfx .pp-eyebrow { font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); }
+.rfx .pp-title { margin: 0; font-family: var(--font-sans); font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--text-title2-weight); }
 .rfx .pp[data-size="hero"] .pp-title { font-size: var(--text-popup-title-size); line-height: var(--text-popup-title-line); }
 .rfx .pp-text { margin: 8px 0 0; font-size: var(--text-popup-body-size); line-height: var(--text-popup-body-line); font-weight: var(--text-popup-body-weight); text-wrap: balance; }
-.rfx .pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); letter-spacing: var(--text-amount-track); font-variant-numeric: tabular-nums; }
+.rfx .pp-amount { font-size: var(--text-amount-size); line-height: var(--text-amount-line); font-weight: var(--text-amount-weight); font-variant-numeric: tabular-nums; }
 .rfx .pp[data-size="hero"] .pp-body { padding-bottom: calc(var(--control-height) + 40px); }
 .rfx .pp[data-size="hero"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
 .rfx .pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 62px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
@@ -309,8 +309,8 @@
 @keyframes rf-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .rfx .next { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(255,255,255,.12); text-align: left; }
 .rfx .next small { display: block; font: var(--f-caption); opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
-.rfx .next span { display: block; font: var(--f-sub); font-weight: 700; }
-.rfx .next b { font: var(--f-headline); font-weight: 700; color: var(--gold-400); white-space: nowrap; }
+.rfx .next span { display: block; font: var(--f-caption); }
+.rfx .next b { font: var(--f-headline); color: var(--gold-400); white-space: nowrap; }
 /* the code was accepted: the balance it flies to is up in the corner, under the status bar */
 .rfx .pp-scrim > .rf-bal { position: absolute; top: max(48px, calc(var(--safe-t) + 8px)); right: 14px; z-index: 3; }
 
@@ -325,12 +325,12 @@
 .rfx .rf-ul li .ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-info); }
 .rfx .rf-ul li .ic svg { width: 18px; height: 18px; stroke: var(--blue-500); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rfx .rf-ul li .ic img { width: 18px; height: 18px; object-fit: contain; }
-.rfx .rf-ul li b { font-weight: 700; }
+.rfx .rf-ul li b { font-size: var(--text-caption-size); font-weight: var(--text-caption-weight); }   /* Figma: a Bold 36 run inside a Medium 42 line */
 
 /* the cash lands: the Home's own top bar (a still copy) over a dim; the coins that fly arrive at its cash tile */
 .rfx .rf-ov.cf { cursor: pointer; background: var(--scrim-strong, rgba(8,10,28,.84)); outline: 0; }
 .rfx .cfhome { inset: 0 0 auto 0; background: none; pointer-events: none; }   /* the Home's own ink, so the top bar reads as it does on the Home */
-.rfx .cfhome .cfplus { position: absolute; right: calc(40 * var(--u)); top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 10px); z-index: 3; font: var(--f-headline); font-weight: 700; color: var(--mint-400); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .4s var(--snappy); }
+.rfx .cfhome .cfplus { position: absolute; right: calc(40 * var(--u)); top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 10px); z-index: 3; font: var(--f-headline); color: var(--mint-400); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .4s var(--snappy); }
 .rfx .cfhome .cfplus.on { opacity: 1; transform: none; }
 .rfx .cfhome .cfmsg { position: absolute; left: 0; right: 0; top: calc(max(var(--safe-t), 6px) + 227 * var(--u) + 110px); text-align: center; color: var(--on-accent); }
 .rfx .cfhome .cfmsg b { display: block; font: var(--f-title1); }
@@ -344,8 +344,8 @@
 .rfx .push-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(180deg, var(--ob-top, var(--violet-500)), var(--ob-bottom, #5018c4)); overflow: hidden; }
 .rfx .push-icon img { display: block; width: 52px; max-width: none; margin: -2px 0 0 -6px; }
 .rfx .push-main { flex: 1; min-width: 0; }
-.rfx .push-top { display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 700; } .rfx .push-top span { color: var(--ink-secondary); font-weight: 500; }
-.rfx .push-main p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; }
+.rfx .push-top { display: flex; justify-content: space-between; font: var(--f-caption); } .rfx .push-top span { color: var(--ink-secondary); font-weight: 500; }
+.rfx .push-main p { margin: 0; font: var(--f-sub); }
 
 @media (prefers-reduced-motion: reduce) {
   .screen.rf *, .rfx *, .rfx *::before, .rfx *::after, .hm-invite { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }

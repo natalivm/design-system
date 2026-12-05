@@ -72,7 +72,7 @@ const Pill = ({ x, y, w, children }) => html`<span class="f ob-pill" style=${at(
 /** the light pill with the Home's clock: 15 min on the offer, the boost's live clock once it is on */
 const TimerPill = ({ x, y, w, text, tick }) => html`<${Pill} x=${x} y=${y} w=${w}>
   <${ClockIcon} cls="f ob-clock" style=${tick ? at(39, 20, 62, 62) : at(35, 17, 62, 62)} />
-  <span class=${"t ob-time" + (tick ? " tick r" : "")} style=${tick ? at(105, 23, 185, null, 42) : at(116, 16, null, null, 48)}>${text}</span>
+  <span class=${"t ob-time" + (tick ? " tick r" : "")} style=${tick ? at(85, 21, 222, null, 48) : at(116, 16, null, null, 48)}>${text}</span>
 </${Pill}>`;
 
 // the starburst with its word (Boost!, It's ON), tilted as in Figma
@@ -83,7 +83,7 @@ const Starburst = ({ x, y, word }) => html`<span class="f ob-star" style=${at(x,
 </span>`;
 
 /** 2X COINS, in Baloo: the 2X gold with its hard shadow */
-const TwoX = ({ x, y }) => html`<span class="t ob-2x" style=${at(x, y, null, null, 82)}><b>${FLOW.boost.x}</b> ${FLOW.boost.word}</span>`;
+const TwoX = ({ x, y }) => html`<span class="t ob-2x" style=${at(x, y, null, null, 72)}><b>${FLOW.boost.x}</b> ${FLOW.boost.word}</span>`;
 
 /** the purple card everything in the onboarding sits on */
 const Card = ({ h, cls = "", children }) => html`<div class=${"ob-card " + cls} style=${`--ch:${h}`} data-ob="card">${children}</div>`;
@@ -99,7 +99,7 @@ export function MissionCard() {
 function TasksCard({ s }) {
   const done = s.m.filter((x) => x === "claimed").length;
   return html`<${Card} h=${342}>
-    <h3 class="t ob-title" style=${at(42, 32, null, null, 42)}>${FLOW.card.title}</h3>
+    <h3 class="t ob-title" style=${at(42, 32, null, null, 36)}>${FLOW.card.title}</h3>
     <${Dots} x=${762} y=${26} done=${done} />
     <${TaskRow} s=${s} i=${s.t} key=${s.t} />
   </${Card}>`;
@@ -135,7 +135,7 @@ function CompleteCard({ s }) {
   const ad = onboarding.videoReady;
   return html`<${Card} h=${273} cls="done">
     <img class="f ob-art" style=${at(-4, -14, 298, 269)} src=${A("fox-done.webp")} alt="" />
-    <h3 class="t ob-title" style=${at(351, 27, null, null, 42)}>${FLOW.complete.title}</h3>
+    <h3 class="t ob-title" style=${at(351, 27, null, null, 36)}>${FLOW.complete.title}</h3>
     <${Dots} x=${761} y=${24} done=${MISSIONS.length} />
     <${Pill} x=${387} y=${140} w=${617}><${Coins} x=${125} y=${12} n=${FLOW.complete.coins} cx=${48} cy=${1} flyId="complete" /></${Pill}>
     <${Button} x=${698} y=${137} big tone="claim" label=${FLOW.complete.claim} ad=${ad} disabled=${s.busy} onClick=${() => onboarding.claimComplete()} />
@@ -157,8 +157,8 @@ function BoostCard({ s }) {
   const offline = navigator.onLine === false;
   return html`<div ref=${ref}><${Card} h=${small ? 164 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "")}>
     <img class="f ob-art fox" style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />
-    <span class="t ob-title lim" style=${at(406, 27, null, null, 42)}>${B.title}</span>
-    <span class="ob-mv twox" style=${small ? "--mx:45;--my:49" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
+    <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
+    <span class="ob-mv twox" style=${small ? "--mx:45;--my:30" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
     <span class="ob-mv star" style=${small ? "--mx:411;--my:-63" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} word=${on ? B.on : B.offer} /></span>
     ${on ? html`<span class="ob-mv clock" style=${small ? "--mx:667;--my:29" : "--mx:378;--my:206"}><${TimerPill} x=${0} y=${0} w=${330} text=${hms(s.left)} tick /></span>`
       : onboarding.videoReady ? html`

@@ -69,7 +69,7 @@ function June() {
     <${Row} month="Jun"><p class="t r" style="--x:0;--y:18;--w:1004;--fs:48">Coming soon</p><//>
     <div class="ev-art soon">
       <img class="f" style="--x:247;--y:162;--w:85;--h:85" src=${A("hourglass.svg")} alt="" />
-      <span class="t mid" style="--x:379;--y:180;--w:376;--h:50;--fs:52">Coming soon...</span>
+      <span class="t mid" style="--x:379;--y:180;--w:376;--h:50;--fs:48">Coming soon...</span>
     </div>
   </section>`;
 }
