@@ -92,7 +92,7 @@ export function Home({ nav }) {
       <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${rl.spins > 0 ? null : rl.back} />
       <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />

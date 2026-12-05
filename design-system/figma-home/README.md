@@ -20,7 +20,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` (the title is text, `.prize`; the clock is `ClockIcon`), the box hops (`.box-hop` in `app/trove.css`) |
 | `Trove/Emerald bar` (`Count`) | `EmeraldBar()` in `app/src/ui/emerald-bar.js`, on the Home event banner and the Events August card; `.emb` in `app/trove.css` |
 | `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` (the clock is `ClockIcon`) |
-| `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()` (`tasks`, `gems`: how far Tasks and the Money Safe are, `core/progress.js`); `.hm-tile`. The Roulette's wheel lights up, the app's own (in Figma the tile is the picture): its sections one after another and the bulbs on its rim in turns (`WheelLights`, `.hm-lights`) |
+| `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` (`No spins`: the clock in the button, and `Spin label` the time until a free spin comes back, 02:45:35) | `Missions()` (`tasks`, `gems`: how far Tasks and the Money Safe are, `core/progress.js`; `refresh`: when the next free spin comes back, set while there are none, `core/roulette.js`); `.hm-tile`. The Roulette's wheel lights up, the app's own (in Figma the tile is the picture): its sections one after another and the bulbs on its rim in turns (`WheelLights`, `.hm-lights`). With no free spins left (`No spins`) the wheel is still and its button shows the clock and the time left, counting down, in place of Spin! (`.hm-tile.spin.out`); when it runs out the free spin is there and the tile lights up again |
 | `Home/Ad banner` | `Ad()`; `.hm-ad` (art only) |
 | `Home/Keep Playing` | `Recent()`; `.hm-rec` |
 | `Home/Section title` | the title row above the games in `Games()`; `.hm-title` |
@@ -118,7 +118,7 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 
 ## Things to know
 
-- **Timers.** The sample times in the components (`Convert time`, `Chip time`, `Goal timer`, the July `When`, `Time` on the Leaderboard) are where the app's countdowns *start*: it shows them live as `HH:MM:SS` and counts down (`START` in `app/src/core/clock.js`). If the designer changes a sample time, change `START`; a timer written in days ("3d 8h") stays text in the app.
+- **Timers.** The sample times in the components (`Convert time`, `Chip time`, `Goal timer`, the July `When`, `Time` on the Leaderboard) are where the app's countdowns *start*: it shows them live as `HH:MM:SS` and counts down (`START` in `app/src/core/clock.js`). If the designer changes a sample time, change `START`; a timer written in days ("3d 8h") stays text in the app. The Roulette tile's (`Spin label` with `No spins` on, 02:45:35) is how long a free spin takes to come back once there are none: `REFILL` in `app/src/core/roulette.js`. It runs out once and does not start again.
 - **Art is not tracked.** The pictures (banner, tiles, game cards, icons, the headers, the July card, crowns and medals) are exported images in `app/assets/home/`, `app/assets/events/` and `app/assets/leaders/`. A changed picture, or a colour baked into one, reaches the app only when that picture is exported again (the clocks are not pictures: they are `ClockIcon` in `app/src/ui/screen-head.js`, in the colour of the text beside them).
 - **New component or layer.** The diff lists it; add it to the app, then to the snapshot.
 - **Variables.** Add a variable in Figma with its CSS name as WEB code syntax, add the custom property to `app/home.css`, and `check` will keep the two honest.

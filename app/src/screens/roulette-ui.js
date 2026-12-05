@@ -170,7 +170,9 @@ function pay(sec, from, spinsLanded) {
 
 /* ---------- around the screens: the debug dashboard ----------
    "Roulette" opens it in any of its states (the two of Figma with a button, the bar empty and full); "The next spin wins" picks the
-   section the next spin stops on. A new player starts with nothing won. main.js calls it once. */
+   section the next spin stops on; "Free spins" sets how many are left, for the Home's Roulette tile: one (Spin!), none (its timer from
+   the full 02:45:35) or none with the next back in 10 seconds, to see it come back. A new player starts with nothing won. main.js calls
+   it once. */
 const RIG = [["250", 4], ["500", 2], ["1000", 1], ["$2", 3], ["2 Spins", 0], ["3 Spins", 5]];
 export function rouletteFeature(nav) {
   const group = () => {
@@ -179,6 +181,11 @@ export function rouletteFeature(nav) {
       label: sc.name, pick: s.open && s.scenario === id, run: () => { nav.home(); roulette.start(id); } })) });
     debug.set("roulette-next", { title: "Roulette: the next spin wins", scope: ["/"], items: RIG.map(([name, i]) => ({
       label: name, pick: s.next === i, run: () => { roulette.rig(s.next === i ? null : i); roulette.open(); } })) });
+    debug.set("roulette-free", { title: "Roulette: free spins", scope: ["/"], items: [
+      { label: "1 left", pick: s.spins === 1, run: () => roulette.free(1) },
+      { label: "None left", pick: s.spins === 0, run: () => roulette.free(0) },
+      { label: "None, back in 10 s", run: () => roulette.free(0, 10) },
+    ] });
   };
   group();
   roulette.subscribe(group);

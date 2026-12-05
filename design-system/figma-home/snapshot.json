@@ -201,12 +201,12 @@
     },
     "Home/Tile - Roulette": {
       "id": "31508:1709", "size": [325, 441],
-      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin); .hm-tile.spin in app/home.css; art app/assets/home/m-wheel.webp",
-      "props": {"Title": "Roulette", "Spin label": "Spin!"},
+      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin; No spins = refresh, the clock and the countdown, REFILL in app/src/core/roulette.js); .hm-tile.spin, .hm-tile.spin.out in app/home.css; art app/assets/home/m-wheel.webp",
+      "props": {"Title": "Roulette", "Spin label": "Spin!", "No spins": false},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/400 #ea7e00 23.1, var:pink/450 #dd51ce 59]", "stroke": "", "weight": 0, "radius": 54, "box": [0, 58, 325, 383]},
         {"k": "shape", "name": "spin button", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 54, "box": [-0.4, 334, 324.9, 107]},
-        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [102, 356.5, 122, 60]},
+        {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [101.1, 356.5, 122, 60]},
         {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [0.5, -3.5, 315, 45]}
       ]
     },
