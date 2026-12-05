@@ -79,8 +79,9 @@
 .ob-card.small .fox.back { animation: none; }
 .ob-mv { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform .45s var(--push);
   transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))) scale(var(--ms, 1)); }
-/* 2X COINS at --fs: 72 on the boost card, 100 on Double Time (Figma scales the 2X coins there), everything in step with the size */
-.ob-2x { display: flex; gap: calc(var(--fs) * .139 * var(--u)); font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .93 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+/* 2X COINS at --fs: 72 on the boost card, 100 on Double Time (Figma scales the 2X coins there), everything in step with the size. Its line
+   is Figma's auto line height (113 for 72, 157 for 100), so the letters sit where Figma draws them at the Figma y: centred in the thin bar */
+.ob-2x { display: flex; gap: calc(var(--fs) * .139 * var(--u)); font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * 1.57 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
  color: var(--p-white); }
 .ob-2x.c { justify-content: center; }
 .ob-2x b { font-weight: inherit; color: transparent;
