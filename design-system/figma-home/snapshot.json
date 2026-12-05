@@ -27,7 +27,6 @@
     "blue/450": {"hex": "#5487de", "css": "--p-blue-450"},
     "blue/500": {"hex": "#0b7abf", "css": "--p-blue-500"},
     "blue/550": {"hex": "#1364ff", "css": "--p-blue-550"},
-    "blue/600": {"hex": "#4a5c98", "css": "--p-blue-600"},
     "blue/650": {"hex": "#1154d0", "css": "--p-blue-650"},
     "blue/700": {"hex": "#4b5d66", "css": "--p-blue-700"},
     "blue/750": {"hex": "#0e3eee", "css": "--p-blue-750"},
@@ -39,7 +38,6 @@
     "cyan/450": {"hex": "#05b8fa", "css": "--p-cyan-450"},
     "cyan/600": {"hex": "#106571", "css": "--p-cyan-600"},
     "cyan/700": {"hex": "#0d4e57", "css": "--p-cyan-700"},
-    "teal/500": {"hex": "#1e9264", "css": "--p-teal-500"},
     "teal/600": {"hex": "#0a705c", "css": "--p-teal-600"},
     "teal/700": {"hex": "#0a5345", "css": "--p-teal-700"},
     "green/100": {"hex": "#8eff6f", "css": "--p-green-100"},
@@ -58,7 +56,6 @@
     "amber/600": {"hex": "#a15600", "css": "--p-amber-600"},
     "amber/650": {"hex": "#884302", "css": "--p-amber-650"},
     "amber/700": {"hex": "#684e0b", "css": "--p-amber-700"},
-    "amber/800": {"hex": "#412d00", "css": "--p-amber-800"},
     "orange/400": {"hex": "#e76807", "css": "--p-orange-400"},
     "orange/450": {"hex": "#f5490b", "css": "--p-orange-450"},
     "orange/700": {"hex": "#7c2901", "css": "--p-orange-700"},
@@ -90,9 +87,6 @@
     "alpha/navy-350 40%": {"hex": "#053183@40", "css": "--p-alpha-navy-350-40"},
     "alpha/navy-350 50%": {"hex": "#053183@50", "css": "--p-alpha-navy-350-50"},
     "alpha/navy-350 75%": {"hex": "#053183@75", "css": "--p-alpha-navy-350-75"},
-    "alpha/blue-650 75%": {"hex": "#1154d0@75", "css": "--p-alpha-blue-650-75"},
-    "alpha/blue-700 40%": {"hex": "#4b5d66@40", "css": "--p-alpha-blue-700-40"},
-    "alpha/blue-800 50%": {"hex": "#095584@50", "css": "--p-alpha-blue-800-50"},
     "alpha/cyan-350 75%": {"hex": "#08d8fd@75", "css": "--p-alpha-cyan-350-75"},
     "alpha/amber-650 40%": {"hex": "#884302@40", "css": "--p-alpha-amber-650-40"}
   },
@@ -108,11 +102,11 @@
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
       "code": "TopStrip() in app/src/screens/home-cards.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
-      "props": {"Balance": "5.900.378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
+      "props": {"Balance": "5,900,378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
       "layers": [
-        {"k": "shape", "name": "bar", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 46, "box": [0, 22, 1038, 170]},
+        {"k": "shape", "name": "bar", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 22, 1038, 170]},
         {"k": "shape", "name": "Rectangle 7561", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [467, 10.3, 78.6, 22.7]},
-        {"k": "text", "name": "balance", "chars": "5.900.378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [15, 51, 270, 66]},
+        {"k": "text", "name": "balance", "chars": "5,900,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [15, 51, 268, 66]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [235, 123.2, 55, 55]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [241.2, 129.3, 41.8, 41.8]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [242.3, 130.5, 41.2, 41.2]},
@@ -120,7 +114,7 @@
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 52, "fill": "var:yellow/100 #ffed26", "box": [248.9, 108.5, 26, 82]},
         {"k": "text", "name": "balance label", "chars": "Game coins", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [15, 121, 254, 56]},
         {"k": "text", "name": "convert time", "chars": "3h 45m", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/450 #04ae32", "box": [419, 54, 200, 49.6]},
-        {"k": "shape", "name": "Rectangle", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "stroke": "", "weight": 5, "radius": 46, "box": [702, 35, 321, 144]},
+        {"k": "shape", "name": "Rectangle", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "stroke": "", "weight": 0, "radius": 46, "box": [702, 35, 321, 144]},
         {"k": "text", "name": "cash label", "chars": "Cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [777, 121, 171.1, 41]},
         {"k": "text", "name": "cash amount", "chars": "$99.99", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [760, 50, 204.1, 69]},
         {"k": "text", "name": "convert label", "chars": "Convert in", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [392, 124, 254, 56]}
@@ -185,7 +179,7 @@
       "props": {"Title": "Tasks", "Count": "3/5"},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 324, 382]},
-        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:blue/350 #70acfb 0, var:blue/550 #1364ff 100]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 324, 277]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:blue/350 #70acfb 0, var:blue/550 #1364ff 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 59, 324, 277]},
         {"k": "text", "name": "count", "chars": "3/5", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [237, 357, 63, 45]},
         {"k": "instance", "name": "bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [33.9, 378, 188, 24]},
         {"k": "instance", "name": "bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [33.9, 378, 140, 24]},
@@ -200,7 +194,7 @@
         {"k": "shape", "name": "panel", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 325, 382]},
         {"k": "instance", "name": "bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [34.8, 377, 165, 24]},
         {"k": "instance", "name": "bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [35.8, 377, 133, 24]},
-        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/200 #faa83e 23.1, var:yellow/200 #ffcb10 59]", "stroke": "", "weight": 3, "radius": "mixed", "box": [0, 59, 325, 277]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/200 #faa83e 23.1, var:yellow/200 #ffcb10 59]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 59, 325, 277]},
         {"k": "text", "name": "count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [220, 356, 80, 45]},
         {"k": "text", "name": "title", "chars": "Money Safe", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [3.5, -3.5, 315, 45]}
       ]
@@ -210,7 +204,7 @@
       "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin); .hm-tile.spin in app/home.css; art app/assets/home/m-wheel.webp",
       "props": {"Title": "Roulette", "Spin label": "Spin!"},
       "layers": [
-        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/400 #ea7e00 23.1, var:pink/450 #dd51ce 59]", "stroke": "", "weight": 3, "radius": 54, "box": [0, 58, 325, 383]},
+        {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/400 #ea7e00 23.1, var:pink/450 #dd51ce 59]", "stroke": "", "weight": 0, "radius": 54, "box": [0, 58, 325, 383]},
         {"k": "shape", "name": "spin button", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 54, "box": [-0.4, 334, 324.9, 107]},
         {"k": "text", "name": "spin label", "chars": "Spin!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [102, 356.5, 122, 60]},
         {"k": "text", "name": "title", "chars": "Roulette", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [0.5, -3.5, 315, 45]}
@@ -447,7 +441,7 @@
       "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (--band); Events has its text, the Leaderboard has Show text off and the Timer",
       "props": {"Text": "Win real rewards", "Show text": true},
       "layers": [
-        {"k": "shape", "name": "band", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 3, "radius": 0, "box": [0, 0, 1113, 118]},
+        {"k": "shape", "name": "band", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1113, 118]},
         {"k": "text", "name": "text", "chars": "Win real rewards", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [290, 16, 533, 81]}
       ]
     },
@@ -467,7 +461,7 @@
       "code": ".ld-medals in Leaders() (app/src/screens/leaders.js); app/leaders.css (--p-grey-50, --p-navy-350); art app/assets/leaders/medal.webp",
       "props": {"Medals": "9,999"},
       "layers": [
-        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 48, "box": [0, 0, 321, 87]},
+        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 321, 87]},
         {"k": "text", "name": "9,999", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [129, 10, 132, 60]}
       ]
     },
@@ -607,7 +601,7 @@
         {"k": "text", "name": "Treasure", "chars": "Treasure", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 212.5, 531.7, 113]},
         {"k": "text", "name": "Trove", "chars": "Trove", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 272.5, 531.7, 113]},
         {"k": "text", "name": "The", "chars": "The", "font": "Baloo Regular", "size": 52, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [154.1, 62, 275.2, 82]},
-        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100] + GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 3, "radius": 0, "box": [0, 489.7, 1080, 255.8]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100] + GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 489.7, 1080, 255.8]},
         {"k": "shape", "name": "Vector 1986", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [-10, 699, 58, 49]},
         {"k": "shape", "name": "Vector 1989", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [48, 724, 58, 27]},
         {"k": "shape", "name": "Vector 1987", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [977, 694.7, 71.3, 72.9]},
@@ -693,7 +687,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
@@ -712,7 +706,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
@@ -731,7 +725,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
@@ -748,7 +742,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
@@ -765,7 +759,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
@@ -780,7 +774,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 161, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
@@ -795,7 +789,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
         {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
         {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
@@ -808,7 +802,7 @@
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
         {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 4, "radius": 61, "box": [700, 162, 248, 102]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
         {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
         {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
         {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
@@ -820,15 +814,15 @@
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
+        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [-15, 433, 1113, 118]},
         {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [64, 449, 533, 81]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/100 #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
+        {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/100 #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/100 #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/100 #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/100 #11478d", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 1.8872727155685425, "radius": 79, "box": [597, 303, 424, 105]},
+        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 79, "box": [597, 303, 424, 105]},
         {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [668, 314, 196, 76]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [895, 312.5, 76.8, 73.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [903.6, 320.7, 58.4, 55.6]},
@@ -910,7 +904,7 @@
       "props": {"Label": "Open a safe "},
       "layers": [
         {"k": "shape", "name": "Rectangle 7396", "fill": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, -3, 1080, 456.3]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:orange/400 #e76807", "stroke": "", "weight": 3, "radius": 0, "box": [-15, 433, 1113, 118]},
+        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:orange/400 #e76807", "stroke": "", "weight": 0, "radius": 0, "box": [-15, 433, 1113, 118]},
         {"k": "text", "name": "Label", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [60, 449, 439, 81]},
         {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [52, 291, 490, 113]},
         {"k": "instance", "name": "Gem bar", "main": "Gems=5", "props": {"Gems": "5"}, "box": [440, 445, 600, 95]},
@@ -941,7 +935,7 @@
       "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours --p-grey-200, --p-blue-450; placed by Card() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/200 #b9b9b9", "stroke": "", "weight": 2, "radius": 45, "box": [0, 0, 388, 33]}
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/200 #b9b9b9", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 388, 33]}
       ]
     },
     "Tasks/Progress bar / Part=Fill": {
@@ -981,7 +975,7 @@
       "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours --p-teal-700, --p-cyan-150 (set once, in app/trove.css)",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 4, "radius": 36, "box": [0, 0, 375, 63]}
+        {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 375, 63]}
       ]
     },
     "Trove/Emerald bar": {
