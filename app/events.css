@@ -28,8 +28,8 @@
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
 .head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }
-/* the gradient, with Figma's 20% black over it: navy/200 > navy/350, cyan/250 > cyan/500, the top of the letters about 80% of the way to it */
-.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, var(--p-cyan-550) 8%, var(--p-navy-350) 82%); -webkit-background-clip: text; background-clip: text; }
+/* Figma's outline: 5 px of black outside the letters (a stroke twice as wide, drawn under the fill) */
+.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) var(--p-black); paint-order: stroke fill; }
 
 /* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
 .band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--band); color: var(--p-white); }

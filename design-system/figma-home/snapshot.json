@@ -37,7 +37,6 @@
     "cyan/350": {"hex": "#08d8fd", "css": "--p-cyan-350"},
     "cyan/400": {"hex": "#8fbcc8", "css": "--p-cyan-400"},
     "cyan/450": {"hex": "#05b8fa", "css": "--p-cyan-450"},
-    "cyan/550": {"hex": "#0c9abd", "css": "--p-cyan-550"},
     "cyan/600": {"hex": "#106571", "css": "--p-cyan-600"},
     "cyan/700": {"hex": "#0d4e57", "css": "--p-cyan-700"},
     "teal/500": {"hex": "#1e9264", "css": "--p-teal-500"},
@@ -60,13 +59,11 @@
     "amber/650": {"hex": "#884302", "css": "--p-amber-650"},
     "amber/700": {"hex": "#684e0b", "css": "--p-amber-700"},
     "amber/800": {"hex": "#412d00", "css": "--p-amber-800"},
-    "orange/300": {"hex": "#f77b5c", "css": "--p-orange-300"},
     "orange/400": {"hex": "#e76807", "css": "--p-orange-400"},
     "orange/450": {"hex": "#f5490b", "css": "--p-orange-450"},
     "orange/700": {"hex": "#7c2901", "css": "--p-orange-700"},
     "orange/800": {"hex": "#401d02", "css": "--p-orange-800"},
     "red/300": {"hex": "#ff82b4", "css": "--p-red-300"},
-    "red/400": {"hex": "#ee6d82", "css": "--p-red-400"},
     "red/500": {"hex": "#df165c", "css": "--p-red-500"},
     "pink/250": {"hex": "#eb8dff", "css": "--p-pink-250"},
     "pink/300": {"hex": "#e481cf", "css": "--p-pink-300"},
@@ -97,8 +94,7 @@
     "alpha/blue-700 40%": {"hex": "#4b5d66@40", "css": "--p-alpha-blue-700-40"},
     "alpha/blue-800 50%": {"hex": "#095584@50", "css": "--p-alpha-blue-800-50"},
     "alpha/cyan-350 75%": {"hex": "#08d8fd@75", "css": "--p-alpha-cyan-350-75"},
-    "alpha/amber-650 40%": {"hex": "#884302@40", "css": "--p-alpha-amber-650-40"},
-    "alpha/white 75%": {"hex": "#ffffff@75", "css": "--p-alpha-white-75"}
+    "alpha/amber-650 40%": {"hex": "#884302@40", "css": "--p-alpha-amber-650-40"}
   },
   "components": {
     "Home/Ad banner": {
@@ -106,7 +102,7 @@
       "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
       "props": {},
       "layers": [
-        {"k": "text", "name": "50,000", "chars": "50,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [613, 152.5, 318, 157]}
+        {"k": "text", "name": "50,000", "chars": "50,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [569, 136, 318, 157]}
       ]
     },
     "Home/Top strip": {
@@ -132,17 +128,16 @@
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 485],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css (the timer pill --p-alpha-white-75); the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-title.webp, banner-box.webp, goal-timer.svg; the timer counts down from START.event in app/src/core/clock.js",
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-title.webp, banner-box.webp, event-timer.svg (the clock by the timer); the timer counts down from START.event in app/src/core/clock.js",
       "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false},
       "layers": [
         {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 485]},
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 138, 323, 157]},
         {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [106, 253, 137, 94]},
-        {"k": "text", "name": "Win", "chars": "Win", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [100, 85, 104, 94]},
-        {"k": "shape", "name": "timer pill", "fill": "var:alpha/white 75% #ffffff@75", "stroke": "", "weight": 0, "radius": 38, "box": [730, 19, 285, 69]},
-        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [811, 24, 183, 53]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [743, 21, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [750.7, 28.7, 46.5, 46.5]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 85, 208, 94]},
+        {"k": "text", "name": "goal timer", "chars": "22:30:25", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [324, 288, 123, 35]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [276, 285, 40, 40]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [281, 290, 30, 30]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1000 /  2000"}, "box": [480, 342, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [546, 366.8, 420, 59.5]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [546, 367, 220, 59]},
@@ -156,10 +151,10 @@
       "props": {"Card title": "Double Your Coins!", "Goal title": "Double your coins!", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
       "layers": [
         {"k": "shape", "name": "card top", "fill": "GRADIAL[var:cyan/450 #05b8fa 0, var:blue/450 #5487de 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 66, 1038, 192]},
-        {"k": "text", "name": "goal title", "chars": "Double your coins!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [20, 0, 327, 45]},
-        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [847, -2, 157, 45]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [753, -5, 62, 62]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [760.7, 2.7, 46.5, 46.5]},
+        {"k": "text", "name": "goal title", "chars": "Double your coins!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [20, 13, 327, 45]},
+        {"k": "text", "name": "goal timer", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [847, 12, 157, 45]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [774, 4, 62, 62]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [781.7, 11.7, 46.5, 46.5]},
         {"k": "shape", "name": "progress track", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 247.30418395996094, "box": [92, 127, 893, 68]},
         {"k": "shape", "name": "progress fill", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 260, "box": [92, 127, 444, 68]},
         {"k": "text", "name": "progress label", "chars": "200/400k", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [415, 127, 248, 60]},
@@ -242,15 +237,15 @@
     },
     "Home/Offer wall": {
       "id": "31509:1752", "size": [1038, 281.1],
-      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer in app/home.css; art app/assets/home/offer-*.webp",
+      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer, .ttl (Baloo) and .body in app/home.css; art app/assets/home/offer-*.webp",
       "props": {"Title": "Unique Deals!", "Body": "Check them out, many games available and big payouts!"},
       "layers": [
         {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:amber/200 #faa83e 40.3, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:amber/650 #884302 0, var:yellow/50 #fff3a1 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
-        {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [310.6, 41.5, 343.6, 60]},
-        {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [310.4, 124, 664.7, 90]},
+        {"k": "text", "name": "title", "chars": "Unique Deals!", "font": "Baloo Regular", "size": 52, "fill": "var:navy/350 #053183", "box": [310.6, 41.5, 343.6, 82]},
+        {"k": "text", "name": "body", "chars": "Check them out, many games available and big payouts!", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [310.4, 124, 664.7, 106]},
         {"k": "shape", "name": "Rectangle 7267", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18, 59.5, 58]},
         {"k": "shape", "name": "Ellipse 1062", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [952.5, 18.2, 59.5, 58]},
-        {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [971.4, -5.2, 20.9, 100.7]},
+        {"k": "text", "name": "!", "chars": "!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [973, 14, 18, 60]},
         {"k": "shape", "name": "Rectangle 6038", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:yellow/200 #ffcb10 44.6, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/600 #a15600 100]", "weight": 3.3669204711914062, "radius": 33.66920471191406, "box": [36.9, 29, 222.6, 217]},
         {"k": "shape", "name": "Rectangle 6037", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:amber/200 #faa83e 44.6, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:orange/400 #e76807 0, var:yellow/100 #ffed26 100]", "weight": 2.5251903533935547, "radius": 33.66920471191406, "box": [36.9, 29, 222.6, 217]},
         {"k": "shape", "name": "Rectangle 6038", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:yellow/200 #ffcb10 44.6, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/600 #a15600 100]", "weight": 3.3669204711914062, "radius": 33.66920471191406, "box": [36.9, 28.8, 222.6, 217]},
@@ -636,9 +631,9 @@
         {"k": "text", "name": "Emerald Box", "chars": "Emerald Box", "font": "Baloo Regular", "size": 72, "fill": "var:green/600 #0a7439", "box": [531, 6, 408, 113]},
         {"k": "text", "name": "Open the box to collect your emeralds that you need to enter the draw", "chars": "Open the box to collect your emeralds that you need to enter the draw", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [473, 124, 515, 186]},
         {"k": "shape", "name": "Ellipse 1421", "fill": "var:cyan/400 #8fbcc8", "stroke": "", "weight": 0, "radius": 0, "box": [36, 323, 376, 35]},
-        {"k": "shape", "name": "Rectangle 7300", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [515, 326, 431, 106]},
+        {"k": "shape", "name": "Rectangle 7300", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [515, 326, 431, 106]},
         {"k": "text", "name": "Open", "chars": "Open", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [662, 347, 133, 60]},
-        {"k": "shape", "name": "Rectangle 7301", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 15.000000953674316, "box": [822, 347, 96, 62.6]}
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [847, 361, 56.1, 36.6]}
       ]
     },
     "Trove/Boost": {
@@ -647,7 +642,7 @@
       "props": {},
       "layers": [
         {"k": "text", "name": "Play games to get more emeralds", "chars": "Play games to get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [89, 22, 902, 88]},
-        {"k": "shape", "name": "Rectangle 7461", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100] + var:blue/500 #0b7abf", "stroke": "", "weight": 0, "radius": 0, "box": [0, 110, 1080, 349]},
+        {"k": "shape", "name": "Rectangle 7461", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100] + var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [0, 110, 1080, 349]},
         {"k": "text", "name": "The more you earn, the bigger your share of the $4000.", "chars": "The more you earn, the bigger your share of the $4000.", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [56, 200, 603, 223]}
       ]
     },
@@ -938,7 +933,7 @@
       "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours --p-blue-300, --p-blue-100, --p-blue-750; placed by Missions() in app/src/screens/home-cards.js",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 140, 24]}
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 54, "box": [0, 0, 140, 24]}
       ]
     },
     "Tasks/Progress bar / Part=Track": {
@@ -970,7 +965,7 @@
       "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours --p-orange-800, --p-navy-600, --p-green-100; placed by Safe() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 209, 51]}
+        {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 209, 51]}
       ]
     },
     "Trove/Progress bar / Part=Track": {
@@ -986,7 +981,7 @@
       "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours --p-teal-700, --p-cyan-150 (set once, in app/trove.css)",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 4, "radius": "mixed", "box": [0, 0, 375, 63]}
+        {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 4, "radius": 36, "box": [0, 0, 375, 63]}
       ]
     },
     "Trove/Emerald bar": {

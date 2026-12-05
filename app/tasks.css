@@ -36,7 +36,7 @@
 .tk-head .band .t { font-weight: 500; }
 .tk-head .band .tk-of { font-weight: 700; }
 .tk-safe-track { border-radius: calc(45 * var(--u)); background: var(--p-orange-800); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-navy-600); }
-.tk-safe-fill { border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--p-green-100); }
+.tk-safe-fill { border-radius: calc(45 * var(--u)); background: var(--p-green-100); }
 
 /* ---------- a task done (no Figma frame for it): the bar full, and DONE in green where PLAY was; the band's new tick and the safe's bar
    grow into place. None of it moves with reduced motion. */

@@ -52,7 +52,7 @@ export function Trove({ nav }) {
         <p class="t c tt-p" style="--x:473;--y:954;--w:515;--fs:36">Open the box to collect your emeralds that you need to enter the draw</p>
         <button class="hm-btn f tt-open" style="--x:515;--y:1156;--w:431;--h:106" aria-label="Open the box: watch a video" onClick=${press(soon("Open the Emerald Box"))}>
           <span class="t" style="--x:147;--y:21;--fs:48">Open</span>
-          <img class="f" style="--x:305.3;--y:19.3;--w:99.4;--h:71.1" src=${A("video.svg")} alt="" />
+          <img class="f" style="--x:331;--y:34;--w:58.1;--h:41.6" src=${A("video.svg")} alt="" />
         </button>
         <p class="t c tt-more" style="--x:89;--y:1382;--w:902;--fs:48">Play games to get more emeralds</p>
         <div class="f tt-boost" style="--x:0;--y:1470;--w:1080;--h:349">
