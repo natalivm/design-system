@@ -50,34 +50,26 @@
 .hm-scroll > .hm-sec:first-child { margin-top: 0; }
 
 /* the event banner */
-.hm-banner { width: calc(1028 * var(--u)); height: calc(418 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; }
+.hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; }
 .hm-banner .hit { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hm-banner .pill { position: absolute; left: calc(39 * var(--u)); top: calc(283 * var(--u)); width: calc(461 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--h-page); }
-.hm-banner .chip { color: var(--h-title); }
-.hm-banner .dots { position: absolute; left: calc(442 * var(--u)); top: calc(369 * var(--u)); width: calc(147 * var(--u)); height: calc(24 * var(--u)); }
+.hm-banner .pill { position: absolute; left: calc(39 * var(--u)); top: calc(283 * var(--u)); width: calc(461 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-cyan-50); }
+.hm-banner .chip { color: var(--p-green-800); }
+.hm-banner .dots { position: absolute; left: calc(442 * var(--u)); top: calc(430 * var(--u)); width: calc(147 * var(--u)); height: calc(24 * var(--u)); }
 .hm-banner .dots i { position: absolute; top: 0; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: color-mix(in srgb, var(--p-grey-200) 66%, transparent); }
 .hm-banner .dots i:nth-child(1) { left: 0; } .hm-banner .dots i:nth-child(2) { left: calc(41 * var(--u)); } .hm-banner .dots i:nth-child(3) { left: calc(82 * var(--u)); background: var(--p-white); } .hm-banner .dots i:nth-child(4) { left: calc(123 * var(--u)); }
 .hm-banner .info { padding: 0; border: 0; font-family: inherit; line-height: 1; position: absolute; left: calc(952 * var(--u)); top: calc(14 * var(--u)); width: calc(63 * var(--u)); height: calc(63 * var(--u)); border-radius: 50%; background: var(--h-info); color: var(--p-white); font-size: calc(42 * var(--u)); display: grid; place-items: center; }
 .hm-banner .info::after { content: ""; position: absolute; inset: calc(-12 * var(--u)); }   /* a bigger target than the circle */
 
-/* today's goal and Double Your Coins */
-.hm-goal { width: calc(1038 * var(--u)); height: calc(481 * var(--u)); border-radius: calc(40 * var(--u)); overflow: hidden; }
-.hm-goal .back { position: absolute; left: 0; top: calc(66 * var(--u)); width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--h-goal-back); }
-.hm-goal .top { position: absolute; left: 0; top: calc(66 * var(--u)); width: 100%; height: calc(219 * var(--u)); border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; background: radial-gradient(ellipse calc(570 * var(--u)) calc(242 * var(--u)) at calc(468 * var(--u)) calc(110 * var(--u)), var(--p-cyan-450), var(--p-blue-450)); }
+/* today's goal and Double Your Coins: the title and the timer over the blue card with the bar */
+.hm-goal { width: calc(1038 * var(--u)); height: calc(258 * var(--u)); }
+.hm-goal .top { position: absolute; left: 0; top: calc(66 * var(--u)); width: 100%; height: calc(192 * var(--u)); border-radius: calc(46 * var(--u)); background: radial-gradient(ellipse calc(570 * var(--u)) calc(212 * var(--u)) at calc(468 * var(--u)) calc(96 * var(--u)), var(--p-cyan-450), var(--p-blue-450)); }
 .hm-goal .navy { color: var(--h-title); }
 /* the layered title (a cyan fill under a white one) clips a gradient to its letters; a plain .ttl (the tile names) keeps its own colour */
 .screen.home .ttl.cy, .screen.home .ttl.wh { background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .screen.home .ttl.cy { background-image: linear-gradient(180.14deg, var(--p-cyan-150) 23.88%, var(--p-cyan-150) 48.64%, var(--p-cyan-350) 48.65%, var(--p-cyan-150) 75.9%); }
 .screen.home .ttl.wh { background-image: linear-gradient(180.14deg, var(--p-cyan-50) 23.88%, var(--p-white) 75.9%); }
-.hm-goal .track { position: absolute; left: calc(111 * var(--u)); top: calc(185 * var(--u)); width: calc(893 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(247 * var(--u)); background: var(--h-page); }
-.hm-goal .done { position: absolute; left: calc(111 * var(--u)); top: calc(185 * var(--u)); width: calc(444 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(260 * var(--u)); background: var(--h-goal-fill); }
-.hm-goal .rail { position: absolute; left: calc(114 * var(--u)); top: calc(340 * var(--u)); width: calc(856 * var(--u)); height: calc(25 * var(--u)); background: var(--h-goal-rail); }
-.hm-goal .day { position: absolute; width: calc(65 * var(--u)); height: calc(65 * var(--u)); border-radius: 50%; background: var(--h-day-off); }
-.hm-goal .day.done { background: var(--h-day-done); }
-.hm-goal .day.now { box-shadow: 0 0 0 calc(5 * var(--u)) var(--h-day-done); }
-.hm-goal .white { color: var(--p-white); }
-.hm-goal .cashbox { position: absolute; width: calc(76.144 * var(--u)); height: calc(76.644 * var(--u)); top: calc(311 * var(--u)); display: grid; place-items: center; }
-.hm-goal .cashbox img { width: calc(56.39 * var(--u)); height: calc(52 * var(--u)); transform: rotate(-130.38deg) scaleY(-1); }
+.hm-goal .track { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(893 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(247 * var(--u)); background: var(--h-page); }
+.hm-goal .done { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(444 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(260 * var(--u)); background: var(--h-goal-fill); }
 
 /* the three tiles: Tasks, Money Safe, Roulette */
 .hm-mis { width: calc(1038 * var(--u)); height: calc(474 * var(--u)); }
