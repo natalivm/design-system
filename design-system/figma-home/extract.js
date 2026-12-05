@@ -1,13 +1,13 @@
 /* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events, Leaderboard, Treasure Trove, Tasks and
    Money Safe components as the designer left them. It returns { variables, palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
-   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components" on
-   the page PAGE. PALETTE is the collection "Palette", the shared colours; COLLECTIONS are the screens' own colours ("Home/Color",
+   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components" and
+   "Onboarding components" on the page PAGE. PALETTE is the collection "Palette", the shared colours; COLLECTIONS are the screens' own colours ("Home/Color",
    "Events and Leaderboard/Color", "Trove, Tasks and Money Safe/Color"), each one an alias of a palette colour, read with the colour it
    resolves to (hex) and the palette colour it points at (pal). A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
    Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as "<set> / <variant>". The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '31830:5441'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const COLLECTIONS = ['VariableCollectionId:31502:1015', 'VariableCollectionId:31665:621', 'VariableCollectionId:31729:697'];
 const ONLY = null;   // e.g. /^Home\// for the Home's components only

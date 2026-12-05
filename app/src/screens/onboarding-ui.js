@@ -1,5 +1,5 @@
 /* What the onboarding looks like on the real Home (the logic is core/onboarding.js), from the Figma flow on the page "Home · Components and
-   screen" (the row of frames 31803:12823 ... 31803:14489). Two places: the card that sits above the Tasks, Money Safe and Roulette tiles
+   screen" (the parts: section "Onboarding components" 31830:5441; the states: section "Onboarding screens" 31835:8227). Two places: the card that sits above the Tasks, Money Safe and Roulette tiles
    (MissionCard: the tasks one at a time, Mission complete, the 2x coins offer and the boost on), and a layer over the Home (OnboardingLayer:
    the dim with its line and the hand, the 1, 2, 3, the welcome reward, and the waits for the App Store and a video).
 
