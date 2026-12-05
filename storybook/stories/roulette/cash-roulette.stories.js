@@ -9,7 +9,7 @@ export default {
   title: "Roulette/Cash Roulette",
   parameters: {
     ...docs(
-      `The whole layer, as the Home's Roulette tile opens it ([the five states in Figma](${link("31955:867")}), page "Home - Roulette"): the ` +
+      `The whole layer, as the Home's Roulette tile opens it ([the six states in Figma](${link("31955:867")}), page "Home - Roulette"): the ` +
         "title, the wheel built from its parts, the Super Spin bar, SPINS AVAILABLE, the button and Close x, over the dim. Spin it! " +
         "with the video icon plays the rewarded video first (Rewarded video over the dim, as in the onboarding, for 1.9 seconds); " +
         "then, or at once for a free spin, the wheel turns: a short pull back, a fast turn that slows down over five and a half seconds, a little past the stop and " +
