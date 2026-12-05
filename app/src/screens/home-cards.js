@@ -78,7 +78,7 @@ export function Goal({ onOpen }) {
    tasks (of 5) and gems (of 10) are how far the player is (core/progress.js; the design's are 3 and 9). Each bar is the Home/Progress bar:
    the Track at its full length and the Fill as long as the progress. */
 export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9 }) {
-  const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i class=${n >= of ? "full" : ""} style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
+  const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
   return html`<div class="hm-sec hm-mis">
     <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label=${`Tasks, ${tasks} of 5 done`} onClick=${press(onTasks)}>
       <span class="ttl" style=${pos({ left: 16.5, width: 273 })}>Tasks</span>

@@ -167,6 +167,13 @@ def check():
             f, i, value = sets[0]
             print(f"OWN NAME {f.relative_to(ROOT)}:{i}: {name} only names {value}; write {value} where it is used")
             bad += 1
+    # and every var(--p-...) the app writes, in a stylesheet or a screen, is a colour of the palette (one Figma removed is caught here)
+    for f in [f for f in sorted((ROOT / "app").glob("*.css")) if f != PALETTE_CSS] + sorted(SRC.rglob("*.js")):
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in re.finditer(r"var\((--p-[\w-]+)\)", line):
+                if m.group(1) not in defined:
+                    print(f"UNKNOWN  {f.relative_to(ROOT)}:{i}: {m.group(1)} is not a palette colour (app/palette.css)")
+                    bad += 1
     if not bad:
         print(f"The app's colours match Figma: {len(palette)} palette colours, {used} colours of the components, all from the palette.")
     bad += check_type(snap)

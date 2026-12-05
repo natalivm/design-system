@@ -28,7 +28,8 @@ export const Group = ({ title, children }) => (
 
 Every colour is a variable of the Figma library: fills, strokes, text, gradient stops and shadows. They are all the shared
 **palette**, used directly: there are no colour sets of a screen's own. Choose from these. Near-duplicates are merged, and a colour is
-added only when a new feature's new state needs one the palette does not have.
+added only when a new feature's new state needs one the palette does not have. **One colour, one name**: each colour is here once and
+is used wherever it appears, never under a second name; a colour nothing uses goes.
 
 In the app the palette is `app/palette.css`, and a screen writes a colour as Figma names it: a layer filled with `navy/350` is
 `var(--p-navy-350)` (the custom property on each swatch, its WEB code syntax in Figma).

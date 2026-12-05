@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the colour variables and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
@@ -40,6 +40,8 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
 - **One palette, used directly:** every layer wears a colour of the shared **Palette**. There are no screen colour sets (the old
   `Home/Color`, `Events and Leaderboard/Color` and `Trove, Tasks and Money Safe/Color` are gone): choose from the palette.
+- **One colour, one name:** each colour is in the palette once and is used wherever it appears (the same green on the Home and in the
+  onboarding is one palette colour), never under a second name. A colour that nothing uses any more, in Figma or in the app, goes.
 - **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. Add a colour only when a new feature's
   new state needs one the palette does not have, and add it to the library, never as a loose hex.
 - **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of
@@ -104,7 +106,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 
 ## Before it ships
 
-- [ ] Every colour a variable in Figma, and a `var(--…)` of the screen in the app
+- [ ] Every colour a palette variable in Figma (a new one only if none is close), and the same `var(--p-…)` in the app
 - [ ] Every text on a text style of the scale; Plus Jakarta Sans only Medium or Bold; titles on `Display`
 - [ ] Properties, not a variant per state; small nested components for small parts that vary
 - [ ] The screens built from instances, three states for progress
