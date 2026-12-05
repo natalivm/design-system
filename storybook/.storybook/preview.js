@@ -2,7 +2,7 @@
    app's own Preact (app/vendor/htm-preact.js) inside a Home frame, a .screen.home as wide as the toolbar's Width says. There --u is one
    Figma pixel, as in the app, and the Home's colours are set. A story returns an html`` template (a component with its props); a part
    that the app places with Figma numbers (.f, .t) gets a stage of its Figma size (parameters.stage = { w, h }), on the purple card when
-   it sits on one in the app (stage.card). A part of Events or the Leaderboard adds its screen's classes to the frame (parameters.screen,
+   it sits on one in the app (stage.card), or on the dim when it sits over the dimmed Home, as the Cash Roulette's do (stage.dim). A part of Events or the Leaderboard adds its screen's classes to the frame (parameters.screen,
    e.g. "ev fig"), for their colours. The cash-out's parts are drawn in points, on a 393 pt sheet (parameters.points = { w }, their width
    in points): they are scaled to the frame's width, as the app scales its cash-out layer to the screen. */
 import { html, render } from "../../app/vendor/htm-preact.js";
@@ -17,6 +17,7 @@ import "../../app/tasks.css";
 import "../../app/onboarding.css";
 import "../../app/cashout.css";
 import "../../app/referral.css";
+import "../../app/roulette.css";
 import "./storybook.css";
 
 const WIDTH = { phone: 412, half: 537, figma: 1074 };
@@ -32,7 +33,7 @@ function mount(vnode, ctx) {
   if (P.frame === "screen") el.style.height = Math.round(W * (P.ratio || 2.18)) + "px";
   const inner = st && st.card ? html`<div class="ob-card" style=${`--ch:${st.h}`}>${vnode}</div>` : vnode;
   render(pt ? html`<div class="sb-co" style=${`width:${pt.w}px;zoom:${W / 393}`}>${vnode}</div>`
-    : st ? html`<div class="sb-stage" style=${`--sw:${st.w};--sh:${st.h}`}>${inner}</div>` : inner, el);
+    : st ? html`<div class=${"sb-stage" + (st.dim ? " sb-dim" : "")} style=${`--sw:${st.w};--sh:${st.h}`}>${inner}</div>` : inner, el);
   live.add(el);
   return el;
 }
@@ -62,6 +63,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Onboarding", "Cash out"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Onboarding", "Roulette", "Cash out"] },
   },
 };

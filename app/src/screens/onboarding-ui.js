@@ -16,7 +16,7 @@ import { hms } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
-import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon } from "../ui/onboarding-parts.js";
+import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
@@ -275,7 +275,7 @@ export function DoubleOffer({ s, kind, live }) {
 /* ---------- the waits: the game opening in the App Store, a rewarded video (a line over the dim) ---------- */
 function Wait({ s }) {
   const store = s.wait === "store", m = MISSIONS[s.t] || {};
-  return html`<div class="ob-wait" role="status"><p>${store ? fill(FLOW.store, { game: m.game || "" }) : FLOW.video.title}</p></div>`;
+  return html`<${WaitLine} line=${store ? fill(FLOW.store, { game: m.game || "" }) : FLOW.video.title} />`;
 }
 
 /* ---------- Play on the website: what a player taps next ----------

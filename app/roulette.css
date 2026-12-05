@@ -1,0 +1,103 @@
+/* The Cash Roulette over the Home (screens/roulette-ui.js, its parts in screens/roulette-parts.js, logic in core/roulette.js), from the
+   Figma page "Home - Roulette". It is in the Home's own system (home.css): Figma pixels times --u, here of the roulette's 1080 wide frame;
+   the type scale (Plus Jakarta Sans Medium and Bold, Baloo for the wheel's words and the title), and the colours of the shared palette
+   (palette.css, --p-...), as its layers wear them in Figma. The wheel is built from its parts, so each can move: the disc turns under the
+   rim, the pin ticks, the rim's lights chase and the section that won lights up. With reduced motion nothing moves. */
+
+/* ---------- the layer: the dim, then the title at the top, the wheel, and the bar and the button at the bottom ---------- */
+.rlx { position: absolute; inset: 0; z-index: 64; --u: calc(100cqw / 1080); container-type: inline-size; overflow: hidden; color: var(--p-white);
+  opacity: 0; transition: opacity .32s ease; }
+.rlx.on { opacity: 1; }
+.rl-dim { position: absolute; inset: 0; background: var(--p-alpha-black-75); }
+.rl-col { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(var(--safe-t), 6px) 0 max(var(--safe-b), 12px); }
+.rl-head { position: relative; flex: none; height: calc(170 * var(--u)); }
+.rl-head .head-title { text-align: center; }
+.rl-stage { position: relative; flex: 1; min-height: 0; transform: scale(.94); opacity: 0; transition: transform .5s var(--push), opacity .35s ease; }
+.rl-bottom { position: relative; flex: none; height: calc(700 * var(--u)); transform: translateY(calc(40 * var(--u))); opacity: 0; transition: transform .5s .06s var(--push), opacity .35s .06s ease; }
+.rlx.on .rl-stage, .rlx.on .rl-bottom { transform: none; opacity: 1; }
+.rl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- the wheel: the Rim's 1140 square, the disc (Wheel) turning in its middle, the Pin on top ---------- */
+.rl-wheel { position: absolute; left: calc(50% - 570 * var(--u)); bottom: 0; width: calc(1140 * var(--u)); height: calc(1140 * var(--u));
+  transform: scale(var(--k, 1)); transform-origin: 50% 100%; }
+.rl-disc { position: absolute; left: calc(134 * var(--u)); top: calc(134 * var(--u)); width: calc(872 * var(--u)); height: calc(872 * var(--u)); will-change: transform; }
+.rl-hub { position: absolute; left: calc(326.5 * var(--u)); top: calc(326.5 * var(--u)); width: calc(219 * var(--u)); height: calc(219 * var(--u)); }   /* Roulette/Hub */
+
+/* Roulette/Section: the slice's box, its bottom middle on the disc's centre, turned by its place; the Wedge wears its colour */
+.rl-sec { position: absolute; left: 0; top: 0; width: calc(269.46 * var(--u)); height: calc(436 * var(--u)); transform-origin: 50% 100%; }
+.rl-disc > .rl-sec { left: calc(301.27 * var(--u)); }   /* in the Wheel: the bottom middle on the disc's centre (436 - 269.46 / 2) */
+/* Roulette/Wedge: Colour = Orange, Red, Blue, Purple, Green; the Edge in yellow/200 */
+.rl-wedge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rl-wedge.orange .fill { fill: var(--p-amber-200); }
+.rl-wedge.red .fill { fill: var(--p-orange-450); }
+.rl-wedge.blue .fill { fill: var(--p-blue-400); }
+.rl-wedge.purple .fill { fill: var(--p-purple-500); }
+.rl-wedge.green .fill { fill: var(--p-green-300); }
+.rl-wedge .edge { fill: var(--p-yellow-200); }
+/* the words: Baloo in white, with Figma's 6 px navy/600 stroke outside the letters (a stroke twice as wide, under the fill) */
+.rl-num { display: flex; align-items: center; justify-content: center; font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; line-height: 1;
+  color: var(--p-white); -webkit-text-stroke: calc(12 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+/* the section that won lights up, twice */
+.rl-sec.win { animation: rl-win 1.5s ease-in-out both; }
+@keyframes rl-win { 0%, 50%, 100% { filter: none; } 25%, 75% { filter: brightness(1.28) saturate(1.1); } }
+
+/* Roulette/Rim: Glow (a ring outside the gold, blurred), Shade (what the ring throws on the disc), Gold, and the Lights */
+.rl-rim { position: absolute; inset: 0; pointer-events: none; }
+.rl-rim svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rl-rim .glow { fill: var(--p-pink-450); }
+.rl-rim .gold { fill: url(#rl-gold); }
+.rl-rim .shade { fill: url(#rl-shade); }
+.rl-rim .amber-600 { stop-color: var(--p-amber-600); } .rl-rim .amber-400 { stop-color: var(--p-amber-400); }
+.rl-rim .yellow-200 { stop-color: var(--p-yellow-200); } .rl-rim .yellow-100 { stop-color: var(--p-yellow-100); }
+.rl-rim .shade-0 { stop-color: var(--p-alpha-navy-350-0); } .rl-rim .shade-1 { stop-color: var(--p-alpha-navy-350-40); }
+/* Roulette/Light: white in the middle, yellow at its edge, with a yellow/100 glow. At rest the two halves take turns, slowly; while the
+   wheel turns they chase each other; when it stops they all flash */
+.rl-light { border-radius: 50%; background: radial-gradient(circle, var(--p-white) 0 32%, var(--p-yellow-50) 56%, var(--p-yellow-100) 100%);
+  box-shadow: 0 0 calc(16 * var(--u)) calc(5 * var(--u)) var(--p-yellow-100); animation: rl-bulb 2.4s steps(1) infinite; }
+.rl-light.odd { animation-delay: -1.2s; }
+.rl-rim.chase .rl-light { animation-duration: .36s; }
+.rl-rim.chase .rl-light.odd { animation-delay: -.18s; }
+.rl-rim.win .rl-light { animation: rl-bulb .3s steps(1) 6; }
+@keyframes rl-bulb { 0% { opacity: 1; } 50% { opacity: .38; } }
+
+/* Roulette/Pin: it gives, turning on its round head, when a section's edge goes by */
+.rl-pinbox { position: absolute; left: calc(515 * var(--u)); top: calc(30 * var(--u)); width: calc(110 * var(--u)); height: calc(158 * var(--u)); transform-origin: 50% 34%; }
+.rl-pin { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(6 * var(--u)) calc(5 * var(--u)) var(--p-alpha-black-25)); }
+.rl-pin .body { fill: var(--p-red-500); }
+.rl-pin .lit { fill: var(--p-red-300); opacity: .35; }
+.rl-pin .dot { fill: var(--p-yellow-200); stroke: var(--p-amber-600); stroke-width: 4; }
+.rl-pinbox.tick0 { animation: rl-tick-a .18s ease-out; }
+.rl-pinbox.tick1 { animation: rl-tick-b .18s ease-out; }
+@keyframes rl-tick-a { 30% { transform: rotate(-13deg); } }
+@keyframes rl-tick-b { 30% { transform: rotate(-13deg); } }
+
+/* ---------- Roulette/Super Spin: the line, Roulette/Progress bar (Part = Track, Fill) and the count ---------- */
+.rl-line { font-weight: 500; color: var(--p-white); }
+.rl-line em { font-style: normal; color: var(--p-amber-200); }
+.rl-track { border-radius: calc(40 * var(--u)); background: var(--p-alpha-white-40); }
+.rl-fill { border-radius: calc(40 * var(--u)); background: var(--p-green-100); box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--p-navy-600); transition: width .6s var(--push); }
+/* the count, inside the bar: white with the navy/600 outline (as the wheel's words and the Trove's count), so it reads on the fill and the track */
+.rl-count { font-weight: 700; color: var(--p-white); -webkit-text-stroke: calc(8 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+
+/* ---------- Roulette/Footer and Roulette/Button ---------- */
+.rl-spins { font-weight: 500; color: var(--p-white); }
+.rl-spins.pop { animation: rl-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes rl-pop { 40% { transform: scale(1.18); } }
+.rl-btn { padding: 0; border: 0; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  cursor: pointer; transition: transform .14s ease, filter .14s ease, background-color .25s; -webkit-tap-highlight-color: transparent; }
+.rl-btn:active:not(:disabled) { transform: scale(.97); filter: brightness(.95); }
+.rl-btn:focus-visible, .rl-close:focus-visible { outline: 2px solid var(--p-white); outline-offset: 3px; }
+.rl-btn.spinning { background: var(--p-grey-500); cursor: default; }
+.rl-lbl { font-weight: 700; }
+.rl-free svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(4 * var(--u)) calc(2 * var(--u)) var(--p-alpha-black-25)); }
+.rl-free path { fill: var(--p-green-450); }
+.rl-free .t { display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--p-white); }
+.rl-close { padding: 0; border: 0; background: none; color: var(--p-white); font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 700;
+  text-decoration: underline; text-underline-offset: calc(8 * var(--u)); text-decoration-thickness: calc(5 * var(--u)); cursor: pointer; transition: opacity .2s; }
+.rl-close:disabled { opacity: .45; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rlx, .rl-stage, .rl-bottom, .rl-fill { transition: none; }
+  .rl-stage, .rl-bottom { transform: none; }
+  .rl-sec.win, .rl-light, .rl-pinbox.tick0, .rl-pinbox.tick1, .rl-spins.pop { animation: none; }
+}

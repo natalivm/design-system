@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components' held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Onboarding components' and 'Roulette components' held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"]},
+  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -1313,7 +1313,7 @@
     },
     "Onboarding/Wait line": {
       "id": "31833:5593", "size": [900, 66],
-      "code": "Wait() in app/src/screens/onboarding-ui.js; .ob-wait in app/onboarding.css",
+      "code": "WaitLine({line}) in app/src/ui/onboarding-parts.js, shown by Wait() in app/src/screens/onboarding-ui.js and by the Cash Roulette's spin by video (RouletteLayer in app/src/screens/roulette-ui.js); .ob-wait in app/onboarding.css",
       "props": {"Line": "Opening Domino in the App Store…"},
       "layers": [
         {"k": "text", "name": "Line", "chars": "Opening Domino in the App Store…", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 900, 66]}
@@ -1428,6 +1428,376 @@
         {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
         {"k": "shape", "name": "Time left", "fill": "var:cyan/350 #08d8fd", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
         {"k": "text", "name": "Seconds", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:cyan/350 #08d8fd", "box": [149, 1843, 166, 166]}
+      ]
+    },
+    "Roulette/Wedge / Colour=Orange": {
+      "id": "31951:620", "size": [269.5, 436],
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Fill", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
+      ]
+    },
+    "Roulette/Wedge / Colour=Red": {
+      "id": "31951:624", "size": [269.5, 436],
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Fill", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
+      ]
+    },
+    "Roulette/Wedge / Colour=Blue": {
+      "id": "31951:628", "size": [269.5, 436],
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Fill", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
+      ]
+    },
+    "Roulette/Wedge / Colour=Purple": {
+      "id": "31951:632", "size": [269.5, 436],
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Fill", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
+      ]
+    },
+    "Roulette/Wedge / Colour=Green": {
+      "id": "31951:636", "size": [269.5, 436],
+      "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
+      ]
+    },
+    "Roulette/Light": {
+      "id": "31951:638", "size": [30, 30],
+      "code": "the bulbs of Rim() in app/src/screens/roulette-parts.js (14 at 456 from the centre); .rl-rim .bulb in app/roulette.css (the two halves blink in turn; .chase while it turns, .win when it stops)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 30, 30]}
+      ]
+    },
+    "Roulette/Pin": {
+      "id": "31951:644", "size": [110, 158],
+      "code": "Pin() in app/src/screens/roulette-parts.js; .rl-pin, .rl-pinbox in app/roulette.css (.tick0/.tick1: it gives as a section edge goes by, in app/src/screens/roulette-ui.js)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Body", "fill": "var:red/500 #df165c", "stroke": "", "weight": 0, "radius": 0, "box": [4, 4, 102, 150.8]},
+        {"k": "shape", "name": "Lit", "fill": "var:red/300 #ff82b4", "stroke": "", "weight": 0, "radius": 0, "box": [13.6, 12, 82.8, 34]},
+        {"k": "shape", "name": "Dot", "fill": "var:yellow/200 #ffcb10", "stroke": "var:amber/600 #a15600", "weight": 4, "radius": 0, "box": [31, 30, 48, 48]}
+      ]
+    },
+    "Roulette/Hub": {
+      "id": "31951:645", "size": [219, 219],
+      "code": "Hub() in app/src/screens/roulette-parts.js; .rl-hub in app/roulette.css; picture app/assets/roulette/hub.webp",
+      "props": {},
+      "layers": []
+    },
+    "Roulette/Dim": {
+      "id": "31951:647", "size": [1080, 2400],
+      "code": ".rl-dim in app/roulette.css (RouletteLayer in app/src/screens/roulette-ui.js)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]}
+      ]
+    },
+    "Roulette/Progress bar / Part=Track": {
+      "id": "31951:648", "size": [846, 80],
+      "code": ".rl-track in app/roulette.css (SpinBar() in app/src/screens/roulette-parts.js, at its full 846 x 80; Roulette/Super Spin bar places it)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/white 40% #ffffff@40", "stroke": "", "weight": 0, "radius": 40, "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Progress bar / Part=Fill": {
+      "id": "31951:649", "size": [254, 80],
+      "code": ".rl-fill in app/roulette.css (SpinBar() in app/src/screens/roulette-parts.js: 846 x spins / 10, at least 80, none at 0)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "var:navy/600 #0d1b3a", "weight": 4, "radius": 40, "box": [0, 0, 254, 80]}
+      ]
+    },
+    "Roulette/Section / Prize=Coins": {
+      "id": "31952:617", "size": [269.5, 436],
+      "code": "Section({prize, amount, colour}) in app/src/screens/roulette-parts.js; .rl-sec, .rl-num in app/roulette.css; the ten prizes are SECTIONS in app/src/core/roulette.js; pictures app/assets/home/coin.webp, cash.webp",
+      "props": {"Amount": "1000"},
+      "layers": [
+        {"k": "instance", "name": "Wedge", "main": "Colour=Red", "props": {"Colour": "Red"}, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]},
+        {"k": "text", "name": "Amount", "chars": "1000", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [0, 57, 269.5, 88]}
+      ]
+    },
+    "Roulette/Section / Prize=Cash": {
+      "id": "31952:623", "size": [269.5, 436],
+      "code": "Section({prize, amount, colour}) in app/src/screens/roulette-parts.js; .rl-sec, .rl-num in app/roulette.css; the ten prizes are SECTIONS in app/src/core/roulette.js; pictures app/assets/home/coin.webp, cash.webp",
+      "props": {"Amount": "1000"},
+      "layers": [
+        {"k": "instance", "name": "Wedge", "main": "Colour=Purple", "props": {"Colour": "Purple"}, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]},
+        {"k": "text", "name": "Amount", "chars": "1000", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [0, 57, 269.5, 88]}
+      ]
+    },
+    "Roulette/Section / Prize=Spins": {
+      "id": "31952:629", "size": [269.5, 436],
+      "code": "Section({prize, amount, colour}) in app/src/screens/roulette-parts.js; .rl-sec, .rl-num in app/roulette.css; the ten prizes are SECTIONS in app/src/core/roulette.js; pictures app/assets/home/coin.webp, cash.webp",
+      "props": {"Amount": "1000"},
+      "layers": [
+        {"k": "instance", "name": "Wedge", "main": "Colour=Orange", "props": {"Colour": "Orange"}, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]},
+        {"k": "text", "name": "Amount", "chars": "1000", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 46, 269.5, 104]},
+        {"k": "text", "name": "Spins", "chars": "Spins", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [0, 133, 269.5, 74]}
+      ]
+    },
+    "Roulette/Wheel": {
+      "id": "31952:636", "size": [872, 872],
+      "code": "Wheel() in app/src/screens/roulette-parts.js (.rl-disc in app/roulette.css; the spin turns it in app/src/screens/roulette-ui.js); its sections are SECTIONS in app/src/core/roulette.js, clockwise from the pin, 36 degrees each",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Section 1", "main": "Prize=Spins", "props": {"Amount": "2", "Prize": "Spins"}, "box": [301.3, 0, 269.5, 436]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Orange", "props": {"Colour": "Orange"}, "box": [301.3, 0, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [301.3, 0, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [301.3, 19.8, 269.5, 416.2]},
+        {"k": "text", "name": "Amount", "chars": "2", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [301.3, 46, 269.5, 104]},
+        {"k": "text", "name": "Spins", "chars": "Spins", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [301.3, 133, 269.5, 74]},
+        {"k": "instance", "name": "Section 2", "main": "Prize=Coins", "props": {"Amount": "1000", "Prize": "Coins"}, "box": [327, 4.1, 474.3, 511.1]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Red", "props": {"Colour": "Red"}, "box": [327, 4.1, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [327, 4.1, 474.3, 511.1]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [327, 20.1, 462.6, 495.1]},
+        {"k": "text", "name": "Amount", "chars": "1000", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [498, 50.2, 269.7, 229.6]},
+        {"k": "instance", "name": "Section 3", "main": "Prize=Coins", "props": {"Amount": "500", "Prize": "Coins"}, "box": [394.4, 173.1, 497.9, 391]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Blue", "props": {"Colour": "Blue"}, "box": [394.4, 173.1, 497.9, 391]},
+        {"k": "shape", "name": "Fill", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 0, "box": [394.4, 173.1, 497.9, 391]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [394.4, 179.2, 479.1, 384.9]},
+        {"k": "text", "name": "Amount", "chars": "500", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [671.1, 190.7, 167, 283.5]},
+        {"k": "instance", "name": "Section 4", "main": "Prize=Cash", "props": {"Amount": "$2", "Prize": "Cash"}, "box": [394.4, 307.9, 497.9, 391]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Purple", "props": {"Colour": "Purple"}, "box": [394.4, 307.9, 497.9, 391]},
+        {"k": "shape", "name": "Fill", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [394.4, 307.9, 497.9, 391]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [394.4, 307.9, 479.1, 384.9]},
+        {"k": "text", "name": "Amount", "chars": "$2", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [671.1, 397.8, 167, 283.5]},
+        {"k": "instance", "name": "Section 5", "main": "Prize=Coins", "props": {"Amount": "250", "Prize": "Coins"}, "box": [327, 356.8, 474.3, 511.1]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Green", "props": {"Colour": "Green"}, "box": [327, 356.8, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [327, 356.8, 474.3, 511.1]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [327, 356.8, 462.6, 495.1]},
+        {"k": "text", "name": "Amount", "chars": "250", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [498, 592.2, 269.7, 229.6]},
+        {"k": "instance", "name": "Section 6", "main": "Prize=Spins", "props": {"Amount": "3", "Prize": "Spins"}, "box": [301.3, 436, 269.5, 436]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Orange", "props": {"Colour": "Orange"}, "box": [301.3, 436, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [301.3, 436, 269.5, 436]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [301.3, 436, 269.5, 416.2]},
+        {"k": "text", "name": "Amount", "chars": "3", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [301.3, 722, 269.5, 104]},
+        {"k": "text", "name": "Spins", "chars": "Spins", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [301.3, 665, 269.5, 74]},
+        {"k": "instance", "name": "Section 7", "main": "Prize=Coins", "props": {"Amount": "1000", "Prize": "Coins"}, "box": [70.7, 356.8, 474.3, 511.1]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Red", "props": {"Colour": "Red"}, "box": [70.7, 356.8, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:orange/450 #f5490b", "stroke": "", "weight": 0, "radius": 0, "box": [70.7, 356.8, 474.3, 511.1]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [82.4, 356.8, 462.6, 495.1]},
+        {"k": "text", "name": "Amount", "chars": "1000", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [104.2, 592.2, 269.7, 229.6]},
+        {"k": "instance", "name": "Section 8", "main": "Prize=Coins", "props": {"Amount": "500", "Prize": "Coins"}, "box": [-20.3, 307.9, 497.9, 391]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Blue", "props": {"Colour": "Blue"}, "box": [-20.3, 307.9, 497.9, 391]},
+        {"k": "shape", "name": "Fill", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 0, "box": [-20.3, 307.9, 497.9, 391]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [-1.5, 307.9, 479.1, 384.9]},
+        {"k": "text", "name": "Amount", "chars": "500", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [33.9, 397.8, 167, 283.5]},
+        {"k": "instance", "name": "Section 9", "main": "Prize=Cash", "props": {"Amount": "$2", "Prize": "Cash"}, "box": [-20.3, 173.1, 497.9, 391]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Purple", "props": {"Colour": "Purple"}, "box": [-20.3, 173.1, 497.9, 391]},
+        {"k": "shape", "name": "Fill", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [-20.3, 173.1, 497.9, 391]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [-1.5, 179.2, 479.1, 384.9]},
+        {"k": "text", "name": "Amount", "chars": "$2", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [33.9, 190.7, 167, 283.5]},
+        {"k": "instance", "name": "Section 10", "main": "Prize=Coins", "props": {"Amount": "250", "Prize": "Coins"}, "box": [70.7, 4.1, 474.3, 511.1]},
+        {"k": "instance", "name": "Wedge", "main": "Colour=Green", "props": {"Colour": "Green"}, "box": [70.7, 4.1, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [70.7, 4.1, 474.3, 511.1]},
+        {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [82.4, 20.1, 462.6, 495.1]},
+        {"k": "text", "name": "Amount", "chars": "250", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [104.2, 50.2, 269.7, 229.6]},
+        {"k": "instance", "name": "Hub", "main": "Roulette/Hub", "props": {}, "box": [326.5, 326.5, 219, 219]}
+      ]
+    },
+    "Roulette/Rim": {
+      "id": "31953:674", "size": [1140, 1140],
+      "code": "Rim({lights}) in app/src/screens/roulette-parts.js (G: the geometry); .rl-rim in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Glow", "fill": "var:pink/450 #dd51ce", "stroke": "", "weight": 0, "radius": 0, "box": [50, 50, 1040, 1040]},
+        {"k": "shape", "name": "Shade", "fill": "GRADIAL[var:alpha/navy-350 0% #053183@0 93, var:alpha/navy-350 40% #053183@40 100]", "stroke": "", "weight": 0, "radius": 0, "box": [142, 142, 856, 856]},
+        {"k": "shape", "name": "Gold", "fill": "GRADIAL[var:amber/600 #a15600 88.4, var:amber/400 #ea7e00 90, var:yellow/200 #ffcb10 92.5, var:yellow/100 #ffed26 95.5, var:yellow/200 #ffcb10 98.2, var:amber/400 #ea7e00 100]", "stroke": "", "weight": 0, "radius": 0, "box": [86, 86, 968, 968]},
+        {"k": "instance", "name": "Light 1", "main": "Roulette/Light", "props": {}, "box": [555, 99, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [555, 99, 30, 30]},
+        {"k": "instance", "name": "Light 2", "main": "Roulette/Light", "props": {}, "box": [752.8, 144.2, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [752.8, 144.2, 30, 30]},
+        {"k": "instance", "name": "Light 3", "main": "Roulette/Light", "props": {}, "box": [911.5, 270.7, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [911.5, 270.7, 30, 30]},
+        {"k": "instance", "name": "Light 4", "main": "Roulette/Light", "props": {}, "box": [999.6, 453.5, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [999.6, 453.5, 30, 30]},
+        {"k": "instance", "name": "Light 5", "main": "Roulette/Light", "props": {}, "box": [999.6, 656.5, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [999.6, 656.5, 30, 30]},
+        {"k": "instance", "name": "Light 6", "main": "Roulette/Light", "props": {}, "box": [911.5, 839.3, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [911.5, 839.3, 30, 30]},
+        {"k": "instance", "name": "Light 7", "main": "Roulette/Light", "props": {}, "box": [752.8, 965.8, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [752.8, 965.8, 30, 30]},
+        {"k": "instance", "name": "Light 8", "main": "Roulette/Light", "props": {}, "box": [555, 1011, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [555, 1011, 30, 30]},
+        {"k": "instance", "name": "Light 9", "main": "Roulette/Light", "props": {}, "box": [357.2, 965.8, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [357.2, 965.8, 30, 30]},
+        {"k": "instance", "name": "Light 10", "main": "Roulette/Light", "props": {}, "box": [198.5, 839.3, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [198.5, 839.3, 30, 30]},
+        {"k": "instance", "name": "Light 11", "main": "Roulette/Light", "props": {}, "box": [110.4, 656.5, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [110.4, 656.5, 30, 30]},
+        {"k": "instance", "name": "Light 12", "main": "Roulette/Light", "props": {}, "box": [110.4, 453.5, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [110.4, 453.5, 30, 30]},
+        {"k": "instance", "name": "Light 13", "main": "Roulette/Light", "props": {}, "box": [198.5, 270.7, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [198.5, 270.7, 30, 30]},
+        {"k": "instance", "name": "Light 14", "main": "Roulette/Light", "props": {}, "box": [357.2, 144.2, 30, 30]},
+        {"k": "shape", "name": "Bulb", "fill": "GRADIAL[var:white #ffffff 0, var:white #ffffff 32, var:yellow/50 #fff3a1 56, var:yellow/100 #ffed26 100]", "stroke": "", "weight": 0, "radius": 0, "box": [357.2, 144.2, 30, 30]}
+      ]
+    },
+    "Roulette/Super Spin": {
+      "id": "31953:706", "size": [894, 206],
+      "code": "SuperSpin({count}) in app/src/screens/roulette-parts.js; .rl-super, .rl-line in app/roulette.css; count is the exposed Bar's Spins (SpinBar, Roulette/Super Spin bar); picture app/assets/roulette/super-spin.webp; SUPER (10) in app/src/core/roulette.js",
+      "props": {},
+      "layers": [
+        {"k": "text", "name": "Line", "chars": "Spin 10 times for a SUPER SPIN", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "mixed", "box": [0, 0, 894, 60]},
+        {"k": "instance", "name": "Bar", "main": "Spins=3", "props": {"Spins": "3"}, "box": [0, 100, 846, 80]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 100, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 100, 253.8, 80]},
+        {"k": "text", "name": "Count", "chars": "3/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 100, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=0": {
+      "id": "31971:8584", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "text", "name": "Count", "chars": "0/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=1": {
+      "id": "31971:8587", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 84.6, 80]},
+        {"k": "text", "name": "Count", "chars": "1/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=2": {
+      "id": "31971:8591", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 169.2, 80]},
+        {"k": "text", "name": "Count", "chars": "2/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=3": {
+      "id": "31971:8595", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 253.8, 80]},
+        {"k": "text", "name": "Count", "chars": "3/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=4": {
+      "id": "31971:8599", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 338.4, 80]},
+        {"k": "text", "name": "Count", "chars": "4/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=5": {
+      "id": "31971:8603", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 423, 80]},
+        {"k": "text", "name": "Count", "chars": "5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=6": {
+      "id": "31971:8607", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 507.6, 80]},
+        {"k": "text", "name": "Count", "chars": "6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=7": {
+      "id": "31971:8611", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 592.2, 80]},
+        {"k": "text", "name": "Count", "chars": "7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=8": {
+      "id": "31971:8615", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 676.8, 80]},
+        {"k": "text", "name": "Count", "chars": "8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=9": {
+      "id": "31971:8619", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 761.4, 80]},
+        {"k": "text", "name": "Count", "chars": "9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Super Spin bar / Spins=10": {
+      "id": "31971:8623", "size": [846, 80],
+      "code": "SpinBar({spins}) in app/src/screens/roulette-parts.js, inside SuperSpin(); .rl-track, .rl-fill, .rl-count in app/roulette.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 846, 80]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [0, 0, 846, 80]},
+        {"k": "text", "name": "Count", "chars": "10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [0, 0, 846, 80]}
+      ]
+    },
+    "Roulette/Footer": {
+      "id": "31953:831", "size": [1080, 400],
+      "code": "Footer({spins, button, pop, onClose}) in app/src/screens/roulette-parts.js; .rl-spins (it pops when free spins land), .rl-close in app/roulette.css",
+      "props": {"Spins": "SPINS AVAILABLE: 0"},
+      "layers": [
+        {"k": "text", "name": "Spins", "chars": "SPINS AVAILABLE: 0", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
+        {"k": "instance", "name": "Button", "main": "Roulette/Button", "props": {"Free": false, "Video": true, "Spinning": false, "Label": "Spin it!"}, "box": [131.5, 85, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [131.5, 139, 817, 76]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [771.5, 146, 96.2, 62.7]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [771.5, 146, 96.2, 62.7]},
+        {"k": "text", "name": "Close x", "chars": "Close x", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [432, 322, 216, 78]}
+      ]
+    },
+    "Roulette/Button": {
+      "id": "31954:703", "size": [817, 184],
+      "code": "Button({label, video, free, spinning}) in app/src/screens/roulette-parts.js; .rl-btn, .rl-btn.spinning, .rl-free, .rl-lbl in app/roulette.css; the video icon is VideoIcon (Onboarding/Video icon) in app/src/ui/onboarding-parts.js",
+      "props": {"Label": "Spin it!", "Video": true, "Free": false, "Spinning": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 92, "box": [0, 0, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [0, 54, 817, 76]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [640, 61, 96.2, 62.7]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [640, 61, 96.2, 62.7]}
       ]
     }
   }

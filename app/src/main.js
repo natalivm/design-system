@@ -14,6 +14,7 @@ import { Trove } from "./screens/trove.js";
 import { Tasks, Safe, tasksFeature } from "./screens/tasks.js";
 import { onboardingFeature } from "./screens/onboarding-ui.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
+import { rouletteFeature } from "./screens/roulette-ui.js";
 import { Moved } from "./screens/moved.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeature } from "./screens/referral-ui.js";
 
@@ -47,7 +48,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature].map((feature) => feature(nav)).filter(Boolean);
 
 if (!embed) startUpdates();   // framed by the website, an update must not reload the frame
 
