@@ -105,14 +105,14 @@ export function BoostCard({ s, size, time }) {
 function BoostThin({ time }) {
   return html`<${Card} h=${121} cls="boost on thin">
     <${TwoX} x=${85} y=${7} />
-    <${Starburst} x=${453} y=${-39} w=${205.24} fs=${52} word=${FLOW.boost.on} />
+    <${Starburst} x=${453} y=${-39} w=${205.24} fs=${48} word=${FLOW.boost.on} />
     <${ClockIcon} cls="f" style="--x:717;--y:29.5;--w:62;--h:62;color:var(--p-white)" />
     <span class="t ob-thin-time" style="--x:783;--y:34;--fs:42">${time || html`<${CountdownText} id="boost" />`}</span>
   </${Card}>`;
 }
 
 /** the onboarding's offer and boost, from its state s: Size=Full, and folded (s.compact, the Home scrolled down) Size=Thin, 121 tall: its
-    parts move to the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 52, the clock leaves its pill */
+    parts move to the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its pill */
 function BoostOffer({ s }) {
   const on = s.card === "on", ad = onboarding.videoReady, small = s.compact && (on || !ad), ref = useRef(null), B = FLOW.boost;
   const art = on || ad;   // the fox and the starburst
@@ -137,7 +137,7 @@ function BoostOffer({ s }) {
       : html`<span class="ob-mv wifi" style=${small ? "--mx:50;--my:18.9;--ms:.48" : "--mx:80;--my:84"}><${NoWifi} x=${0} y=${0} w=${200} /></span>`}
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
     <span class="ob-mv twox" style=${small ? "--mx:85;--my:7" : "--mx:384;--my:94"}><${TwoX} x=${0} y=${0} /></span>
-    ${art && html`<span class="ob-mv star" style=${small ? "--mx:453;--my:-39" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} w=${small ? 205.24 : 300} fs=${small ? 52 : 72} word=${on ? B.on : B.offer} /></span>`}
+    ${art && html`<span class="ob-mv star" style=${small ? "--mx:453;--my:-39" : "--mx:738;--my:-34"}><${Starburst} x=${0} y=${0} w=${small ? 205.24 : 300} fs=${small ? 48 : 72} word=${on ? B.on : B.offer} /></span>`}
     ${on ? html`<span class="ob-mv clock" style=${small ? "--mx:717;--my:29.5" : "--mx:356;--my:203"}>${small
         ? html`<${ClockIcon} cls="f" style="--x:0;--y:0;--w:62;--h:62;color:var(--p-white)" /><span class="t ob-thin-time" style="--x:66;--y:4.5;--fs:42">${hms(s.left)}</span>`
         : html`<${Pill} x=${0} y=${0} w=${373} time=${hms(s.left)} />`}</span>`

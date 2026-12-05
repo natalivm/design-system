@@ -1252,7 +1252,7 @@
     },
     "Onboarding/Starburst / Kind=Word": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON; w and fs for the Boost card's Size=Thin: 205 wide, the word on Baloo 52); .ob-star in app/onboarding.css",
+      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON; w and fs for the Boost card's Size=Thin: 205 wide, the word on Baloo 48); .ob-star in app/onboarding.css",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [32.5, 78.9, 235, 132.3]}
@@ -1393,7 +1393,7 @@
     },
     "Onboarding/Boost card / Size=Thin": {
       "id": "32002:9373", "size": [1038, 121],
-      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostOffer() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv); a player of a week's boost on the Home: BoostCard() with size \"thin\" (BoostThin()), app/src/screens/home.js. .ob-card.thin, .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 52 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left, or START.boost in app/src/core/clock.js); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
+      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostOffer() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv); a player of a week's boost on the Home: BoostCard() with size \"thin\" (BoostThin()), app/src/screens/home.js. .ob-card.thin, .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 48 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left, or START.boost in app/src/core/clock.js); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 121]},
@@ -1401,7 +1401,7 @@
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [85, 7, 81, 113]},
         {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [176, 7, 202, 113]},
         {"k": "instance", "name": "Starburst", "main": "Kind=Word", "props": {"Word": "It’s ON", "Kind": "Word"}, "box": [453, -39, 205.2, 198.4]},
-        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [439.5, 9.5, 232.3, 101.4]}
+        {"k": "text", "name": "Word", "chars": "It’s ON", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [439.7, 12.5, 231.8, 95.4]}
       ]
     },
     "Onboarding/Coach line": {
