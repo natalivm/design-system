@@ -58,7 +58,7 @@ h1, h2, h3, p { margin: 0; }
   #rotate { position: absolute; inset: 0; z-index: 950; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: var(--app-bg); }
   #rotate svg { width: 52px; height: 52px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   #rotate h2 { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
-  #rotate p { font-size: 14px; color: var(--app-muted); }
+  #rotate p { font-size: 14px; font-weight: 500; color: var(--app-muted); }
 }
 
 /* ---------- the frame: screens as layers that slide over each other ---------- */

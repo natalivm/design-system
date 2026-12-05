@@ -29,7 +29,8 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
 - Dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
-  100), not one-off sizes.
+  100), not one-off sizes. Plus Jakarta Sans comes in two weights only: Medium (500) for running text and Bold (700) for
+  emphasis; no Regular, SemiBold, ExtraBold or italic.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
   (`python3 tools/figma_home_sync.py check`).

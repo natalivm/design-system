@@ -223,7 +223,7 @@ export function Offer({ onOpen }) {
     <span class="f" style="--x:84.5;--y:16;--w:121.2;--h:152.3;overflow:hidden"><img src=${A("offer-bg.webp")} alt="" style="position:absolute;left:-12.81%;top:-21%;width:320.65%;height:142.77%" /></span>
     <span class="f rot" style="--x:144.9;--y:43.87;--w:142.41;--h:167.8"><span style=${pos({ width: 113.85, height: 147 }) + ";transform:rotate(12.23deg)"}><img src=${A("offer-b.webp")} alt="" /></span></span>
     <span class="t" style="--x:310.6;--y:40;--w:343.7;--fs:48;color:var(--h-ink)">Unique Deals!</span>
-    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:42;color:var(--p-white);font-weight:600;white-space:normal">Check them out, many games available and big payouts!</span>
+    <span class="t" style="--x:310.3;--y:120;--w:664.8;--fs:42;color:var(--p-white);font-weight:700;white-space:normal">Check them out, many games available and big payouts!</span>
     <span class="bang">!</span>
   </button>`;
 }

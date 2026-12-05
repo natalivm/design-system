@@ -94,7 +94,7 @@
 .hm-tile.spin .group { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); filter: drop-shadow(0 calc(10 * var(--u)) calc(9.5 * var(--u)) var(--p-alpha-navy-350-15)); }
 .hm-tile.spin .sky { top: calc(-1 * var(--u)); height: calc(383 * var(--u)); border-radius: calc(54 * var(--u)); }
 .hm-tile.spin .go { position: absolute; left: 0; top: calc(275 * var(--u)); width: 100%; height: calc(107 * var(--u)); border-radius: calc(54 * var(--u)); background: var(--h-spin); box-shadow: 0 calc(10 * var(--u)) calc(19.6 * var(--u)) var(--p-alpha-navy-350-15); }
-.hm-tile.spin .go b { position: absolute; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); letter-spacing: calc(1.5 * var(--u)); color: var(--p-white); white-space: nowrap; }
+.hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); letter-spacing: calc(1.5 * var(--u)); color: var(--p-white); white-space: nowrap; }
 
 /* the ad */
 .hm-ad { width: calc(1038 * var(--u)); height: calc(293 * var(--u)); border-radius: calc(40 * var(--u)); overflow: hidden; }
@@ -117,7 +117,7 @@
 .lb .paid .cash { flex: none; display: grid; place-items: center; width: calc(68.816 * var(--u)); height: calc(71.337 * var(--u)); }
 .lb .paid .cash img { width: calc(56.416 * var(--u)); height: calc(52.023 * var(--u)); transform: rotate(-111.05deg) scaleY(-1); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-navy-350-75)); }
 .lb .paid span { font-size: calc(42 * var(--u)); line-height: normal; }
-.lb .paid b { font-weight: 800; line-height: normal; }
+.lb .paid b { font-weight: 700; line-height: normal; }
 .lb .rib { transform: scaleX(-1); }
 .lb .rib img, .lb .shape img, .lb .grow img { position: absolute; width: 100%; height: 100%; }
 .lb .grow { position: absolute; }
@@ -128,7 +128,7 @@
 .hm-offer .rot { display: grid; place-items: center; }
 .hm-offer .rot > span { position: relative; display: block; }
 .hm-offer .rot img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hm-offer .bang { position: absolute; left: calc(952.6 * var(--u)); top: calc(18 * var(--u)); width: calc(59.5 * var(--u)); height: calc(58 * var(--u)); border-radius: 50%; background: var(--p-orange-450); color: var(--p-white); font-weight: 800; font-size: calc(48 * var(--u)); display: grid; place-items: center; line-height: 1; }
+.hm-offer .bang { position: absolute; left: calc(952.6 * var(--u)); top: calc(18 * var(--u)); width: calc(59.5 * var(--u)); height: calc(58 * var(--u)); border-radius: 50%; background: var(--p-orange-450); color: var(--p-white); font-weight: 700; font-size: calc(48 * var(--u)); display: grid; place-items: center; line-height: 1; }
 
 /* ---------- the tabs at the bottom (ui/tab-bar.js), the same on the Home, Events and the Leaderboard: they keep the Home's 1074 px, whatever
    the screen's own width in Figma is. The icons are masks in the tab's colour, grey, or blue for the screen you are on ---------- */
@@ -139,12 +139,12 @@
 .tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
 .tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); letter-spacing: calc(.0538 * var(--u)); font-weight: 500; white-space: nowrap; }
 .tab.on { color: var(--h-blue); }
-.tab.on span { font-weight: 600; }
+.tab.on span { font-weight: 700; }
 
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
 .sheet-scrim { position: absolute; inset: 0; background: rgba(11, 20, 50, .5); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.sheet { position: relative; max-height: calc(100% - var(--safe-t) - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 400; }
+.sheet { position: relative; max-height: calc(100% - var(--safe-t) - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 500; }
 .launched .sheet-wrap.in .sheet-scrim { opacity: 1; pointer-events: auto; transition-delay: .1s; }
 .launched .sheet-wrap.in .sheet { transform: none; pointer-events: auto; transition-delay: .1s; }
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }
@@ -175,10 +175,10 @@
 .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--ink); }
 .steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500); color: var(--on-accent); font-size: var(--text-footnote-size); line-height: 1; font-weight: 700; }
 .warn { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff6e5; color: #7a4b00; font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); }
-.inst-copy { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--separator); border-radius: 14px; background: none; color: var(--ink); font-size: var(--text-subheadline-size); font-weight: 600; }
-.inst-done { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #e9f9ee; color: #0a5c25; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 600; }
+.inst-copy { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--separator); border-radius: 14px; background: none; color: var(--ink); font-size: var(--text-subheadline-size); font-weight: 700; }
+.inst-done { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #e9f9ee; color: #0a5c25; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
 
 /* a short message for what is not built yet */
-.toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: rgba(20, 24, 40, .92); color: #fff; font: 600 var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }
+.toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: rgba(20, 24, 40, .92); color: #fff; font: 700 var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #overlay > .toast { pointer-events: none; }   /* "#overlay > *" turns taps on for the layer; a message, shown or not, must never catch one */

@@ -33,18 +33,18 @@
 .screen.home .hm-invite.gift { color: var(--on-accent); background: linear-gradient(180deg, var(--violet-500) 10%, var(--indigo-800) 100%); box-shadow: none; }
 .screen.home .hm-invite.swap { animation: rf-bnin .45s var(--easing-bouncy) both; }
 @keyframes rf-bnin { from { transform: scale(.94); opacity: .2; } to { transform: none; opacity: 1; } }
-.hm-invite .in { --p: calc(100cqw / 381); position: absolute; inset: 0; display: flex; align-items: center; padding-left: calc(20 * var(--p)); font-weight: 400; }
+.hm-invite .in { --p: calc(100cqw / 381); position: absolute; inset: 0; display: flex; align-items: center; padding-left: calc(20 * var(--p)); font-weight: 500; }
 .hm-invite .tx { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(2 * var(--p)); min-width: 0; max-width: calc(218 * var(--p)); }
 .hm-invite .k { font-size: calc(15 * var(--p)); line-height: calc(20 * var(--p)); font-weight: 700; }
 .hm-invite .big { display: flex; align-items: center; gap: calc(8 * var(--p)); }
-.hm-invite .amt { font-size: calc(46 * var(--p)); line-height: calc(50 * var(--p)); font-weight: 800; letter-spacing: calc(-.5 * var(--p)); color: var(--ink); text-shadow: 0 calc(2 * var(--p)) 0 rgba(255, 255, 255, .7); }
+.hm-invite .amt { font-size: calc(46 * var(--p)); line-height: calc(50 * var(--p)); font-weight: 700; letter-spacing: calc(-.5 * var(--p)); color: var(--ink); text-shadow: 0 calc(2 * var(--p)) 0 rgba(255, 255, 255, .7); }
 .hm-invite .pf { font-family: var(--font-display); font-size: calc(14 * var(--p)); line-height: calc(15 * var(--p)); font-weight: 800; text-transform: uppercase; }
-.hm-invite .s { display: flex; align-items: center; gap: calc(5 * var(--p)); font-size: calc(13 * var(--p)); line-height: calc(18 * var(--p)); font-weight: 600; }
+.hm-invite .s { display: flex; align-items: center; gap: calc(5 * var(--p)); font-size: calc(13 * var(--p)); line-height: calc(18 * var(--p)); font-weight: 700; }
 .hm-invite .s img { width: calc(20 * var(--p)); height: auto; }
 .hm-invite .duo { position: absolute; right: calc(-4 * var(--p)); bottom: calc(-2 * var(--p)); width: calc(142 * var(--p)); height: auto; pointer-events: none; }
 .hm-invite h4 { margin: 0; font-family: var(--font-display); font-size: calc(22 * var(--p)); line-height: calc(28 * var(--p)); font-weight: 800; text-wrap: balance; }
-.hm-invite p { margin: 0; max-width: calc(190 * var(--p)); font-size: calc(15 * var(--p)); line-height: calc(20 * var(--p)); font-weight: 600; }
-.hm-invite .dot { display: inline-block; min-width: calc(22 * var(--p)); height: calc(22 * var(--p)); margin-right: calc(8 * var(--p)); padding: 0 calc(6 * var(--p)); vertical-align: calc(3 * var(--p)); border-radius: calc(11 * var(--p)); background: var(--pink-ink); color: var(--on-accent); font-size: calc(13 * var(--p)); line-height: calc(22 * var(--p)); font-weight: 800; text-align: center; }
+.hm-invite p { margin: 0; max-width: calc(190 * var(--p)); font-size: calc(15 * var(--p)); line-height: calc(20 * var(--p)); font-weight: 700; }
+.hm-invite .dot { display: inline-block; min-width: calc(22 * var(--p)); height: calc(22 * var(--p)); margin-right: calc(8 * var(--p)); padding: 0 calc(6 * var(--p)); vertical-align: calc(3 * var(--p)); border-radius: calc(11 * var(--p)); background: var(--pink-ink); color: var(--on-accent); font-size: calc(13 * var(--p)); line-height: calc(22 * var(--p)); font-weight: 700; text-align: center; }
 
 /* ---------- the pages ---------- */
 /* The pages are laid out for a 393 wide screen under a 54 high status bar, as the prototype is. --rf-pad is how much more room a taller

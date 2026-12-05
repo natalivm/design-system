@@ -127,4 +127,4 @@
 @media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
 .ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
-.ev-art.soon .t { font-weight: 400; line-height: calc(50 * var(--u)); }
+.ev-art.soon .t { font-weight: 500; line-height: calc(50 * var(--u)); }
