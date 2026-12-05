@@ -598,7 +598,7 @@ def flow_load(name='onboarding'):
 def onboarding_key(at):
     """Which moment of the onboarding a state is, as a short key. The web app (app/src/core/onboarding.js, key()) works it out the same
     way from where the player is, so it can say which state that is; here every state has to have a key of its own. A state for when no
-    video is ready (at.noAd) is its twin's key and ":noad". A wait over a card other than the tasks (the 2x offer's video) names the card."""
+    video is ready (at.noAd) is its twin's key and ":noad". A wait over a card other than the tasks (the video of Mission complete's bonus or of the 2x offer) names the card."""
     if at.get('step') == 'intro': k = 'intro'
     elif at.get('wait'): k = 'wait:' + at['wait'] + (':' + at['card'] if at.get('card') else '')
     elif at.get('popup'): k = 'popup:' + at['popup']

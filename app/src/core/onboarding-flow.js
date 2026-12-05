@@ -102,7 +102,7 @@ export const FLOW = {
   "boost": {
    "name": "2x coins offer",
    "coins": 240878,
-   "at": "D2"
+   "at": "D3"
   }
  },
  "phases": [
@@ -152,7 +152,8 @@ export const FLOW = {
     "D2",
     "D3",
     "D4",
-    "D5"
+    "D5",
+    "D6"
    ]
   },
   {
@@ -468,13 +469,33 @@ export const FLOW = {
    "next": [
     {
      "to": "D2",
-     "via": "Claim! and the coins"
+     "via": "Claim!"
     }
    ],
    "key": "complete"
   },
   {
    "id": "D2",
+   "name": "Watching a video, bonus",
+   "kind": "wait",
+   "figma": "31918:8349",
+   "native": null,
+   "web": true,
+   "what": "Mission complete's bonus is a rewarded video: Claim! plays it (the same line over the dim as Task 2's), then its coins fly to the balance and the 2x coins offer comes.",
+   "at": {
+    "card": "complete",
+    "wait": "ad"
+   },
+   "next": [
+    {
+     "to": "D3",
+     "via": "the video ends and the coins fly"
+    }
+   ],
+   "key": "wait:ad:complete"
+  },
+  {
+   "id": "D3",
    "name": "2x coins offer",
    "kind": "card",
    "figma": "31803:14429",
@@ -486,7 +507,7 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D3",
+     "to": "D4",
      "via": "Claim!"
     },
     {
@@ -497,8 +518,8 @@ export const FLOW = {
    "key": "offer"
   },
   {
-   "id": "D3",
-   "name": "Watching a video",
+   "id": "D4",
+   "name": "Watching a video, 2x coins",
    "kind": "wait",
    "figma": "31917:8172",
    "native": null,
@@ -510,14 +531,14 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D4",
+     "to": "D5",
      "via": "the video ends"
     }
    ],
    "key": "wait:ad:offer"
   },
   {
-   "id": "D4",
+   "id": "D5",
    "name": "2x coins on",
    "kind": "card",
    "figma": "31803:14463",
@@ -529,14 +550,14 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D5",
+     "to": "D6",
      "via": "scroll down"
     }
    ],
    "key": "on"
   },
   {
-   "id": "D5",
+   "id": "D6",
    "name": "2x coins on, scrolled",
    "kind": "card",
    "figma": "31803:14489",
@@ -549,7 +570,7 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D4",
+     "to": "D5",
      "via": "back at the top"
     }
    ],
@@ -590,7 +611,7 @@ export const FLOW = {
    },
    "next": [
     {
-     "to": "D2",
+     "to": "D3",
      "via": "a video becomes ready"
     }
    ],

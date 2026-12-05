@@ -144,7 +144,8 @@ function open(x, scenario) {
   else if (at.status === "claimed") claimed(s, s.t);
   else if (at.status === "next") arrive(s, s.t);
   else if (at.wait === "store") play(s, s.t);
-  else if (at.wait === "ad" && at.card === "offer") sleep(400).then(() => { if (alive(s)) onboarding.takeBoost(); });   // the 2x offer's video
+  // the video of Mission complete's bonus, or of the 2x offer
+  else if (at.wait === "ad" && at.card) sleep(400).then(() => { if (alive(s)) (at.card === "offer" ? onboarding.takeBoost() : onboarding.claimComplete()); });
   else if (at.wait === "ad" || at.play === "claim") sleep(400).then(() => { if (alive(s)) claimTask(s, s.t); });
   else if (at.play === "reward") { s.popup = "reward"; emit(); sleep(400).then(() => { if (alive(s)) claimReward(s); }); }
   return true;
@@ -154,7 +155,7 @@ function open(x, scenario) {
 // anywhere but the tasks card
 function key(s) {
   if (s.step === "intro") return "intro";
-  if (s.wait) return "wait:" + s.wait + (s.card !== "tasks" ? ":" + s.card : "");   // a wait over the 2x offer (its video) names the card
+  if (s.wait) return "wait:" + s.wait + (s.card !== "tasks" ? ":" + s.card : "");   // a wait over another card (the video of the bonus or the 2x offer) names it
   if (s.popup) return "popup:" + s.popup;
   if (s.flying) return s.card === "tasks" ? "play:" + (MISSIONS[s.t].game ? "claim" : "reward") : null;   // the welcome bonus, or a game's coins
   if (s.card !== "tasks") return s.card + (s.compact ? ":compact" : "");
@@ -171,7 +172,7 @@ export const onboarding = {
   get videoReady() { return videoReady(); },
 
   /** Start the run at one of the flow's states (I1 ... A2, as in onboarding-flow.json), still a live run: the player goes on from there.
-      A state with no video ready (A1, A2) turns the debug switch on, and its twins with a video (T4, D2) turn it off. */
+      A state with no video ready (A1, A2) turns the debug switch on, and its twins with a video (T4, D3) turn it off. */
   show(id) {
     const x = STATE[id];
     if (!x || !x.web) return false;
