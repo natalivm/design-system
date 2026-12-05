@@ -5,8 +5,8 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
 import { FLOW } from "../core/cashout-flow.js";
-import { rich, onboarding } from "../core/onboarding.js";
-import { player } from "../core/player.js";
+import { rich } from "../core/onboarding.js";
+import { become } from "../core/player.js";
 import { debug } from "../core/debug.js";
 import { hm, useRemaining } from "../core/clock.js";
 import { press } from "../ui/kit.js";
@@ -99,15 +99,15 @@ function cashoutStory() {
 
 /* ---------- around the screens: the debug dashboard and the website's web-app page ----------
    The "Cash out" group in the debug dashboard (core/debug.js) starts any of the flow's scenarios, each on the Home with its balance. What it
-   returns is how the web-app page runs it (core/embed.js): on the Home of a player of a week, with no onboarding over it, and the story
+   returns is how the web-app page runs it (core/embed.js): on the Home of a player of a week (become() in core/player.js), and the story
    above. main.js calls it once. */
 export function cashoutFeature(nav) {
   const group = () => debug.set("cashout", { title: "Cash out", scope: ["/"], items: Object.entries(FLOW.scenarios).map(([id, sc]) => ({
-    label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); if (nav.path !== "/") nav.go("/"); } })) });
+    label: sc.name, pick: cashout.state.scenario === id, run: () => { cashout.start(id); nav.home(); } })) });
   group();
   cashout.subscribe(group);
   return { id: "cashout", name: "Cash out", machine: cashout, scenario: () => cashout.state.scenario,
-    setup: () => { player.set("week"); onboarding.stop(); }, story: cashoutStory };
+    setup: () => become("week"), story: cashoutStory };
 }
 
 /* ---------- the sheet: CashoutSheet, in the state the run is in ---------- */

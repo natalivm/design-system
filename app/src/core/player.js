@@ -3,20 +3,24 @@
 
      player.scenario              "first", "week", or null before one was chosen
      player.info                  { name, line, days, onboarding } of the chosen one
-     player.set("week")           choose
-     startAs(nav, "first")        choose and go where that player begins
+     player.set("week")           only the choice (become() is what switches player)
+     become("first", from)        be that player, with what that player has: every way of switching player goes through it
+     startAs(nav, "first")        become that player and go where that player begins: the Home
 
    Where a scenario begins is the one place to change as the real screens arrive: a first-time player begins on the Home with the
-   onboarding (core/onboarding.js: terms, coach marks, the missions card), a player of a week on the Home with none of it, and with the
-   referral program (core/referral.js: the invite banner on the Home and its pages). */
+   onboarding (core/onboarding.js: terms, coach marks, the missions card) and the onboarding's cash in the wallet, a player of a week on
+   the Home with none of it, and with the referral program (core/referral.js: the invite banner on the Home and its pages) and the
+   cash-out's own wallet (core/cashout.js). */
 import { onboarding } from "./onboarding.js";
 import { referral } from "./referral.js";
+import { cashout } from "./cashout.js";
 import { createStore } from "./store.js";
 
 const KEY = "bestplay.player";
 
 export const SCENARIOS = {
-  first: { name: "First-time player", line: "Tutorials and onboarding", about: "Starts with the welcome, the coach marks and the first reward.", days: 0, onboarding: true },
+  // cash: what the first-time player's Cash out shows and pays (the Figma page "Home - Onboarding")
+  first: { name: "First-time player", line: "Tutorials and onboarding", about: "Starts with the welcome, the coach marks and the first reward.", days: 0, onboarding: true, cash: 5.37 },
   week: { name: "Player for a week", line: "No tutorials, no onboarding", about: "Straight into the app, as someone who has been playing for a week.", days: 7, onboarding: false },
 };
 
@@ -37,9 +41,17 @@ export const player = {
   get version() { return store.version; },
 };
 
-export function startAs(nav, id) {
+/** Be this player, from the start. A first-time player has the onboarding (from its scenario `from`, or its first) and the onboarding's
+    cash in the wallet, and no referral program; a player of a week has the referral program (from `from`, or the invitation) and the
+    cash-out's "earned" wallet, and no onboarding. */
+export function become(id, from) {
+  if (!SCENARIOS[id]) return;
   player.set(id);
-  if (id === "first") { onboarding.start("first"); referral.stop(); }       // the onboarding is on the Home, for a first-time player only
-  else { onboarding.stop(); referral.start("invite"); }                    // the referral program is for a player of a week
-  if (nav.path !== "/") nav.go("/");
+  if (id === "first") { referral.stop(); cashout.start("earned", SCENARIOS.first.cash); onboarding.start(from || "first"); }
+  else { onboarding.stop(); cashout.start("earned"); referral.start(from || "invite"); }
+}
+
+export function startAs(nav, id, from) {
+  become(id, from);
+  nav.home();
 }

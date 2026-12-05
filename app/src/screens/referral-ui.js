@@ -6,10 +6,9 @@
    the popups' too. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { referral, hooks, SCENARIOS, LABEL, CODES, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
-import { money, onboarding } from "../core/onboarding.js";
-import { cashout } from "../core/cashout.js";
+import { money } from "../core/onboarding.js";
 import { debug } from "../core/debug.js";
-import { player } from "../core/player.js";
+import { player, become } from "../core/player.js";
 import { press, BackIcon } from "../ui/kit.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopStrip } from "./home-cards.js";
@@ -40,6 +39,12 @@ function useRun(nav) {
     else referral.start("invite");
   }, []);
   return s;
+}
+
+// A friend's page for a friend this run does not have, or the welcome bonus with no code used (the page was reloaded and the program
+// started again, or an old link): the invite hub instead of an empty page.
+function useGone(nav, s, what) {
+  useEffect(() => { if (s && !what) nav.replace("/referral"); }, [s && s.id, !!what]);
 }
 
 // a number that counts to its new value when it changes (and, with a `from`, counts up from there when it first shows)
@@ -254,6 +259,7 @@ function Progress({ p, list, lead, note }) {
 export function ReferralPass({ params, nav }) {
   const s = useRun(nav), n = +params.n, f = s && s.friends.find((x) => x.n === n);
   useEffect(() => { referral.seen(f); }, [f && f.streakBroke]);
+  useGone(nav, s, f);
   if (!s || !f) return html`<section class="screen rf"></section>`;
   const all = nDone(f) === 7;
   return html`<section class="screen rf" aria-label="Friend Pass">
@@ -276,6 +282,7 @@ export function ReferralPass({ params, nav }) {
 /* the welcome bonus: the invited friend's side, seven coin gifts */
 export function ReferralWelcome({ nav }) {
   const s = useRun(nav), p = s && s.me;
+  useGone(nav, s, p);
   const coins = useTween(s ? s.coins : 0, 700);
   if (!s || !p) return html`<section class="screen rf"></section>`;
   const all = nDone(p) === 7;
@@ -295,7 +302,7 @@ export function ReferralWelcome({ nav }) {
       <p class="rf-foot">Every reward you collect also pays the friend who invited you.</p>
     </div>
     <div class="rf-fade"></div>
-    <button class="rf-cta" onClick=${press(() => nav.go("/"))}>Play now</button>
+    <button class="rf-cta" onClick=${press(() => nav.home())}>Play now</button>
   </section>`;
 }
 
@@ -522,8 +529,9 @@ function referralStory(nav, act) {
    (core/embed.js): a player of a week's, with the cash at its start each time (a claim adds to it), and the story above. It has no states
    to open, only scenarios. main.js calls it once. */
 const SCOPE = ["/", ...Object.keys(PLACE)];
-// from the Home a link or a start slides the page in; from one of the pages it swaps in place (never a second history entry for the same page)
-const goTo = (nav, to) => { if (nav.path === to) return; if (nav.path === "/") nav.go(to); else nav.replace(to); };
+// from the Home a link or a start slides the page in; from one of the pages it swaps in place (never a second history entry for the same
+// page); the Home is gone back to
+const goTo = (nav, to) => { if (nav.path === to) return; if (to === "/") nav.home(); else if (nav.path === "/") nav.go(to); else nav.replace(to); };
 
 export function referralFeature(nav) {
   const live = () => player.scenario === "week" && referral.on;
@@ -559,7 +567,7 @@ export function referralFeature(nav) {
       subscribe: referral.subscribe,
     },
     scenario: () => referral.state && referral.state.scn,
-    setup: () => { player.set("week"); onboarding.stop(); cashout.start("earned"); },
+    setup: () => become("week"),   // the cash at its start each time (a claim adds to it)
     story: () => referralStory(nav, act),
   };
 }

@@ -17,7 +17,7 @@ import { rectOf, fly } from "../ui/fly.js";
 import { A, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card } from "../ui/onboarding-parts.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
-import { player } from "../core/player.js";
+import { become, startAs } from "../core/player.js";
 
 hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
@@ -254,18 +254,17 @@ function onboardingStory() {
    A2). What it returns is how the web-app page runs it (core/embed.js): a first-time player's onboarding, with the story above. main.js
    calls it once. */
 export function onboardingFeature(nav) {
-  const start = (scenario) => { player.set("first"); onboarding.start(scenario); if (nav.path !== "/") nav.go("/"); };
   const groups = () => {
     const s = onboarding.state;
     debug.set("onboarding", { title: "Onboarding", scope: ["/"], items: Object.entries(FLOW.scenarios).map(([id, sc]) => ({
-      label: sc.name, pick: !!s && s.scenario === id, run: () => start(id) })) });
+      label: sc.name, pick: !!s && s.scenario === id, run: () => startAs(nav, "first", id) })) });
     debug.set("onboarding-ads", { title: "Onboarding: rewarded video", scope: ["/"], items: [
       { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
   };
   groups();
   onboarding.subscribe(groups);
   return { id: "onboarding", name: "Onboarding", machine: onboarding, scenario: () => onboarding.state && onboarding.state.scenario,
-    setup: () => player.set("first"), story: onboardingStory };
+    setup: () => become("first"), story: onboardingStory };
 }
 
 function Frag({ children }) { return children; }

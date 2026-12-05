@@ -71,25 +71,27 @@ export function Goal({ onOpen }) {
   </button>`;
 }
 
-/* ---------- the three tiles: Tasks, Money Safe, Roulette ---------- */
-export function Missions({ onTasks, onSafe, onSpin }) {
-  const bar = (x, y, w, fill) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i style=${pos({ width: fill })}></i></span>`;
+/* ---------- the three tiles: Tasks, Money Safe, Roulette ----------
+   tasks (of 5) and gems (of 10) are how far the player is (core/progress.js; the design's are 3 and 9). Each bar is the Home/Progress bar:
+   the Track at its full length and the Fill as long as the progress. */
+export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9 }) {
+  const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i class=${n >= of ? "full" : ""} style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
   return html`<div class="hm-sec hm-mis">
-    <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label="Tasks, 3 of 5 done" onClick=${press(onTasks)}>
+    <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label=${`Tasks, ${tasks} of 5 done`} onClick=${press(onTasks)}>
       <span class="ttl" style=${pos({ left: 16.5, width: 273 })}>Tasks</span>
       <span class="panel"></span>
       <span class="sky" style="background:radial-gradient(ellipse 57% 57% at 53% 43%,var(--p-blue-350) 0,var(--p-blue-450) 50%,var(--p-blue-450) 75%,var(--p-blue-550) 100%)"></span>
       <span class="crop" style=${pos({ left: 16.5, top: 91, width: 304, height: 246 })}><img src=${A("m-tasks.webp")} alt="" style="left:0;top:0;width:100%;height:123.38%" /></span>
-      <span class="count" style=${pos({ left: 237, top: 357 })}>3/5</span>
-      ${bar(33.94, 378, 188, 140)}
+      <span class="count" style=${pos({ left: 237, top: 357 })}>${tasks}/5</span>
+      ${bar(33.94, 378, 188, tasks, 5)}
     </button>
-    <button class="hm-btn hm-tile" style=${pos({ left: 356, width: 325 })} aria-label="Money Safe, 9 of 10" onClick=${press(onSafe)}>
+    <button class="hm-btn hm-tile" style=${pos({ left: 356, width: 325 })} aria-label=${`Money Safe, ${gems} of 10`} onClick=${press(onSafe)}>
       <span class="ttl" style=${pos({ left: 3.5, width: 315 })}>Money Safe</span>
       <span class="panel"></span>
       <span class="sky" style="background:radial-gradient(ellipse 153% 192% at 50% 100%,var(--p-amber-200) 23.121%,var(--p-yellow-200) 41.045%,var(--p-yellow-200) 58.969%)"></span>
       <span class="crop" style=${pos({ left: .5, top: 85, width: 325, height: 250 })}><img src=${A("m-safe.webp")} alt="" style="left:-12.47%;top:-11.65%;width:124.66%;height:146.68%" /></span>
-      <span class="count" style=${pos({ left: 220, top: 356 })}>9/10</span>
-      ${bar(34.84, 377, 165, 133)}
+      <span class="count" style=${pos({ left: 220, top: 356 })}>${gems}/10</span>
+      ${bar(34.84, 377, 165, gems, 10)}
     </button>
     <button class="hm-btn hm-tile spin" style=${pos({ left: 706, width: 325 })} aria-label="Roulette. Spin!" onClick=${press(onSpin)}>
       <span class="ttl" style=${pos({ left: .5, width: 315 })}>Roulette</span>

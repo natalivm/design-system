@@ -22,6 +22,8 @@ import { TabBar } from "../ui/tab-bar.js";
 import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
 import { cashout, cash } from "../core/cashout.js";
+import { progress } from "../core/progress.js";
+import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
 import { debug } from "../core/debug.js";
@@ -34,7 +36,6 @@ export function homeFeature(nav) {
   player.subscribe(group);
 }
 
-const ONBOARDING_CASH = 5.37;   // what a first-time player's Cash out button shows (the Figma page "Home - Onboarding")
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
 let asked = false;
 
@@ -89,22 +90,23 @@ export function Home({ nav }) {
   const go = (path) => () => nav.go(path);
   // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
   // number and count up as coins land). Cash: one wallet, the cash-out's (core/cashout.js), which the Cash out sheet pays out and the
-  // Referral's claims add to; a first-time player's button shows the onboarding's amount, and the sheet says the same.
+  // Referral's claims add to; a first-time player's starts with the onboarding's amount (become() in core/player.js).
   const ob = useOnboarding(), rf = useReferral(), co = useCashout();
+  useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null;
   const shown = useBalance(own, ob ? ob.id : rf ? rf.id : 0);
-  const balance = ob ? ONBOARDING_CASH : co.balance;
+  const balance = co.balance;
   const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", amount = cash(balance);
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open(ob ? ONBOARDING_CASH : null)} />
+    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${Banner} onOpen=${go("/trove")} />
       <${Goal} onOpen=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       <${MissionCard} />
-      <${Missions} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
+      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${soon("Roulette")} />
       <${Ad} onOpen=${soon("Watch a video")} />
       <${Recent} onOpen=${(name) => soon(name)()} />
       <${Games} onOpen=${(name) => soon(name)()} />

@@ -4,7 +4,8 @@
    one says and where it goes: change the flow there (tools/build.py copies it into cashout-flow.js, the native app reads it too). This file
    is what happens, in what order.
 
-   There is always a run, so the Home always has a balance to show. It starts as the "earned" scenario; the debug dashboard ("Cash out",
+   There is always a run, so the Home always has a balance to show: the wallet. It starts as the "earned" scenario, a first-time player's
+   with the onboarding's amount (become() in core/player.js); the debug dashboard ("Cash out",
    cashoutFeature in screens/cashout-ui.js) and the website's web-app page (core/embed.js) start another.
 
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
@@ -85,8 +86,9 @@ export const cashout = {
   subscribe: store.subscribe,
   get version() { return store.version; },
 
-  /** a new run as one of the flow's scenarios (earned, limit, empty, waiting), on the Home */
-  start(scenario = "earned") { begin(scenario); emit(); },
+  /** a new run as one of the flow's scenarios (earned, limit, empty, waiting), on the Home; balance: another amount to start with (a
+      first-time player's, core/player.js) */
+  start(scenario = "earned", balance) { const s = begin(scenario); if (balance != null) s.balance = balance; emit(); },
 
   /** Start a run at one of the flow's states (C1 ... D1, as in cashout-flow.json), still a live run: the player goes on from there. */
   show(id) {
@@ -101,12 +103,8 @@ export const cashout = {
   /** which of the flow's states the player is in now */
   stateId() { return S ? BY_KEY[key(S)] || null : null; },
 
-  /** The Cash out button. A first-time player's Home shows the onboarding's own amount; the sheet says the same (balance). */
-  open(balance) {
-    const s = S;
-    if (balance != null && !s.view && balance !== s.balance) { s.balance = balance; s.limit = false; }
-    s.view = "sheet"; emit();
-  },
+  /** The Cash out button */
+  open() { S.view = "sheet"; emit(); },
   /** Keep playing, Back to home, the dim behind the sheet. Not while the payout is on its way. */
   close() { const s = S; if (!s.view || s.cashing) return; s.view = null; emit(); },
   history() { const s = S; if (s.view === "sheet" && !s.cashing && sheetOf(s).history) { s.view = "history"; emit(); } },
