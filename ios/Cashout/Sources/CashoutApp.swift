@@ -118,31 +118,31 @@ struct Gallery: View {
         case .cashSuccess: sheet(.success)
 
         case .titleEvents:
-            VStack { header("events-header", width: 1074, title: ["Exclusive", "Events"], at: CGPoint(x: 53, y: 222), lineHeight: 1.03); Spacer() }
+            VStack { header("events-header", width: 1074, height: 507, title: ["Exclusive", "Events"], at: CGPoint(x: 53, y: 288)); Spacer() }
                 .ignoresSafeArea(edges: .top)
         case .titleLeaderboard:
-            VStack { header("leaderboard-header", width: 1080, title: ["Weekly", "Tournament"], at: CGPoint(x: 52, y: 222), lineHeight: 0.99); Spacer() }
+            VStack { header("leaderboard-header", width: 1080, height: 434, title: ["Weekly", "Tournament"], at: CGPoint(x: 52, y: 222)); Spacer() }
                 .ignoresSafeArea(edges: .top)
         }
     }
 
-    /// A header picture with its title where the Figma frame puts it (`at`, in Figma pixels, is the letters' top left; the
-    /// title's outline reaches 5 pixels past them). The frame is `width` Figma pixels wide and the picture 434 tall.
-    private func header(_ picture: String, width: CGFloat, title: [String], at: CGPoint, lineHeight: CGFloat) -> some View {
+    /// A header picture with its title where the Figma frame puts it (`at`, in Figma pixels, is the title's top left; the
+    /// title's outline reaches 5 pixels past it). The frame is `width` Figma pixels wide and the picture `height` tall.
+    private func header(_ picture: String, width: CGFloat, height: CGFloat, title: [String], at: CGPoint) -> some View {
         GeometryReader { g in
             let u = g.size.width / width
             ZStack(alignment: .topLeading) {
                 Image(picture)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: g.size.width, height: 434 * u)
+                    .frame(width: g.size.width, height: height * u)
                     .clipped()
                     .accessibilityHidden(true)
-                ScreenTitle(lines: title, lineHeight: lineHeight, unit: u)
+                ScreenTitle(lines: title, unit: u)
                     .offset(x: (at.x - 5) * u, y: (at.y - 5) * u)
             }
         }
-        .aspectRatio(width / 434, contentMode: .fit)
+        .aspectRatio(width / height, contentMode: .fit)
     }
 
     private func sheet(_ state: CashoutSheet.State) -> some View { overHome(CashoutSheet(state: state)) }

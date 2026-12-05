@@ -31,11 +31,11 @@
 .tt-page .tt-h { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-green-600); }
 .tt-n { color: var(--p-navy-350); }
 .tt-shadow { border-radius: 50%; background: var(--p-cyan-400); }
-.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-300); color: var(--p-white); }
-.tt-more { color: var(--p-navy-350); letter-spacing: calc(-.48 * var(--u)); }
-.tt-boost { background: var(--p-blue-500); }
-.tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
-.tt-page .tt-browse { font-weight: 700; color: var(--p-navy-350); letter-spacing: calc(1.35 * var(--u)); }
+.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
+.tt-more { color: var(--p-navy-350); }
+.tt-boost { background: var(--p-green-600); }
+.tt-boost .t { white-space: normal; }
+.tt-page .tt-browse { font-weight: 700; color: var(--p-navy-350); }
 
 /* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }
@@ -103,12 +103,12 @@
   background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
   animation: tt-open-shine 6.8s linear 3.6s infinite; }
 @keyframes tt-open-pop {
-  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green-300) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-blue-550) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   48% { scale: 1.08; animation-timing-function: ease-in-out; }
   52% { scale: .98; animation-timing-function: ease-in-out; }
   56% { scale: 1.03; animation-timing-function: ease-in-out; }
   60% { scale: 1; }
-  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-green-300) 0%, transparent); }
+  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-blue-550) 0%, transparent); }
   64.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes tt-open-shine {

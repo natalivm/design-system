@@ -18,18 +18,18 @@
 .screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
 .screen.ev { --u: calc(100cqw / 1074); }
 .screen.ld { --u: calc(100cqw / 1080); }
-.fig .clock { display: block; fill: currentColor; }
+.clock { display: block; fill: currentColor; }
 
 /* the title: Baloo, white, a 5 px gradient stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how) */
 .head-title {
   position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
-  font: 800 calc(72 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.72 * var(--u)); color: var(--p-white); white-space: nowrap; pointer-events: none;
+  font: 800 calc(72 * var(--u)) / calc(113 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+ color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
 .head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }
-/* the gradient, with Figma's 20% black over it: navy/200 > navy/350, cyan/250 > cyan/500, the top of the letters about 80% of the way to it */
-.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, var(--p-cyan-550) 8%, var(--p-navy-350) 82%); -webkit-background-clip: text; background-clip: text; }
+/* the stroke: Figma's black over its gradient (navy/200 to cyan/350), which it hides */
+.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: var(--p-black); -webkit-background-clip: text; background-clip: text; }
 
 /* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
 .band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: var(--p-white); }
@@ -60,7 +60,7 @@
 .ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }
 .ev-pill { border-radius: calc(107 * var(--u)); background: var(--p-pink-500); }   /* Get more tickets */
 .ev-x2 { border-radius: calc(72 * var(--u)); background: var(--p-purple-800); }
-.ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); letter-spacing: calc(-.62 * var(--u)); }
+.ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); }
 
 /* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
    The Lucky Draw tickets are drawn every few seconds: a crouch, a jump with a full flip, a landing with a squash and a wobble; as they

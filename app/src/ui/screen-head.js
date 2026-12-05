@@ -2,15 +2,15 @@
    title, the band under the header picture (blue, or the screen's --s-band), and the clock icon. Sized in Figma pixels with --u, as the
    screens are (events.css has their styles).
 
-   The title is real text, not a picture: Baloo 2, white, with Figma's 5 px outside stroke (a gradient navy/200 to cyan/250 with 20% black
-   over it) and a hard shadow 4 px down in navy/200. The stroke is the text's own outline, painted twice as wide and half hidden under the
-   white fill, with the gradient showing through it (background-clip: text); the shadow is a copy of the text under it. */
+   The title is real text, not a picture: Baloo 2 at 72 with Figma's line height (113), white, with Figma's 5 px outside stroke in black
+   and a hard shadow 4 px down in navy/200. The stroke is the text's own outline, painted twice as wide and half hidden under the white
+   fill, with the black showing through it (background-clip: text); the shadow is a copy of the text under it. */
 import { html } from "../../vendor/htm-preact.js";
 
-/** <HeadTitle lines=${["Exclusive", "Events"]} at=${[53, 222, 423]} lh=${1.03} /> */
-export function HeadTitle({ lines, at, lh }) {
+/** <HeadTitle lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />: at is the text's x, y and width in Figma */
+export function HeadTitle({ lines, at }) {
   const text = lines.map((l, i) => html`${i ? html`<br />` : ""}${l}`);
-  return html`<h1 class="head-title" style=${`--x:${at[0]};--y:${at[1]};--w:${at[2]};--lh:${lh}`}>
+  return html`<h1 class="head-title" style=${`--x:${at[0]};--y:${at[1]};--w:${at[2]}`}>
     <span class="sh" aria-hidden="true">${text}</span>
     <span class="tx">${text}</span>
   </h1>`;

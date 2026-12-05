@@ -65,15 +65,15 @@
 .ob-card.small .fox, .ob-card.small .lim { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
 .ob-mv { position: absolute; left: 0; top: 0; transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); transition: transform .45s var(--push); }
 .ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(72 * var(--u)) / calc(67 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.57 * var(--u)); color: var(--p-white); }
-.ob-2x b { font-weight: inherit; letter-spacing: calc(-2 * var(--u)); color: transparent;
+ color: var(--p-white); }
+.ob-2x b { font-weight: inherit; color: transparent;
   background: linear-gradient(180deg, var(--p-yellow-100), var(--p-amber-200)); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 calc(4.3 * var(--u)) 0 var(--p-alpha-amber-650-40)); }
 .ob-star { pointer-events: none; }
 .ob-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(9 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
 .ob-star path { fill: var(--p-red-500); stroke: var(--p-white); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
 .ob-star .word { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transform: rotate(-5deg);
-  font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; letter-spacing: calc(-.6 * var(--u)); color: var(--p-white); }
+  font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 /* no video ready: the offer cannot be taken; the light pill says why where the length and the button were */

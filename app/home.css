@@ -45,8 +45,9 @@
 
 /* the event banner */
 .hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-grey-100); color: var(--p-white); }
-.hm-banner .pill { position: absolute; left: calc(730 * var(--u)); top: calc(19 * var(--u)); width: calc(285 * var(--u)); height: calc(69 * var(--u)); border-radius: calc(38 * var(--u)); background: var(--p-alpha-white-75); }
-.hm-banner .navy { color: var(--p-navy-350); }
+/* Win the $4,000 Prize: Baloo in yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the fill) */
+.hm-banner .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+.hm-banner .timer { font-weight: 500; }
 
 /* today's goal and Double Your Coins: the title and the timer over the blue card with the bar */
 .hm-goal { width: calc(1038 * var(--u)); height: calc(258 * var(--u)); }
@@ -75,7 +76,7 @@
 .hm-tile.spin .group { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); filter: drop-shadow(0 calc(10 * var(--u)) calc(9.5 * var(--u)) var(--p-alpha-navy-350-15)); }
 .hm-tile.spin .sky { top: calc(-1 * var(--u)); height: calc(383 * var(--u)); border-radius: calc(54 * var(--u)); }
 .hm-tile.spin .go { position: absolute; left: 0; top: calc(275 * var(--u)); width: 100%; height: calc(107 * var(--u)); border-radius: calc(54 * var(--u)); background: var(--p-blue-650); box-shadow: 0 calc(10 * var(--u)) calc(19.6 * var(--u)) var(--p-alpha-navy-350-15); }
-.hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); letter-spacing: calc(1.5 * var(--u)); color: var(--p-white); white-space: nowrap; }
+.hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); color: var(--p-white); white-space: nowrap; }
 
 /* the ad */
 .hm-ad { width: calc(1038 * var(--u)); height: calc(293 * var(--u)); border-radius: calc(40 * var(--u)); overflow: hidden; }
@@ -109,6 +110,8 @@
 .hm-offer .rot { display: grid; place-items: center; }
 .hm-offer .rot > span { position: relative; display: block; }
 .hm-offer .rot img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-offer .head { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-navy-350); }
+.hm-offer .line { font-weight: 500; color: var(--p-white); white-space: normal; }
 .hm-offer .bang { position: absolute; left: calc(952.6 * var(--u)); top: calc(18 * var(--u)); width: calc(59.5 * var(--u)); height: calc(58 * var(--u)); border-radius: 50%; background: var(--p-orange-450); color: var(--p-white); font-weight: 700; font-size: calc(48 * var(--u)); display: grid; place-items: center; line-height: 1; }
 
 /* ---------- the tabs at the bottom (ui/tab-bar.js), the same on the Home, Events and the Leaderboard: they keep the Home's 1074 px, whatever
@@ -118,7 +121,7 @@
 .tab:nth-child(1), .tab:nth-child(4) { width: calc(92.16 * var(--u)); }
 .tab i { position: absolute; background: currentColor; -webkit-mask: no-repeat center / 100% 100%; mask: no-repeat center / 100% 100%; }
 .tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
-.tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); letter-spacing: calc(.0538 * var(--u)); font-weight: 500; white-space: nowrap; }
+.tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); font-weight: 500; white-space: nowrap; }
 .tab.on { color: var(--p-blue-550); }
 
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */

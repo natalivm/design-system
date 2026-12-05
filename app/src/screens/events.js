@@ -80,7 +80,7 @@ export function Events({ nav }) {
   return html`<section class=${"screen ev fig" + (ready ? " go" : "")} ref=${root}>
     <div class="ev-head">
       <img class="f" style="--x:0;--y:0;--w:1074;--h:507" src=${A("header.webp")} alt="" />
-      <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 222, 423]} lh=${1.03} />
+      <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />
     </div>
     <div class="ev-scroll" ref=${list}>
       <${August} onOpen=${() => nav.go("/events/trove")} />

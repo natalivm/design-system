@@ -16,9 +16,9 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | Component | In the app |
 |---|---|
 | `Home/Top strip` (`Zero`: the grey Cash out button at $0.00, nothing to cash out) | `TopStrip()` (`zero`), `app/src/screens/home-cards.js` (the Home's header, and the still copy the referral's "cash lands" popup shows); `.hm-head`, `.hm-strip`, `.hm-cash`, `.hm-cash.zero` (in `app/cashout.css`) |
-| `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` (the timer pill), the box hops (`.box-hop` in `app/trove.css`) |
+| `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` (the title is text, `.prize`; the clock is `ClockIcon`), the box hops (`.box-hop` in `app/trove.css`) |
 | `Trove/Emerald bar` (`Count`) | `EmeraldBar()` in `app/src/ui/emerald-bar.js`, on the Home event banner and the Events August card; `.emb` in `app/trove.css` |
-| `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` |
+| `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` (the clock is `ClockIcon`) |
 | `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()` (`tasks`, `gems`: how far Tasks and the Money Safe are, `core/progress.js`); `.hm-tile` |
 | `Home/Ad banner` | `Ad()`; `.hm-ad` (art only) |
 | `Home/Keep Playing` | `Recent()`; `.hm-rec` |
@@ -31,7 +31,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Events/Month row` (`Month`, `When`, `Clock`) | `Row()` in `app/src/screens/events.js`; `.ev-row` |
 | `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art` (`.aug`, `.jul`). August shows the Home event banner's pictures and its `Trove/Emerald bar` |
 | `Trove/Header` | the `.tt-head` in `Trove()`, `app/src/screens/trove.js`; `app/trove.css` |
-| `Trove/Emerald Box` | `Trove()`: `.tt-box`, `.tt-n`, `.tt-h`, `.tt-p`, `.tt-open` |
+| `Trove/Emerald Box` | `Trove()`: `.tt-box`, `.tt-n`, `.tt-h`, `.tt-p`, `.tt-open` (the video mark `app/assets/trove/video.svg`) |
 | `Trove/Boost` | `Trove()`: `.tt-more`, `.tt-boost` |
 | `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`SPEED`); `.tt-game`, `.tt-bar` |
 | `Trove/See previous rewards` | `Trove()`: `.tt-prev` |
@@ -103,9 +103,9 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 ## Things to know
 
 - **Timers.** The sample times in the components (`Convert time`, `Chip time`, `Goal timer`, the July `When`, `Time` on the Leaderboard) are where the app's countdowns *start*: it shows them live as `HH:MM:SS` and counts down (`START` in `app/src/core/clock.js`). If the designer changes a sample time, change `START`; a timer written in days ("3d 8h") stays text in the app.
-- **Art is not tracked.** The pictures (banner, tiles, game cards, icons, the headers, the July card, crowns and medals) are exported images in `app/assets/home/`, `app/assets/events/` and `app/assets/leaders/`. A changed picture, or a colour baked into one (the clock is `#053183` inside `goal-timer.svg`), reaches the app only when that picture is exported again.
+- **Art is not tracked.** The pictures (banner, tiles, game cards, icons, the headers, the July card, crowns and medals) are exported images in `app/assets/home/`, `app/assets/events/` and `app/assets/leaders/`. A changed picture, or a colour baked into one, reaches the app only when that picture is exported again (the clocks are not pictures: they are `ClockIcon` in `app/src/ui/screen-head.js`, in the colour of the text beside them).
 - **New component or layer.** The diff lists it; add it to the app, then to the snapshot.
 - **Variables.** Add a variable in Figma with its CSS name as WEB code syntax, add the custom property to `app/home.css`, and `check` will keep the two honest.
 - **A new section on the screen.** Add it as a component, then place an instance in the screen frames (and add it to `snapshot.json`).
-- **The title.** `Screen title` is the text itself, with the line break where the app breaks it (`Exclusive` / `Events`). Figma's Baloo is drawn in the app with Baloo 2 ExtraBold and the stroke and shadow in CSS (`app/src/ui/screen-head.js` says how).
+- **The title.** `Screen title` is the text itself, with the line break where the app breaks it (`Exclusive` / `Events`). Figma's Baloo is drawn in the app with Baloo 2 ExtraBold at Figma's line height (113 for Baloo 72), placed at the text's x and y in Figma, and the black stroke and navy shadow in CSS (`app/src/ui/screen-head.js` says how).
 - **What the app does not take from the components.** The entrance motion is the app's own, calmer than the designer's prototype on the original frames (which slid the band in and bounced the rows): the cards come up a little and fade in, one after another, and the header and the band stay still (`.enter` in `app/events.css`).

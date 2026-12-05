@@ -60,7 +60,7 @@ export function Leaders({ nav }) {
   return html`<section class=${"screen ld fig" + (ready ? " go" : "")} ref=${root}>
     <div class="ld-head">
       <img class="f" style="--x:0;--y:0;--w:1080;--h:434" src=${A("header.webp")} alt="" />
-      <${HeadTitle} lines=${["Weekly", "Tournament"]} at=${[52, 222, 490]} lh=${.99} />
+      <${HeadTitle} lines=${["Weekly", "Tournament"]} at=${[52, 222, 402]} />
       <${Band}>
         <div class="ld-timer f" style="--x:743;--y:15;--w:321;--h:87" role="timer" aria-label="Time left in the tournament">
           <${ClockIcon} cls="f" style="--x:14.72;--y:12.91;--w:61.34;--h:61.34" />

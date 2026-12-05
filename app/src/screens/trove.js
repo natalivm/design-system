@@ -4,7 +4,7 @@
 
    At the top, over everything, the forest with the pot of gold and the title (one picture), the event's countdown in a light pill and
    "Your Emeralds" with the bar. Under them the page scrolls: the Emerald Box (the mystery box, how many are open, what it is and Open with
-   the video mark), "Play games to get more emeralds" over the blue band of the $4000 and the crystal ball, then Browse Games: the Home's
+   the video mark), "Play games to get more emeralds" over the green band of the $4000 and the crystal ball, then Browse Games: the Home's
    games (home-cards.js) in their emerald version, a dark bar at the foot with 3, 2 or 1 emeralds for how fast the game earns. Last,
    "See previous rewards". trove.css says how it is sized (Figma pixels, 1080 wide). When the page is in place the box drops in and
    bounces, then rattles and hops with a glow every few seconds (trove.css); the top stays still. Opening the box, the games and the previous rewards are not built yet. */
@@ -52,7 +52,7 @@ export function Trove({ nav }) {
         <p class="t c tt-p" style="--x:473;--y:954;--w:515;--fs:36">Open the box to collect your emeralds that you need to enter the draw</p>
         <button class="hm-btn f tt-open" style="--x:515;--y:1156;--w:431;--h:106" aria-label="Open the box: watch a video" onClick=${press(soon("Open the Emerald Box"))}>
           <span class="t" style="--x:147;--y:21;--fs:48">Open</span>
-          <img class="f" style="--x:305.3;--y:19.3;--w:99.4;--h:71.1" src=${A("video.svg")} alt="" />
+          <img class="f" style="--x:331;--y:34;--w:59;--h:42" src=${A("video.svg")} alt="" />
         </button>
         <p class="t c tt-more" style="--x:89;--y:1382;--w:902;--fs:48">Play games to get more emeralds</p>
         <div class="f tt-boost" style="--x:0;--y:1470;--w:1080;--h:349">

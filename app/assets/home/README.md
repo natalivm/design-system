@@ -8,11 +8,11 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 | File | Figma node |
 |---|---|
 | `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`): the emerald forest, the whole 1033 x 529 picture, placed with Figma's numbers (the banner and the Events August card crop it differently) |
-| `banner-title.webp` | `31504:1042`, "Win $4,000 Prize" (Baloo, yellow with a navy outline), at twice its size |
+| `banner-title.webp` | `31504:1042`, "Win $4,000 Prize" (Baloo, yellow with a navy outline), at twice its size: the Events August card's title. The Home banner's "Win the $4,000 Prize" is text (`.hm-banner .prize`) |
 | `banner-box.webp` | `31775:11090`, the mystery box, at twice its size (it hops) |
 | `top-coin.png`, `top-arrow.svg`, `top-cash.svg` | `31486:6001`, `31486:5995`, `31486:6012` |
 | `dyc-target.png`, `dyc-2x.png`, `dyc-fire.png` | `31486:6433`, `31486:6399`, `31486:6441` (cut out) |
-| `dyc-check.svg`, `goal-timer.svg` | the check and the clock in `31486:4941` (the day circles are drawn in CSS from the Figma variables `home/surface/day-off` and `day-done`, see `.hm-goal .day`). A colour baked into one of these pictures (the clock is `#053183`) changes only when the picture is exported again |
+| `dyc-check.svg` | the check in `31486:4941` (the day circles are drawn in CSS from the Figma variables `home/surface/day-off` and `day-done`, see `.hm-goal .day`; the clock is the shared `ClockIcon` in `app/src/ui/screen-head.js`, in the text's colour). A colour baked into the picture changes only when it is exported again |
 | `coin.webp`, `cash.webp` | the coin and the cash picture used all over the Home |
 | `m-tasks.webp`, `m-safe.webp`, `m-wheel.webp` | the pictures in the three tiles (`31486:5097`) |
 | `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out); the "50,000" now from Home/Ad banner's `31503:1048` (Baloo, `Display/100`), at twice its size |
