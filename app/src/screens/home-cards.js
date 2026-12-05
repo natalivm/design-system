@@ -4,6 +4,7 @@
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
+import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 
 const A = (f) => "assets/home/" + f;
@@ -38,17 +39,20 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
 }
 
 /* ---------- the event banner (Figma "Home/Event banner") ----------
-   The forest, the title, the timer, the mystery box and the event's emerald bar (ui/emerald-bar.js, shared with the Events August card,
-   which shows the same pictures). Once the Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
+   The forest, the title (Win the $4,000 Prize: text, Baloo in yellow with a navy outline), the timer beside Prize, the mystery box and the
+   event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box). Once the Home is in
+   place (.go) the box hops now and then (.box-hop, trove.css). */
 export function Banner({ onOpen }) {
   const root = useRef(null);
   const ready = useEntered(root);
   const left = useRemaining("event", 60);   // the label is kept to the minute; the timer counts the seconds
   return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
-    <img class="f" style="--x:89.77;--y:85;--w:330.32;--h:262" src=${A("banner-title.webp")} alt="" />
-    <img class="f" style="--x:276;--y:285;--w:40;--h:40" src=${A("event-timer.svg")} alt="" />
-    <span class="t tick" style="--x:324;--y:288;--w:123;--fs:28;font-weight:500"><${Countdown} id="event" /></span>
+    <span class="t prize" style="--x:98;--y:85;--fs:60">Win the</span>
+    <span class="t prize" style="--x:93;--y:138;--fs:100">$4,000</span>
+    <span class="t prize" style="--x:106;--y:253;--fs:60">Prize</span>
+    <${ClockIcon} cls="f" style="--x:276;--y:285;--w:40;--h:40;color:var(--p-grey-50)" />
+    <span class="t timer tick" style="--x:324;--y:288;--fs:28"><${Countdown} id="event" /></span>
     <span class="f box-hop" style="--x:599;--y:110;--w:304.94;--h:277"><img src=${A("banner-box.webp")} alt="" /></span>
     <${EmeraldBar} x=${480} y=${342} />
     <span class="t bold" style="--x:101;--y:375;--w:335;--fs:36">Get more emeralds</span>
@@ -59,9 +63,9 @@ export function Banner({ onOpen }) {
 export function Goal({ onOpen }) {
   const left = useRemaining("goal", 60);
   return html`<button class="hm-btn hm-sec hm-goal" aria-label=${`Double your coins: 200 of 400k. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
-    <span class="t navy" style="--x:20;--y:13;--w:327;--fs:36">Double your coins!</span>
+    <span class="t navy" style="--x:20;--y:13;--fs:36">Double your coins!</span>
     <span class="t r navy tick" style="--x:0;--y:12;--w:1004;--fs:36"><${Countdown} id="goal" /></span>
-    <img class="f" style="--x:774;--y:4;--w:62;--h:62" src=${A("goal-timer.svg")} alt="" />
+    <${ClockIcon} cls="f navy" style="--x:774;--y:4;--w:62;--h:62" />
     <span class="top"></span>
     <span class="track"></span><span class="done"></span>
     <span class="t c navy" style="--x:415;--y:127;--w:248;--fs:48">200/400k</span>
@@ -118,7 +122,7 @@ const RECENT = ["Solitaire", "Water Sort", "Block Puzzle", "Word Search"];
 export function Recent({ onOpen }) {
   return html`<div class="hm-sec hm-rec">
     <img class="f" style="--x:0;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(36) + ";letter-spacing:" + u(1.08)}>Keep Playing</h2>
+    <h2 class="hm-title" style=${pos({ left: 77, top: 2 }) + ";font-size:" + u(36)}>Keep Playing</h2>
     ${RECENT.map((name, i) => html`<button class="hm-btn tile" key=${name} style=${pos({ left: 3.75 + 255 * i })} aria-label=${"Play " + name} onClick=${press(() => onOpen(name))}>
       <img class="fill" src=${A(`recent-${i + 1}.webp`)} alt="" />
     </button>`)}
@@ -141,24 +145,24 @@ export const GAMES = [
    colour of the ribbon, the word and the dollars, so each has its own numbers (all in Figma pixels, from the Speed label component). */
 const LABEL = {
   hyper: {
-    strip: 766, bottom: 7, amount: { size: 60, color: "var(--p-yellow-100)", shadow: `0 ${u(4)} 0 var(--p-amber-650)`, track: -4.2, stroke: `${u(6)} var(--p-amber-650)` },
+    strip: 766, bottom: 7, amount: { size: 60, color: "var(--p-yellow-100)", shadow: `0 ${u(4)} 0 var(--p-amber-650)`, stroke: `${u(6)} var(--p-amber-650)` },
     shape: { src: "label-v1.svg", left: 382, w: 49.99 },
     rib: { src: "label-v2.svg", box: "left:0;top:6.72%;right:59.1%;bottom:0", pad: "left:1.18%;width:98.82%" },
-    word: { text: "Hyper", left: 16, top: 24.25, w: 199, size: 72, drop: 8, track: -4.9 },
+    word: { text: "Hyper", left: 16, top: 24.25, w: 199, size: 72, drop: 8 },
     dollars: { w: 39.36, h: 62, top: 43.9, items: [["label-c1.svg", 216.7, "-6.45% -10.16%"], ["label-c2.svg", 272.3, "-6.45% -10.16% -12.9% -10.16%"], ["label-c3.svg", 328.3, "-6.45% -10.16%"]] },
   },
   fast: {
-    strip: 766, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none", track: 0 },
+    strip: 766, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none" },
     shape: { src: "label-fast-v1.svg", left: 299, w: 41.49 },
     rib: { src: "label-fast-v2.svg", box: "left:0;top:21.64%;right:67.92%;bottom:0", pad: "left:1.18%;width:98.82%" },
-    word: { text: "Fast", left: 28, top: 29.54, w: 141, size: 72, drop: 6, track: -4.83 },
+    word: { text: "Fast", left: 28, top: 29.54, w: 141, size: 72, drop: 6 },
     dollars: { w: 31.742, h: 50, top: 58.4, items: [["label-dollar.svg", 191.7, "-8% -12.6%"], ["label-dollar.svg", 236.5, "-8% -12.6%"]] },
   },
   slow: {
-    strip: 835, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none", track: 0 },
+    strip: 835, bottom: 9.33, amount: { size: 52, color: "var(--p-white)", shadow: "none" },
     shape: { src: "label-slow-v1.svg", left: 258, w: 36.5 },
     rib: { src: "label-slow-v2.svg", box: "left:0;bottom:0;width:" + u(288) + ";height:" + u(87), pad: "left:1.23%;width:98.77%" },
-    word: { text: "Slow", left: 34, top: 42.19, w: 136, size: 60, drop: 6, track: -4.55 },
+    word: { text: "Slow", left: 34, top: 42.19, w: 136, size: 60, drop: 6 },
     dollars: { w: 31.742, h: 50, top: 68.9, items: [["label-dollar.svg", 207.7, "-8% -12.6%"]] },
   },
 };
@@ -172,12 +176,12 @@ function Label({ speed, paid }) {
     <span class="paid" style=${"bottom:" + u(L.bottom)}>
       <span class="cash"><img src=${A("cash.webp")} alt="" /></span>
       <span>Paid now:</span>
-      <b style=${`font-size:${u(L.amount.size)};color:${L.amount.color};text-shadow:${L.amount.shadow};letter-spacing:${u(L.amount.track)}` + (L.amount.stroke ? `;-webkit-text-stroke:${L.amount.stroke};paint-order:stroke fill` : "")}>${paid}</b>
+      <b style=${`font-size:${u(L.amount.size)};color:${L.amount.color};text-shadow:${L.amount.shadow}` + (L.amount.stroke ? `;-webkit-text-stroke:${L.amount.stroke};paint-order:stroke fill` : "")}>${paid}</b>
     </span>
     <span class="shape" style=${pos({ left: L.shape.left, bottom: 0, width: L.shape.w, height: 87 })}><img src=${A(L.shape.src)} alt="" /></span>
     <span class="rib" style=${L.rib.box}><img src=${A(L.rib.src)} alt="" style=${L.rib.pad} /></span>
     ${L.dollars.items.map(([src, x, pad], i) => html`<span key=${i} style=${pos({ left: x, top: L.dollars.top, width: L.dollars.w, height: L.dollars.h })}><span class="grow" style=${"inset:" + pad}><img src=${A(src)} alt="" /></span></span>`)}
-    <span class="word" style=${`left:${u(w.left)};top:${u(w.top)};width:${u(w.w)};font-size:${u(w.size)};text-shadow:0 ${u(w.drop)} 0 var(--p-orange-700);letter-spacing:${u(w.track)}`}>${w.text}</span>
+    <span class="word" style=${`left:${u(w.left)};top:${u(w.top)};width:${u(w.w)};font-size:${u(w.size)};text-shadow:0 ${u(w.drop)} 0 var(--p-orange-700)`}>${w.text}</span>
   </span>`;
 }
 
@@ -186,7 +190,7 @@ const GAME_TOPS = [105, 664, 1223, 1782, 2347, 2906, 3465];   // y of each card 
 export function Games({ onOpen }) {
   return html`<div class="hm-sec hm-games" style=${"height:" + u(3985)}>
     <img class="f" style="--x:33;--y:0;--w:53;--h:53.63" src=${A("title-icon.png")} alt="" />
-    <h2 class="hm-title" style=${pos({ left: 110, top: 2 }) + ";font-size:" + u(36) + ";letter-spacing:" + u(1.08)}>Browse New Games</h2>
+    <h2 class="hm-title" style=${pos({ left: 110, top: 2 }) + ";font-size:" + u(36)}>Browse New Games</h2>
     ${GAMES.map((g, i) => html`<button class="hm-btn game" key=${i} style=${pos({ top: GAME_TOPS[i] })} aria-label=${`${g.name}. ${g.speed} payouts, ${g.paid} paid now.`} onClick=${press(() => onOpen(g.name))}>
       <img class="fill" src=${A(`game-${g.art}.webp`)} alt="" />
       ${g.logo && html`<img class="f" style="--x:19;--y:31;--w:415;--h:275" src=${A("logo-bsp.webp")} alt="" />`}
@@ -202,8 +206,8 @@ export function Offer({ onOpen }) {
     <span class="f rot" style="--x:12.975;--y:67.45;--w:144.38;--h:171.22"><span style=${pos({ width: 106.7, height: 146.77 }) + ";transform:rotate(-16.7deg)"}><img src=${A("offer-a.webp")} alt="" /></span></span>
     <span class="f" style="--x:84.5;--y:16;--w:121.2;--h:152.3;overflow:hidden"><img src=${A("offer-bg.webp")} alt="" style="position:absolute;left:-12.81%;top:-21%;width:320.65%;height:142.77%" /></span>
     <span class="f rot" style="--x:144.9;--y:43.87;--w:142.41;--h:167.8"><span style=${pos({ width: 113.85, height: 147 }) + ";transform:rotate(12.23deg)"}><img src=${A("offer-b.webp")} alt="" /></span></span>
-    <span class="t ttl" style="--x:310.6;--y:41.5;--w:343.7;--fs:52">Unique Deals!</span>
-    <span class="t body" style="--x:310.4;--y:124;--w:664.8;--fs:42">Check them out, many games available and big payouts!</span>
+    <span class="t head" style="--x:310.6;--y:41.5;--w:343.6;--fs:52">Unique Deals!</span>
+    <span class="t line" style="--x:310.4;--y:124;--w:664.7;--fs:42">Check them out, many games available and big payouts!</span>
     <span class="bang">!</span>
   </button>`;
 }

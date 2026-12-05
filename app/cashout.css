@@ -98,10 +98,9 @@
 .cox.on .cox-sheet { transform: none; }
 .cox-body { display: flex; flex-direction: column; gap: var(--space-6); }
 
-/* the Home's Cash out button with nothing to cash out: grey, as in Figma (C2) */
+/* the Home's Cash out button with nothing to cash out: grey, as in Figma (Home/Top strip, Zero on; state C2). Its words stay the Home's navy. */
 .hm-cash.zero .bg { visibility: hidden; }
-.hm-cash.zero::before { content: ""; position: absolute; inset: 0; border-radius: calc(46 * var(--u)); background: #dfe3ea; box-shadow: 0 calc(4 * var(--u)) calc(6.2 * var(--u)) rgba(31, 36, 97, .46); }
-.hm-cash.zero .t { color: var(--ink); }
+.hm-cash.zero::before { content: ""; position: absolute; inset: 0; border-radius: calc(46 * var(--u)); background: var(--p-blue-100); box-shadow: 0 calc(4 * var(--u)) calc(6.2 * var(--u)) var(--p-alpha-navy-350-50); }
 
 @media (prefers-reduced-motion: reduce) {
   .cox-sheet { transition: opacity var(--duration-base) linear; transform: none; opacity: 0; }

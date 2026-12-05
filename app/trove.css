@@ -32,10 +32,10 @@
 .tt-n { color: var(--p-navy-350); }
 .tt-shadow { border-radius: 50%; background: var(--p-cyan-400); }
 .tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
-.tt-more { color: var(--p-navy-350); letter-spacing: calc(-.48 * var(--u)); }
+.tt-more { color: var(--p-navy-350); }
 .tt-boost { background: var(--p-green-600); }
-.tt-boost .t { white-space: normal; letter-spacing: calc(.84 * var(--u)); }
-.tt-page .tt-browse { font-weight: 700; color: var(--p-navy-350); letter-spacing: calc(1.35 * var(--u)); }
+.tt-boost .t { white-space: normal; }
+.tt-page .tt-browse { font-weight: 700; color: var(--p-navy-350); }
 
 /* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }

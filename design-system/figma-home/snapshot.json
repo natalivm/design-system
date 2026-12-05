@@ -1,5 +1,5 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components' held when the app last matched it. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'home', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components' held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
@@ -101,8 +101,8 @@
     },
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "TopStrip() in app/src/screens/home-cards.js; .hm-head, .hm-strip, .hm-cash in app/home.css; Convert in counts down from START.convert in app/src/core/clock.js",
-      "props": {"Balance": "5,900,378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out"},
+      "code": "TopStrip() in app/src/screens/home-cards.js (zero: Zero); .hm-head, .hm-strip, .hm-cash in app/home.css, .hm-cash.zero (the grey button at $0.00, blue/100 with an alpha/navy-350 50% shadow) in app/cashout.css; Convert in counts down from START.convert in app/src/core/clock.js",
+      "props": {"Balance": "5,900,378", "Balance label": "Game coins", "Convert time": "3h 45m", "Convert label": "Convert in", "Cash amount": "$99.99", "Cash label": "Cash out", "Zero": false},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 22, 1038, 170]},
         {"k": "shape", "name": "Rectangle 7561", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [467, 10.3, 78.6, 22.7]},
@@ -122,7 +122,7 @@
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 485],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css; the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-title.webp, banner-box.webp, event-timer.svg (the clock by the timer); the timer counts down from START.event in app/src/core/clock.js",
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner in app/home.css (\"Win the $4,000 Prize\" is text, .prize; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; the timer counts down from START.event in app/src/core/clock.js",
       "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false},
       "layers": [
         {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 485]},
@@ -141,7 +141,7 @@
     },
     "Home/Goal card": {
       "id": "31507:1755", "size": [1038, 258],
-      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal in app/home.css; art app/assets/home/dyc-target.png, dyc-2x.png; the timer counts down from START.goal in app/src/core/clock.js",
+      "code": "Goal() in app/src/screens/home-cards.js; .hm-goal in app/home.css; the clock is ClockIcon in app/src/ui/screen-head.js; art app/assets/home/dyc-target.png, dyc-2x.png; the timer counts down from START.goal in app/src/core/clock.js",
       "props": {"Card title": "Double Your Coins!", "Goal title": "Double your coins!", "Goal timer": "04:15:25", "Progress label": "200/400k", "Day label": "Day 3"},
       "layers": [
         {"k": "shape", "name": "card top", "fill": "GRADIAL[var:cyan/450 #05b8fa 0, var:blue/450 #5487de 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 66, 1038, 192]},
@@ -219,8 +219,8 @@
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [0, 377.6, 1038, 141.4]},
         {"k": "shape", "name": "Rectangle 7495", "fill": "GLINEAR[var:alpha/navy-350 0% #053183@0 0, var:navy/350 #053183 40.4]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 391.4, 1038, 127.6]},
         {"k": "shape", "name": "Rectangle 7493", "fill": "GLINEAR[var:blue/650 #1154d0 93.2, var:blue/500 #0b7abf 96.9]", "stroke": "GLINEAR[var:blue/400 #3396ea 0, var:blue/450 #5487de 100]", "weight": 3, "radius": "mixed", "box": [272, 431.6, 766, 87]},
-        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [564, 451.1, 173, 45]},
-        {"k": "text", "name": "$ 59,093", "chars": "$ 59,093", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [753, 435.6, 258, 76]},
+        {"k": "text", "name": "Paid now:", "chars": "Paid now:", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [575, 451.1, 173, 45]},
+        {"k": "text", "name": "$ 59,093", "chars": "$59,093", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [764, 435.6, 247, 76]},
         {"k": "shape", "name": "Vector 1995", "fill": "var:navy/700 #171b20", "stroke": "", "weight": 0, "radius": "mixed", "box": [382, 431.6, 55, 87]},
         {"k": "shape", "name": "Rectangle 7496", "fill": "GLINEAR[var:pink/500 #e7128e 10.1, var:pink/500 #e7128e 89.9, var:pink/400 #e65fa8 97.1]", "stroke": "GLINEAR[var:red/500 #df165c 0, var:red/300 #ff82b4 100]", "weight": 3, "radius": "mixed", "box": [0, 387.1, 424.5, 131.9]},
         {"k": "shape", "name": "Vector 1172", "fill": "var:yellow/100 #ffed26", "stroke": "var:orange/800 #401d02", "weight": 4, "radius": 0, "box": [216.7, 421.5, 39.4, 62]},
@@ -231,7 +231,7 @@
     },
     "Home/Offer wall": {
       "id": "31509:1752", "size": [1038, 281.1],
-      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer, .ttl (Baloo) and .body in app/home.css; art app/assets/home/offer-*.webp",
+      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer in app/home.css; art app/assets/home/offer-*.webp",
       "props": {"Title": "Unique Deals!", "Body": "Check them out, many games available and big payouts!"},
       "layers": [
         {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:amber/200 #faa83e 40.3, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:amber/650 #884302 0, var:yellow/50 #fff3a1 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
@@ -364,7 +364,7 @@
     },
     "Tab bar / Current=Home": {
       "id": "31666:2538", "size": [1080, 229],
-      "code": "TabBar in app/src/ui/tab-bar.js with on=\"home\" (Home() in app/src/screens/home.js); .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in --p-blue-550 for the current tab and --p-grey-500 for the rest",
+      "code": "TabBar in app/src/ui/tab-bar.js with on=\"home\" (Home() in app/src/screens/home.js); .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in var(--p-blue-550) for the current tab and var(--p-grey-500) for the rest",
       "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "var:blue/100 #dfe5f2", "radius": 0, "box": [0, 0, 1080, 229]},
@@ -429,16 +429,17 @@
       ]
     },
     "Screen title": {
-      "id": "31669:2535", "size": [352, 258],
-      "code": "HeadTitle in app/src/ui/screen-head.js (lines = the title's lines); .head-title in app/events.css; Events and Leaderboard",
-      "props": {"Title": "Exclusive\nEvents"},
+      "id": "31669:2535", "size": [309, 195],
+      "code": "HeadTitle in app/src/ui/screen-head.js (lines = Line 1 and, with Two lines, Line 2; at = the title's x, y and width); .head-title in app/events.css (lines 82 apart); Events, Leaderboard, Tasks and Money Safe",
+      "props": {"Line 1": "Exclusive", "Line 2": "Events", "Two lines": true},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Exclusive\nEvents", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 0, 309, 226]}
+        {"k": "text", "name": "Line 1", "chars": "Exclusive", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 0, 309, 113]},
+        {"k": "text", "name": "Line 2", "chars": "Events", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [0, 82, 223, 113]}
       ]
     },
     "Band": {
       "id": "31669:2930", "size": [1113, 118],
-      "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (--band); Events has its text, the Leaderboard has Show text off and the Timer",
+      "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (--s-band); Events has its text, the Leaderboard has Show text off and the Timer",
       "props": {"Text": "Win real rewards", "Show text": true},
       "layers": [
         {"k": "shape", "name": "band", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1113, 118]},
@@ -447,7 +448,7 @@
     },
     "Leaderboard/Timer": {
       "id": "31669:3343", "size": [321, 87],
-      "code": ".ld-timer in Leaders() (app/src/screens/leaders.js), ClockIcon from app/src/ui/screen-head.js; app/leaders.css (--p-blue-550); the time counts down from START.tournament in app/src/core/clock.js",
+      "code": ".ld-timer in Leaders() (app/src/screens/leaders.js), ClockIcon from app/src/ui/screen-head.js; app/leaders.css (var(--p-blue-550)); the time counts down from START.tournament in app/src/core/clock.js",
       "props": {"Time": "22:15:22"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7480", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 82.19747924804688, "box": [0, 0, 321, 87]},
@@ -458,7 +459,7 @@
     },
     "Leaderboard/Medals": {
       "id": "31669:3575", "size": [321, 87],
-      "code": ".ld-medals in Leaders() (app/src/screens/leaders.js); app/leaders.css (--p-grey-50, --p-navy-350); art app/assets/leaders/medal.webp",
+      "code": ".ld-medals in Leaders() (app/src/screens/leaders.js); app/leaders.css (var(--p-grey-50), var(--p-navy-350)); art app/assets/leaders/medal.webp",
       "props": {"Medals": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 321, 87]},
@@ -476,7 +477,7 @@
     },
     "Leaderboard/Row / Kind=Gold": {
       "id": "31670:2718", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind gold); .ld-row.gold in app/leaders.css (--p-yellow-200, --p-yellow-100); crown app/assets/leaders/crown-*.webp",
+      "code": "Row() in app/src/screens/leaders.js (kind gold); .ld-row.gold in app/leaders.css (var(--p-yellow-200), var(--p-yellow-100)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:yellow/200 #ffcb10", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:yellow/200 #ffcb10 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -488,7 +489,7 @@
     },
     "Leaderboard/Row / Kind=Silver": {
       "id": "31670:2832", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind silver); .ld-row.silver in app/leaders.css (--p-cyan-200, --p-cyan-200); crown app/assets/leaders/crown-*.webp",
+      "code": "Row() in app/src/screens/leaders.js (kind silver); .ld-row.silver in app/leaders.css (var(--p-cyan-200), var(--p-cyan-200)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:cyan/200 #bce8e7", "stroke": "GLINEAR[var:cyan/200 #bce8e7 0, var:cyan/350 #08d8fd 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -500,7 +501,7 @@
     },
     "Leaderboard/Row / Kind=Bronze": {
       "id": "31670:2946", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind bronze); .ld-row.bronze in app/leaders.css (--p-amber-200, --p-yellow-200); crown app/assets/leaders/crown-*.webp",
+      "code": "Row() in app/src/screens/leaders.js (kind bronze); .ld-row.bronze in app/leaders.css (var(--p-amber-200), var(--p-yellow-200)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:amber/200 #faa83e", "stroke": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -512,7 +513,7 @@
     },
     "Leaderboard/Row / Kind=Plain": {
       "id": "31670:3060", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind plain); .ld-row.plain in app/leaders.css (--p-grey-50, --p-blue-100); star app/assets/leaders/rank-star.svg",
+      "code": "Row() in app/src/screens/leaders.js (kind plain); .ld-row.plain in app/leaders.css (var(--p-grey-50), var(--p-blue-100)); star app/assets/leaders/rank-star.svg",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -525,7 +526,7 @@
     },
     "Leaderboard/Row / Kind=You": {
       "id": "31670:3166", "size": [1052, 226],
-      "code": "Row() in app/src/screens/leaders.js (kind you); .ld-row.you in app/leaders.css (--p-green-300, --p-green-100); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
+      "code": "Row() in app/src/screens/leaders.js (kind you); .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:green/300 #77c826", "stroke": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
@@ -539,14 +540,14 @@
     },
     "Events/Card / Month=August": {
       "id": "31714:4439", "size": [1038, 520],
-      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug), which opens screens/trove.js (#/events/trove); counts down from START.event in app/src/core/clock.js; the Home event banner's art (app/assets/home/banner-bg.webp, banner-title.webp, banner-box.webp; the box hops, .box-hop in app/trove.css) and its emerald bar (Trove/Emerald bar)",
+      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug), which opens screens/trove.js (#/events/trove); counts down from START.event in app/src/core/clock.js; the Home event banner's art (app/assets/home/banner-bg.webp, banner-box.webp; the box hops, .box-hop in app/trove.css) and its emerald bar (Trove/Emerald bar)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "shape", "name": "Rectangle 7643", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
         {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 194.5, 323, 157]},
         {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [111, 309.5, 137, 94]},
-        {"k": "text", "name": "Win", "chars": "Win", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [105, 141.5, 104, 94]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [103, 141.5, 208, 94]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1000 /  2000"}, "box": [485, 398.5, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [551, 423.3, 420, 59.5]},
         {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [551, 423.5, 220, 59]},
@@ -558,7 +559,7 @@
     },
     "Events/Card / Month=July": {
       "id": "31714:4460", "size": [1038, 520],
-      "code": "July() in app/src/screens/events.js; .ev-art.jul, .ev-pill (--p-pink-500) in app/events.css; art app/assets/events/jul-title.webp, jul-tickets.webp; counts down from START.july",
+      "code": "July() in app/src/screens/events.js; .ev-art.jul, .ev-pill (var(--p-pink-500)) in app/events.css; art app/assets/events/jul-title.webp, jul-tickets.webp; counts down from START.july",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
@@ -577,7 +578,7 @@
     },
     "Events/Card / Month=June": {
       "id": "31714:4483", "size": [1038, 520],
-      "code": "June() in app/src/screens/events.js; .ev-art.soon in app/events.css (--p-blue-300); hourglass app/assets/events/hourglass.svg",
+      "code": "June() in app/src/screens/events.js; .ev-art.soon in app/events.css (var(--p-blue-300)); hourglass app/assets/events/hourglass.svg",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/300 #a5b1cc", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
@@ -618,7 +619,7 @@
     },
     "Trove/Emerald Box": {
       "id": "31712:2449", "size": [1080, 500],
-      "code": "Trove(): .tt-box, .tt-shadow, .tt-n, .tt-h, .tt-p, .tt-open in app/src/screens/trove.js and app/trove.css",
+      "code": "Trove(): .tt-box, .tt-shadow, .tt-n, .tt-h, .tt-p, .tt-open in app/src/screens/trove.js and app/trove.css (the video mark app/assets/trove/video.svg)",
       "props": {},
       "layers": [
         {"k": "text", "name": "0/2", "chars": "0/2", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [169, 394, 109, 76]},
@@ -916,7 +917,7 @@
     },
     "Home/Progress bar / Part=Track": {
       "id": "31753:3403", "size": [188, 24],
-      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours --p-blue-300, --p-blue-100, --p-blue-750; placed by Missions() in app/src/screens/home-cards.js",
+      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours var(--p-blue-300), var(--p-blue-100), var(--p-blue-750); placed by Missions() in app/src/screens/home-cards.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/300 #a5b1cc", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 0, 188, 24]}
@@ -924,7 +925,7 @@
     },
     "Home/Progress bar / Part=Fill": {
       "id": "31753:3404", "size": [140, 24],
-      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours --p-blue-300, --p-blue-100, --p-blue-750; placed by Missions() in app/src/screens/home-cards.js",
+      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours var(--p-blue-300), var(--p-blue-100), var(--p-blue-750); placed by Missions() in app/src/screens/home-cards.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 54, "box": [0, 0, 140, 24]}
@@ -932,7 +933,7 @@
     },
     "Tasks/Progress bar / Part=Track": {
       "id": "31753:3377", "size": [388, 33],
-      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours --p-grey-200, --p-blue-450; placed by Card() in app/src/screens/tasks.js",
+      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450); placed by Card() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/200 #b9b9b9", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 388, 33]}
@@ -940,7 +941,7 @@
     },
     "Tasks/Progress bar / Part=Fill": {
       "id": "31753:3378", "size": [204, 33],
-      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours --p-grey-200, --p-blue-450; placed by Card() in app/src/screens/tasks.js",
+      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450); placed by Card() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/450 #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 204, 33]}
@@ -948,7 +949,7 @@
     },
     "Money Safe/Progress bar / Part=Track": {
       "id": "31753:3388", "size": [371, 51],
-      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours --p-orange-800, --p-navy-600, --p-green-100; placed by Safe() in app/src/screens/tasks.js",
+      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100); placed by Safe() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:orange/800 #401d02", "stroke": "var:navy/600 #0d1b3a", "weight": 2, "radius": 45, "box": [0, 0, 371, 51]}
@@ -956,7 +957,7 @@
     },
     "Money Safe/Progress bar / Part=Fill": {
       "id": "31753:3389", "size": [209, 51],
-      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours --p-orange-800, --p-navy-600, --p-green-100; placed by Safe() in app/src/screens/tasks.js",
+      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100); placed by Safe() in app/src/screens/tasks.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 209, 51]}
@@ -964,7 +965,7 @@
     },
     "Trove/Progress bar / Part=Track": {
       "id": "31757:3377", "size": [767, 63],
-      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours --p-teal-700, --p-cyan-150 (set once, in app/trove.css)",
+      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/700 #0a5345", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 767, 63]}
@@ -972,7 +973,7 @@
     },
     "Trove/Progress bar / Part=Fill": {
       "id": "31757:3378", "size": [375, 63],
-      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours --p-teal-700, --p-cyan-150 (set once, in app/trove.css)",
+      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 375, 63]}
@@ -980,7 +981,7 @@
     },
     "Trove/Emerald bar": {
       "id": "31783:3197", "size": [486, 109],
-      "code": "EmeraldBar() in app/src/ui/emerald-bar.js (the Home event banner and the Events August card); .emb, .emb-track, .emb-fill, .emb-count in app/trove.css; colours --p-teal-700, --p-cyan-150; art app/assets/trove/emerald.webp",
+      "code": "EmeraldBar() in app/src/ui/emerald-bar.js (the Home event banner and the Events August card); .emb, .emb-track, .emb-fill, .emb-count in app/trove.css; colours var(--p-teal-700), var(--p-cyan-150); art app/assets/trove/emerald.webp",
       "props": {"Count": "1000 /  2000"},
       "layers": [
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [66, 24.8, 420, 59.5]},
@@ -1020,7 +1021,7 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 16.9, 63.5, 63.5]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [7.1, 24.0, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [7.1, 24, 48.2, 48.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [8.4, 25.4, 47.6, 47.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [17.7, 0, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [16.1, 0, 30, 94]}
@@ -1045,7 +1046,7 @@
     },
     "Onboarding/Dim": {
       "id": "31830:5474", "size": [1074, 2394],
-      "code": ".ob-hole, .ob-block and .ob-wait (--p-alpha-black-90) in app/onboarding.css",
+      "code": ".ob-hole, .ob-block and .ob-wait (var(--p-alpha-black-90)) in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]}
@@ -1133,7 +1134,7 @@
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [0, 9.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [176, 0, 63.5, 94.6]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [176, 16.9, 63.5, 63.5]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [183.1, 24.0, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [183.1, 24, 48.2, 48.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [184.4, 25.4, 47.6, 47.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [193.7, 0, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [192.1, 0, 30, 94]}
@@ -1168,7 +1169,7 @@
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [703, 18.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [879, 9, 63.5, 94.6]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [879, 25.9, 63.5, 63.5]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [886.1, 33.0, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [886.1, 33, 48.2, 48.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [887.4, 34.4, 47.6, 47.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [896.7, 9, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [895.1, 9, 30, 94]},
@@ -1195,7 +1196,7 @@
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [717, 130.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [893, 121, 63.5, 94.6]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [893, 137.9, 63.5, 63.5]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [900.1, 145.0, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [900.1, 145, 48.2, 48.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [901.4, 146.4, 47.6, 47.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [910.7, 121, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [909.1, 121, 30, 94]},
@@ -1222,7 +1223,7 @@
         {"k": "text", "name": "Amount", "chars": "1500", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [425, 150.3, 147, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [596, 141, 63.5, 94.6]},
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [596, 157.9, 63.5, 63.5]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [603.1, 165.0, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [603.1, 165, 48.2, 48.2]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [604.4, 166.4, 47.6, 47.6]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [613.7, 141, 30, 94]},
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [612.1, 141, 30, 94]},

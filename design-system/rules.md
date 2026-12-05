@@ -38,17 +38,18 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Colours
 
 - **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-- **One colour, one name.** The library is one collection, **Palette**: each colour once, with its name (`navy/350`, `green/450`,
-  `alpha/black 40%`, …), used wherever it appears. There is no collection per screen or per feature, and no second name for a colour
-  that is already there: the same green on the Home and in the onboarding is one palette colour. Layers are bound to it directly.
-- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. If a colour is missing, add it to the
-  palette rather than leaving it loose. A colour that nothing uses any more, in Figma or in the app, goes.
-- **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the inactive tabs, the task cards'
-  blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
-- **In the app** the palette is `app/palette.css`: each colour is a custom property named after its WEB code syntax in Figma
-  (`navy/350` is `--p-navy-350`), and the stylesheets write it where it is used (`color: var(--p-navy-350)`). No screen gives a palette
-  colour a second name; the one exception is a part whose colour its screen or variant sets, like a component property (`--band`, the
-  band under the header; `--bg` and `--edge`, a Leaderboard row). A stylesheet never writes a hex for a UI colour.
+- **One palette, used directly:** every layer wears a colour of the shared **Palette**. There are no screen colour sets (the old
+  `Home/Color`, `Events and Leaderboard/Color` and `Trove, Tasks and Money Safe/Color` are gone): choose from the palette.
+- **One colour, one name:** each colour is in the palette once and is used wherever it appears (the same green on the Home and in the
+  onboarding is one palette colour), never under a second name. A colour that nothing uses any more, in Figma or in the app, goes.
+- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. Add a colour only when a new feature's
+  new state needs one the palette does not have, and add it to the library, never as a loose hex.
+- **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of
+  the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
+- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …, each named after the variable's WEB code syntax), and the screens
+  use it directly, as their layers do in Figma: a layer filled with `blue/550` is `var(--p-blue-550)`. No colour names of a screen's own
+  (a custom property for a colour is only a setting that changes: `--s-band`, the band's colour on each screen, or a leaderboard row's
+  `--bg` by kind). A stylesheet never writes a hex for a UI colour.
 
 ## Type
 
@@ -96,9 +97,10 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
    styles in the feature's stylesheet, its colours the palette's (`var(--p-…)`), its sizes in Figma pixels with `--u`.
 4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
    `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
-   and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`).
+   and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`); a cash-out
+   part, drawn in points, its width in points (`parameters.points`).
 5. **Snapshot: record it.** Read the file with `design-system/figma-home/extract.js` and add the component to `snapshot.json`, with its
-   `code` line (where it is in the app).
+   `code` line (where it is in the app). A cash-out component (page "Home - Cash out") goes in `cashout-components.json` beside it.
 6. **Check.** `python3 tools/figma_home_sync.py check` (colours and type), `python3 tools/build.py --check` (the site), and
    `npm run build` in `storybook/`.
 

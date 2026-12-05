@@ -10,7 +10,8 @@ code, with its Figma component, its properties and where it lives in the code. T
 ## Figma, the app and this Storybook
 
 - **Figma** is where the design changes: the file's page [Home · Components and screen](https://www.figma.com/design/xx3Wl01iiG5MWSoqtC0vz8/?node-id=31477-3594),
-  with the components in sections per feature and the screens built from their instances.
+  with the components in sections per feature and the screens built from their instances, and the page
+  [Home - Cash out](https://www.figma.com/design/xx3Wl01iiG5MWSoqtC0vz8/?node-id=31627-821) for the cash-out's.
 - **The app** ([open it](../app/)) draws the same components: one function per Figma component, with the same properties.
 - **This Storybook** shows each of them as the app draws it. It imports the app's code and stylesheets, so it cannot drift from the app.
 
@@ -21,9 +22,9 @@ that draw it.
 
 - **Controls** under a story are the component's Figma properties, with the same names: change them as you would on an instance.
 - **Width** in the toolbar draws the screen as wide as a phone (412 px), or at Figma's pixels at half or full size (1074 px).
-- The stories are grouped as the Figma sections are: **Shared** (used by more than one screen), **Home**, **Onboarding**.
-- **Foundations** lists the colours (the palette and each screen's variables), the type scale and how a size in Figma becomes a size in
-  the app.
+- The stories are grouped as the Figma sections are: **Shared** (used by more than one screen), **Home**, **Onboarding**, and
+  **Cash out** (the sheet over the Home and its parts, drawn in points on a 393 pt sheet and scaled to the Width, as the app scales it).
+- **Foundations** lists the colours (the shared palette), the type scale and how a size in Figma becomes a size in the app.
 
 ## Adding a component
 

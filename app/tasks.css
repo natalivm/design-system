@@ -2,9 +2,8 @@
    pixel at the width the screen has (the frames are 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The title
    and the band are Events' (events.css), in this screen's colour; the cards come up as Events' do (.enter). */
 .screen.tk { --u: calc(100cqw / 1080); }
-/* the band (events.css) in each screen's colour */
-.screen.tk-tasks { background: var(--p-cyan-350); --band: var(--p-blue-550); }
-.screen.tk-safe { background: var(--p-yellow-200); --band: var(--p-orange-400); }
+.screen.tk-tasks { background: var(--p-cyan-350); --s-band: var(--p-blue-550); }
+.screen.tk-safe { background: var(--p-yellow-200); --s-band: var(--p-orange-400); }
 .tk-head { position: relative; flex: none; height: calc(551 * var(--u)); }
 .tk-tasks .tk-head { background: var(--p-blue-650); }
 .tk-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));

@@ -1,10 +1,8 @@
 /* The Leaderboard (screens/leaders.js). Sized like Events (events.css, which also has the title, the band and the entrance): Figma pixels
    times --u, 1080 wide. The header and the band stay; the list (the top 25, you in it) scrolls under them. Your card is pinned over the
    tabs while your row in the list is out of sight; it is the same size and place as the row, so the two hand over without a jump.
-   The colours are the Figma palette's (palette.css). */
+   The colours are the shared palette (palette.css, --p-...), as in Figma. */
 
-.screen.ld {
-}
 
 .ld-head { position: relative; flex: none; height: calc(643 * var(--u)); }
 .ld-medals { border-radius: calc(43.5 * var(--u)); background: var(--p-grey-50); color: var(--p-navy-350); font-weight: 700; }
@@ -32,7 +30,7 @@
 .ld-row .els { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: calc(47 * var(--u)); padding: 0 calc(34 * var(--u)); }
 .ld-row.you .els { top: calc(50% - .5 * var(--u)); }
 .ld-row .rank { position: relative; flex: none; width: calc(129 * var(--u)); height: calc(103 * var(--u)); }
-.ld-row .rank b { position: absolute; left: calc(65 * var(--u)); top: calc(8 * var(--u)); transform: translateX(-50%); font-size: calc(60 * var(--u)); font-weight: 700; letter-spacing: calc(-.6 * var(--u)); line-height: normal; color: var(--p-white); }
+.ld-row .rank b { position: absolute; left: calc(65 * var(--u)); top: calc(8 * var(--u)); transform: translateX(-50%); font-size: calc(60 * var(--u)); font-weight: 700; line-height: normal; color: var(--p-white); }
 .ld-row .who { flex: none; display: flex; align-items: center; gap: calc(25 * var(--u)); width: calc(441 * var(--u)); }
 .ld-row .ava { flex: none; box-sizing: border-box; width: calc(131 * var(--u)); height: calc(131 * var(--u)); border-radius: 50%; border: calc(6 * var(--u)) solid var(--p-blue-100); background: linear-gradient(var(--p-cyan-400), var(--p-blue-450)); overflow: hidden; }
 .ld-row .ava img { width: 100%; height: 100%; }

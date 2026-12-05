@@ -2,11 +2,10 @@
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components" and
-   "Onboarding components" on the page PAGE. PALETTE is the collection "Palette": every colour of the app, one name each, which the
-   layers are bound to directly (there are no colours per screen); a layer's colour is read as var:<palette name> <hex>. A component
-   set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card, Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as
-   "<set> / <variant>". The whole result is over the 48 KB a use_figma call returns: set ONLY to a pattern of component names to read a
-   part at a time (null reads all). */
+   "Onboarding components" on the page PAGE. PALETTE is the collection "Palette", the shared colours, which every layer wears directly
+   (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
+   Tasks/Task card, Money Safe/Gem bar) is read variant by variant, as "<set> / <variant>". The whole result is over the 48 KB a
+   use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
 const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '31830:5441'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
@@ -25,8 +24,6 @@ for (const id of pal.variableIds) {
   const c = v.valuesByMode[pal.modes[0].modeId];
   palette[v.name] = { hex: hex(c, c.a), css: cssOf(v) };
 }
-// the palette colours a paint string wears (names can hold spaces: "alpha/black 40%")
-const wears = (s) => [...s.matchAll(/var:(.+?) #/g)].some(m => m[1] in palette);
 const paintStr = (p, bound) => {
   if (p.visible === false) return null;
   // the paint's own binding first: a node's boundVariables.fills does not always line up with its paints
@@ -56,7 +53,7 @@ const read = (comp, name, defs) => {
   // a component that is one shape (a progress bar's Track or Fill), or that wears a palette colour itself under its layers (a button, the
   // onboarding pill), has that colour read as the layer "(itself)"
   const own = paints(comp, 'fills');
-  if (!comp.children.length || wears(own)) layers.push({ k: 'shape', name: '(itself)', fill: paints(comp, 'fills'), stroke: paints(comp, 'strokes'), weight: comp.strokes.length ? comp.strokeWeight : 0, radius: comp.cornerRadius === figma.mixed ? 'mixed' : comp.cornerRadius, box: [0, 0, r1(comp.width), r1(comp.height)] });
+  if (!comp.children.length || own.includes('var:')) layers.push({ k: 'shape', name: '(itself)', fill: paints(comp, 'fills'), stroke: paints(comp, 'strokes'), weight: comp.strokes.length ? comp.strokeWeight : 0, radius: comp.cornerRadius === figma.mixed ? 'mixed' : comp.cornerRadius, box: [0, 0, r1(comp.width), r1(comp.height)] });
   for (const n of comp.findAll(x => x.type === 'TEXT' || x.type === 'RECTANGLE' || x.type === 'ELLIPSE' || x.type === 'INSTANCE' || x.type === 'VECTOR')) {
     if (!visible(n, comp)) continue;
     const g = rel(n); if (!g) continue;
@@ -70,7 +67,7 @@ const read = (comp, name, defs) => {
     } else {
       if (g[2] < 12) continue;
       const fill = paints(n, 'fills'); if (fill === 'IMG') continue;
-      if (n.type === 'VECTOR' && !wears(fill + ' ' + paints(n, 'strokes'))) continue;   // a vector only when it wears a palette colour
+      if (n.type === 'VECTOR' && !(fill + ' ' + paints(n, 'strokes')).includes('var:')) continue;   // a vector only when it wears a palette colour
       layers.push({ k: 'shape', name: n.name, fill, stroke: paints(n, 'strokes'), weight: n.strokes && n.strokes.length ? n.strokeWeight : 0, radius: n.cornerRadius === figma.mixed ? 'mixed' : n.cornerRadius, box: g });
     }
   }

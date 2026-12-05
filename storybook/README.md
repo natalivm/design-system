@@ -19,9 +19,13 @@ It opens on http://localhost:6006. `npm run build` writes the static site to `..
 - `.storybook/preview.js` imports the app's stylesheets in the app's order and draws each story inside a Home frame (`.screen.home`)
   as wide as the toolbar's **Width** says, so `--u` is one Figma pixel as in the app. A part placed with Figma numbers gets a stage of
   its Figma size (`parameters.stage = { w, h, card }`); a part of Events adds its screen's classes (`parameters.screen = "ev fig"`).
-- The app's pictures are served from `app/assets/` (`staticDirs` in `.storybook/main.js`), at the same relative paths as in the app.
-- `stories/figma.js` reads `design-system/figma-home/snapshot.json`: `docs(text, "Figma name")` writes a page's description, the
-  Figma link, the properties and the snapshot's `code` line.
+  A cash-out part is drawn in points, as the app draws its cash-out layer: `parameters.points = { w }` (its width in points: 393 for a
+  sheet, 361 for what sits in one) scales it to the Width, as the app scales the layer to the screen.
+- The app's pictures are served from `app/assets/` (`staticDirs` in `.storybook/main.js`), at the same relative paths as in the app;
+  the cash-out's two icons from `tools/assets/icons/`, at `assets/cashout/`, where `tools/build.py` copies them for the app.
+- `stories/figma.js` reads `design-system/figma-home/snapshot.json` (the Home page's components) and `cashout-components.json` beside
+  it (the cash-out's, on the page "Home - Cash out"): `docs(text, "Figma name")` writes a page's description, the Figma link, the
+  properties and the `code` line.
 - `docs/` holds the pages that are not components: Introduction, Rules (`design-system/rules.md`), Colours (from the snapshot), Type,
   Units and placing.
 

@@ -1,0 +1,25 @@
+{
+  "_about": "The cash-out's components on the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home - Cash out' (31627:821), section '5 · Components' (31391:907): their ids, sizes (Figma pixels, the page's 1080 scale; the app draws them at 393 pt, x 393/1080) and properties, with a 'code' line for where each lives in the app. The Storybook reads it with snapshot.json (storybook/stories/figma.js). Their colours are not here: the cash-out is drawn with the 393-pt tokens (design-system/tokens.json, tokens.css). When a component or a property changes in Figma, change it here, in app/src/screens/cashout-ui.js and app/cashout.css, and in its story (storybook/stories/cashout/).",
+  "_page": "31627:821",
+  "components": {
+    "AmountHero / State=Earned": { "id": "31324:2529", "size": [992, 518], "props": {}, "code": "AmountHero() in app/src/screens/cashout-ui.js; .co-hero, .co-hero-earned / -success / -empty in app/cashout.css" },
+    "AmountHero / State=Empty": { "id": "31324:2541", "size": [992, 408], "props": {}, "code": "AmountHero() in app/src/screens/cashout-ui.js; .co-hero, .co-hero-earned / -success / -empty in app/cashout.css" },
+    "AmountHero / State=Success": { "id": "31324:2545", "size": [992, 408], "props": {}, "code": "AmountHero() in app/src/screens/cashout-ui.js; .co-hero, .co-hero-earned / -success / -empty in app/cashout.css" },
+    "Pill / Style=Solid": { "id": "31324:2499", "size": [248, 88], "props": { "Label": "History", "Icon": "31324:2461" }, "code": "Pill() in app/src/screens/cashout-ui.js (glass on the hero); .co-pill, .co-pill-glass in app/cashout.css" },
+    "Pill / Style=Glass": { "id": "31324:2507", "size": [248, 88], "props": { "Label": "History", "Icon": "31324:2461" }, "code": "Pill() in app/src/screens/cashout-ui.js (glass on the hero); .co-pill, .co-pill-glass in app/cashout.css" },
+    "InfoRow": { "id": "31324:2550", "size": [992, 176], "props": {}, "code": "InfoRow() in app/src/screens/cashout-ui.js, its line FLOW.info (design-system/cashout-flow.json); .co-info in app/cashout.css" },
+    "Countdown / Size=Card": { "id": "31324:2555", "size": [992, 333], "props": { "Time text": "3:14:03" }, "code": "Countdown() in app/src/screens/cashout-ui.js (Size = Card only); .co-count, .co-count-card in app/cashout.css" },
+    "Countdown / Size=Inline": { "id": "31324:2558", "size": [180, 60], "props": { "Time text": "3:14:03" }, "code": "Countdown() in app/src/screens/cashout-ui.js (Size = Card only); .co-count, .co-count-card in app/cashout.css" },
+    "StatTile": { "id": "31324:2561", "size": [467, 177], "props": { "Label": "Game coins", "Value": "66,378", "Show icon": true }, "code": "not drawn by the app" },
+    "HistoryRow / Status=Paid": { "id": "31324:2573", "size": [992, 176], "props": { "Date": "April 26", "Amount": "$1.30" }, "code": "HistoryRow() in app/src/screens/cashout-ui.js; .co-list-row, .co-list-meta.is-success / -pending / -failed in app/cashout.css" },
+    "HistoryRow / Status=Pending": { "id": "31324:2578", "size": [992, 176], "props": { "Date": "April 26", "Amount": "$1.30" }, "code": "HistoryRow() in app/src/screens/cashout-ui.js; .co-list-row, .co-list-meta.is-success / -pending / -failed in app/cashout.css" },
+    "HistoryRow / Status=Failed": { "id": "31324:2583", "size": [992, 176], "props": { "Date": "April 26", "Amount": "$1.30" }, "code": "HistoryRow() in app/src/screens/cashout-ui.js; .co-list-row, .co-list-meta.is-success / -pending / -failed in app/cashout.css" },
+    "HistoryList": { "id": "31324:2589", "size": [992, 709], "props": { "Payout just made": false }, "code": "HistoryList() in app/src/screens/cashout-ui.js, its rows FLOW.history.entries; .co-list in app/cashout.css" },
+    "HistoryHeader": { "id": "31630:826", "size": [992, 121], "props": {}, "code": "HistoryHeader() in app/src/screens/cashout-ui.js; .co-hh, .co-back in app/cashout.css" },
+    "CashoutSheet / State=Earned": { "id": "31324:2649", "size": [1080, 1320], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "CashoutSheet / State=Pending": { "id": "31324:2679", "size": [1080, 1135], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "CashoutSheet / State=Empty": { "id": "31324:2694", "size": [1080, 1210], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "CashoutSheet / State=Success": { "id": "31324:2710", "size": [1080, 826], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "HistorySheet": { "id": "31630:830", "size": [1080, 1077], "props": {}, "code": "HistorySheet() in a SheetFrame() in app/src/screens/cashout-ui.js; .co-sheet, .co-hh, .co-list in app/cashout.css" }
+  }
+}

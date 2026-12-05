@@ -6,12 +6,12 @@ import Foundation
 /// "Home - Cash out" draws every state; this is what the screens say in them.
 enum CashoutFlow {
     /// What one sheet says. The amount is money, or the clock (3:14:03) when showsClock.
-    struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }
+    struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String?; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }
     enum Sheets {
         static let earned = Sheet(eyebrow: "Well done!", sub: "Earned and ready to cash out.", primary: "Cash out", secondary: "Keep playing", showsHistory: true, showsInfo: true, showsClock: false)
         static let empty = Sheet(eyebrow: "Oh no!", sub: "Play more to earn your first reward.", primary: "Play games", secondary: "Back to home", showsHistory: false, showsInfo: true, showsClock: false)
         static let pending = Sheet(eyebrow: "Your stars convert in", sub: nil, primary: "Play games", secondary: "Back to home", showsHistory: false, showsInfo: true, showsClock: true)
-        static let success = Sheet(eyebrow: "Cash out successful", sub: "Your money is on the way.", primary: "Done", secondary: "Back to home", showsHistory: false, showsInfo: false, showsClock: false)
+        static let success = Sheet(eyebrow: "Cash out successful", sub: "Your money is on the way.", primary: "Done", secondary: nil, showsHistory: false, showsInfo: false, showsClock: false)
     }
     /// The Cash out button while the payout is on its way.
     static let cashing = "Cashing out…"

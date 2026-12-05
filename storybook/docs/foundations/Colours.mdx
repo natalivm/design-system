@@ -26,13 +26,13 @@ export const Group = ({ title, children }) => (
 
 # Colours
 
-Every colour is a variable of the Figma library, the collection **Palette**: fills, strokes, text, gradient stops and shadows.
-**One colour, one name**: each colour is here once and is used wherever it appears, on every screen and feature. There are no colours
-per screen or per feature, and no second name for a colour that is already here. Near-duplicates are merged: add a colour only when
-none of these is close; a colour nothing uses goes.
+Every colour is a variable of the Figma library: fills, strokes, text, gradient stops and shadows. They are all the shared
+**palette**, used directly: there are no colour sets of a screen's own. Choose from these. Near-duplicates are merged, and a colour is
+added only when a new feature's new state needs one the palette does not have. **One colour, one name**: each colour is here once and
+is used wherever it appears, never under a second name; a colour nothing uses goes.
 
-In the app each colour is the custom property on its swatch (its WEB code syntax in Figma), in `app/palette.css`, and the stylesheets
-write it where it is used: `color: var(--p-navy-350)`.
+In the app the palette is `app/palette.css`, and a screen writes a colour as Figma names it: a layer filled with `navy/350` is
+`var(--p-navy-350)` (the custom property on each swatch, its WEB code syntax in Figma).
 
 ## Palette
 

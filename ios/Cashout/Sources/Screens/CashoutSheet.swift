@@ -75,13 +75,15 @@ struct CashoutSheet: View {
                 .buttonStyle(.plain)
                 .disabled(cashing)   // stays solid, as Figma draws it (S3)
 
-                Button(sheet.secondary, action: onSecondary)
-                    .font(.ds(.headline))
-                    .foregroundStyle(Color.link)
-                    .frame(minHeight: Size.hitTarget)
-                    .padding(.horizontal, 20)
-                    .buttonStyle(.plain)
-                    .disabled(cashing)
+                if let secondary = sheet.secondary {   // the success sheet has Done alone
+                    Button(secondary, action: onSecondary)
+                        .font(.ds(.headline))
+                        .foregroundStyle(Color.link)
+                        .frame(minHeight: Size.hitTarget)
+                        .padding(.horizontal, 20)
+                        .buttonStyle(.plain)
+                        .disabled(cashing)
+                }
             }
         }
     }

@@ -10,7 +10,7 @@
   "earned": {"eyebrow": "Well done!", "amount": "{amount}", "sub": "Earned and ready to cash out.", "history": true, "info": true, "primary": "Cash out", "secondary": "Keep playing"},
   "empty": {"eyebrow": "Oh no!", "amount": "{amount}", "sub": "Play more to earn your first reward.", "history": false, "info": true, "primary": "Play games", "secondary": "Back to home"},
   "pending": {"eyebrow": "Your stars convert in", "amount": "{wait}", "sub": null, "history": false, "info": true, "primary": "Play games", "secondary": "Back to home"},
-  "success": {"eyebrow": "Cash out successful", "amount": "{amount}", "sub": "Your money is on the way.", "history": false, "info": false, "primary": "Done", "secondary": "Back to home"}
+  "success": {"eyebrow": "Cash out successful", "amount": "{amount}", "sub": "Your money is on the way.", "history": false, "info": false, "primary": "Done", "secondary": null}
  },
  "cashing": "Cashing out…",
  "historyPill": "History",
@@ -71,8 +71,8 @@
    "figma": "31635:3165", "native": "CashoutSheet.swift · CashoutHistory", "web": true, "at": {"scenario": "waiting", "view": "history"},
    "note": "Nothing leads here: the converting sheet has no History pill (Q4 on the Figma page).",
    "next": [{"to": "S5", "via": "Back"}]},
-  {"id": "D1", "name": "Cash out successful", "kind": "sheet", "what": "The payout went through: the sheet says the money is on its way. Done and Back to home both close it, and the Home shows $0.00.",
+  {"id": "D1", "name": "Cash out successful", "kind": "sheet", "what": "The payout went through: the sheet says the money is on its way. Done closes it (its one button), and the Home shows $0.00.",
    "figma": "31630:2768", "native": "CashoutSheet.swift · State.success", "web": true, "at": {"scenario": "waiting", "view": "success"},
-   "next": [{"to": "C2", "via": "Done or Back to home"}]}
+   "next": [{"to": "C2", "via": "Done"}]}
  ]
 }
