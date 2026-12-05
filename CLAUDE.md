@@ -29,6 +29,8 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 - Every colour comes from the library (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
   Every layer uses the shared palette (`Palette`) directly: there are no screen colour sets (no `Home/Color` and the like). Choose from
   the palette; add a colour to it only when a new feature's new state needs one it does not have, never a loose one.
+- **One colour, one name:** each colour is in the palette once and is used wherever it appears, on any screen or feature (the same
+  colour on the Home and in the onboarding is one palette colour), never a second name for it. A colour nothing uses any more goes.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
 - Dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.

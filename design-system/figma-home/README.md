@@ -82,7 +82,8 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 - **States:** screens with progress (Tasks, the Money Safe) keep three: none done, a few done, all done. The app draws the steps between.
 - **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows), and it is a colour of the shared
   palette, used directly (no screen colour sets). Choose from the palette; a colour is added to it only when a new feature's new state
-  needs one it does not have. Colours that look alike are merged.
+  needs one it does not have. Colours that look alike are merged. One colour, one name: each colour is in it once, used wherever it
+  appears, never under a second name; a colour nothing uses goes.
 - **Text colours:** dark text is one navy (palette `navy/350`, #053183). Besides it, text is
   white, the grey of the inactive tabs, the task cards' blue, or an accent (the green timer, the active tab's blue, the Emerald Box
   green). Pages are `grey/50` (#f5f4f4), not pure white.

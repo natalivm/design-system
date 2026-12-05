@@ -80,7 +80,7 @@ export function Goal({ onOpen }) {
    the Track at its full length and the Fill as long as the progress. boost: the onboarding's 2x coins are on, and the Tasks and Roulette
    tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7), as the ad does. */
 export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost }) {
-  const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i class=${n >= of ? "full" : ""} style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
+  const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
   return html`<div class="hm-sec hm-mis">
     <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label=${`Tasks, ${tasks} of 5 done`} onClick=${press(onTasks)}>
       <span class="ttl" style=${pos({ left: 16.5, width: 273 })}>Tasks</span>
