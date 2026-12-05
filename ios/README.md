@@ -71,9 +71,10 @@ message says you are at the cap, and the actions never move between states. It i
 "Home - Cash out" draws it: it hugs what it holds and sits on the bottom (the gallery puts it over the dimmed Home),
 the grabber inside it, 24 between its parts; the success sheet is one of its states, not a screen of its own.
 `MissionRow` has three states and `RewardCard` three tones, for the same reason.
-`ScreenTitle` is the big title of Events and the Leaderboard, as the web app draws it (`app/src/ui/screen-head.js`):
-real text in Baloo 2, white, with the gradient outline outside the letters and the hard shadow under them; SwiftUI
-has no text outline, so the outline is the letters drawn sixteen times round a small circle with the gradient through them.
+`ScreenTitle` is the big title of Events and the Leaderboard (and on the web, Tasks and the Money Safe), as the web app
+draws it (`app/src/ui/screen-head.js`): real text in Baloo 2 at 72, white, with the black outline outside the letters
+and the hard navy shadow under them; SwiftUI has no text outline, so the outline is the letters drawn sixteen times round
+a small circle in black.
 
 Control heights come from the tokens: every primary button is `Size.controlHeight`, so one number
 moves them all. Type and spacing only partly do. Most text uses the ramp (`.font(.ds(...))`), but

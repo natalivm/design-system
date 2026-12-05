@@ -3,34 +3,18 @@
    The design is 1074 px wide. Every size here is a Figma pixel times --u, and --u is one Figma pixel at the width this screen has (the
    screen is a container, so cqw is its own width): the whole Home scales as one piece and keeps the proportions of the design on any phone.
    In the markup a piece says where it goes with the numbers Figma gives, as custom properties: style="--x:393;--y:71;--w:325;--h:382"
-   (see .f), and text also --fs, its size (see .t). The colours below are the Home's own; they are not in tokens.css. They are the Figma
-   variables of the collection "Home/Color" (file "test", page "home"), under the CSS names the variables carry as their code syntax, so
-   a colour the designer changes in Figma is one value here. design-system/figma-home/ says how Figma and this file are kept in step. */
+   (see .f), and text also --fs, its size (see .t). The colours are the shared palette (palette.css, --p-...), named as Figma names them:
+   a layer filled with navy/350 in Figma is var(--p-navy-350) here, with no colour names of the screen's own in between. They are not in
+   tokens.css. design-system/figma-home/ says how Figma and this file are kept in step. */
 
 .screen.home {
   --u: calc(100cqw / 1074);
-  --h-ink: var(--p-navy-350); --h-title: var(--p-navy-350); --h-count: var(--p-navy-350); --h-green: var(--p-green-450); --h-chip-text: var(--p-white);
-  --h-page: var(--p-grey-50); --h-bar: var(--p-grey-50); --h-chip-bg: var(--p-green-650); --h-info: var(--p-blue-400); --h-timer: var(--p-alpha-white-75);
-  --h-goal-back: var(--p-blue-550); --h-goal-rail: var(--p-navy-100); --h-goal-fill: var(--p-green-100); --h-day-off: var(--p-navy-400); --h-day-done: var(--p-green-200);
-  --h-track: var(--p-blue-300); --h-fill: var(--p-blue-750); --h-spin: var(--p-blue-650); --h-panel-line: var(--p-blue-100);
-  /* the onboarding (onboarding.css): Figma home/onboarding/... */
-  --h-ob-dim: var(--p-alpha-black-90); --h-ob-card: var(--p-purple-600); --h-ob-card-top: var(--p-purple-500); --h-ob-shadow: var(--p-alpha-navy-350-50);
-  --h-ob-text: var(--p-white); --h-ob-ink: var(--p-navy-350); --h-ob-panel: var(--p-cyan-50); --h-ob-pill: var(--p-grey-50); --h-ob-pile: var(--p-blue-550);
-  --h-ob-dot: var(--p-purple-800); --h-ob-dot-rim: var(--p-purple-600); --h-ob-dot-on: var(--p-cyan-150); --h-ob-dot-done: var(--p-green-150);
-  --h-ob-go: var(--p-blue-650); --h-ob-claim: var(--p-green-300); --h-ob-claimed: var(--p-green-400);
-  --h-ob-accent: var(--p-green-150); --h-ob-outline: var(--p-black); --h-ob-time: var(--p-purple-600);
-  --h-ob-star: var(--p-red-500); --h-ob-star-rim: var(--p-white); --h-ob-star-shadow: var(--p-alpha-black-25);
-  --h-ob-gold: var(--p-yellow-100); --h-ob-gold-deep: var(--p-amber-200); --h-ob-gold-edge: var(--p-yellow-200); --h-ob-gold-shadow: var(--p-alpha-amber-650-40);
-  --h-ob-title-edge: var(--p-blue-400); --h-ob-title-edge-deep: var(--p-navy-400);
-  --h-ob-video-rim: var(--p-blue-700); --h-ob-video-play: var(--p-black); --h-ob-video-shadow: var(--p-alpha-black-40);
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column;
-  background: var(--h-page); color: var(--h-ink);
+  background: var(--p-grey-50); color: var(--p-navy-350);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 700;
 }
-/* the colours the tab bar (ui/tab-bar.js) uses on the Home, Events and the Leaderboard */
-.screen.home, .screen.fig { --h-grey: var(--p-grey-500); --h-blue: var(--p-blue-550); --h-line: var(--p-blue-100); }
 .screen.home img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
 
 /* a piece placed with the numbers from Figma, and a line of text placed the same way */
@@ -44,12 +28,12 @@
 /* a thing you can press: no button look, and it gives a little under the finger */
 .hm-btn { position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; transition: transform .14s ease, filter .14s ease; }
 .hm-btn:active { transform: scale(.985); filter: brightness(.96); }
-.hm-btn:focus-visible { outline: 2px solid var(--h-blue); outline-offset: 2px; }
+.hm-btn:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
 
 /* ---------- the top: coins, the convert timer and Cash out, over the bar ---------- */
-.hm-head { flex: none; background: var(--h-page); padding-top: max(var(--safe-t), 6px); }
+.hm-head { flex: none; background: var(--p-grey-50); padding-top: max(var(--safe-t), 6px); }
 .hm-strip { position: relative; height: calc(227 * var(--u)); }
-.hm-strip .green { color: var(--h-green); }
+.hm-strip .green { color: var(--p-green-450); }
 .hm-cash { position: absolute; left: calc(720 * var(--u)); top: calc(35 * var(--u)); width: calc(321 * var(--u)); height: calc(144 * var(--u)); }
 .hm-cash .bg { position: absolute; inset: -1.53% -1.93% -7.08% -1.93%; width: 103.86%; height: 108.61%; }
 
@@ -61,43 +45,45 @@
 
 /* the event banner */
 .hm-banner { width: calc(1028 * var(--u)); height: calc(485 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-grey-100); color: var(--p-white); }
-.hm-banner .pill { position: absolute; left: calc(730 * var(--u)); top: calc(19 * var(--u)); width: calc(285 * var(--u)); height: calc(69 * var(--u)); border-radius: calc(38 * var(--u)); background: var(--h-timer); }
-.hm-banner .navy { color: var(--h-title); }
+/* Win the $4,000 Prize, on the Home banner and the Events August card: Baloo in yellow/100 with Figma's 8 px navy/600 stroke outside the
+   letters (a stroke twice as wide, under the fill) */
+.hm-banner .prize, .ev-art .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+.hm-banner .timer { font-weight: 500; }
 
 /* today's goal and Double Your Coins: the title and the timer over the blue card with the bar */
 .hm-goal { width: calc(1038 * var(--u)); height: calc(258 * var(--u)); }
 .hm-goal .top { position: absolute; left: 0; top: calc(66 * var(--u)); width: 100%; height: calc(192 * var(--u)); border-radius: calc(46 * var(--u)); background: radial-gradient(ellipse calc(570 * var(--u)) calc(212 * var(--u)) at calc(468 * var(--u)) calc(96 * var(--u)), var(--p-cyan-450), var(--p-blue-450)); }
-.hm-goal .navy { color: var(--h-title); }
+.hm-goal .navy { color: var(--p-navy-350); }
 /* the layered title (a cyan fill under a white one) clips a gradient to its letters; a plain .ttl (the tile names) keeps its own colour */
 .screen.home .ttl.cy, .screen.home .ttl.wh { background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .screen.home .ttl.cy { background-image: linear-gradient(180.14deg, var(--p-cyan-150) 23.88%, var(--p-cyan-150) 48.64%, var(--p-cyan-350) 48.65%, var(--p-cyan-150) 75.9%); }
 .screen.home .ttl.wh { background-image: linear-gradient(180.14deg, var(--p-cyan-50) 23.88%, var(--p-white) 75.9%); }
-.hm-goal .track { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(893 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(247 * var(--u)); background: var(--h-page); }
-.hm-goal .done { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(444 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(260 * var(--u)); background: var(--h-goal-fill); }
+.hm-goal .track { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(893 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(247 * var(--u)); background: var(--p-grey-50); }
+.hm-goal .done { position: absolute; left: calc(92 * var(--u)); top: calc(127 * var(--u)); width: calc(444 * var(--u)); height: calc(68 * var(--u)); border-radius: calc(260 * var(--u)); background: var(--p-green-100); }
 
 /* the three tiles: Tasks, Money Safe, Roulette */
 .hm-mis { width: calc(1038 * var(--u)); height: calc(474 * var(--u)); }
 .hm-tile { position: absolute; top: calc(12 * var(--u)); height: calc(441 * var(--u)); }
-.hm-tile .ttl { position: absolute; top: 0; margin: 0; font-size: calc(36 * var(--u)); line-height: calc(46 * var(--u)); color: var(--h-title); text-align: center; white-space: nowrap; }
-.hm-tile .panel { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); border: calc(3 * var(--u)) solid var(--h-panel-line); border-radius: calc(54 * var(--u)); background: var(--h-page); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-15); }
+.hm-tile .ttl { position: absolute; top: 0; margin: 0; font-size: calc(36 * var(--u)); line-height: calc(46 * var(--u)); color: var(--p-navy-350); text-align: center; white-space: nowrap; }
+.hm-tile .panel { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-100); border-radius: calc(54 * var(--u)); background: var(--p-grey-50); box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-15); }
 .hm-tile .sky { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(277 * var(--u)); border-radius: calc(54 * var(--u)) calc(54 * var(--u)) 0 0; }
 .hm-tile .crop { position: absolute; overflow: hidden; pointer-events: none; }
 .hm-tile .crop img { position: absolute; }
-.hm-tile .count { position: absolute; margin: 0; font-size: calc(36 * var(--u)); line-height: normal; color: var(--h-count); white-space: nowrap; }
-.hm-tile .bar { position: absolute; height: calc(24 * var(--u)); border: calc(3 * var(--u)) solid var(--h-panel-line); border-radius: calc(54 * var(--u)); background: var(--h-track); }
-.hm-tile .bar i { position: absolute; left: calc(-3 * var(--u)); top: calc(-3 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(54 * var(--u)) 0 0 calc(54 * var(--u)); background: var(--h-fill); }
+.hm-tile .count { position: absolute; margin: 0; font-size: calc(36 * var(--u)); line-height: normal; color: var(--p-navy-350); white-space: nowrap; }
+.hm-tile .bar { position: absolute; height: calc(24 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-100); border-radius: calc(54 * var(--u)); background: var(--p-blue-300); }
+.hm-tile .bar i { position: absolute; left: calc(-3 * var(--u)); top: calc(-3 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(54 * var(--u)) 0 0 calc(54 * var(--u)); background: var(--p-blue-750); }
 .hm-tile .bar i.full { border-radius: calc(54 * var(--u)); }   /* all done: the Fill is the Track's length, round at both ends */
 .hm-tile.spin { filter: none; }
 .hm-tile.spin .group { position: absolute; left: 0; top: calc(59 * var(--u)); width: 100%; height: calc(382 * var(--u)); filter: drop-shadow(0 calc(10 * var(--u)) calc(9.5 * var(--u)) var(--p-alpha-navy-350-15)); }
 .hm-tile.spin .sky { top: calc(-1 * var(--u)); height: calc(383 * var(--u)); border-radius: calc(54 * var(--u)); }
-.hm-tile.spin .go { position: absolute; left: 0; top: calc(275 * var(--u)); width: 100%; height: calc(107 * var(--u)); border-radius: calc(54 * var(--u)); background: var(--h-spin); box-shadow: 0 calc(10 * var(--u)) calc(19.6 * var(--u)) var(--p-alpha-navy-350-15); }
-.hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); letter-spacing: calc(1.5 * var(--u)); color: var(--p-white); white-space: nowrap; }
+.hm-tile.spin .go { position: absolute; left: 0; top: calc(275 * var(--u)); width: 100%; height: calc(107 * var(--u)); border-radius: calc(54 * var(--u)); background: var(--p-blue-650); box-shadow: 0 calc(10 * var(--u)) calc(19.6 * var(--u)) var(--p-alpha-navy-350-15); }
+.hm-tile.spin .go b { position: absolute; font-weight: 700; left: calc(102 * var(--u)); top: calc(21 * var(--u)); font-size: calc(48 * var(--u)); color: var(--p-white); white-space: nowrap; }
 
 /* the ad */
 .hm-ad { width: calc(1038 * var(--u)); height: calc(293 * var(--u)); border-radius: calc(40 * var(--u)); overflow: hidden; }
 
 /* a section title with its icon: Keep Playing, Browse New Games */
-.hm-title { position: absolute; margin: 0; font-weight: 700; color: var(--h-title); white-space: nowrap; line-height: normal; }
+.hm-title { position: absolute; margin: 0; font-weight: 700; color: var(--p-navy-350); white-space: nowrap; line-height: normal; }
 
 /* Keep Playing */
 .hm-rec { width: calc(980 * var(--u)); height: calc(300 * var(--u)); }
@@ -125,17 +111,19 @@
 .hm-offer .rot { display: grid; place-items: center; }
 .hm-offer .rot > span { position: relative; display: block; }
 .hm-offer .rot img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-offer .head { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-navy-350); }
+.hm-offer .line { font-weight: 500; color: var(--p-white); white-space: normal; }
 .hm-offer .bang { position: absolute; left: calc(952.6 * var(--u)); top: calc(18 * var(--u)); width: calc(59.5 * var(--u)); height: calc(58 * var(--u)); border-radius: 50%; background: var(--p-orange-450); color: var(--p-white); font-weight: 700; font-size: calc(48 * var(--u)); display: grid; place-items: center; line-height: 1; }
 
 /* ---------- the tabs at the bottom (ui/tab-bar.js), the same on the Home, Events and the Leaderboard: they keep the Home's 1074 px, whatever
    the screen's own width in Figma is. The icons are masks in the tab's colour, grey, or blue for the screen you are on ---------- */
-.hm-tabs { --u: calc(100cqw / 1074); flex: none; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(10 * var(--u)) calc(86.4 * var(--u)) max(var(--safe-b), calc(75 * var(--u))); border-top: calc(2 * var(--u)) solid var(--h-line); background: var(--p-white); }
-.tab { position: relative; flex: none; width: calc(94 * var(--u)); height: calc(141.64 * var(--u)); color: var(--h-grey); }
+.hm-tabs { --u: calc(100cqw / 1074); flex: none; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(10 * var(--u)) calc(86.4 * var(--u)) max(var(--safe-b), calc(75 * var(--u))); border-top: calc(2 * var(--u)) solid var(--p-blue-100); background: var(--p-white); }
+.tab { position: relative; flex: none; width: calc(94 * var(--u)); height: calc(141.64 * var(--u)); color: var(--p-grey-500); }
 .tab:nth-child(1), .tab:nth-child(4) { width: calc(92.16 * var(--u)); }
 .tab i { position: absolute; background: currentColor; -webkit-mask: no-repeat center / 100% 100%; mask: no-repeat center / 100% 100%; }
 .tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
-.tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); letter-spacing: calc(.0538 * var(--u)); font-weight: 500; white-space: nowrap; }
-.tab.on { color: var(--h-blue); }
+.tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); font-weight: 500; white-space: nowrap; }
+.tab.on { color: var(--p-blue-550); }
 
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
@@ -146,7 +134,7 @@
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }
 .sheet h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: 700; color: var(--ink); }
 .sheet .lead { margin: 4px 0 16px; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--ink-secondary); }
-.opt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 14px; border: 1.5px solid var(--separator); border-radius: 20px; background: var(--h-page); color: var(--ink); text-align: left; transition: transform .14s, background .14s; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 14px; border: 1.5px solid var(--separator); border-radius: 20px; background: var(--p-grey-50); color: var(--ink); text-align: left; transition: transform .14s, background .14s; }
 .opt:active { transform: scale(.985); background: #eef1fb; }
 .opt.cur { border-color: var(--blue-500); }
 .opt .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--blue-500); color: var(--on-accent); }

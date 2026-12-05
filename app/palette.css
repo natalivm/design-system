@@ -1,8 +1,7 @@
 /* The shared palette, the Figma variables of the collection "Palette" (file xx3Wl01iiG5MWSoqtC0vz8, page "Home · Components and screen"),
-   under the CSS names they carry as their code syntax. The screens do not use these directly as a rule: their own colours (--h-... in
-   home.css, --s-..., --ev-... and --ld-... in events.css and leaders.css, --tt-... in trove.css, --tk-... in tasks.css) each point at one of them, as
-   the screens' colour collections point at the palette in Figma. Near-duplicates were merged into one; a colour is added here only
-   when it is added in Figma. Check: python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for
+   under the CSS names they carry as their code syntax. The screens use them directly, as their layers do in Figma (navy/350 there is
+   var(--p-navy-350) here): there are no colour names of a screen's own. Near-duplicates were merged into one; a colour is added here only
+   when it is added in Figma, and only when a new feature's new state needs one the palette does not have. Check: python3 tools/figma_home_sync.py check. The alpha/ ones are a colour with its transparency, for
    shadows and fades. */
 :root {
   --p-white: #ffffff;
@@ -11,22 +10,17 @@
   --p-navy-100: #11478d; --p-navy-200: #0c23cf; --p-navy-300: #1b3d51; --p-navy-350: #053183; --p-navy-400: #002c5a; --p-navy-600: #0d1b3a;
   --p-navy-700: #171b20;
   --p-blue-100: #dfe5f2; --p-blue-200: #b2b3fa; --p-blue-300: #a5b1cc; --p-blue-350: #70acfb; --p-blue-400: #3396ea; --p-blue-450: #5487de;
-  --p-blue-500: #0b7abf; --p-blue-550: #1364ff; --p-blue-600: #4a5c98; --p-blue-650: #1154d0; --p-blue-700: #4b5d66; --p-blue-750: #0e3eee;
-  --p-cyan-50: #eaf7fa; --p-cyan-150: #6bfaff; --p-cyan-200: #bce8e7; --p-cyan-350: #08d8fd; --p-cyan-400: #8fbcc8; --p-cyan-450: #05b8fa;
-  --p-cyan-550: #0c9abd; --p-cyan-600: #106571; --p-cyan-700: #0d4e57;
-  --p-teal-500: #1e9264; --p-teal-600: #0a705c; --p-teal-700: #0a5345;
+  --p-blue-500: #0b7abf; --p-blue-550: #1364ff; --p-blue-650: #1154d0; --p-blue-700: #4b5d66; --p-blue-750: #0e3eee;
+  --p-cyan-50: #eaf7fa; --p-cyan-150: #6bfaff; --p-cyan-200: #bce8e7; --p-cyan-350: #08d8fd; --p-cyan-400: #8fbcc8; --p-cyan-450: #05b8fa; --p-cyan-600: #106571; --p-cyan-700: #0d4e57; --p-teal-600: #0a705c; --p-teal-700: #0a5345;
   --p-green-100: #8eff6f; --p-green-150: #78f293; --p-green-200: #11d933; --p-green-300: #77c826; --p-green-400: #35af64;
-  --p-green-450: #04ae32; --p-green-600: #0a7439; --p-green-650: #205f0e; --p-green-800: #00390c;
+  --p-green-450: #04ae32; --p-green-600: #0a7439; --p-green-800: #00390c;
   --p-yellow-50: #fff3a1; --p-yellow-100: #ffed26; --p-yellow-200: #ffcb10;
-  --p-amber-200: #faa83e; --p-amber-400: #ea7e00; --p-amber-600: #a15600; --p-amber-650: #884302; --p-amber-700: #684e0b;
-  --p-amber-800: #412d00;
-  --p-orange-300: #f77b5c; --p-orange-400: #e76807; --p-orange-450: #f5490b; --p-orange-700: #7c2901; --p-orange-800: #401d02;
-  --p-red-300: #ff82b4; --p-red-400: #ee6d82; --p-red-500: #df165c;
+  --p-amber-200: #faa83e; --p-amber-400: #ea7e00; --p-amber-600: #a15600; --p-amber-650: #884302; --p-amber-700: #684e0b; --p-orange-400: #e76807; --p-orange-450: #f5490b; --p-orange-700: #7c2901; --p-orange-800: #401d02;
+  --p-red-300: #ff82b4; --p-red-500: #df165c;
   --p-pink-250: #eb8dff; --p-pink-300: #e481cf; --p-pink-400: #e65fa8; --p-pink-450: #dd51ce; --p-pink-500: #e7128e;
   --p-purple-300: #a890f5; --p-purple-500: #a640fc; --p-purple-600: #6b0ce5; --p-purple-800: #440792; --p-purple-900: #231a4f;
-  --p-alpha-white-0: #ffffff00; --p-alpha-white-40: #ffffff66; --p-alpha-white-75: #ffffffbf; --p-alpha-black-25: #00000040; --p-alpha-black-40: #00000066;
+  --p-alpha-white-0: #ffffff00; --p-alpha-white-40: #ffffff66; --p-alpha-black-25: #00000040; --p-alpha-black-40: #00000066;
   --p-alpha-black-50: #00000080; --p-alpha-black-75: #000000bf; --p-alpha-black-90: #000000e6; --p-alpha-grey-100-0: #d9d9d900; --p-alpha-navy-300-50: #1b3d5180;
   --p-alpha-navy-300-75: #1b3d51bf; --p-alpha-navy-350-0: #05318300; --p-alpha-navy-350-15: #05318326; --p-alpha-navy-350-40: #05318366;
-  --p-alpha-navy-350-50: #05318380; --p-alpha-navy-350-75: #053183bf; --p-alpha-blue-650-75: #1154d0bf; --p-alpha-blue-700-40: #4b5d6666;
-  --p-alpha-blue-800-50: #09558480; --p-alpha-cyan-350-75: #08d8fdbf; --p-alpha-amber-650-40: #88430266;
+  --p-alpha-navy-350-50: #05318380; --p-alpha-navy-350-75: #053183bf; --p-alpha-cyan-350-75: #08d8fdbf; --p-alpha-amber-650-40: #88430266;
 }

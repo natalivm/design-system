@@ -107,7 +107,7 @@ export const cashout = {
   history() { const s = S; if (s.view === "sheet" && !s.cashing && sheetOf(s).history) { s.view = "history"; emit(); } },
   back() { const s = S; if (s.view === "history") { s.view = "sheet"; emit(); } },
   cashOut() { const s = S; if (s.view === "sheet" && !s.cashing && s.balance > 0) pay(s, FLOW.timers.payoutMs); },
-  /** Done (or Back to home) on the success sheet: the Home, at $0.00 */
+  /** Done on the success sheet: the Home, at $0.00 */
   done() { const s = S; if (s.view !== "success") return; s.view = null; emit(); toast(FLOW.toasts.cashedOut); },
   playGames() { toast(FLOW.toasts.games); },
   /** Cash that lands from elsewhere (a claim in the referral program): it adds to the balance the Cash out button shows, which is the

@@ -38,15 +38,16 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Colours
 
 - **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-- UI colours use the **semantic variables of their screen** (`Home/Color`, `Events and Leaderboard/Color`,
-  `Trove, Tasks and Money Safe/Color`), which point at the shared **Palette**. Anything else uses the palette directly.
-- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. If a colour is missing, add it to the
-  library rather than leaving it loose.
-- **Text:** dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of
+- **One palette, used directly:** every layer wears a colour of the shared **Palette**. There are no screen colour sets (the old
+  `Home/Color`, `Events and Leaderboard/Color` and `Trove, Tasks and Money Safe/Color` are gone): choose from the palette.
+- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. Add a colour only when a new feature's
+  new state needs one the palette does not have, and add it to the library, never as a loose hex.
+- **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of
   the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
-- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …), and each screen's colours are custom properties named after the
-  variable's WEB code syntax, pointing at the palette: `--h-…` on the Home (`app/home.css`), `--h-ob-…` for the onboarding, `--s-…`
-  and `--ev-…` on Events, `--ld-…` on the Leaderboard, `--tt-…` on the Trove. A stylesheet never writes a hex for a UI colour.
+- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …, each named after the variable's WEB code syntax), and the screens
+  use it directly, as their layers do in Figma: a layer filled with `blue/550` is `var(--p-blue-550)`. No colour names of a screen's own
+  (a custom property for a colour is only a setting that changes: `--s-band`, the band's colour on each screen, or a leaderboard row's
+  `--bg` by kind). A stylesheet never writes a hex for a UI colour.
 
 ## Type
 
@@ -91,12 +92,13 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
    small nested component for a small part that varies). Colours from variables, every text on a text style of the scale.
 2. **Figma: use it.** Place instances in the screens (three states for a screen with progress).
 3. **App: draw it.** One function, its props named after the Figma properties, in `app/src/ui/` if more than one screen uses it. Its
-   styles in the feature's stylesheet, its colours as the screen's variables, its sizes in Figma pixels with `--u`.
+   styles in the feature's stylesheet, its colours the palette's (`var(--p-…)`), its sizes in Figma pixels with `--u`.
 4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
    `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
-   and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`).
+   and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`); a cash-out
+   part, drawn in points, its width in points (`parameters.points`).
 5. **Snapshot: record it.** Read the file with `design-system/figma-home/extract.js` and add the component to `snapshot.json`, with its
-   `code` line (where it is in the app).
+   `code` line (where it is in the app). A cash-out component (page "Home - Cash out") goes in `cashout-components.json` beside it.
 6. **Check.** `python3 tools/figma_home_sync.py check` (colours and type), `python3 tools/build.py --check` (the site), and
    `npm run build` in `storybook/`.
 

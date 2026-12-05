@@ -31,13 +31,15 @@ function Row({ month, children }) {
 
 function August({ onOpen }) {
   const left = useRemaining("event", 60);
-  // the Home event banner's pictures and its emerald bar (ui/emerald-bar.js), laid out in the card's 1038 x 415 (Figma: the banner's
-  // content moved 5 right and 48.5 up); the box hops as on the banner (.box-hop, trove.css)
+  // the Home event banner's forest, box, title (text, .prize) and emerald bar (ui/emerald-bar.js), laid out in the card's 1038 x 415
+  // (Figma: the banner's content moved 5 right and 48.5 up); the box hops as on the banner (.box-hop, trove.css)
   return html`<section class="ev-card enter" style="--i:0">
     <${Row} month="August"><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
     <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
-      <img class="f" style="--x:94.77;--y:36.5;--w:330.32;--h:262" src=${H("banner-title.webp")} alt="" />
+      <span class="t prize" style="--x:103;--y:36.5;--fs:60">Win the</span>
+      <span class="t prize" style="--x:98;--y:89.5;--fs:100">$4,000</span>
+      <span class="t prize" style="--x:111;--y:204.5;--fs:60">Prize</span>
       <span class="f box-hop" style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>
       <${EmeraldBar} x=${485} y=${293.5} />
       <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>
@@ -80,7 +82,7 @@ export function Events({ nav }) {
   return html`<section class=${"screen ev fig" + (ready ? " go" : "")} ref=${root}>
     <div class="ev-head">
       <img class="f" style="--x:0;--y:0;--w:1074;--h:507" src=${A("header.webp")} alt="" />
-      <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 222, 423]} lh=${1.03} />
+      <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />
     </div>
     <div class="ev-scroll" ref=${list}>
       <${August} onOpen=${() => nav.go("/events/trove")} />

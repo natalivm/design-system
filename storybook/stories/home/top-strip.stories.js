@@ -12,7 +12,7 @@ export default {
   argTypes: {
     coins: { name: "Balance", control: "text" },
     cash: { name: "Cash amount", control: "text" },
-    zero: { name: "Nothing to cash out", control: "boolean" },
+    zero: { name: "Zero", control: "boolean" },
   },
   args: { coins: "5,900,378", cash: "$99.99", zero: false },
   render: ({ coins, cash, zero }) => html`<${TopStrip} coins=${coins} cash=${cash} zero=${zero} onCash=${() => {}} />`,

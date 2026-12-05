@@ -48,7 +48,7 @@ export const FLOW = {
    "history": false,
    "info": false,
    "primary": "Done",
-   "secondary": "Back to home"
+   "secondary": null
   }
  },
  "cashing": "Cashing out…",
@@ -372,7 +372,7 @@ export const FLOW = {
    "id": "D1",
    "name": "Cash out successful",
    "kind": "sheet",
-   "what": "The payout went through: the sheet says the money is on its way. Done and Back to home both close it, and the Home shows $0.00.",
+   "what": "The payout went through: the sheet says the money is on its way. Done closes it (its one button), and the Home shows $0.00.",
    "figma": "31630:2768",
    "native": "CashoutSheet.swift · State.success",
    "web": true,
@@ -383,7 +383,7 @@ export const FLOW = {
    "next": [
     {
      "to": "C2",
-     "via": "Done or Back to home"
+     "via": "Done"
     }
    ],
    "key": "success"

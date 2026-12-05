@@ -33,7 +33,7 @@ const Gem = ({ style }) => html`<span class="f tk-gem" style=${style}><img src=$
 const task = (game, what, where, reward, more = {}) => ({ game, what, where, reward, ...more });
 const SCREENS = {
   tasks: {
-    cls: "tk-tasks", title: ["Bonus Play"], at: [72, 311, 490], picture: "header-tasks.webp", h: 529, first: 617, unit: "coins",
+    cls: "tk-tasks", title: ["Bonus Play"], at: [72, 287, 490], picture: "header-tasks.webp", h: 529, first: 617, unit: "coins",
     list: [
       task("domino", "Win 5/10 levels", "Domino", "30k", { bar: 5, dark: true }),
       task("block", "Win 5/10 levels", "Block Blitz", "50k", { bar: 5, dark: true }),
@@ -43,7 +43,7 @@ const SCREENS = {
     ],
   },
   safe: {
-    cls: "tk-safe", title: ["Money Safe"], at: [52, 315, 490], picture: "header-safe.webp", h: 551, first: 621, unit: "gem",
+    cls: "tk-safe", title: ["Money Safe"], at: [52, 291, 490], picture: "header-safe.webp", h: 551, first: 621, unit: "gem",
     list: [
       task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
       task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
@@ -102,7 +102,7 @@ function TaskList({ kind, nav, children }) {
   return html`<section class=${`screen fig tk ${s.cls}` + (ready ? " go" : "")} ref=${root}>
     <div class="tk-head">
       <img class="f" style=${`--x:0;--y:0;--w:1080;--h:${s.h}`} src=${A(s.picture)} alt="" />
-      <${HeadTitle} lines=${s.title} at=${s.at} lh=${0.99} />
+      <${HeadTitle} lines=${s.title} at=${s.at} />
       ${children}
     </div>
     <div class="tk-list" style=${`--first:${s.first}`}>

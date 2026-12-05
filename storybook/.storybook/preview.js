@@ -3,7 +3,8 @@
    Figma pixel, as in the app, and the Home's colours are set. A story returns an html`` template (a component with its props); a part
    that the app places with Figma numbers (.f, .t) gets a stage of its Figma size (parameters.stage = { w, h }), on the purple card when
    it sits on one in the app (stage.card). A part of Events or the Leaderboard adds its screen's classes to the frame (parameters.screen,
-   e.g. "ev fig"), for their colours. */
+   e.g. "ev fig"), for their colours. The cash-out's parts are drawn in points, on a 393 pt sheet (parameters.points = { w }, their width
+   in points): they are scaled to the frame's width, as the app scales its cash-out layer to the screen. */
 import { html, render } from "../../app/vendor/htm-preact.js";
 import "../../design-system/tokens.css";
 import "../../app/palette.css";
@@ -24,13 +25,14 @@ const live = new Set();
 function mount(vnode, ctx) {
   // a story that is gone from the page is unmounted, so its timers stop
   for (const el of live) if (!el.isConnected) { render(null, el); live.delete(el); }
-  const P = ctx.parameters, st = P.stage;
+  const P = ctx.parameters, st = P.stage, pt = P.points, W = WIDTH[ctx.globals.width] || WIDTH.phone;
   const el = document.createElement("section");
   el.className = "screen home sb-frame" + (P.screen ? " " + P.screen : "") + (P.frame === "screen" ? " sb-screen" : "");
-  el.style.width = (WIDTH[ctx.globals.width] || WIDTH.phone) + "px";
-  if (P.frame === "screen") el.style.height = Math.round((WIDTH[ctx.globals.width] || WIDTH.phone) * (P.ratio || 2.18)) + "px";
+  el.style.width = W + "px";
+  if (P.frame === "screen") el.style.height = Math.round(W * (P.ratio || 2.18)) + "px";
   const inner = st && st.card ? html`<div class="ob-card" style=${`--ch:${st.h}`}>${vnode}</div>` : vnode;
-  render(st ? html`<div class="sb-stage" style=${`--sw:${st.w};--sh:${st.h}`}>${inner}</div>` : inner, el);
+  render(pt ? html`<div class="sb-co" style=${`width:${pt.w}px;zoom:${W / 393}`}>${vnode}</div>`
+    : st ? html`<div class="sb-stage" style=${`--sw:${st.w};--sh:${st.h}`}>${inner}</div>` : inner, el);
   live.add(el);
   return el;
 }
@@ -60,6 +62,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Onboarding"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Onboarding", "Cash out"] },
   },
 };

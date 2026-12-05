@@ -14,7 +14,6 @@ import { press } from "../ui/kit.js";
 import { useStore } from "../core/store.js";
 
 const A = (f) => "assets/cashout/" + f;
-const HERO = { earned: "earned", limit: "earned", empty: "empty", success: "success" };
 const STATUS = { paid: "success", pending: "pending", failed: "failed" };   // the list's colour classes
 const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" /><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="10" cy="14" r="1.1" fill="currentColor" /></svg>`;
 const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
@@ -28,7 +27,7 @@ export function useCashout() {
 // a clock that redraws once a second while it is on screen
 function useNow(on) {
   const [now, set] = useState(Date.now);
-  useEffect(() => { if (!on) return; const t = setInterval(() => set(Date.now()), 1000); return () => clearInterval(t); }, [on]);
+  useEffect(() => { if (!on) return; set(Date.now()); const t = setInterval(() => set(Date.now()), 1000); return () => clearInterval(t); }, [on]);
   return now;
 }
 
@@ -67,10 +66,9 @@ export function CashoutLayer() {
   const view = s.view || "sheet";
   return html`<div class=${"cox" + (on ? " on" : "")} ref=${ref} style=${`--k:${g.k};transform:scale(${g.k});height:${g.h}px`}>
     <div class="cox-scrim" onClick=${() => (s.view === "success" ? cashout.done() : s.view === "history" ? cashout.back() : cashout.close())}></div>
-    <section class="co-sheet cox-sheet" role="dialog" aria-modal="true" aria-label=${view === "history" ? FLOW.history.title : "Cash out"}>
-      <div class="co-grabber" aria-hidden="true"></div>
-      ${view === "history" ? html`<${History} s=${s} key="history" />` : html`<${Sheet} s=${s} key=${"sheet-" + (view === "success" ? "success" : mode(s) === "pending" || mode(s) === "empty" ? "zero" : "money")} />`}
-    </section>
+    <${SheetFrame} layer label=${view === "history" ? FLOW.history.title : "Cash out"}>
+      ${view === "history" ? html`<${HistorySheet} paid=${s.paid} onBack=${() => cashout.back()} key="history" />` : html`<${Sheet} s=${s} key=${"sheet-" + (view === "success" ? "success" : mode(s) === "pending" || mode(s) === "empty" ? "zero" : "money")} />`}
+    </${SheetFrame}>
   </div>`;
 }
 
@@ -111,55 +109,110 @@ export function cashoutFeature(nav) {
     setup: () => become("week"), story: cashoutStory };
 }
 
-/* ---------- the sheet: CashoutSheet, in the state the run is in ---------- */
-function Sheet({ s }) {
-  const m = mode(s), sh = sheetOf(s), success = s.view === "success";
-  const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
-  const amount = success ? fmt.cash(s.paid || 0) : fmt.cash(s.balance);
-  const primary = success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames();
-  const secondary = success ? () => cashout.done() : () => cashout.close();
+/* ---------- the components, as the Figma page names them (its section "5 · Components") ----------
+   Each draws what it is given and knows nothing of the run, so the Storybook shows them one by one (storybook/stories/cashout/); the sheet
+   and the History below give them the run's state. A Figma property is a prop of the same meaning. */
+const nop = () => {};
+
+/** Pill: the small pill with an icon (Figma's Icon swap: the app has Icon/History). Style = Solid (green) or Glass (on the green hero).
+    off: it does not answer (while the sheet is cashing out). */
+export function Pill({ label, glass = false, icon = "history.svg", off = false, onClick = nop }) {
+  return html`<button type="button" class=${"co-pill" + (glass ? " co-pill-glass" : "")} aria-disabled=${off ? "true" : null} onClick=${off ? null : press(onClick)}><img src=${A(icon)} alt="" />${label}</button>`;
+}
+
+/** AmountHero: the balance card at the top of the sheet. State = Earned and Success (green, money) or Empty (navy, nothing yet); the
+    History pill (history: its label) on the one that has it. */
+export function AmountHero({ state, eyebrow, amount, sub, history, off = false, onHistory = nop }) {
+  return html`<section class=${"co-hero co-hero-" + state} aria-label=${eyebrow + " " + amount}>
+    <div class="co-hero-eyebrow">${eyebrow}</div>
+    <div class="co-hero-amount">${amount}</div>
+    ${sub && html`<div class="co-hero-sub">${sub}</div>`}
+    ${history && html`<div class="co-hero-slot"><${Pill} label=${history} glass off=${off} onClick=${onHistory} /></div>`}
+  </section>`;
+}
+
+/** InfoRow: the bulb and a line, its **bold** runs in bold */
+export function InfoRow({ text }) {
+  return html`<div class="co-info" role="note">
+    <div class="co-info-tile" aria-hidden="true"><img src=${A("tip-bulb.png")} alt="" /></div>
+    <p class="co-info-text">${bold(text)}</p>
+  </div>`;
+}
+
+/** Countdown, Size = Card: the time left (Time text, "3:14:03") under its caption; left is the same in seconds. The converting sheet's
+    hero. (Size = Inline, the clock alone in a line, is not drawn by the app.) */
+export function Countdown({ caption, time, left }) {
+  return html`<div class="co-count co-count-card" role="timer" aria-label=${caption + " " + time}>
+    <div class="co-count-caption">${caption}</div>
+    <time class="co-count-value" datetime=${"PT" + left + "S"}>${time}</time>
+  </div>`;
+}
+
+/** HistoryRow: a payout, its Date and Amount (text) and its Status: paid (green), pending (grey) or failed (red) */
+export function HistoryRow({ date, amount, status }) {
+  return html`<div class="co-list-row" role="listitem">
+    <div class="co-list-main"><span class="co-list-title">${date}</span><span class=${"co-list-meta is-" + STATUS[status]}>${FLOW.history.status[status]}</span></div>
+    <span class="co-list-amount">${amount}</span>
+  </div>`;
+}
+
+/** HistoryList: the payouts, newest first. paid: the amount of a payout just made (Figma's Payout just made), today's pending row on top. */
+export function HistoryList({ paid = null, entries = FLOW.history.entries }) {
+  const rows = (paid ? [{ date: FLOW.history.today, status: "pending", amount: paid }] : []).concat(entries);
+  return html`<div class="co-list" role="list">${rows.map((r, i) => html`<${HistoryRow} key=${i} date=${r.date} amount=${fmt.cash(r.amount)} status=${r.status} />`)}</div>`;
+}
+
+/** HistoryHeader: Back on the left, the title in the middle */
+export function HistoryHeader({ onBack = nop }) {
+  return html`<div class="co-hh">
+    <button type="button" class="co-back" onClick=${press(onBack)}>${FLOW.history.back}</button>
+    <h2 class="co-hh-title">${FLOW.history.title}</h2>
+  </div>`;
+}
+
+/** The sheet itself, white with its grabber, around a CashoutSheet or a HistorySheet. On the Home it also has its place and its slide
+    (layer: cox-sheet). */
+export function SheetFrame({ label, layer = false, children }) {
+  return html`<section class=${"co-sheet" + (layer ? " cox-sheet" : "")} role="dialog" aria-modal="true" aria-label=${label}>
+    <div class="co-grabber" aria-hidden="true"></div>
+    ${children}
+  </section>`;
+}
+
+/** CashoutSheet: what the sheet holds. State = Earned (the money: Cash out), Pending (the Countdown card while the last payout converts),
+    Empty (nothing yet: Play games) or Success (the money on its way: Done, its one button); limit: the cap's message (Figma's Limit message), on Earned.
+    The words are the flow's (FLOW.sheets[state]); amount, time and left, and convert (the Home's "Convert in", "3h 45m") are given.
+    cashing: Cash out spins and the rest does not answer. */
+export function CashoutSheet({ state, limit = false, amount, time, left, convert, cashing = false, onHistory = nop, onPrimary = nop, onSecondary = nop }) {
+  const sh = FLOW.sheets[state];
   return html`<div class="cox-body co-anim-fade">
-    ${m === "pending" ? html`<${Converting} s=${s} eyebrow=${sh.eyebrow} />` : html`<section class=${"co-hero co-hero-" + HERO[m]} aria-label=${sh.eyebrow + " " + amount}>
-      <div class="co-hero-eyebrow">${sh.eyebrow}</div>
-      <div class="co-hero-amount">${amount}</div>
-      ${sh.sub && html`<div class="co-hero-sub">${sh.sub}</div>`}
-      ${sh.history && html`<div class="co-hero-slot"><button type="button" class="co-pill co-pill-glass" aria-disabled=${s.cashing ? "true" : null} onClick=${s.cashing ? null : press(() => cashout.history())}><img src=${A("history.svg")} alt="" />${FLOW.historyPill}</button></div>`}
-    </section>`}
-    ${sh.info && html`<div class="co-info" role="note">
-      <div class="co-info-tile" aria-hidden="true"><img src=${A("tip.png")} alt="" /></div>
-      <p class="co-info-text">${bold(FLOW.info.replace("{convert}", hm(convert)))}</p>
-    </div>`}
-    ${m === "limit" && !success && html`<div class="co-msg co-msg-danger" role="alert">${ALERT}<span>${FLOW.limit}</span></div>`}
+    ${state === "pending" ? html`<${Countdown} caption=${sh.eyebrow} time=${time} left=${left} />` : html`<${AmountHero} state=${state} eyebrow=${sh.eyebrow} amount=${amount} sub=${sh.sub} history=${sh.history && FLOW.historyPill} off=${cashing} onHistory=${onHistory} />`}
+    ${sh.info && html`<${InfoRow} text=${FLOW.info.replace("{convert}", convert)} />`}
+    ${limit && html`<div class="co-msg co-msg-danger" role="alert">${ALERT}<span>${FLOW.limit}</span></div>`}
     <div class="co-sheet-actions">
-      <button type="button" class="co-btn co-btn-filled co-btn-full" disabled=${s.cashing} aria-busy=${s.cashing ? "true" : null} onClick=${press(primary)}>
-        ${s.cashing ? html`<span class="co-spinner" aria-hidden="true"></span>${FLOW.cashing}` : sh.primary}
+      <button type="button" class="co-btn co-btn-filled co-btn-full" disabled=${cashing} aria-busy=${cashing ? "true" : null} onClick=${press(onPrimary)}>
+        ${cashing ? html`<span class="co-spinner" aria-hidden="true"></span>${FLOW.cashing}` : sh.primary}
       </button>
-      <button type="button" class="co-btn" aria-disabled=${s.cashing ? "true" : null} onClick=${s.cashing ? null : press(secondary)}>${sh.secondary}</button>
+      ${sh.secondary && html`<button type="button" class="co-btn" aria-disabled=${cashing ? "true" : null} onClick=${cashing ? null : press(onSecondary)}>${sh.secondary}</button>`}
     </div>
   </div>`;
 }
 
-// the converting sheet's hero: the design system's Countdown card, counting down every second
-function Converting({ s, eyebrow }) {
-  const now = useNow(true), left = waitLeft(s, now), text = clock(left);
-  return html`<div class="co-count co-count-card" role="timer" aria-label=${eyebrow + " " + text}>
-    <div class="co-count-caption">${eyebrow}</div>
-    <time class="co-count-value" datetime=${"PT" + left + "S"}>${text}</time>
-  </div>`;
-}
-
-/* ---------- the History: HistoryHeader over HistoryList ---------- */
-function History({ s }) {
-  const h = FLOW.history;
-  const rows = (s.paid ? [{ date: h.today, status: "pending", amount: s.paid }] : []).concat(h.entries);
+/** HistorySheet: what the sheet holds on the History, HistoryHeader over HistoryList */
+export function HistorySheet({ paid = null, onBack = nop }) {
   return html`<div class="cox-body co-anim-fade">
-    <div class="co-hh">
-      <button type="button" class="co-back" onClick=${press(() => cashout.back())}>${h.back}</button>
-      <h2 class="co-hh-title">${h.title}</h2>
-    </div>
-    <div class="co-list" role="list">${rows.map((r, i) => html`<div class="co-list-row" role="listitem" key=${i}>
-      <div class="co-list-main"><span class="co-list-title">${r.date}</span><span class=${"co-list-meta is-" + STATUS[r.status]}>${h.status[r.status]}</span></div>
-      <span class="co-list-amount">${fmt.cash(r.amount)}</span>
-    </div>`)}</div>
+    <${HistoryHeader} onBack=${onBack} />
+    <${HistoryList} paid=${paid} />
   </div>`;
+}
+
+/* ---------- the run's sheet: CashoutSheet in the state the run is in ---------- */
+function Sheet({ s }) {
+  const m = mode(s), success = s.view === "success";
+  const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
+  const now = useNow(m === "pending"), left = waitLeft(s, now);   // the converting clock, every second
+  return html`<${CashoutSheet} state=${m === "limit" ? "earned" : m} limit=${m === "limit"} amount=${fmt.cash(success ? s.paid || 0 : s.balance)}
+    time=${clock(left)} left=${left} convert=${hm(convert)} cashing=${s.cashing}
+    onHistory=${() => cashout.history()} onPrimary=${success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames()}
+    onSecondary=${() => cashout.close()} />`;
 }

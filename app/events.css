@@ -4,32 +4,34 @@
    wide in Figma, the Leaderboard 1080. Pieces are placed with the numbers Figma gives (--x --y --w --h, and --fs for text: .f and .t in
    home.css). The tabs at the bottom are the Home's (.hm-tabs), with their own --u.
 
-   The colours are the Figma variables "Events and Leaderboard/Color", each under its code syntax (screen/band is --s-band);
-   tools/figma_home_sync.py check keeps the two the same. */
+   The colours are the shared palette (palette.css, --p-...), as in Figma. --s-band is the band's colour, set by the screen it is on (Events
+   and the Leaderboard here, Tasks and the Money Safe in tasks.css). */
 
 .screen.fig {
   max-width: 560px; margin-inline: auto;
   container-type: inline-size;
   display: flex; flex-direction: column; overflow: hidden;
-  --s-page: var(--p-grey-50); --s-ink: var(--p-navy-350); --s-band: var(--p-blue-550);
-  background: var(--s-page); color: var(--s-ink);
+  --s-band: var(--p-blue-550);
+  background: var(--p-grey-50); color: var(--p-navy-350);
   font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); font-weight: 500;
 }
 .screen.fig img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
-.screen.ev { --u: calc(100cqw / 1074); --ev-card: var(--p-blue-650); --ev-soon: var(--p-blue-300); --ev-pill: var(--p-pink-500); }
+.screen.ev { --u: calc(100cqw / 1074); }
 .screen.ld { --u: calc(100cqw / 1080); }
-.fig .clock { display: block; fill: currentColor; }
+.clock { display: block; fill: currentColor; }
 
-/* the title: Baloo, white, a 5 px gradient stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how) */
+/* the title: Baloo, white, a 5 px black stroke outside the letters and a hard shadow 4 px down (ui/screen-head.js says how). Figma's lines
+   are 82 apart, each in a box 113 tall (Baloo 72's own line height): a CSS line 82 tall puts the letters where Figma's are when the text
+   starts (113 - 82) / 2 = 15.5 below Figma's y */
 .head-title {
-  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
-  font: 800 calc(72 * var(--u)) / var(--lh) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
-  letter-spacing: calc(-.72 * var(--u)); color: var(--p-white); white-space: nowrap; pointer-events: none;
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc((var(--y) + 15.5) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0;
+  font: 800 calc(72 * var(--u)) / calc(82 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+ color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
 .head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }
-/* the gradient, with Figma's 20% black over it: navy/200 > navy/350, cyan/250 > cyan/500, the top of the letters about 80% of the way to it */
-.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: linear-gradient(164deg, var(--p-cyan-550) 8%, var(--p-navy-350) 82%); -webkit-background-clip: text; background-clip: text; }
+/* the stroke: Figma's black over its gradient (navy/200 to cyan/350), which it hides */
+.head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: var(--p-black); -webkit-background-clip: text; background-clip: text; }
 
 /* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
 .band { position: absolute; left: calc(-15 * var(--u)); top: calc(433 * var(--u)); width: calc(1113 * var(--u)); height: calc(118 * var(--u)); background: var(--s-band); color: var(--p-white); }
@@ -49,7 +51,7 @@
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }
-.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--ev-card); color: var(--p-white); }
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--p-blue-650); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
 /* August, the Treasure Trove: the Home event banner's pictures, its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.
@@ -58,9 +60,9 @@
 
 /* July, the Lucky Draw */
 .ev-art.jul { background: radial-gradient(calc(658.7 * var(--u)) calc(281 * var(--u)) at 50% 50%, var(--p-purple-500), var(--p-purple-600) 50%, var(--p-purple-600)); }
-.ev-pill { border-radius: calc(107 * var(--u)); background: var(--ev-pill); }   /* Get more tickets */
+.ev-pill { border-radius: calc(107 * var(--u)); background: var(--p-pink-500); }   /* Get more tickets */
 .ev-x2 { border-radius: calc(72 * var(--u)); background: var(--p-purple-800); }
-.ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); letter-spacing: calc(-.62 * var(--u)); }
+.ev-art .ev-x2-text { font-weight: 700; color: var(--p-white); }
 
 /* ---------- the pictures that move, while the screen is in front (.go), never with reduced motion ----------
    The Lucky Draw tickets are drawn every few seconds: a crouch, a jump with a full flip, a landing with a squash and a wobble; as they
@@ -102,5 +104,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
-.ev-art.soon { background: var(--ev-soon); color: var(--p-white); }
+.ev-art.soon { background: var(--p-blue-300); color: var(--p-white); }
 .ev-art.soon .t { font-weight: 500; line-height: calc(50 * var(--u)); }

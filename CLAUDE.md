@@ -27,10 +27,10 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
 ## Figma: colours and type
 
 - Every colour comes from the library (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
-  UI colours use the semantic variables of their screen (`Home/Color`, `Events and Leaderboard/Color`, ...), which point at the shared
-  palette; anything else uses the palette directly. If a colour is missing, add it to the library rather than leaving it loose.
+  Every layer uses the shared palette (`Palette`) directly: there are no screen colour sets (no `Home/Color` and the like). Choose from
+  the palette; add a colour to it only when a new feature's new state needs one it does not have, never a loose one.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
-- Dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of the
+- Dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
   only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `48`, `52`, `60`, `72`, `100` for titles
@@ -44,7 +44,7 @@ step. A new or changed component gets its story in `storybook/stories/` (title =
   `python3 tools/figma_home_sync.py check` fails on a size off its weight's scale.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
-  (`python3 tools/figma_home_sync.py check`).
+  (`python3 tools/figma_home_sync.py check`). The app writes a palette colour as Figma names it: `navy/350` is `var(--p-navy-350)`.
 
 ## Figma and the app
 

@@ -2,7 +2,7 @@
    Each is a Figma component in the section "Onboarding components" (page "Home · Components and screen"), with the same properties:
    Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount), Pill (Show time, Time), Starburst (Word)
    and TwoX (2X COINS). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
-   and the Home's colours --h-ob-... (the Figma variables home/onboarding/...). Their styles are in app/onboarding.css. */
+   and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
 import { html } from "../../vendor/htm-preact.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { MISSIONS } from "../core/onboarding.js";
