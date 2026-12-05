@@ -106,7 +106,7 @@ export function Missions({ onTasks, onSafe, onSpin }) {
 export function Ad({ onOpen }) {
   return html`<button class="hm-btn hm-sec hm-ad" aria-label="Watch a video and get 50,000 coins" onClick=${press(onOpen)}>
     <img class="fill" src=${A("ad-bg.webp")} alt="" />
-    <img class="f" style="--x:526.1;--y:157.8;--w:403.5;--h:134" src=${A("ad-50000.webp")} alt="" />
+    <img class="f" style="--x:614.2;--y:191.2;--w:317.5;--h:93" src=${A("ad-50000.webp")} alt="" />
     <img class="f" style="--x:924;--y:159;--w:114;--h:134" src=${A("coin.webp")} alt="" />
   </button>`;
 }

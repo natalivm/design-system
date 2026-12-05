@@ -15,7 +15,7 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 | `dyc-check.svg`, `goal-timer.svg` | the check and the clock in `31486:4941` (the day circles are drawn in CSS from the Figma variables `home/surface/day-off` and `day-done`, see `.hm-goal .day`). A colour baked into one of these pictures (the clock is `#053183`) changes only when the picture is exported again |
 | `coin.webp`, `cash.webp` | the coin and the cash picture used all over the Home |
 | `m-tasks.webp`, `m-safe.webp`, `m-wheel.webp` | the pictures in the three tiles (`31486:5097`) |
-| `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out) |
+| `ad-bg.webp`, `ad-50000.webp` | `31486:6758`, `31486:6759` (cut out); the "50,000" now from Home/Ad banner's `31503:1048` (Baloo, `Display/100`), at twice its size |
 | `tab-*.svg` | the four tab icons, drawn as masks in the tab's colour: home and profile from `31486:5869`, the trophy (`tab-events.svg`) and the star (`tab-leaders.svg`) from the tab bar of the Events frame (`31658:115485`), which gave Events the trophy and the Leaderboard the star |
 | `recent-1..4.webp`, `title-icon.png` | the Keep Playing tiles (`31486:6779` ...) and the controller icon (`31486:6918`) |
 | `game-1..7.webp`, `logo-bsp.webp` | the seven game cards in `31486:6916` (art only) and the Ball Sort logo |

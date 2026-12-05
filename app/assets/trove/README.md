@@ -6,7 +6,7 @@ From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components 
 
 | File | Figma node |
 |---|---|
-| `banner.webp` | "banner" (`31705:120506`): the forest, the pot of gold and the title, 1080 x 550 (the export's grey in the frame's rounded top corners filled from the picture below) |
+| `banner.webp` | "banner" in Trove/Header (`31712:2407`): the forest, the pot of gold and the title "The $4,000 Treasure Trove" (Baloo, `Display/52`, `/100`, `/72`), 1080 x 550 |
 | `info-bg.svg` | "bg" (`31705:120516`), the green hills under "Your Emeralds", turned over as the design has it |
 | `leaves-1.svg`, `leaves-2.svg` | `31705:120517`, `31705:120520` |
 | `box.webp` | the mystery box's source picture with Figma's crop (`31705:120483`, 415 x 336); the August card on Events uses it too, turned 5.25 degrees |

@@ -183,7 +183,7 @@
       "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
       "props": {},
       "layers": [
-        {"k": "text", "name": "50,000", "chars": "50,000", "font": "QUARTZO Light", "size": 140, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [531, 161, 400, 140]}
+        {"k": "text", "name": "50,000", "chars": "50,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [613, 152.5, 318, 157]}
       ]
     },
     "Home/Top strip": {
@@ -641,9 +641,10 @@
       "layers": [
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 550]},
         {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 678]},
-        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "QUARTZO Regular", "size": 124.4644546508789, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [13, 128.7, 556.6, 130.7]},
-        {"k": "text", "name": "TreasurRe Trove", "chars": "TreasurRe\nTrove", "font": "QUARTZO Regular", "size": 69.14691925048828, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 234.5, 531.7, 134.1]},
-        {"k": "text", "name": "The", "chars": "The", "font": "QUARTZO Regular", "size": 55.317535400390625, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [154.1, 43, 275.2, 134.1]},
+        {"k": "text", "name": "$4,000", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [13, 106.5, 556.6, 157]},
+        {"k": "text", "name": "Treasure", "chars": "Treasure", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 212.5, 531.7, 113]},
+        {"k": "text", "name": "Trove", "chars": "Trove", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [25.4, 272.5, 531.7, 113]},
+        {"k": "text", "name": "The", "chars": "The", "font": "Baloo Regular", "size": 52, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [154.1, 62, 275.2, 82]},
         {"k": "shape", "name": "Vector 1986", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [-10, 699, 58, 49]},
         {"k": "shape", "name": "Vector 1989", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [48, 724, 58, 27]},
         {"k": "shape", "name": "Vector 1987", "fill": "var:trove/page #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [977, 694.7, 71.3, 72.9]},

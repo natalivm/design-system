@@ -32,7 +32,7 @@ from it, or writing them back to Figma, follow these rules. They are also in `de
   inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
 - Every text layer uses a text style from the library. Use the few standard sizes of the type scale (28, 36, 42, 48, 52, 60, 72, 82,
   100), not one-off sizes. Plus Jakarta Sans comes in two weights only: Medium (500) for running text and Bold (700) for
-  emphasis; no Regular, SemiBold, ExtraBold or italic.
+  emphasis; no Regular, SemiBold, ExtraBold or italic. Titles and big numbers are Baloo, on the `Display` styles; QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of the scale, never one in between or a new one. Every time a feature is added
   or changed, unify its type, in Figma and in the app: every text on a text style of the scale, Plus Jakarta Sans only Medium or Bold,
   and the app's sizes (`--fs`, `font-size: calc(N * var(--u))`) on the scale too. `python3 tools/figma_home_sync.py check` fails on a

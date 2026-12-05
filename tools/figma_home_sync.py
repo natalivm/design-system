@@ -176,18 +176,19 @@ def check():
 
 def check_type(snap):
     """every text on the type scale: in Figma (the snapshot's text layers) and in the app's Figma-sized screens (--fs: N in the markup and
-    the CSS, font-size / font: calc(N * var(--u)) in the stylesheets). The titles still in QUARTZO are pictures in the app and the tools
-    cannot load that font, so they are listed apart, not counted."""
-    bad, quartzo, sizes = 0, [], 0
+    the CSS, font-size / font: calc(N * var(--u)) in the stylesheets). QUARTZO is gone from the file (Baloo replaced it): a text in it
+    fails too."""
+    bad, sizes = 0, 0
     for cname, comp in sorted(snap["components"].items()):
         for layer in comp["layers"]:
             if layer["k"] != "text" or not isinstance(layer.get("size"), (int, float)):
                 continue
             size = round(layer["size"], 2)
-            if size in SCALE:
-                continue
             if str(layer.get("font", "")).startswith("QUARTZO"):
-                quartzo.append(f"{cname} '{layer['chars'][:20]}' {size:g}")
+                print(f"FONT     {cname}: '{layer['chars'][:30]}' is in QUARTZO, which Baloo replaced (a Display style)")
+                bad += 1
+                continue
+            if size in SCALE:
                 continue
             print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {size:g}, not a size of the scale {sorted(SCALE)} (Figma)")
             bad += 1
@@ -203,8 +204,6 @@ def check_type(snap):
                     bad += 1
     if not bad:
         print(f"Every text size is on the scale: the Figma components and {sizes} sizes in the app.")
-    if quartzo:
-        print("Still in QUARTZO (pictures in the app; the font cannot be loaded by the tools, so the designer sets their size): " + "; ".join(quartzo))
     return bad
 
 
