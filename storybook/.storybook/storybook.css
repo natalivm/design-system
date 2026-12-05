@@ -1,0 +1,12 @@
+/* The app's styles.css is for its full-screen frame (the page does not scroll, it is green); the Storybook's pages scroll and are light. */
+html, body { height: auto; overflow: auto; background: #fff; color: #053183; -webkit-user-select: text; user-select: text; }
+/* a .screen fills the app's frame (absolute); here it is a box of its own, as wide as the toolbar says */
+.sb-frame.screen.home { position: relative; inset: auto; max-width: none; margin: 0; display: block; padding: calc(24 * var(--u)) 0; }
+.sb-frame.sb-screen { padding: 0; display: flex; overflow: hidden; }
+/* a part placed with Figma numbers, on a box of its Figma size */
+.sb-stage { position: relative; width: calc(var(--sw) * var(--u)); height: calc(var(--sh) * var(--u)); margin: 0 auto; }
+.sb-stage > .ob-card { animation: none; }
+/* the band sits under a header in the app (top 433); on its own stage it is at the top */
+.sb-stage > .band { top: 0; }
+/* the app's overlay covers its frame; here it covers the page, for a toast */
+#overlay { position: fixed; z-index: 10; }

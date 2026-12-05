@@ -26,6 +26,16 @@ jobs:
         run: python3 tools/build.py --check
       - name: Build the site into dist/
         run: python3 tools/build.py --site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - name: Build the Storybook into dist/storybook/
+        working-directory: storybook
+        run: |
+          npm ci
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Units and placing" />
+
+# Units and placing
+
+The app is drawn in **Figma pixels**, so a number read in Figma's inspector goes into the code as it is.
+
+## One Figma pixel: `--u`
+
+A screen is 1074 Figma pixels wide. The screen is a CSS container and sets
+
+```css
+.screen.home { container-type: inline-size; --u: calc(100cqw / 1074); }
+```
+
+so `calc(N * var(--u))` is N Figma pixels, at any phone width. Everything scales together and keeps Figma's proportions; the
+toolbar's **Width** shows the same screen as a phone (412 px) or at Figma's own size (1074 px).
+
+## Placing a part: `.f`, `.t` and `at()`
+
+A part is placed with the numbers Figma gives, **relative to its component's frame**:
+
+```css
+.f { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+     width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }   /* a box */
+.t { /* the same, for a text */ font-size: calc(var(--fs) * var(--u)); }
+```
+
+```js
+// at(x, y, w, h, fs) writes those numbers (app/src/ui/onboarding-parts.js)
+html`<span class="t ob-title" style=${at(42, 32, null, null, 42)}>Complete your tasks</span>`
+```
+
+A size not given is the content's own. The numbers are Figma's, unrounded: no conversion and no grid.
+
+## A component's own size
+
+A component is as big as its Figma frame: the onboarding card is 1038 wide, the task button 307 × 91. The Storybook draws a placed part
+on a stage of its Figma size (`parameters.stage`), on the purple card when it sits on one in the app.
+
+## Colours and type use the same system
+
+Colours are the screen's custom properties (`var(--h-ob-card)`), never a hex (**Foundations/Colours**). Sizes are on the type scale
+(**Foundations/Type**).

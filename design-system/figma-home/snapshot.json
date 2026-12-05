@@ -1037,7 +1037,7 @@
     },
     "Onboarding/Card": {
       "id": "31830:5442", "size": [1038, 342],
-      "code": "Card() in app/src/screens/onboarding-ui.js; .ob-card in app/onboarding.css",
+      "code": "Card() in app/src/ui/onboarding-parts.js; .ob-card in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/card #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 342]}
@@ -1045,7 +1045,7 @@
     },
     "Onboarding/Dots": {
       "id": "31830:5443", "size": [223, 57],
-      "code": "Dots() in app/src/screens/onboarding-ui.js; .ob-dots in app/onboarding.css (the 1, 2, 3's: .ob-dots.big); the check app/assets/onboarding/check.webp",
+      "code": "Dots() in app/src/ui/onboarding-parts.js; .ob-dots in app/onboarding.css (the 1, 2, 3's: .ob-dots.big); the check app/assets/onboarding/check.webp",
       "props": {"Task 1": false, "Task 2": false, "Task 3": false},
       "layers": [
         {"k": "shape", "name": "Dot 1", "fill": "var:home/onboarding/dot #440792", "stroke": "var:home/onboarding/dot-rim #6b0ce5", "weight": 4.5, "radius": 0, "box": [0, 0, 57, 57]},
@@ -1055,7 +1055,7 @@
     },
     "Onboarding/Video icon": {
       "id": "31830:5461", "size": [56.1, 36.6],
-      "code": "VideoIcon() in app/src/screens/onboarding-ui.js; .ob-vid in app/onboarding.css",
+      "code": "VideoIcon() in app/src/ui/onboarding-parts.js; .ob-vid in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [0, 0, 56.1, 36.6]}
@@ -1063,7 +1063,7 @@
     },
     "Onboarding/Coin": {
       "id": "31830:5470", "size": [63.5, 94.6],
-      "code": "the Home's coin, app/assets/home/top-coin.png, in Coins() in app/src/screens/onboarding-ui.js",
+      "code": "the Home's coin, app/assets/home/top-coin.png, in Coins() in app/src/ui/onboarding-parts.js",
       "props": {},
       "layers": [
         {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [17.7, 0, 30, 94]},
@@ -1072,7 +1072,7 @@
     },
     "Onboarding/Pill": {
       "id": "31831:5505", "size": [648, 102],
-      "code": "Pill() in app/src/screens/onboarding-ui.js (plain, or with time: the clock and the time); .ob-pill, .ob-pill.timed, .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
+      "code": "Pill() in app/src/ui/onboarding-parts.js (plain, or with time: the clock and the time); .ob-pill, .ob-pill.timed, .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
       "props": {"Time": "15 min", "Show time": true},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/pill #f5f4f4", "stroke": "", "weight": 0, "radius": 51, "box": [0, 0, 648, 102]},
@@ -1117,7 +1117,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Card": {
       "id": "31831:5441", "size": [307, 91],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
@@ -1126,7 +1126,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Big": {
       "id": "31831:5448", "size": [324, 107],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
@@ -1135,7 +1135,7 @@
     },
     "Onboarding/Button / Tone=Go, Size=Popup": {
       "id": "31831:5455", "size": [817, 184],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/go #1154d0", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
@@ -1144,7 +1144,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Card": {
       "id": "31831:5462", "size": [307, 91],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
@@ -1153,7 +1153,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Big": {
       "id": "31831:5469", "size": [324, 107],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
@@ -1162,7 +1162,7 @@
     },
     "Onboarding/Button / Tone=Claim, Size=Popup": {
       "id": "31831:5476", "size": [817, 184],
-      "code": "Button() in app/src/screens/onboarding-ui.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
+      "code": "Button() in app/src/ui/onboarding-parts.js (the welcome reward's: .claim-now in Reward()); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:home/onboarding/claim #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
@@ -1171,7 +1171,7 @@
     },
     "Onboarding/Coins": {
       "id": "31831:5484", "size": [239.5, 94.6],
-      "code": "Coins() in app/src/screens/onboarding-ui.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin)",
+      "code": "Coins() in app/src/ui/onboarding-parts.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin)",
       "props": {"Amount": "1000"},
       "layers": [
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:home/onboarding/ink #053183", "box": [0, 9.3, 152, 76]},
@@ -1182,7 +1182,7 @@
     },
     "Onboarding/Starburst": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "Starburst() in app/src/screens/onboarding-ui.js; .ob-star in app/onboarding.css",
+      "code": "Starburst() in app/src/ui/onboarding-parts.js; .ob-star in app/onboarding.css",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:home/onboarding/text #ffffff", "box": [32.5, 78.9, 235, 132.3]}
@@ -1190,7 +1190,7 @@
     },
     "Onboarding/2X coins": {
       "id": "31831:5524", "size": [333, 129],
-      "code": "TwoX() in app/src/screens/onboarding-ui.js; .ob-2x in app/onboarding.css",
+      "code": "TwoX() in app/src/ui/onboarding-parts.js; .ob-2x in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 82, "fill": "GLINEAR[var:home/onboarding/gold #ffed26 0, var:home/onboarding/gold-deep #faa83e 100]", "box": [0, 0, 93, 129]},
