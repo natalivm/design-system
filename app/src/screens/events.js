@@ -3,9 +3,9 @@
    calendar under the "Exclusive Events" title, and one card a month scrolling under them; the tabs at the bottom (ui/tab-bar.js).
    events.css says how it is sized (Figma pixels, like the Home).
 
-   August is the $4,000 Treasure Trove: its card opens the event's page (screens/trove.js); it counts to the same start as the Home's
-   event banner ("event" in core/clock.js). July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
-   August card hops now and then and the Lucky Draw tickets float (events.css). When the screen is in place the three cards come up and
+   August is the $4,000 Treasure Trove, drawn with the Home event banner's pictures and emerald bar: its card opens the event's page
+   (screens/trove.js); it counts to the same start as the banner ("event" in core/clock.js). July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
+   August card hops now and then; the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered } from "../ui/kit.js";
@@ -13,12 +13,12 @@ import { soon } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { HeadTitle, ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
+import { EmeraldBar } from "../ui/emerald-bar.js";
 
 const A = (f) => "assets/events/" + f;
-const T = (f) => "assets/trove/" + f;
+const H = (f) => "assets/home/" + f;
 
 // the arrow at the bottom right of a card (Figma "icon_back", turned round)
-export const Chevron = ({ style }) => html`<svg class="f" style=${style} viewBox="0 0 80 80" aria-hidden="true"><path d="M27.5 11 60 40 27.5 68.5" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 
 // the row over a card (Figma "Events/Month row"): the calendar, the month and, on the right, when
 function Row({ month, children }) {
@@ -31,20 +31,16 @@ function Row({ month, children }) {
 
 function August({ onOpen }) {
   const left = useRemaining("event", 60);
+  // the Home event banner's pictures and its emerald bar (ui/emerald-bar.js), laid out in the card's 1038 x 415 (Figma: the banner's
+  // content moved 5 right and 48.5 up); the box hops as on the banner (.box-hop, trove.css)
   return html`<section class="ev-card enter" style="--i:0">
     <${Row} month="August"><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
-    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
-      <span class="f ev-box-shadow" style="--x:57;--y:323;--w:277;--h:33"></span>
-      <span class="f ev-box" style="--x:30;--y:79.9;--w:315.5;--h:255.7"><img src=${T("box.webp")} alt="" /></span>
-      <img class="f ev-shade" style="--x:544.5;--y:52.7;--w:81;--h:41" src=${A("aug-the.svg")} alt="" />
-      <img class="f ev-shade" style="--x:425.9;--y:73.1;--w:315;--h:116" src=${A("aug-4000.svg")} alt="" />
-      <img class="f" style="--x:764.2;--y:85.7;--w:225;--h:98" src=${A("aug-trove.svg")} alt="" />
-      <span class="t c ev-more" style="--x:470;--y:209;--w:450;--fs:48">Get  more emeralds</span>
-      <span class="f ev-track" style="--x:477;--y:313.8;--w:420;--h:59.5"></span>
-      <span class="f ev-fill" style="--x:477;--y:314;--w:220;--h:59"></span>
-      <span class="t c ev-count" style="--x:573;--y:317;--w:253.9;--fs:40">1000 /  2000</span>
-      <img class="f" style="--x:411;--y:289;--w:129.5;--h:109" src=${T("emerald.webp")} alt="" />
-      <${Chevron} style="--x:925;--y:299;--w:80;--h:80" />
+    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
+      <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
+      <img class="f" style="--x:94.77;--y:36.5;--w:330.32;--h:262" src=${H("banner-title.webp")} alt="" />
+      <span class="f box-hop" style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>
+      <${EmeraldBar} x=${485} y=${293.5} />
+      <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>
     </button>
   </section>`;
 }
@@ -57,13 +53,13 @@ function July() {
       <p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48"><${Countdown} id="july" /></p>
     <//>
     <button class="hm-btn ev-art jul" aria-label=${`Lucky Draw: win real rewards, get more tickets, two times. Ends in ${words(left)}.`} onClick=${press(soon("Lucky Draw"))}>
-      <img class="f" style="--x:431.3;--y:91.6;--w:500;--h:69" src=${A("jul-title.svg")} alt="" />
-      <span class="t c ev-line" style="--x:413;--y:198;--w:533;--fs:48">Win real rewards!</span>
-      <span class="t c ev-line" style="--x:407;--y:267;--w:533;--fs:48">Get more tickets</span>
-      <img class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320" src=${A("jul-tickets.webp")} alt="" />
+      <span class="t c" style="--x:407;--y:72;--w:533;--fs:48">Win real rewards!</span>
+      <img class="f" style="--x:427.8;--y:150.9;--w:523.4;--h:91.8" src=${A("jul-title.webp")} alt="" />
+      <span class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320"><img src=${A("jul-tickets.webp")} alt="" /><i class="ev-shine"></i></span>
       <span class="f ev-x2" style="--x:142;--y:288;--w:199;--h:91"></span>
-      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:62">x2</span>
-      <${Chevron} style="--x:925;--y:299;--w:80;--h:80" />
+      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:60">x2</span>
+      <span class="f ev-pill" style="--x:446;--y:272;--w:494;--h:104"></span>
+      <span class="t c bold" style="--x:497;--y:288;--w:391;--fs:48">Get more tickets</span>
     </button>
   </section>`;
 }

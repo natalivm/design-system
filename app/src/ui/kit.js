@@ -8,6 +8,10 @@ export const BackIcon = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><
 // a button that ticks under the finger (on a phone that can)
 export const press = (fn) => (e) => { tick(); fn(e); };
 
+// the way back on a pushed screen with no tab bar (the Treasure Trove, Tasks, the Money Safe): the Back disc in the top-left corner, over
+// the picture (.scr-back in styles.css)
+export const BackButton = ({ nav }) => html`<button class="disc scr-back" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>`;
+
 // settles once the launch splash (index.html, ended in main.js) has faded out: #app gets "launched" when the fade starts, and the fade is
 // 0.4 s. At once when there is no splash left (it is removed after its fade), and never more than 0.5 s after the fade starts.
 let splashGone = null;

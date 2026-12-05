@@ -147,7 +147,7 @@ struct BoostPopup: View {
                     .frame(width: 300)
                     .shadow(color: Color(red: 60 / 255, green: 10 / 255, blue: 0).opacity(0.35), radius: 9, y: 10)
                 Text(state == .progress ? "So far you’ve earned" : "You’ve earned")
-                    .font(.ds(.popupBody).weight(.semibold))
+                    .font(.ds(.popupBody).weight(.bold))
                     .padding(.top, 12)
                 Text("5,000")
                     .font(.ds(.buttonLarge))

@@ -45,9 +45,9 @@ export function MissionCard() {
       <img class="fox" src=${A("fox.webp")} alt="" />
       <span class="timer"><img src=${A("clock.svg")} alt="" />${FLOW.card.chip}</span>
       <h3 class="head" aria-label=${title.join(" ")}>
-        <span class="t ttl out" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
-        <span class="t ttl cy" style="--x:244;--y:50;--fs:54">${title[0]}<br />${title[1]}</span>
-        <span class="t ttl wh" style="--x:244;--y:49;--fs:54">${title[0]}<br />${title[1]}</span>
+        <span class="t ttl out" style="--x:244;--y:50;--fs:52">${title[0]}<br />${title[1]}</span>
+        <span class="t ttl cy" style="--x:244;--y:50;--fs:52">${title[0]}<br />${title[1]}</span>
+        <span class="t ttl wh" style="--x:244;--y:49;--fs:52">${title[0]}<br />${title[1]}</span>
       </h3>
       <span class="dots" aria-label=${done + " of 3 missions done"}>${[0, 1, 2].map((i) => html`<i class=${i < done ? "on" : ""} key=${i}>${CHECK}</i>`)}</span>
       <span class="all"><img src=${H("coin.webp")} alt="" />${FLOW.card.complete}</span>

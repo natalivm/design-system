@@ -56,7 +56,7 @@ struct PopupScaffold<Content: View>: View {
         .overlay(alignment: .bottom) {
             if let dismissLabel {
                 Button(dismissLabel, action: onDismiss)
-                    .font(.ds(.buttonLarge).weight(.semibold))
+                    .font(.ds(.buttonLarge).weight(.bold))
                     .foregroundStyle(Color.onAccent)
                     .underline()
                     .frame(minHeight: Size.hitTarget)

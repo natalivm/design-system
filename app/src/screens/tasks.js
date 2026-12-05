@@ -1,20 +1,22 @@
 /* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
-   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header, Money Safe/Header; a screen per state in the section of
-   screens next to it, from the designer's frames "tasks" and "money safe"). Both open from their tiles on the Home; back is the Home.
+   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money Safe/Header with
+   its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the section of screens next to it, from the designer's frames "tasks" and "money
+   safe"). Both open from their tiles on the Home; Back, in the top-left corner, is the Home.
 
    They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
    the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts
    levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots, with +300k for all of them; the Money Safe pays
    gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). When the screen is in place the cards
-   come up and fade in one after another, as on Events; the header and the band stay still.
+   come up and fade in one after another, as on Events; the header and the band stay still, but for the Money Safe's safe (its own
+   picture, cut out of the header's): it lands with a little squash, then wiggles every few seconds (tasks.css).
 
-   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). The design has
-   only the first one, so the rest are filled in here: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
-   on Tasks the next dot gets its tick, and when the five are done every card is done and the band says so; on the Money Safe each task
+   The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress` below). Figma keeps
+   three states of each (none done, two done, all done); the app draws every step between: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
+   on Tasks a dot gets its tick for each, and when the five are done the band says so; on the Money Safe each task
    is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
    jumps to any of them (main.js). */
 import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
-import { press, useEntered } from "../ui/kit.js";
+import { press, useEntered, BackButton } from "../ui/kit.js";
 import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
 
@@ -40,8 +42,8 @@ const SCREENS = {
   safe: {
     cls: "tk-safe", title: ["Money Safe"], at: [52, 315, 490], picture: "header-safe.webp", h: 551, first: 621, unit: "gem",
     list: [
-      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true, purple: true }),
-      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true, purple: true }),
+      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
+      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
       task("water", "Win 1 game", "Water Sort", "1"),
       task("connect", "Use 1 bonus roll", "Domino", "1"),
       task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
@@ -50,16 +52,16 @@ const SCREENS = {
 };
 
 /* ---------- how far the player is: the tasks finished on each screen, in the order they were played ----------
-   Tasks starts with one of its five dots done (as the design has it) and counts one more for each task; the Money Safe starts at 5 of 10
-   gems and adds one for each. Kept while the app is open. */
+   Both start with no task done: Tasks ticks one of its five dots for each task; the Money Safe starts at 5 of 10 gems and adds one for
+   each. Kept while the app is open. */
 const DOTS = 5, GEMS = 10;
 const state = { tasks: [], safe: [] };
 const subs = new Set();
 export const progress = {
-  dots: () => Math.min(DOTS, 1 + state.tasks.length),
+  dots: () => Math.min(DOTS, state.tasks.length),
   gems: () => Math.min(GEMS, 5 + state.safe.length),
-  // a card is done when it was played, or when the whole list is (the fifth dot finishes every task)
-  done: (kind, i) => state[kind].includes(i) || (kind === "tasks" && progress.dots() === DOTS),
+  // a card is done when it was played
+  done: (kind, i) => state[kind].includes(i),
   finish(kind, i) {
     if (progress.done(kind, i)) return;
     state[kind] = [...state[kind], i];
@@ -85,10 +87,10 @@ function Card({ t, i, kind }) {
     <img class="f tk-icon" style="--x:26;--y:42;--w:208;--h:208" src=${A(`game-${t.game}.webp`)} alt="" />
     <p class="t tk-task" style=${`--x:255;--y:${t.bar ? 49 : 78}`}>${what}</p>
     <p class="t tk-where" style=${`--x:264;--y:${t.bar ? 123 : 152};--fs:48`}>in ${t.where}</p>
-    ${t.bar && html`<span class=${"f tk-track" + (t.purple ? " purple" : "")} style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
+    ${t.bar && html`<span class="f tk-track" style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (204 / 388) * 100}%`}></i></span>`}
     ${kind === "tasks"
       ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${t.reward}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
-      : html`<span class="t tk-one" style="--x:746;--y:49;--fs:92.9">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
+      : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${t.reward}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
     ${done
       ? html`<p class="f tk-play done" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Done."}><span class="t c" style="--x:0;--y:21;--w:248;--fs:48">DONE</span></p>`
       : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label + " Play."} onClick=${press(() => progress.finish(kind, i))}>
@@ -97,7 +99,7 @@ function Card({ t, i, kind }) {
   </section>`;
 }
 
-function TaskList({ kind, children }) {
+function TaskList({ kind, nav, children }) {
   const s = SCREENS[kind];
   const root = useRef(null);
   const ready = useEntered(root);
@@ -111,14 +113,15 @@ function TaskList({ kind, children }) {
     <div class="tk-list" style=${`--first:${s.first}`}>
       ${s.list.map((t, i) => html`<${Card} t=${t} i=${i} kind=${kind} />`)}
     </div>
+    <${BackButton} nav=${nav} />
   </section>`;
 }
 
-export function Tasks() {
+export function Tasks({ nav }) {
   useProgress();
-  return html`<${TaskList} kind="tasks">
+  return html`<${TaskList} kind="tasks" nav=${nav}>
     <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
-    <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:62">+300k</span>
+    <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
     <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
     <${Band}>
       <p class="t" style="--x:79;--y:16;--w:533;--fs:52">${progress.dots() === DOTS ? "All tasks done" : "Finish all tasks"}</p>
@@ -132,10 +135,11 @@ export function Tasks() {
   <//>`;
 }
 
-export function Safe() {
+export function Safe({ nav }) {
   useProgress();
   const gems = progress.gems();   // the bar: 209 wide at 5 of 10 (the design), 364 at 10, under the gem at 0
-  return html`<${TaskList} kind="safe">
+  return html`<${TaskList} kind="safe" nav=${nav}>
+    <img class="f tk-safe-pic" style="--x:612;--y:129;--w:309;--h:344" src=${A("safe.webp")} alt="" />
     <${Band}>
       <p class="t" style="--x:75;--y:16;--w:439;--fs:52">${gems === GEMS ? "Safe is ready" : "Open a safe"}</p>
       <p class="t c tk-of" style="--x:442;--y:16;--w:200;--fs:52">${gems}/10</p>

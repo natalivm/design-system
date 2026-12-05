@@ -2,8 +2,8 @@
    title, the band under the header picture (blue, or the screen's --s-band), and the clock icon. Sized in Figma pixels with --u, as the
    screens are (events.css has their styles).
 
-   The title is real text, not a picture: Baloo 2, white, with Figma's 5 px outside stroke (a gradient #253db5 to #09e2fa with 20% black
-   over it) and a hard shadow 4 px down in #0c23cf. The stroke is the text's own outline, painted twice as wide and half hidden under the
+   The title is real text, not a picture: Baloo 2, white, with Figma's 5 px outside stroke (a gradient navy/200 to cyan/250 with 20% black
+   over it) and a hard shadow 4 px down in navy/200. The stroke is the text's own outline, painted twice as wide and half hidden under the
    white fill, with the gradient showing through it (background-clip: text); the shadow is a copy of the text under it. */
 import { html } from "../../vendor/htm-preact.js";
 
