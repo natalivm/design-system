@@ -1352,8 +1352,9 @@ main { padding-top: 28px; }
     <a href="#referral" data-sub="referral">Referral</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding, the cash out and the referral program are the web app itself (app/), framed in a phone with the flow's scenarios
-     and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html; a flow in FLOW_FILES in tools/build.py needs its section here). -->
+<!-- The onboarding, the cash out and the referral program are the web app itself (app/), framed in a phone with the app's own debug
+     menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
+     (data-page="referral": ?flow=referral); tools/build.py checks it. -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
   <article class="panel proto-panel">
     <div class="proto-head">

@@ -10,8 +10,8 @@ var KIT = (function () {
      The website's phone version opens the page as webapp.html?flow=<flow>&play=auto or &play=manual. That shows only the screen,
      as large as the window allows (see K.fit): no bezel, square corners. It also leaves out the iPhone's own status bar (time,
      signal, battery) and home bar: the phone in the hand has its own, and the website puts its Back button over that top-left
-     corner. The scenario panel is not beside the phone any more: it is a menu that an "i" at the top right opens (see K.debug),
-     with the same buttons: start from a scenario, make something happen, try a code, Play, Reset. Auto starts by itself once the
+     corner. The panel is not beside the phone any more: it is a menu that an "i" at the top right opens (see K.debug), with the
+     same buttons: the app's own menu for the flow (start from a scenario, make something happen...), Play, Reset. Auto starts by itself once the
      page has loaded (see K.wire); Manual waits for taps. Touching the screen, or pressing a key, takes over from Auto either way. */
   var pm = /[?&]play=(auto|manual)(?:&|$)/.exec(location.search);
   K.phone = pm ? pm[1] : null;
@@ -35,9 +35,6 @@ var KIT = (function () {
       "html.kit-open .kit-dbg.hint::after { display: none; }" +
       "@keyframes kit-pulse { 50% { transform: scale(1.35); } } @media (prefers-reduced-motion: reduce) { .kit-dbg.hint::after { animation: none; } }" +
       ".kit-scrim { position: fixed; z-index: 290; inset: 0; background: rgba(0,0,0,.25); } .kit-scrim[hidden] { display: none; }" +
-      ".kit-story { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 22px 18px; border-bottom: 1px solid rgba(255,255,255,.14); } .kit-story[hidden] { display: none; }" +
-      ".kit-story small { font: 500 11px/14px ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8df06f; } .kit-story p { margin: 0; font: 600 16px/22px system-ui, sans-serif; color: #fff; }" +
-      ".sim.pick, .kit-story .sim { border-color: #8df06f; background: #8df06f; color: #072c1d; }" +
       "html.kit-phone .page { height: 100%; min-height: 0; padding: 0; gap: 0; align-items: center; justify-content: center; }" +
       "html.kit-phone .device { width: 393px; height: 852px; padding: 0; border-radius: 0; background: none; box-shadow: none; }" +
       "html.kit-phone .screen { border-radius: 0; box-shadow: 0 18px 50px rgba(1,30,22,.35); }";
@@ -151,24 +148,23 @@ var KIT = (function () {
     if (window.parent === window) return;
     try { window.parent.postMessage({ kit: "chrome", back: !!(o && o.back) }, location.origin); } catch (e) {}
   };
-  // A flow with a story says what to try next: the line goes at the top of the menu with the button for it, and a dot on
-  // the "i" says there is something to try. text "" removes it. Only on a phone, where the menu is how those buttons are reached.
+  // A flow with a story says what to try next ("Suggested next"): the line and the button for it go under the title, on a phone at the
+  // top of the menu, where a dot on the "i" says there is something to try. text "" removes it.
   K.suggest = function (text, label, run) {
-    K._next = text ? { text: text, label: label, run: run } : null;
-    var btn = $("kitDbg"), panel = document.querySelector(".panel");
-    if (!K.phone || !btn || !panel) return;
-    var box = $("kitStory");
-    if (!text) { if (box) box.hidden = true; btn.classList.remove("hint"); return; }
+    var btn = $("kitDbg"), panel = document.querySelector(".panel"), box = $("kitStory");
+    if (!panel) return;
+    if (btn) btn.classList.toggle("hint", !!(text && label));
+    if (!text) { if (box) box.hidden = true; return; }
     if (!box) {
       box = document.createElement("div"); box.id = "kitStory"; box.className = "kit-story";
       box.innerHTML = '<small>Suggested next</small><p></p><button type="button" class="sim"></button>';
-      panel.insertBefore(box, panel.firstChild);
+      var intro = panel.querySelector(".intro");
+      panel.insertBefore(box, K.phone || !intro ? panel.firstChild : intro.nextSibling);
     }
     var p = box.querySelector("p"), b = box.querySelector("button");
     if (p.textContent !== text) p.textContent = text;
     b.hidden = !label; if (label && b.textContent !== label) b.textContent = label;
     b.onclick = run || null; box.hidden = false;
-    btn.classList.toggle("hint", !!label);
   };
 
   /* ---------- fit the phone to the window (also inside the site's iframe) ---------- */
@@ -182,7 +178,7 @@ var KIT = (function () {
     var s = Math.max(0.25, Math.min(K.phone ? 1.3 : 1, availW / w, availH / h));
     $("device").style.transform = "scale(" + s + ")";
     $("deviceWrap").style.width = (w * s) + "px"; $("deviceWrap").style.height = (h * s) + "px";
-    // The controls panel beside the phone. The referral's, with its two more groups, is taller than most windows: when the panel is
+    // The controls panel beside the phone. A flow with many buttons (the referral's) is taller than most windows: when the panel is
     // taller than the window and there is room beside the phone for a second column (the phone gets narrower as the window gets
     // shorter, so this is measured, not a fixed width), it takes two columns instead of making the page scroll.
     var pn = K.phone ? null : document.querySelector(".panel");

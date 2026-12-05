@@ -13,7 +13,7 @@ tools/src/components.css             ->   design-system/components/onboarding.{j
 tools/src/webapp.html, tools/src/kit.js,
 design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
                                           beside it (the Onboarding, Cash out and Referral entries of the website's Prototypes tab)
-tools/src/popup.css                  ->   the Popup in design-system/components/onboarding.css (app/onboarding.css and app/referral.css copy it)
+tools/src/popup.css                  ->   the Popup in design-system/components/onboarding.css (the app's popups are its own)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
                                           (the onboarding, the cash out and the referral are no longer prototypes: they are flows of the
                                           web app, see design-system/*-flow.json)
@@ -22,7 +22,6 @@ design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift
 design-system/tokens.json            ->   the Typography preview
 design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
 design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift
-design-system/referral-flow.json     ->   app/src/core/referral-flow.js (the scenarios, actions and codes of the app's referral program)
 design-system/tokens.json,
 tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
 all of the above                     ->   the marked blocks in website/index.html
@@ -38,21 +37,20 @@ MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'i
 GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
              'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
              'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift',
-             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'app/src/core/referral-flow.js', 'website/index.html',
+             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html',
              'prototype/webapp-prototype.html']
 
 
 def check_website_sections():
-    """Every flow the web app runs (FLOW_FILES) needs its section on the website's Prototypes page, and every section needs a flow."""
+    """Every section of the website's Prototypes page frames the web app at the flow it is named after (data-page="referral":
+    prototype/webapp.html?flow=referral). The flows themselves are the app's (startEmbed in app/src/main.js)."""
     page = read(P('website', 'index.html'))
-    found = {m.group(1): m.group(2) for m in re.finditer(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)}
-    want = {n: 'prototype/webapp.html?flow=' + n for n in FLOW_FILES}
-    for pg, src in want.items():
-        if found.get(pg) != src:
-            sys.exit('website/index.html has no Prototypes section with data-page="%s" and an iframe of %s. Add the section.' % (pg, src))
-    for pg in found:
-        if pg not in want:
-            sys.exit('website/index.html has a Prototypes section "%s" that FLOW_FILES does not list. Add the flow there.' % pg)
+    found = re.findall(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)
+    if not found:
+        sys.exit('website/index.html has no Prototypes sections (<section class="page proto-sec" data-page="..."> with an iframe).')
+    for pg, src in found:
+        if src != 'prototype/webapp.html?flow=' + pg:
+            sys.exit('website/index.html: the Prototypes section "%s" frames %s; it must frame prototype/webapp.html?flow=%s.' % (pg, src, pg))
 
 
 def uri(path):
@@ -245,7 +243,10 @@ def ios_assets():
     images = []
     for folder, f, full in files:
         stem, ext = os.path.splitext(f)
-        name = stem if stems.count(stem) == 1 else '%s-%s' % (folder, stem)
+        name = IOS_NAMES.get('%s/%s' % (folder, f), stem)
+        if name == stem and stems.count(stem) > 1:
+            sys.exit('tools/assets: %s/%s and another file are both "%s" but differ. Rename one, or give each its own name in IOS_NAMES '
+                     'in tools/build.py (an image\'s name must not depend on what else is in tools/assets).' % (folder, f, stem))
         d = os.path.join(root, 'Images', name + '.imageset')
         os.makedirs(d)
         shutil.copyfile(full, os.path.join(d, f))
@@ -261,9 +262,11 @@ def ios_assets():
     return images, could_have_been - set(images)
 
 
-# Image("name") draws nothing, and says nothing, when the catalog has no imageset by that name. The names are
-# not always the file names: a file name that exists in two folders is prefixed with its folder (tabbar became
-# onboarding-tabbar and prototype-tabbar), so a name that was right goes stale when art is added or removed.
+# Image("name") draws nothing, and says nothing, when the catalog has no imageset by that name. An image's name is its file name
+# (without the extension), or its entry in IOS_NAMES, where two different files have the same name. It used to be prefixed with its
+# folder whenever another folder had a file of that name, so removing a folder of art renamed images and broke the Swift build.
+IOS_NAMES = {'icons/coin.svg': 'icons-coin', 'onboarding/coin.svg': 'onboarding-coin',
+             'onboarding/tabbar.jpg': 'onboarding-tabbar', 'prototype/tabbar.jpg': 'prototype-tabbar'}
 SWIFT_PIECE = re.compile(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)    # a string literal, or a comment
 IMAGE_ARG = re.compile(r'\b(?:Image|UIImage|NSImage)\s*\(\s*(?:decorative:\s*|named:\s*)?$')   # what precedes a name
 
@@ -376,20 +379,9 @@ def html_document(fragment):
 
 
 def webapp_page():
-    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in a phone, with "Start from" beside it, for each flow
-    in FLOW_FILES (?flow=onboarding, ?flow=cashout, ?flow=referral). The flows' names, sentences, scenarios, actions and codes come from
-    their files, so a scenario added there is on the page with the next build."""
-    flows = []
-    for n in FLOW_FILES:
-        f = json.load(open(P('design-system', '%s-flow.json' % n), encoding='utf-8'))
-        flows.append({'id': f['id'], 'name': f['name'], 'summary': f['summary'],
-                      'scenarios': [{'id': k, 'name': sc['name']} for k, sc in f['scenarios'].items()],
-                      # what can be made to happen and the codes to try (the referral's): two more groups of buttons beside the phone
-                      'actions': [{'id': k, 'name': v} for k, v in f.get('actions', {}).items()],
-                      'codes': [{'code': c['code'], 'name': c['name']} for c in f.get('codes', {}).values()]})
+    """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in a phone, with its debug menu beside it, for any
+    flow the app's embed runs (?flow=onboarding). The page holds nothing about a flow: the app sends it its menu (app/src/core/embed.js)."""
     h = read(P('tools', 'src', 'webapp.html')).replace('{{tokens_css}}', tokens_vars()).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
-    assert h.count('/*@flows*/[]') == 1, 'tools/src/webapp.html: the /*@flows*/[] placeholder must appear once'
-    h = h.replace('/*@flows*/[]', json.dumps(flows, ensure_ascii=True).replace('</', '<\\/'))
     write(P('prototype', 'webapp-prototype.html'), html_document(fill(h, {})))
 
 
@@ -554,7 +546,6 @@ def build_app(out):
     write(os.path.join(dst, 'sw.js'), sw)
 
 # ---------- the flows: design-system/<name>-flow.json ----------
-FLOW_FILES = ['onboarding', 'cashout', 'referral']   # design-system/<name>-flow.json: the flows the web app runs, each on the website's Prototypes tab
 FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
               'cashout': ('home', 'sheet', 'history')}
 FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')   # the native app's mission rows (the onboarding's "native" words)
@@ -840,52 +831,8 @@ def cashout_flow():
     write(P('ios', 'Cashout', 'Sources', 'CashoutFlow.swift'), '\n'.join(out))
 
 
-REFERRAL_ROUTES = ('/', '/referral')                  # where a referral scenario can begin (app/src/main.js has the routes)
-REFERRAL_CODES = ('ok', 'own', 'bad', 'old', 'offline')   # what the app can answer to a code (checkCode in app/src/core/referral.js)
-
-
-def referral_flow():
-    """design-system/referral-flow.json, checked, as app/src/core/referral-flow.js. It has no states: the program is a story the app tells
-    (app/src/core/referral.js), not a list of screens, so this file is only what the app's debug menu and the web-app page both list."""
-    W = 'design-system/referral-flow.json'
-    f = json.load(open(P(W), encoding='utf-8'))
-    def bad(msg): sys.exit('%s: %s' % (W, msg))
-    if f.get('id') != 'referral':
-        bad('the id must be "referral"')
-    for k in ('name', 'summary', 'about'):
-        if not isinstance(f.get(k), str) or not f[k]:
-            bad('"%s" is missing' % k)
-    if not f.get('scenarios'):
-        bad('there are no scenarios')
-    for k, sc in f['scenarios'].items():
-        if not re.fullmatch(r'[a-z][a-z0-9]*', k):
-            bad('the scenario id "%s" must be lowercase letters and digits' % k)
-        if not sc.get('name'):
-            bad('the scenario "%s" has no name' % k)
-        if sc.get('at') not in REFERRAL_ROUTES:
-            bad('the scenario "%s" begins at %r: it must be one of %s' % (k, sc.get('at'), ', '.join(REFERRAL_ROUTES)))
-        if not isinstance(sc.get('chapter'), int) or not 0 <= sc['chapter'] <= 7:
-            bad('the scenario "%s" needs a chapter from 0 to 7' % k)
-    for k, label in f.get('actions', {}).items():
-        if not re.fullmatch(r'[a-z][a-z0-9]*', k) or not isinstance(label, str) or not label:
-            bad('the action "%s" needs a lowercase id and a label' % k)
-    if sorted(f.get('codes', {})) != sorted(REFERRAL_CODES):
-        bad('"codes" must have one code for each answer: %s' % ', '.join(REFERRAL_CODES))
-    seen = set()
-    for k, c in f['codes'].items():
-        if not c.get('name') or not re.fullmatch(r'[A-Z0-9]{4}-[A-Z0-9]{4}', c.get('code', '')):
-            bad('the code "%s" needs a name and a code like R4XB-82TN' % k)
-        if c['code'] in seen:
-            bad('the code %s is listed twice' % c['code'])
-        seen.add(c['code'])
-    write(P('app', 'src', 'core', 'referral-flow.js'),
-          '/* The referral program\'s scenarios, actions and codes, for the debug menu and the web-app page.\n   generated by tools/build.py from '
-          'design-system/referral-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`. */\nexport const FLOW = %s;\n'
-          % json.dumps(f, indent=1, ensure_ascii=False))
-
-
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); referral_flow(); images, stale = ios_assets(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
+    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
     check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
     if with_site: site()
 

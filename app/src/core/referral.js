@@ -13,13 +13,12 @@
    dashboard makes happen (sim) and what a server would tell the app.
 
    What only the screen can do (where something is on the page, flying coins to a place) is set with referral.hooks, as the onboarding's is.
-   The scenarios, the actions and the codes to try are design-system/referral-flow.json (./referral-flow.js), which the website's web-app
-   page lists too. */
+   The scenarios, the actions and the codes to try are here, and only here: the debug menu lists them (main.js), and the website's web-app
+   page shows that menu. */
 import { toast } from "../ui/toast.js";
 import { cashout } from "./cashout.js";
-import { FLOW } from "./referral-flow.js";
 
-export const MY_CODE = FLOW.codes.own.code, FRIEND_CODE = FLOW.codes.ok.code;
+export const MY_CODE = "7K2Q-X9PM", FRIEND_CODE = "R4XB-82TN";
 export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
 export const SHARE = "Join me on BestPlay with my code " + MY_CODE + " and get 200K coins to start!";
 export const SHARE_TITLE = "BestPlay invite";
@@ -78,9 +77,17 @@ export function bannerKind(s) {
 }
 
 /* ---------- what happens to the code a player types ----------
-   The flow file names a code for each answer (a server would give it). No connection and your own code come first; after a code is used,
-   every other one is "used". */
-const answer = (c) => Object.keys(FLOW.codes).find((k) => FLOW.codes[k].code === c) || "bad";
+   A code for each answer a server could give, to try from the debug menu: [name, code]. No connection and your own code come first; after
+   a code is used, every other one is "used". */
+const ANSWERS = {
+  ok: ["Valid", FRIEND_CODE],
+  own: ["Your own", MY_CODE],
+  bad: ["Unknown", "ZZZZ-0000"],
+  old: ["Too old", "OLD1-0000"],
+  offline: ["No connection", "NET0-0000"],
+};
+export const CODES = Object.values(ANSWERS);
+const answer = (c) => Object.keys(ANSWERS).find((k) => ANSWERS[k][1] === c) || "bad";
 const checkCode = (s, c) => { const r = answer(c); return r === "offline" || r === "own" ? r : s.redeemed ? "used" : r; };
 export const MSG = {
   bad: "That code doesn't exist. Check it and try again.",
@@ -98,8 +105,17 @@ export function tidy(text) {
 }
 
 /* ---------- the scenarios ----------
-   where each starts (a path), and the chapter of the story it belongs to (for "Suggested next"), from the flow file */
-export const SCENARIOS = Object.entries(FLOW.scenarios).map(([id, sc]) => ({ id, label: sc.name, at: sc.at, ch: sc.chapter }));
+   where each starts (a path), and the chapter of the story it belongs to (for "Suggested next": 0 share your code, 1 a friend joins, 2 time
+   passes, 3 claim, 4 more friends, 5 a streak breaks, 6 a friend's code, 7 the welcome bonus) */
+export const SCENARIOS = [
+  { id: "invite", label: "Invite a friend", at: "/", ch: 0 },
+  { id: "redeem", label: "Got an invite code", at: "/referral", ch: 6 },
+  { id: "link", label: "Opened an invite link", at: "/referral", ch: 6 },
+  { id: "reward", label: "Reward ready to claim", at: "/", ch: 3 },
+  { id: "push", label: "Push notification", at: "/", ch: 3 },
+  { id: "many", label: "Many friends", at: "/", ch: 3 },
+  { id: "welcome", label: "Welcome bonus", at: "/", ch: 7 },
+];
 // the coins are the Home's own for a player of a week (5.900.378). The cash is not kept here: there is one wallet, the cash-out's
 // (core/cashout.js), which the Home's Cash out shows; a claim adds to it (recapGo).
 const START_COINS = 5900378;
@@ -154,10 +170,8 @@ const CH = [
   { hint: "Now the other side: a friend's link", pick: "link2", done: (s) => !!s.did.redeemed },
   { hint: "Let time pass to earn your bonus", pick: "week", done: (s) => !!s.did.mine },
 ];
-// the actions, in the flow file's order: what the debug menu and the web-app page make happen
-export const LABEL = FLOW.actions;
-// the codes to try, as [name, code]
-export const CODES = Object.values(FLOW.codes).map((c) => [c.name, c.code]);
+// what the debug menu makes happen (sim): what a server would tell the app
+export const LABEL = { join: "A friend joins", day: "A day passes", week: "A week passes", break: "A streak breaks", link2: "Open an invite link" };
 const anyStreak = (s) => s.friends.concat(s.me ? [s.me] : []).some((p) => p.days > 0);
 const chipOk = (s, id) => (id === "join" ? s.friends.length < 5 : id === "break" ? anyStreak(s) : id === "link2" ? !s.redeemed : true);
 const somethingReady = (s) => readyCash(s) > 0 || !!(s.me && readyOf(s.me, ME).length);

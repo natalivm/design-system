@@ -12,9 +12,11 @@
 
    scope lists the route patterns the group is for (none: every screen).
 
-     debug.suggest("Nobody has joined yet", "A friend joins", () => ...)     the "Suggested next" block, and a dot on the "i"
+     debug.suggest("Nobody has joined yet", "A friend joins", () => ..., "referral")   the "Suggested next" block, and a dot on the "i"
 
-   An item's run() is called and the menu shuts, so what it did can be seen. */
+   The last argument says whose it is (the start of its groups' ids). An item's run() is called and the menu shuts, so what it did can be
+   seen. debug.menu(pattern) is what the menu holds on a screen; the website's web-app page shows a flow's part of it beside the phone
+   (core/embed.js). */
 import { html, useState, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../build-info.js";
 
@@ -25,7 +27,9 @@ const emit = () => subs.forEach((f) => f());
 export const debug = {
   set(id, group) { groups.set(id, group); emit(); },
   remove(id) { if (groups.delete(id)) emit(); },
-  suggest(text, label, run) { next = text ? { text, label, run } : null; emit(); },
+  suggest(text, label, run, from) { next = text ? { text, label, run, from } : null; emit(); },
+  /** what the menu holds on the screen of this route pattern: its groups, in the order they were first set, and "Suggested next" */
+  menu(pattern) { return { groups: [...groups].filter(([, g]) => !g.scope || g.scope.includes(pattern)).map(([id, g]) => ({ id, ...g })), next }; },
   open(on = true) { open = on; document.getElementById("app").classList.toggle("dbg-open", on); emit(); },
   get isOpen() { return open; },
   subscribe(f) { subs.add(f); return () => subs.delete(f); },
@@ -54,8 +58,7 @@ export function DebugLayer({ nav }) {
     const esc = (e) => { if (e.key === "Escape" && open) debug.open(false); };
     document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);
   }, []);
-  const pattern = nav.route && nav.route.pattern;
-  const mine = [...groups.values()].filter((g) => !g.scope || g.scope.includes(pattern));
+  const mine = debug.menu(nav.route && nav.route.pattern).groups;
   const run = (fn) => () => { debug.open(false); setTimeout(fn, 60); };
   const section = (g) => html`<section class="dbg-sec"><h2>${g.title}</h2><div class="dbg-row">${g.items.map((it) => html`<button class=${"dbg-b" + (it.pick ? " pick" : "")} onClick=${run(it.run)}>${it.label}</button>`)}</div></section>`;
   return html`<${Fragment}>

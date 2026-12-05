@@ -27,8 +27,9 @@ The hand-written part of the Swift file lives in `tools/src/DesignTokens.swift`.
 `OnboardingFlow.swift` holds the onboarding's words and numbers (`OnboardingFlow.missions`, `.Terms`, `.Trust`, `.Popups`, `.Hints`, ...), the same ones the web app reads from `design-system/onboarding-flow.json`; OnboardingStep, MissionCard, CoachMark and RewardCard draw from it, so change a word in the flow file and run the build, not the view.
 `CashoutFlow.swift` does the same for the cash-out (`CashoutFlow.Sheets`, `.History`, `.Scenarios`, `money(_:)`, `clock(_:)`), from `design-system/cashout-flow.json`; CashoutSheet and CashoutHistory draw from it.
 The build also stops if a Swift file names an image the catalog does not have, because `Image("x")`
-draws nothing, with no error, when there is no such imageset. A file name that exists in two folders of
-`tools/assets` is prefixed with its folder, so the art called `tabbar` is `onboarding-tabbar` and `prototype-tabbar`.
+draws nothing, with no error, when there is no such imageset. An image's name is its file name; where two
+different files in `tools/assets` have the same name, each gets its own in `IOS_NAMES` in `tools/build.py`
+(`tabbar` is `onboarding-tabbar` and `prototype-tabbar`), so adding or removing art never renames an image.
 
 ## Before it builds
 

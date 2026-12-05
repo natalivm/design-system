@@ -2,8 +2,8 @@
    call its actions): the invite banner on the Home, the three pages (the invite hub with My referrals, a friend's page, the welcome bonus)
    and the layer over everything with the share sheet (only where the browser has no share menu of its own), the popups and the notification, and
    the story Play taps through (referralStory). It is the Figma page "Referral Program v2", built from the design system's tokens, at real size: the pages are fluid like any native screen, the banner
-   is Home-shaped (sizes are Figma pixels, home.css) and the popups are the design system's Popup (the rules in app/referral.css are
-   popup.css with `.rfx ` in front). referral.css has all the styles. */
+   is Home-shaped (sizes are Figma pixels, home.css) and the popups have the design system's Popup's shape. referral.css has all the styles,
+   the popups' too. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { referral, hooks, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
 import { money } from "../core/onboarding.js";

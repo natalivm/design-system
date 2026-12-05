@@ -2,7 +2,7 @@
 
 The one frame for every centered pop-up: offers, rewards, summaries and confirmations. The cash-out sheet slides up from the bottom and is a separate component (`CashoutSheet`); it does not follow these rules.
 
-Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.css` by `tools/build.py`, and by hand, with `.rfx ` in front of each selector, into the app's `app/referral.css`). Colours come from tokens. RewardCard is built on it.
+Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.css` by `tools/build.py`). Colours come from tokens. RewardCard is built on it. The app's popups (`app/referral.css`) started from it and are the app's own now: a change here does not need to be made there.
 
 ## Fixed for every pop-up
 
