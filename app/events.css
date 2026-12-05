@@ -76,20 +76,21 @@
    Both keep Figma's place, size and turn (the box is turned 5.25 degrees), the motion is on top. */
 .ev-box { rotate: -5.25deg; }   /* the turn, about the middle as in Figma; the hop is on the picture inside, from its bottom */
 .ev-box > img { width: 100%; height: 100%; transform-origin: 50% 100%; }
-.fig.go .ev-box > img { animation: ev-hop 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
-.fig.go .ev-box-shadow { animation: ev-hop-shadow 2.8s cubic-bezier(.33, 0, .3, 1) .9s infinite; }
+/* the hop plays first at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest */
+.fig.go .ev-box > img { animation: ev-hop 6.2s cubic-bezier(.33, 0, .3, 1) 2.5s infinite; }
+.fig.go .ev-box-shadow { animation: ev-hop-shadow 6.2s cubic-bezier(.33, 0, .3, 1) 2.5s infinite; }
 @keyframes ev-hop {
-  0%, 58%, 100% { translate: 0 0; scale: 1 1; }
-  64% { translate: 0 0; scale: 1.05 .94; }
-  74% { translate: 0 calc(-34 * var(--u)); scale: .97 1.04; }
-  83% { translate: 0 0; scale: 1.06 .93; }
-  89% { translate: 0 calc(-9 * var(--u)); scale: .99 1.01; }
-  95% { translate: 0 0; scale: 1.01 .99; }
+  0%, 19%, 100% { translate: 0 0; scale: 1 1; }
+  2.7% { translate: 0 0; scale: 1.05 .94; }
+  7.2% { translate: 0 calc(-34 * var(--u)); scale: .97 1.04; }
+  11.3% { translate: 0 0; scale: 1.06 .93; }
+  14% { translate: 0 calc(-9 * var(--u)); scale: .99 1.01; }
+  16.7% { translate: 0 0; scale: 1.01 .99; }
 }
 @keyframes ev-hop-shadow {
-  0%, 58%, 64%, 83%, 95%, 100% { scale: 1; opacity: 1; }
-  74% { scale: .8; opacity: .7; }
-  89% { scale: .95; opacity: .92; }
+  0%, 2.7%, 11.3%, 16.7%, 19%, 100% { scale: 1; opacity: 1; }
+  7.2% { scale: .8; opacity: .7; }
+  14% { scale: .95; opacity: .92; }
 }
 .ev-tickets { transform-origin: 50% 75%; }
 .ev-tickets > img, .ev-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -98,31 +99,32 @@
   background: linear-gradient(110deg, transparent 42%, var(--p-alpha-white-40) 47%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 53%, transparent 58%) 100% 0 / 300% 100% no-repeat;
   opacity: 0;
 }
-.fig.go .ev-tickets { animation: ev-draw 3.6s linear .9s infinite; }
-.fig.go .ev-shine { animation: ev-shine 3.6s linear .9s infinite; }
-.fig.go .ev-x2, .fig.go .ev-x2-text { animation: ev-x2-pop 3.6s linear .9s infinite; }
+/* the draw plays first at 2.3s, then every 7s: 2s of motion (flip, shine, x2) and 5s of rest */
+.fig.go .ev-tickets { animation: ev-draw 7s linear 2.3s infinite; }
+.fig.go .ev-shine { animation: ev-shine 7s linear 2.3s infinite; }
+.fig.go .ev-x2, .fig.go .ev-x2-text { animation: ev-x2-pop 7s linear 2.3s infinite; }
 .ev-x2 { transform-origin: 50% 50%; }
 .ev-x2-text { transform-origin: 50% calc(45.5 * var(--u)); }
 @keyframes ev-draw {
-  0%, 40% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: ease-in-out; }
-  47% { translate: 0 calc(10 * var(--u)); scale: 1.05 .94; rotate: 2deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  59% { translate: 0 calc(-52 * var(--u)); scale: .97 1.04; rotate: -4deg; transform: perspective(calc(1400 * var(--u))) rotateY(180deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  70% { translate: 0 0; scale: 1.08 .91; rotate: -2deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
-  76% { translate: 0 calc(-12 * var(--u)); scale: .98 1.03; rotate: 2.5deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-in; }
-  82% { translate: 0 0; scale: 1.03 .97; rotate: -1deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
-  88%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); }
+  0% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: ease-in-out; }
+  3.6% { translate: 0 calc(10 * var(--u)); scale: 1.05 .94; rotate: 2deg; transform: perspective(calc(1400 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  9.8% { translate: 0 calc(-52 * var(--u)); scale: .97 1.04; rotate: -4deg; transform: perspective(calc(1400 * var(--u))) rotateY(180deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  15.4% { translate: 0 0; scale: 1.08 .91; rotate: -2deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  18.5% { translate: 0 calc(-12 * var(--u)); scale: .98 1.03; rotate: 2.5deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-in; }
+  21.6% { translate: 0 0; scale: 1.03 .97; rotate: -1deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); animation-timing-function: ease-out; }
+  24.7%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; transform: perspective(calc(1400 * var(--u))) rotateY(360deg); }
 }
 @keyframes ev-shine {
-  0%, 74% { opacity: 0; background-position: 100% 0; }
-  76% { opacity: 1; background-position: 100% 0; }
-  92% { opacity: 1; background-position: 0 0; }
-  94%, 100% { opacity: 0; background-position: 0 0; }
+  0%, 17.5% { opacity: 0; background-position: 100% 0; }
+  18.5% { opacity: 1; background-position: 100% 0; }
+  26.7% { opacity: 1; background-position: 0 0; }
+  27.8%, 100% { opacity: 0; background-position: 0 0; }
 }
 @keyframes ev-x2-pop {
-  0%, 68%, 86%, 100% { scale: 1; }
-  73% { scale: 1.22; animation-timing-function: ease-out; }
-  79% { scale: .94; }
-  83% { scale: 1.04; }
+  0%, 14.4%, 23.7%, 100% { scale: 1; }
+  17% { scale: 1.22; animation-timing-function: ease-out; }
+  20.1% { scale: .94; }
+  22.1% { scale: 1.04; }
 }
 @media (prefers-reduced-motion: reduce) { .fig.go .ev-box > img, .fig.go .ev-box-shadow, .fig.go .ev-tickets, .fig.go .ev-shine, .fig.go .ev-x2, .fig.go .ev-x2-text { animation: none; } }
 
