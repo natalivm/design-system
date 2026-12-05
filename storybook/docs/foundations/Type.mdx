@@ -1,0 +1,33 @@
+import { Meta, Typeset } from "@storybook/addon-docs/blocks";
+
+export const SCALE = [28, 36, 42, 48, 52, 60, 72, 82, 100];
+
+<Meta title="Foundations/Type" />
+
+# Type
+
+One scale of nine sizes, in Figma pixels: **28, 36, 42, 48, 52, 60, 72, 82, 100**. Every text uses one of them, through a text style of
+the library; a new text takes the nearest, never a size in between. Line height auto, no letter spacing. The samples below are drawn at
+Figma's size (1:1); on a phone the screen is drawn at about 0.38 of it.
+
+In the app a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS. `python3 tools/figma_home_sync.py check`
+fails on a size off the scale, in Figma and in the app.
+
+## Plus Jakarta Sans Medium (500): running text
+
+Styles `Text/<size> Medium`.
+
+<Typeset fontSizes={SCALE} fontWeight={500} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Play 1 level" />
+
+## Plus Jakarta Sans Bold (700): emphasis
+
+Styles `Text/<size> Bold`. No Regular, SemiBold, ExtraBold or italic.
+
+<Typeset fontSizes={SCALE} fontWeight={700} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Claim! 1000" />
+
+## Baloo: titles and big numbers
+
+Styles `Display/<size>`, at the large end of the scale. The app draws Baloo with Baloo 2 ExtraBold; the screen title adds its stroke and
+shadow in CSS (Shared/Screen title).
+
+<Typeset fontSizes={[52, 60, 72, 82, 100]} fontWeight={800} fontFamily='"Baloo 2", "Baloo", system-ui, sans-serif' sampleText="2X COINS · It’s ON" />

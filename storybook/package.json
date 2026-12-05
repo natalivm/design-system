@@ -1,0 +1,16 @@
+{
+  "name": "bestplay-storybook",
+  "private": true,
+  "description": "The BestPlay Storybook: the app's components, rendered from the app's own code, with the rules for making the next ones.",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build": "storybook build -o ../dist/storybook"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "10.6.8",
+    "@storybook/html-vite": "10.6.8",
+    "storybook": "10.6.8",
+    "vite": "7.3.8"
+  }
+}

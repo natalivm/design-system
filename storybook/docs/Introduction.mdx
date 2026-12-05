@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# BestPlay design system
+
+This is the source of truth for the app's components, shared with designers: every repeatable part of the app, drawn by the app's own
+code, with its Figma component, its properties and where it lives in the code. The **Rules** page says how a new component is made.
+
+## Figma, the app and this Storybook
+
+- **Figma** is where the design changes: the file's page [Home · Components and screen](https://www.figma.com/design/xx3Wl01iiG5MWSoqtC0vz8/?node-id=31477-3594),
+  with the components in sections per feature and the screens built from their instances.
+- **The app** ([open it](../app/)) draws the same components: one function per Figma component, with the same properties.
+- **This Storybook** shows each of them as the app draws it. It imports the app's code and stylesheets, so it cannot drift from the app.
+
+Each page starts with what the component is, a link to it in Figma, its properties, and **In the app**: the function and the styles
+that draw it.
+
+## Using it
+
+- **Controls** under a story are the component's Figma properties, with the same names: change them as you would on an instance.
+- **Width** in the toolbar draws the screen as wide as a phone (412 px), or at Figma's pixels at half or full size (1074 px).
+- The stories are grouped as the Figma sections are: **Shared** (used by more than one screen), **Home**, **Onboarding**.
+- **Foundations** lists the colours (the palette and each screen's variables), the type scale and how a size in Figma becomes a size in
+  the app.
+
+## Adding a component
+
+Follow the steps on the **Rules** page: the Figma component with properties, its instances in the screens, the app's function, a story
+here (its title the Figma name, its controls the Figma properties), the snapshot's `code` line, and the checks.

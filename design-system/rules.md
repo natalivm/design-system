@@ -1,0 +1,112 @@
+# Rules for the design system
+
+These are the rules for the BestPlay app's components: how a component is made in Figma, how the app draws it, and how it gets a page
+in the Storybook. A new component follows them. This file is the one source: the Storybook's **Rules** page shows it, and `CLAUDE.md`
+and `design-system/figma-home/README.md` point to it.
+
+## Where things live
+
+| What | Where | What it holds |
+|---|---|---|
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" | the design: components in sections per feature, screens built from their instances, the colour variables and the text styles |
+| **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
+| **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
+| **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
+
+Figma is where a design changes. The app follows it, and the Storybook shows what the app draws, so it cannot drift from the app.
+
+## Figma: components
+
+- **One component per thing**, with **properties** for what changes: a boolean for something that turns on or off (a check mark, a
+  bar), a text property for words and numbers. A **variant** only where the layout itself changes (text moves, a different
+  arrangement). Never a variant per state when only a layer shows or hides: `Tasks/Header` has `Task 1` to `Task 5` booleans, not five
+  variants.
+- **Small nested components** for what varies in a small part of a big one, exposed on the instance (`Money Safe/Gem bar` inside
+  `Money Safe/Header`), so the big component is not copied once per state.
+- **A progress bar** is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`,
+  `Trove/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
+  length and a Fill resized to the progress; never recolour an instance (an override stops it following).
+- **Shared things are one component.** The event's emerald bar is `Trove/Emerald bar`, used by the Home event banner and the Events
+  August card; the tab bar is one set for the Home, Events and the Leaderboard.
+
+## Figma: screens and states
+
+- Screens are built **only from instances** of the components.
+- A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
+  per step: the app draws every step between, and its debug menu jumps to them.
+
+## Colours
+
+- **Every colour comes from the library** (the file's variables): fills, strokes, text, gradient stops and shadows. No standalone hex.
+- UI colours use the **semantic variables of their screen** (`Home/Color`, `Events and Leaderboard/Color`,
+  `Trove, Tasks and Money Safe/Color`), which point at the shared **Palette**. Anything else uses the palette directly.
+- **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. If a colour is missing, add it to the
+  library rather than leaving it loose.
+- **Text:** dark text is one navy (palette `navy/350`, #053183), through the screen's text variables. Other text is white, the grey of
+  the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
+- **In the app** the palette is `app/palette.css` (`--p-navy-350`, …), and each screen's colours are custom properties named after the
+  variable's WEB code syntax, pointing at the palette: `--h-…` on the Home (`app/home.css`), `--h-ob-…` for the onboarding, `--s-…`
+  and `--ev-…` on Events, `--ld-…` on the Leaderboard, `--tt-…` on the Trove. A stylesheet never writes a hex for a UI colour.
+
+## Type
+
+- **Every text layer uses a text style** from the library, on the scale: **28, 36, 42, 48, 52, 60, 72, 82, 100** (Figma pixels).
+- **No new font sizes.** A text takes the nearest size of the scale, never one in between.
+- **Plus Jakarta Sans in two weights only:** Medium (500) for running text, Bold (700) for emphasis. No Regular, SemiBold, ExtraBold or
+  italic. Styles `Text/<size> Medium` and `Text/<size> Bold`.
+- **Titles and big numbers are Baloo**, on the `Display/<size>` styles (the app draws them with Baloo 2 ExtraBold).
+- **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on the scale.
+- Every time a feature is added or changed, unify its type, in Figma and in the app. `python3 tools/figma_home_sync.py check` fails on
+  a size off the scale.
+
+## Placing: Figma pixels in the app
+
+- A screen is 1074 Figma pixels wide. In the app `--u` is one Figma pixel: `--u: calc(100cqw / 1074)` on the screen (a container), so
+  everything scales with the phone's width and keeps Figma's proportions.
+- A part is placed with **the numbers Figma gives**, relative to its component's frame: `.f` is a box and `.t` a text, placed by
+  `--x --y --w --h` (and `--fs` for a text). `at(x, y, w, h, fs)` (`app/src/ui/onboarding-parts.js`) writes them.
+- So a value read in Figma's inspector goes into the app as it is: no conversion, no rounding to a grid.
+
+## Pictures and corners
+
+- **Illustrations** (shaded art: coins, money, chests, the fox) are pictures, exported from Figma as `.webp` or `.png` into
+  `app/assets/<feature>/`, not vectors full of gradients. They do not carry tokens.
+- **No rounded corners baked into screens or pictures:** the web shows exactly what the phone shows.
+
+## The app's code
+
+- **One function per Figma component**, with **props named after its Figma properties**: a text property is a string prop, a boolean a
+  boolean, a variant a prop with options (`Button({ tone: "go" | "claim", big, label, ad })` for `Onboarding/Button`).
+- **Shared parts live in `app/src/ui/`** (`tab-bar.js`, `screen-head.js`, `emerald-bar.js`, `onboarding-parts.js`); a part used by one
+  screen stays next to it (`app/src/screens/home-cards.js`). Its styles go in its feature's stylesheet (`app/home.css`,
+  `app/onboarding.css`, …).
+- **Words live in the feature's flow** (`design-system/onboarding-flow.json` for the onboarding), shared with the native app; the
+  component is how they look.
+- **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion.
+- **Don't add elements that are not in the design.**
+
+## Making a new component
+
+1. **Figma: make the component** in its feature's section, with properties (booleans, text, a variant only where the layout changes, a
+   small nested component for a small part that varies). Colours from variables, every text on a text style of the scale.
+2. **Figma: use it.** Place instances in the screens (three states for a screen with progress).
+3. **App: draw it.** One function, its props named after the Figma properties, in `app/src/ui/` if more than one screen uses it. Its
+   styles in the feature's stylesheet, its colours as the screen's variables, its sizes in Figma pixels with `--u`.
+4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
+   `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
+   and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`).
+5. **Snapshot: record it.** Read the file with `design-system/figma-home/extract.js` and add the component to `snapshot.json`, with its
+   `code` line (where it is in the app).
+6. **Check.** `python3 tools/figma_home_sync.py check` (colours and type), `python3 tools/build.py --check` (the site), and
+   `npm run build` in `storybook/`.
+
+## Before it ships
+
+- [ ] Every colour a variable in Figma, and a `var(--…)` of the screen in the app
+- [ ] Every text on a text style of the scale; Plus Jakarta Sans only Medium or Bold; titles on `Display`
+- [ ] Properties, not a variant per state; small nested components for small parts that vary
+- [ ] The screens built from instances, three states for progress
+- [ ] Pictures for illustrations, no baked corners, nothing added that is not in the design
+- [ ] A Storybook page: title the Figma name, controls the Figma properties
+- [ ] The component in `snapshot.json` with its `code` line
+- [ ] `figma_home_sync.py check` and `build.py --check` pass, the Storybook builds
