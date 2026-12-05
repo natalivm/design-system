@@ -19,7 +19,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Home/Event banner` | `Banner()`, `app/src/screens/home-cards.js`; `.hm-banner` (the title is text, `.prize`; the clock is `ClockIcon`), the box hops (`.box-hop` in `app/trove.css`) |
 | `Trove/Emerald bar` (`Count`) | `EmeraldBar()` in `app/src/ui/emerald-bar.js`, on the Home event banner and the Events August card; `.emb` in `app/trove.css` |
 | `Home/Goal card` | `Goal()`; `.hm-goal`, `.ttl` (the clock is `ClockIcon`) |
-| `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()` (`tasks`, `gems`: how far Tasks and the Money Safe are, `core/progress.js`); `.hm-tile` |
+| `Home/Tile - Tasks`, `- Money Safe`, `- Roulette` | `Missions()` (`tasks`, `gems`: how far Tasks and the Money Safe are, `core/progress.js`); `.hm-tile`. The Roulette's wheel lights up, the app's own (in Figma the tile is the picture): its sections one after another and the bulbs on its rim in turns (`WheelLights`, `.hm-lights`) |
 | `Home/Ad banner` | `Ad()`; `.hm-ad` (art only) |
 | `Home/Keep Playing` | `Recent()`; `.hm-rec` |
 | `Home/Section title` | the title row above the games in `Games()`; `.hm-title` |

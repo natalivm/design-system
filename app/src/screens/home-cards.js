@@ -75,13 +75,56 @@ export function Goal({ onOpen }) {
   </button>`;
 }
 
+/* ---------- the Roulette's lights (the app's own: in Figma the tile is the picture) ----------
+   Once the Home is in place the wheel's sections light up one after another, clockwise from the brown one at the top, and the bulbs on its
+   rim blink in two sets, in turns, as at a fair (.hm-lights, home.css). Drawn over m-wheel.webp in the picture's own pixels (560 x 500):
+   the hub at 278,211, the coloured sections from 33 to 167 out, 30 degrees each, and the middle of the gold rim at 185. Nothing is drawn on
+   the gem at the top (GEM, cut out of the lights) or on the bottom of the rim, behind the coins (no bulbs past 120 degrees either way). */
+const WHEEL = { x: 278, y: 211, hub: 33, edge: 167, rim: 185 };
+const at = (deg, r) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(WHEEL.x + r * Math.sin(a)).toFixed(1)} ${(WHEEL.y - r * Math.cos(a)).toFixed(1)}`;
+};
+const SECTIONS = Array.from({ length: 12 }, (_, i) => {
+  const a = i * 30 - 14, b = i * 30 + 14;   // the section, less the gold spokes either side of it
+  const { hub, edge } = WHEEL;
+  return `M${at(a, hub)}L${at(a, edge)}A${edge} ${edge} 0 0 1 ${at(b, edge)}L${at(b, hub)}A${hub} ${hub} 0 0 0 ${at(a, hub)}Z`;
+});
+const BULBS = [];
+for (let deg = -120; deg <= 120; deg += 10) if (deg) BULBS.push({ odd: (deg / 10) % 2 !== 0, xy: at(deg, WHEEL.rim).split(" ") });
+const GEM = "M0 0H560V500H0ZM278 -2L246 26L278 69L310 26Z";   // the picture less the gem (with its gold edge): what the lights may cover
+
+// on the picture's box (the tile's .group is 59 down, the picture 25 into it), but outside .group, so the tile's shadow is not redrawn as they blink
+function WheelLights({ on }) {
+  return html`<span class="crop" style=${pos({ left: -.5, top: 84, width: 326, height: 321 })}>
+    <svg class=${"hm-lights" + (on ? " on" : "")} viewBox="0 0 560 500" preserveAspectRatio="none" aria-hidden="true" style="left:-5.37%;top:-.05%;width:110.43%;height:100.1%">
+      <defs>
+        <radialGradient id="hm-lit" gradientUnits="userSpaceOnUse" cx=${WHEEL.x} cy=${WHEEL.y} r=${WHEEL.edge}>
+          <stop offset=".15" style="stop-color:var(--p-alpha-white-0)" /><stop offset="1" style="stop-color:var(--p-white)" />
+        </radialGradient>
+        <radialGradient id="hm-bulb">
+          <stop offset=".3" style="stop-color:var(--p-white)" /><stop offset=".45" style="stop-color:var(--p-yellow-50)" /><stop offset="1" style="stop-color:var(--p-alpha-white-0)" />
+        </radialGradient>
+        <clipPath id="hm-gem"><path clip-rule="evenodd" d=${GEM} /></clipPath>
+      </defs>
+      <g clip-path="url(#hm-gem)">
+        ${SECTIONS.map((d, i) => html`<path class="sec" style=${`--i:${i}`} d=${d} />`)}
+        ${BULBS.map(({ odd, xy: [x, y] }) => html`<circle class=${odd ? "bulb odd" : "bulb"} cx=${x} cy=${y} r="17" />`)}
+      </g>
+    </svg>
+  </span>`;
+}
+
 /* ---------- the three tiles: Tasks, Money Safe, Roulette ----------
    tasks (of 5) and gems (of 10) are how far the player is (core/progress.js; the design's are 3 and 9). Each bar is the Home/Progress bar:
-   the Track at its full length and the Fill as long as the progress. boost: the onboarding's 2x coins are on, and the Tasks and Roulette
-   tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7), as the ad does. */
+   the Track at its full length and the Fill as long as the progress. The Roulette's wheel lights up once the Home is in place (WheelLights).
+   boost: the onboarding's 2x coins are on, and the Tasks and Roulette tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7),
+   as the ad does. */
 export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost }) {
+  const root = useRef(null);
+  const ready = useEntered(root);
   const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
-  return html`<div class="hm-sec hm-mis">
+  return html`<div ref=${root} class="hm-sec hm-mis">
     <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label=${`Tasks, ${tasks} of 5 done`} onClick=${press(onTasks)}>
       <span class="ttl" style=${pos({ left: 16.5, width: 273 })}>Tasks</span>
       <span class="panel"></span>
@@ -106,6 +149,7 @@ export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost }
         <span class="crop" style=${pos({ left: -.5, top: 25, width: 326, height: 321 })}><img src=${A("m-wheel.webp")} alt="" style="left:-5.37%;top:-.05%;width:110.43%;height:100.1%" /></span>
         <span class="go"><b>Spin!</b></span>
       </span>
+      <${WheelLights} on=${ready} />
       ${boost && html`<${Starburst} kind="2x coins" x=${152.5} y=${71} />`}
     </button>
   </div>`;
