@@ -16,9 +16,6 @@ import { toast } from "../ui/toast.js";
 import { FLOW } from "./cashout-flow.js";
 import { createStore } from "./store.js";
 
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: FLOW.currency });
-/** 2.81 -> "$2.81" */
-export const cash = (n) => usd.format(n);
 const two = (n) => String(n).padStart(2, "0");
 /** 11643 -> "3:14:03", the clock on the converting sheet */
 export function clock(secs) {

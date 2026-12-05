@@ -12,7 +12,8 @@ import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor
 import { onboarding, hooks, MISSIONS, rich } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hms } from "../core/clock.js";
-import { press } from "../ui/kit.js";
+import { press, Fragment, useCount } from "../ui/kit.js";
+import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
 import { A, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card } from "../ui/onboarding-parts.js";
 import { useStore } from "../core/store.js";
@@ -23,7 +24,6 @@ hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
 
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** a flow string as markup: **words** are the accent (the coach lines' green) */
 const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
 
@@ -145,7 +145,7 @@ function Coach({ s, scroller }) {
     const c = card();
     if (sc && c) {
       const r = c.getBoundingClientRect(), b = sc.getBoundingClientRect(), room = 300 * unit();
-      if (r.top < b.top + room || r.bottom > b.bottom - 6) { sc.scrollTo({ top: sc.scrollTop + r.top - b.top - room, behavior: reduce() ? "auto" : "smooth" }); wait = reduce() ? 40 : 480; }
+      if (r.top < b.top + room || r.bottom > b.bottom - 6) { sc.scrollTo({ top: sc.scrollTop + r.top - b.top - room, behavior: reducedMotion() ? "auto" : "smooth" }); wait = reducedMotion() ? 40 : 480; }
       sc.style.overflowY = "hidden";   // what is lit must not move
     }
     t = setTimeout(place, wait);
@@ -156,15 +156,15 @@ function Coach({ s, scroller }) {
   const line = intro ? FLOW.coach.intro : s.t === 0 ? FLOW.coach.first : fill(FLOW.coach.next, { n: s.t + 1 });
   const hole = `left:calc(${g.x} * var(--u));top:calc(${g.y} * var(--u));width:calc(${g.w} * var(--u));height:calc(${g.h} * var(--u))`;
   const block = (x, y, w, h) => html`<div class="ob-block" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`}></div>`;
-  return html`<${Frag}>
+  return html`<${Fragment}>
     <div class=${"ob-hole" + (intro ? " shut" : "")} style=${hole}></div>
-    ${intro ? html`<div class="ob-block all"></div>` : html`<${Frag}>
+    ${intro ? html`<div class="ob-block all"></div>` : html`<${Fragment}>
       ${block(0, 0, 1074, g.y)}${block(0, g.y + g.h, 1074, g.H - g.y - g.h)}${block(0, g.y, g.x, g.h)}${block(g.x + g.w, g.y, 1074 - g.x - g.w, g.h)}
-    </${Frag}>`}
+    </${Fragment}>`}
     <p class=${"ob-line" + (intro ? " intro" : "")} style=${`top:calc(${g.y - (intro ? 70 : 53)} * var(--u))`} role="status" key=${line}>${say(line)}</p>
     ${intro ? html`<${IntroCard} x=${g.x + 3} y=${g.y - 17} dots=${s.dots} />`
       : html`<img class="ob-hand" style=${`left:calc(${g.bx + 68} * var(--u));top:calc(${g.by + 63} * var(--u))`} src=${A("hand.webp")} alt="" />`}
-  </${Frag}>`;
+  </${Fragment}>`;
 }
 
 // the card, big, for the 1, 2, 3: the fox and the three dots filling
@@ -175,18 +175,6 @@ export const IntroCard = ({ x, y, dots }) => html`<div class="ob-intro" style=${
 </div>`;
 
 /* ---------- the welcome reward ---------- */
-function useCountUp(to, ms = 800) {
-  const [v, setV] = useState(reduce() ? to : 0);
-  useEffect(() => {
-    if (reduce()) { setV(to); return; }
-    let raf = 0, t0 = 0;
-    const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / ms); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(f); };
-    raf = requestAnimationFrame(f);
-    return () => cancelAnimationFrame(raf);
-  }, [to]);
-  return v;
-}
-
 // the popup stays a moment after it is done with, so it fades out
 function PopupHost({ s }) {
   const [last, setLast] = useState(null);
@@ -199,7 +187,7 @@ function PopupHost({ s }) {
 }
 
 export function Reward({ s, live }) {
-  const R = FLOW.reward, n = useCountUp(MISSIONS[0].coins), ad = onboarding.videoReady;
+  const R = FLOW.reward, n = Math.round(useCount(MISSIONS[0].coins, { ms: 800, from: 0 })), ad = onboarding.videoReady;
   const amount = fill(R.amount, {}).replace(String(MISSIONS[0].coins), String(n));   // +1000 Coins, counting up
   const [on, setOn] = useState(false), [k, setK] = useState(1);
   useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => setOn(true))); return () => cancelAnimationFrame(r); }, []);
@@ -267,4 +255,3 @@ export function onboardingFeature(nav) {
     setup: () => become("first"), story: onboardingStory };
 }
 
-function Frag({ children }) { return children; }

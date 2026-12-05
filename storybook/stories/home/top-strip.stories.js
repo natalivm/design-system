@@ -14,7 +14,7 @@ export default {
     cash: { name: "Cash amount", control: "text" },
     zero: { name: "Nothing to cash out", control: "boolean" },
   },
-  args: { coins: "5.900.378", cash: "$99.99", zero: false },
+  args: { coins: "5,900,378", cash: "$99.99", zero: false },
   render: ({ coins, cash, zero }) => html`<${TopStrip} coins=${coins} cash=${cash} zero=${zero} onCash=${() => {}} />`,
 };
 

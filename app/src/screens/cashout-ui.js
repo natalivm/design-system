@@ -3,7 +3,8 @@
    scaled to this screen. What they say is not written here: it is FLOW (design-system/cashout-flow.json, shared with the native app); this
    file is how it is put together. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { cashout, cash, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
+import { cashout, clock, mode, sheetOf, waitLeft } from "../core/cashout.js";
+import { fmt } from "../core/format.js";
 import { FLOW } from "../core/cashout-flow.js";
 import { rich } from "../core/onboarding.js";
 import { become } from "../core/player.js";
@@ -114,7 +115,7 @@ export function cashoutFeature(nav) {
 function Sheet({ s }) {
   const m = mode(s), sh = sheetOf(s), success = s.view === "success";
   const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
-  const amount = success ? cash(s.paid || 0) : cash(s.balance);
+  const amount = success ? fmt.cash(s.paid || 0) : fmt.cash(s.balance);
   const primary = success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames();
   const secondary = success ? () => cashout.done() : () => cashout.close();
   return html`<div class="cox-body co-anim-fade">
@@ -158,7 +159,7 @@ function History({ s }) {
     </div>
     <div class="co-list" role="list">${rows.map((r, i) => html`<div class="co-list-row" role="listitem" key=${i}>
       <div class="co-list-main"><span class="co-list-title">${r.date}</span><span class=${"co-list-meta is-" + STATUS[r.status]}>${h.status[r.status]}</span></div>
-      <span class="co-list-amount">${cash(r.amount)}</span>
+      <span class="co-list-amount">${fmt.cash(r.amount)}</span>
     </div>`)}</div>
   </div>`;
 }

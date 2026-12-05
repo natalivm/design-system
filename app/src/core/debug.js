@@ -19,6 +19,7 @@
    (core/embed.js). */
 import { html, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../build-info.js";
+import { Fragment } from "../ui/kit.js";
 import { createStore, useStore } from "./store.js";
 
 const groups = new Map(), store = createStore(), emit = store.emit;
@@ -71,4 +72,3 @@ export function DebugLayer({ nav }) {
   </${Fragment}>`;
 }
 
-function Fragment({ children }) { return children; }

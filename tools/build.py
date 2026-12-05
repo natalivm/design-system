@@ -595,6 +595,19 @@ def flow_load(name='onboarding'):
     return fill(f, 'flow')
 
 
+def onboarding_key(at):
+    """Which moment of the onboarding a state is, as a short key. The web app (app/src/core/onboarding.js, key()) works it out the same
+    way from where the player is, so it can say which state that is; here every state has to have a key of its own. A state for when no
+    video is ready (at.noAd) is its twin's key and ":noad"."""
+    if at.get('step') == 'intro': k = 'intro'
+    elif at.get('wait'): k = 'wait:' + at['wait']
+    elif at.get('popup'): k = 'popup:' + at['popup']
+    elif at.get('play'): k = 'play:' + at['play']
+    elif at.get('card'): k = at['card'] + (':compact' if at.get('compact') else '')
+    else: k = '%s:%d:%s' % (at.get('step') or 'task', at.get('task', 0), at.get('status', 'go'))
+    return k + (':noad' if at.get('noAd') else '')
+
+
 def _onboarding_checks(f, bad, byid):
     """The onboarding's own: the tasks, where each state puts the web app (its "at", FLOW_AT), the scenarios (each starts at a state), and
     the amounts the build fills in: {minutes} and {coins} in the web app's words, {bonus} and {minutes} in the native app's ("native": the
@@ -605,6 +618,7 @@ def _onboarding_checks(f, bad, byid):
         if i and not m['game']: bad('mission %d: every task after the welcome bonus is a game to play' % i)
     for k, sc in f['scenarios'].items():
         if sc['at'] not in byid: bad('scenario "%s": at "%s" is not a state' % (k, sc['at']))
+    keys = {}
     for x in f['states']:
         where, at = 'state %s' % x['id'], x['at']
         extra = set(at) - set(FLOW_AT) - {'task', 'compact', 'noAd'}
@@ -613,6 +627,9 @@ def _onboarding_checks(f, bad, byid):
             if key in at and at[key] not in ok: bad('%s: at.%s "%s" is not one of %s' % (where, key, at[key], ', '.join(ok)))
         if 'task' in at and not 0 <= at['task'] < n: bad('%s: at.task %s is not a task (0 to %d)' % (where, at['task'], n - 1))
         if 'card' in at and 'task' in at: bad('%s: at has a card and a task; a task is on the tasks card' % where)
+        k = onboarding_key(at)
+        if k in keys: bad('%s and %s are the same moment (%s): the app could not tell which one it is in' % (keys[k], x['id'], k))
+        keys[k] = x['id']; x['key'] = k
     nat = f['native']
     for k, sc in nat.get('scenarios', {}).items():
         if any(st not in FLOW_STATUSES for st in sc['missions']): bad('native scenario "%s": mission states are %s' % (k, ', '.join(FLOW_STATUSES)))

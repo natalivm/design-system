@@ -1,12 +1,37 @@
 /* The small pieces every screen reuses. Real screens from Figma should build on tokens.css and add their components here (or beside the
    screen that owns them) as they are needed. */
-import { html, useState, useEffect } from "../../vendor/htm-preact.js";
-import { tick } from "../core/platform.js";
+import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
+import { tick, reducedMotion } from "../core/platform.js";
 
 export const BackIcon = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>`;
 
 // a button that ticks under the finger (on a phone that can)
 export const press = (fn) => (e) => { tick(); fn(e); };
+
+// several elements where one is expected (htm-preact has no Fragment of its own)
+export function Fragment({ children }) { return children; }
+
+/** A number that counts to its value when the value changes, easing out over `ms`. Not rounded (fmt.coins rounds; cash keeps its cents).
+     from    where it starts when it first shows (by default the value itself: no count until it changes)
+     delay   ms before it starts counting (the coins are still on their way)
+     up      it only counts up: a smaller value is there at once
+     run     a key: when it changes, the value is there at once (a new run starts at its own number)
+   With reduced motion, and when the value is null, the value is there at once. */
+export function useCount(to, { ms = 700, from = to, delay = 0, up = false, run } = {}) {
+  const [v, setV] = useState(reducedMotion() ? to : from), shown = useRef(v), lastRun = useRef(run);
+  shown.current = v;
+  useEffect(() => {
+    const again = lastRun.current !== run, a = shown.current;
+    lastRun.current = run;
+    if (to == null || a == null || again || reducedMotion() || (up && a > to)) { setV(to); return; }
+    if (a === to) return;
+    let raf = 0, t0 = 0;
+    const step = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / ms); setV(a + (to - a) * (1 - Math.pow(1 - p, 3))); if (p < 1) raf = requestAnimationFrame(step); };
+    const start = setTimeout(() => { raf = requestAnimationFrame(step); }, delay);
+    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
+  }, [to, run]);
+  return v;
+}
 
 // the way back on a pushed screen with no tab bar (the Treasure Trove, Tasks, the Money Safe): the Back disc in the top-left corner, over
 // the picture (.scr-back in styles.css)

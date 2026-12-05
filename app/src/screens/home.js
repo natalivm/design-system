@@ -11,17 +11,17 @@
    none of it. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
-import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
+import { html, useState, useRef } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { embed } from "../core/embed.js";
-import { money } from "../core/onboarding.js";
-import { press } from "../ui/kit.js";
+import { fmt } from "../core/format.js";
+import { press, useCount } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { TopStrip, Banner, Goal, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
-import { cashout, cash } from "../core/cashout.js";
+import { cashout } from "../core/cashout.js";
 import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
@@ -62,25 +62,6 @@ function StartSheet({ nav, state, close, dismiss }) {
   </div>`;
 }
 
-// the balance in the top bar: the Home's own number, or the onboarding's, which counts up when coins land
-function useBalance(to, run) {
-  const [v, setV] = useState(to), shown = useRef(to), lastRun = useRef(run);
-  shown.current = v;
-  useEffect(() => {
-    if (to == null) { setV(null); return; }
-    const again = lastRun.current !== run; lastRun.current = run;   // a new run starts at its own number at once
-    const from = shown.current == null || again ? to : shown.current;
-    if (from >= to || matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }   // it only counts up; a new run starts at once
-    let raf = 0, t0 = 0;
-    const start = setTimeout(() => {   // the coins take a moment to get there
-      const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / 800); setV(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(f); };
-      raf = requestAnimationFrame(f);
-    }, 700);
-    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
-  }, [to]);
-  return v;
-}
-
 export function Home({ nav }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
   const [sheet, setSheet] = useState(() => { if (embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
@@ -94,9 +75,10 @@ export function Home({ nav }) {
   const ob = useOnboarding(), rf = useReferral(), co = useCashout();
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null;
-  const shown = useBalance(own, ob ? ob.id : rf ? rf.id : 0);
+  // the balance counts up when coins land, once they get there; a new run starts at its own number at once
+  const shown = useCount(own, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
   const balance = co.balance;
-  const coins = own != null ? money(shown == null ? own : shown) : "5.900.378", amount = cash(balance);
+  const coins = fmt.coins(own == null ? 5900378 : shown == null ? own : shown), amount = fmt.cash(balance);
 
   return html`<section class="screen home">
     <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />

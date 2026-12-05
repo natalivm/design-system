@@ -2,7 +2,7 @@
    three tiles, the ad, Keep Playing, Browse New Games and the offer wall. The numbers are Figma pixels, placed with --x --y --w --h and
    --fs (see home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
 import { html, useRef } from "../../vendor/htm-preact.js";
-import { press, useEntered } from "../ui/kit.js";
+import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 
@@ -209,4 +209,3 @@ export function Offer({ onOpen }) {
   </button>`;
 }
 
-function Fragment({ children }) { return children; }

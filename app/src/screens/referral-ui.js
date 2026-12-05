@@ -5,11 +5,12 @@
    is Home-shaped (sizes are Figma pixels, home.css) and the popups have the design system's Popup's shape. referral.css has all the styles,
    the popups' too. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { referral, hooks, SCENARIOS, LABEL, CODES, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, nf, usd, kfmt, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
-import { money } from "../core/onboarding.js";
+import { referral, hooks, SCENARIOS, LABEL, CODES, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
+import { fmt } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { player, become } from "../core/player.js";
-import { press, BackIcon } from "../ui/kit.js";
+import { press, BackIcon, Fragment, useCount } from "../ui/kit.js";
+import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopStrip } from "./home-cards.js";
 import { useStore } from "../core/store.js";
@@ -18,8 +19,6 @@ hooks.rect = rectOf;
 hooks.flyTo = flyTo;
 
 const R = (f) => "assets/referral/" + f, H = (f) => "assets/home/" + f, O = (f) => "assets/onboarding/" + f;
-const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
 // which of the program's places is on top: "home", "hub" (the invite hub), "pass" (a friend's page) or "welcome" (the welcome bonus), as
 // referral.hint and tryCode take it. The routes are main.js's.
 const PLACE = { "/referral": "hub", "/referral/friend/:n": "pass", "/referral/welcome": "welcome" };
@@ -45,22 +44,6 @@ function useRun(nav) {
 // started again, or an old link): the invite hub instead of an empty page.
 function useGone(nav, s, what) {
   useEffect(() => { if (s && !what) nav.replace("/referral"); }, [s && s.id, !!what]);
-}
-
-// a number that counts to its new value when it changes (and, with a `from`, counts up from there when it first shows)
-function useTween(to, ms = 700, from = to) {
-  const [v, setV] = useState(from), cur = useRef(from);
-  cur.current = v;
-  useEffect(() => {
-    if (reduce()) { setV(to); return; }
-    const a = cur.current;
-    if (a === to) return;
-    let raf = 0, t0 = 0;
-    const f = (ts) => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / ms); setV(a + (to - a) * (1 - Math.pow(1 - p, 3))); if (p < 1) raf = requestAnimationFrame(f); };
-    raf = requestAnimationFrame(f);
-    return () => cancelAnimationFrame(raf);
-  }, [to]);
-  return v;
 }
 
 // an overlay that fades in once it is there and stays a moment after it is done with, so it fades out; v is what it showed last
@@ -100,7 +83,7 @@ export function InviteBanner({ nav }) {
   const open = () => { referral.bannerOpen(); nav.go("/referral"); };
   let label, text;
   if (kind === "ready") {
-    const n = readyCount(s), c = usd(readyCash(s));
+    const n = readyCount(s), c = fmt.cash(readyCash(s));
     label = `Claim ${c}. ${n > 1 ? "Your friends hit " + n + " milestones" : "A friend hit a milestone"}`;
     text = html`<h4><span class="dot" aria-hidden="true">${n}</span>Claim ${c}!</h4><p>${n > 1 ? "Your friends hit " + n + " milestones." : "A friend hit a milestone."} Earn up to $20 per friend!</p>`;
   } else if (kind === "gift") {
@@ -108,7 +91,7 @@ export function InviteBanner({ nav }) {
     label = `Welcome bonus. ${d} of 7 rewards claimed`;
     text = html`<h4>Welcome bonus</h4><p>${d}/7 rewards claimed. Keep playing!</p>`;
   } else if (kind === "friends") {
-    const k = s.friends.length, c = usd(earnedCash(s));
+    const k = s.friends.length, c = fmt.cash(earnedCash(s));
     label = `${k} ${k === 1 ? "friend is" : "friends are"} playing. ${c} earned so far`;
     text = html`<h4>${k === 1 ? "1 friend is playing" : k + " friends are playing"}</h4><p>${c} earned so far. Up to $20 per friend!</p>`;
   } else {
@@ -209,7 +192,7 @@ function Refs({ s, nav }) {
   const friends = s.friends.slice().sort((a, b) => frRank(a) - frRank(b) || a.n - b.n);
   return html`<${Fragment}>
     <div class="rf-card rf-earn"><small>My referral earnings</small>
-      <div class="two"><div class="c"><b>${usd(earnedCash(s))}</b><span>Cash</span></div><i class="sep"></i><div class="c"><b>${kfmt(earnedCoins(s))}<img src=${H("coin.webp")} alt="" /></b><span>Coins</span></div></div>
+      <div class="two"><div class="c"><b>${fmt.cash(earnedCash(s))}</b><span>Cash</span></div><i class="sep"></i><div class="c"><b>${fmt.short(earnedCoins(s))}<img src=${H("coin.webp")} alt="" /></b><span>Coins</span></div></div>
     </div>
     ${!friends.length
       ? html`<div class="rf-empty"><img src=${R("fox-phone.webp")} alt="" /><h3>No friends yet</h3><p>Share your code. When a friend joins and plays, they show up here and you earn up to $20 each.</p></div>`
@@ -217,7 +200,7 @@ function Refs({ s, nav }) {
           <h3 class="rf-h2">Friends (${friends.length})</h3>
           <div class="rf-list">${friends.map((f) => {
             const rd = readyOf(f, FR), n = nDone(f), cash = rd.reduce((a, i) => a + FR[i].cash, 0);
-            const right = rd.length ? html`<span class="rf-pill">Claim ${usd(cash)}</span>` : n === 7 ? html`<span class="rf-pill soft">$20 earned</span>` : f.inactive ? html`<span class="rf-pill mute">Inactive</span>` : I.chev;
+            const right = rd.length ? html`<span class="rf-pill">Claim ${fmt.cash(cash)}</span>` : n === 7 ? html`<span class="rf-pill soft">$20 earned</span>` : f.inactive ? html`<span class="rf-pill mute">Inactive</span>` : I.chev;
             return html`<button class=${"rf-fr" + (n === 7 ? " done" : f.inactive ? " idle" : "")} key=${f.n} onClick=${press(() => nav.go("/referral/friend/" + f.n))}>
               <div class="top"><span class="rf-av">${f.n}</span><div class="nm"><b>Friend #${f.n}</b><small>${frStatus(f)} · ${n}/7</small></div>${right}</div>
               ${segs(f, FR)}
@@ -232,15 +215,15 @@ function Milestones({ p, list, who, onClaim }) {
   return html`<div class="rf-ms">${list.map((m, i) => {
     const st = stateOf(p, i, list), chips = [];
     if (i >= 2) {
-      chips.push(html`<span key="e" class=${p.earned >= m.at ? "ok" : ""}>${usd(p.earned)} / $${m.at}</span>`);
+      chips.push(html`<span key="e" class=${p.earned >= m.at ? "ok" : ""}>${fmt.cash(p.earned)} / $${m.at}</span>`);
       if (m.days) chips.push(html`<span key="d" class=${st === "done" || p.days >= m.days ? "ok" : p.streakBroke ? "warn" : ""}>${I.flame}${st === "done" ? m.days : Math.min(p.days, m.days)}/${m.days} days</span>`);
     }
     const label = st === "done" ? (who === "friend" ? "You got: " : "Collected: ") : "You get: ";
-    const val = m.cash ? html`<em>+${usd(m.cash)}</em>` : html`<em class="coins">+${kfmt(m.coins)} <img src=${H("coin.webp")} alt="coins" /></em>`;
+    const val = m.cash ? html`<em>+${fmt.cash(m.cash)}</em>` : html`<em class="coins">+${fmt.short(m.coins)} <img src=${H("coin.webp")} alt="coins" /></em>`;
     return html`<div class=${"rf-row " + st + (i === 6 ? " final" : "")} key=${i}>
       <span class="no">${st === "done" ? I.check : i + 1}</span>
       <div class="tx"><b>${m.t}</b>${chips.length ? html`<div class="chips2">${chips}</div>` : null}<div class="rw">${label}${val}</div></div>
-      ${st === "ready" && html`<button class="claim" aria-label=${"Claim " + (m.cash ? usd(m.cash) : kfmt(m.coins) + " coins")} onClick=${press((e) => onClaim(i, e.currentTarget))}>Claim</button>`}
+      ${st === "ready" && html`<button class="claim" aria-label=${"Claim " + (m.cash ? fmt.cash(m.cash) : fmt.short(m.coins) + " coins")} onClick=${press((e) => onClaim(i, e.currentTarget))}>Claim</button>`}
     </div>`;
   })}</div>`;
 }
@@ -251,8 +234,8 @@ const StreakNote = ({ p, me }) => (p.streakBroke && !(p.done[4] && p.done[5] && 
 // how far the next dollar target is, for the card on top of a friend's page and the welcome bonus
 function Progress({ p, list, lead, note }) {
   const i = nextTarget(p, list), to = i < 0 ? 15 : list[i].at, pct = Math.max(0, Math.min(100, (p.earned / to) * 100));
-  const sub = readyOf(p, list).length ? "A reward is ready. Claim it below!" : p.earned < to ? usd(to - p.earned) + " to go until $" + to : "Dollar target reached. Keep the streak going.";
-  return html`<div class="rf-prog"><small>${lead}</small><b class="v">${usd(p.earned)}</b><div class="rf-bar" aria-hidden="true"><i style=${"width:" + pct + "%"}></i></div><p>${sub}</p><em>${note}</em></div>`;
+  const sub = readyOf(p, list).length ? "A reward is ready. Claim it below!" : p.earned < to ? fmt.cash(to - p.earned) + " to go until $" + to : "Dollar target reached. Keep the streak going.";
+  return html`<div class="rf-prog"><small>${lead}</small><b class="v">${fmt.cash(p.earned)}</b><div class="rf-bar" aria-hidden="true"><i style=${"width:" + pct + "%"}></i></div><p>${sub}</p><em>${note}</em></div>`;
 }
 
 /* a friend's page (the inviter's side: cash for each milestone) */
@@ -283,10 +266,10 @@ export function ReferralPass({ params, nav }) {
 export function ReferralWelcome({ nav }) {
   const s = useRun(nav), p = s && s.me;
   useGone(nav, s, p);
-  const coins = useTween(s ? s.coins : 0, 700);
+  const coins = useCount(s ? s.coins : 0);
   if (!s || !p) return html`<section class="screen rf"></section>`;
   const all = nDone(p) === 7;
-  const balance = html`<div class="rf-bal" data-rf="welBal" style="left:56px;right:auto"><span>${money(Math.round(coins))}</span><img src=${H("coin.webp")} alt="coins" /></div>`;
+  const balance = html`<div class="rf-bal" data-rf="welBal" style="left:56px;right:auto"><span>${fmt.coins(coins)}</span><img src=${H("coin.webp")} alt="coins" /></div>`;
   return html`<section class="screen rf" aria-label="Welcome bonus">
     <${Head} nav=${nav} s=${s} kind="pass" balance=${balance} />
     <div class="rf-scroll">
@@ -297,7 +280,7 @@ export function ReferralWelcome({ nav }) {
           : html`<${Progress} p=${p} list=${ME} lead="Earned since you joined" note="Only money earned after you used the code counts" />`}
       </div>
       <h3 class="rf-h2">Your rewards</h3>
-      <${Milestones} p=${p} list=${ME} who="me" onClaim=${(i, btn) => referral.claimMine(i, box(btn))} />
+      <${Milestones} p=${p} list=${ME} who="me" onClaim=${(i, btn) => referral.claimMine(i, rectOf(btn))} />
       <${StreakNote} p=${p} me=${true} />
       <p class="rf-foot">Every reward you collect also pays the friend who invited you.</p>
     </div>
@@ -370,13 +353,13 @@ function Won({ s }) {
   return show ? html`<${WonCard} v=${v} on=${on} />` : null;
 }
 function WonCard({ v, on }) {
-  const amt = useTween(v.amt, 900, 0), coins = useTween(v.coins, 600);
+  const amt = useCount(v.amt, { ms: 900, from: 0 }), coins = useCount(v.coins, { ms: 600 });
   return html`<${Pop} on=${on} label="Code accepted">
-    <div class="rf-bal" data-rf="wonBal"><span>${money(Math.round(coins))}</span><img src=${H("coin.webp")} alt="coins" /></div>
+    <div class="rf-bal" data-rf="wonBal"><span>${fmt.coins(coins)}</span><img src=${H("coin.webp")} alt="coins" /></div>
     ${HERO(html`
       <h2 class="pp-title">Code accepted!</h2>
       <div class="pile"><img data-rf="wonPile" src=${O("pile.webp")} alt="" /></div>
-      <div class="pp-amount">+${nf.format(Math.round(amt))}</div>
+      <div class="pp-amount">+${fmt.coins(amt)}</div>
       <p class="pp-text">Keep playing to open 7 gifts, 2,000,000 coins in all.</p>
       <button class="pp-btn" data-tone="claim" disabled=${!v.ready} onClick=${press(() => referral.wonDone())}>See my rewards</button>`)}
   </${Pop}>`;
@@ -389,10 +372,10 @@ function Recap({ s }) {
   return html`<${Pop} on=${on} label="Reward claimed">${HERO(html`
     <h2 class="pp-title">${v.k}</h2>
     <div class="pile"><img src=${O("pile.webp")} alt="" /></div>
-    <div class="pp-amount">+${usd(v.amt)}</div>
+    <div class="pp-amount">+${fmt.cash(v.amt)}</div>
     <p class="pp-text"><b>Your friend earned $${v.at}.</b><br />Your reward went straight to your Money Balance.</p>
-    ${v.next && html`<div class="next"><div><small>Next reward</small><span>${v.next.t}</span></div><b>+${usd(v.next.v)}</b></div>`}
-    <button class="pp-btn" data-tone="claim" disabled=${!on} onClick=${press((e) => referral.recapGo(box(e.currentTarget)))}>Awesome!</button>`)}
+    ${v.next && html`<div class="next"><div><small>Next reward</small><span>${v.next.t}</span></div><b>+${fmt.cash(v.next.v)}</b></div>`}
+    <button class="pp-btn" data-tone="claim" disabled=${!on} onClick=${press((e) => referral.recapGo(rectOf(e.currentTarget)))}>Awesome!</button>`)}
   </${Pop}>`;
 }
 
@@ -402,14 +385,14 @@ function CashLands({ s }) {
   return show ? html`<${CashCard} v=${v} on=${on} />` : null;
 }
 function CashCard({ v, on }) {
-  const cash = useTween(v.cash, 700), ref = useRef(null);
+  const cash = useCount(v.cash), ref = useRef(null);
   useEffect(() => { if (v.plus && document.hasFocus() && ref.current) ref.current.focus({ preventScroll: true }); }, [v.plus]);   // so Enter or Space can close it
   const done = () => referral.cfDone();
   return html`<div class=${"rf-ov cf" + (on ? " on" : "")} role="button" tabindex="-1" aria-label="Continue" ref=${ref} onClick=${done} onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); done(); } }}>
     <div class="screen home cfhome">
-      <${TopStrip} still=${true} mark="cfCash" coins=${money(v.coins)} cash=${usd(cash)} />
-      <span class=${"cfplus" + (v.plus ? " on" : "")}>+${usd(v.amt)}</span>
-      <div class="cfmsg"><b>+${usd(v.amt)} added to your cash balance</b><small>Tap anywhere to continue</small></div>
+      <${TopStrip} still=${true} mark="cfCash" coins=${fmt.coins(v.coins)} cash=${fmt.cash(cash)} />
+      <span class=${"cfplus" + (v.plus ? " on" : "")}>+${fmt.cash(v.amt)}</span>
+      <div class="cfmsg"><b>+${fmt.cash(v.amt)} added to your cash balance</b><small>Tap anywhere to continue</small></div>
     </div>
   </div>`;
 }
@@ -448,7 +431,6 @@ function Push({ s, nav }) {
   </button></div>`;
 }
 
-function Fragment({ children }) { return children; }
 
 /* ---------- Play: the story, tapped through ----------
    What a player would tap now, for the website's web-app page (core/embed.js, tools/src/kit.js taps it): a control, null to wait, or "done".
@@ -481,7 +463,7 @@ function referralStory(nav, act) {
     const toFriends = () => (r === "pass" || r === "welcome" ? q(".rf-back") : r === "hub" ? q(".rf-tab:nth-child(2)") : q(".hm-invite"));
     // a friend's page after a streak broke: scroll to what it says about it and let it be read
     if (s.did.broke && s.did.seen && r === "pass" && read < 7) {
-      if (!read++) { const note = q(".rf-foot.warn"); if (note) note.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); }
+      if (!read++) { const note = q(".rf-foot.warn"); if (note) note.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" }); }
       return null;
     }
     const c = referral.chapter();
