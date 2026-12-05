@@ -9,11 +9,13 @@
    t, m[i]: the task on the card, and where each is: "next" (it has just come in: its button names it, Task 2), "go" (GO!), "claim" (played:
             Claim!, with a video), "claimed" (the green Claimed! before the next comes in)
    step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots) | "coach" (the dim, a line, the hand on the button)
-   popup:   null | "reward"                                 the welcome reward
+   popup:   null | "reward" | "double" | "time"             the welcome reward; after a claim's video, when another is ready, the offer to
+                                                            double it: Double Coins (offer: the coins on offer) or Double Time (the 2x
+                                                            boost; count: the seconds its countdown has left)
    wait:    null | "store" | "ad"                           over the dim: the game opening in the App Store, a rewarded video playing
-   compact: the boost card folded into one line (the Home scrolled down; back at the top it opens)
-   no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; the 2x offer cannot be
-            taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
+   compact: the boost card folded into one line (the Home scrolled down; back at the top it opens): the boost on, or the offer with no video
+   no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; no double offer; the 2x
+            offer cannot be taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
 import { FLOW } from "./onboarding-flow.js";
 import { createStore } from "./store.js";
@@ -28,6 +30,7 @@ export function rich(str) {
 
 export const MISSIONS = FLOW.missions;
 const BOOST_SECONDS = FLOW.boost.minutes * 60;
+const OFFER_SECONDS = FLOW.double.time.seconds;   // Double Time's countdown
 const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
 const BY_KEY = Object.fromEntries(FLOW.states.map((x) => [x.key, x.id]));   // the build gave every state a key of its own (onboarding_key)
 const BASE = FLOW.scenarios.first.coins;   // the balance a first launch starts from; a state's is this plus what has been claimed by then
@@ -51,6 +54,7 @@ function fresh(scenario) {
   return {
     id: ++runs, scenario, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0,
     popup: null, wait: null, busy: false, flying: false, compact: false, left: BOOST_SECONDS, timer: 0,
+    offer: 0, count: 0, tick: 0, answer: null,
   };
 }
 
@@ -98,11 +102,60 @@ async function play(s, i) {
   s.wait = null; s.m[i] = "claim"; s.busy = false; emit();
 }
 
-async function claimTask(s, i) {
+/* After a claim's video, when another video is ready: the offer to double it (popup "double": Double Coins, n the coins on offer; "time":
+   Double Time, for the 2x boost, with its countdown). It waits for the player and says yes (GET DOUBLE / GET NOW!, once that video has
+   played) or no (Claim, the X, or Double Time's countdown running out): the reward as it was. */
+function ask(s, popup, n = 0) {
+  return new Promise((resolve) => {
+    s.popup = popup; s.offer = n; s.busy = false; s.answer = resolve;
+    if (popup === "time") {
+      s.count = OFFER_SECONDS; clearInterval(s.tick);
+      s.tick = setInterval(() => {
+        if (!alive(s) || !s.answer) { clearInterval(s.tick); return; }
+        s.count = Math.max(0, s.count - 1); emit();
+        if (!s.count) answer(s, false);
+      }, 1000);
+    }
+    emit();
+  });
+}
+async function answer(s, take) {
+  const done = s.answer; if (!done || s.busy) return;
+  s.answer = null; clearInterval(s.tick); s.busy = true;
+  s.popup = null; emit();
+  if (take) { await video(s); if (!alive(s)) return; }
+  s.offer = 0; done(take);
+}
+// with the video a claim has just played (ad: one was ready for it), is there another for the offer?
+const another = (ad) => ad && videoReady();
+
+// a task's Claim!: its video, the double offer when the task has one (Task 2: "double" in the flow) and another video is ready, the coins
+async function claimTask(s, i, asked) {
   s.busy = true; emit();
-  await video(s); if (!alive(s)) return;
-  await flyCoins(s, hooks.rect(`[data-fly="task${i}"]`), MISSIONS[i].fly, MISSIONS[i].coins);
+  const m = MISSIONS[i];
+  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = m.double && another(ad); }
+  const x = asked && (await ask(s, "double", m.coins)) ? 2 : 1; if (!alive(s)) return;
+  await flyCoins(s, hooks.rect(`[data-fly="task${i}"]`), Math.round(m.fly * (x > 1 ? 1.5 : 1)), m.coins * x);
   if (alive(s)) claimed(s, i);
+}
+
+// Mission complete's Claim!: its video, the double offer when another video is ready, the coins, then the 2x coins offer
+async function bonus(s, asked) {
+  s.busy = true; emit();
+  const C = FLOW.complete;
+  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = another(ad); }
+  const x = asked && (await ask(s, "double", C.coins)) ? 2 : 1; if (!alive(s)) return;
+  await flyCoins(s, hooks.rect('[data-fly="complete"]'), Math.round(C.fly * (x > 1 ? 1.5 : 1)), C.coins * x);
+  if (!alive(s)) return;
+  s.busy = false; s.card = "offer"; emit();
+}
+
+// the 2x offer's Claim!: its video, Double Time when another video is ready (yes: the boost runs twice as long), then the boost
+async function boost(s, asked) {
+  s.busy = true; emit();
+  if (!asked) { await video(s); if (!alive(s)) return; asked = another(true); }
+  const x = asked && (await ask(s, "time")) ? 2 : 1; if (!alive(s)) return;
+  s.busy = false; startBoost(s, BOOST_SECONDS * x);
 }
 
 async function claimReward(s) {
@@ -114,8 +167,8 @@ async function claimReward(s) {
   if (alive(s)) claimed(s, 0);
 }
 
-function startBoost(s) {
-  s.card = "on"; s.left = BOOST_SECONDS; s.compact = false;
+function startBoost(s, seconds = BOOST_SECONDS) {
+  s.card = "on"; s.left = seconds; s.compact = false;
   clearInterval(s.timer);
   s.timer = setInterval(() => {
     if (!alive(s)) { clearInterval(s.timer); return; }
@@ -148,17 +201,24 @@ function open(x, scenario) {
   else if (at.wait === "ad" && at.card) sleep(400).then(() => { if (alive(s)) (at.card === "offer" ? onboarding.takeBoost() : onboarding.claimComplete()); });
   else if (at.wait === "ad" || at.play === "claim") sleep(400).then(() => { if (alive(s)) claimTask(s, s.t); });
   else if (at.play === "reward") { s.popup = "reward"; emit(); sleep(400).then(() => { if (alive(s)) claimReward(s); }); }
+  // the double offers: after Task 2's video, Mission complete's or the 2x offer's
+  else if (at.popup === "double") (at.card === "complete" ? bonus(s, true) : claimTask(s, s.t, true));
+  else if (at.popup === "time") boost(s, true);
   return true;
 }
+
+// is the boost card folded into one line? Only the boost on and the offer with no video fold (A3); the offer with a video stays open
+// (BoostCard draws it so too)
+const folded = (s) => s.compact && (s.card === "on" || (s.card === "offer" && !videoReady()));
 
 // where the player is, as the build's key for a state (onboarding_key in tools/build.py works it out the same way); null while coins fly
 // anywhere but the tasks card
 function key(s) {
   if (s.step === "intro") return "intro";
   if (s.wait) return "wait:" + s.wait + (s.card !== "tasks" ? ":" + s.card : "");   // a wait over another card (the video of the bonus or the 2x offer) names it
-  if (s.popup) return "popup:" + s.popup;
+  if (s.popup) return "popup:" + s.popup + (s.card !== "tasks" ? ":" + s.card : "");   // the double offer of the bonus or the boost names the card
   if (s.flying) return s.card === "tasks" ? "play:" + (MISSIONS[s.t].game ? "claim" : "reward") : null;   // the welcome bonus, or a game's coins
-  if (s.card !== "tasks") return s.card + (s.compact ? ":compact" : "");
+  if (s.card !== "tasks") return s.card + (folded(s) ? ":compact" : "");
   return (s.step || "task") + ":" + s.t + ":" + s.m[s.t];
 }
 
@@ -171,15 +231,16 @@ export const onboarding = {
   setNoAd(on) { noAd = !!on; emit(); },
   get videoReady() { return videoReady(); },
 
-  /** Start the run at one of the flow's states (I1 ... A2, as in onboarding-flow.json), still a live run: the player goes on from there.
-      A state with no video ready (A1, A2) turns the debug switch on, and its twins with a video (T4, D3) turn it off. */
+  /** Start the run at one of the flow's states (I1 ... A3, as in onboarding-flow.json), still a live run: the player goes on from there.
+      A state with no video ready (A1, A2, A3) turns the debug switch on, and its twins with a video (T4, D4) and the double offers (which
+      only come with a video) turn it off. */
   show(id) {
     const x = STATE[id];
     if (!x || !x.web) return false;
-    if (x.at.noAd || BY_KEY[x.key + ":noad"]) noAd = !!x.at.noAd;
+    if (x.at.noAd || BY_KEY[x.key + ":noad"] || x.at.popup === "double" || x.at.popup === "time") noAd = !!x.at.noAd;
     return open(x, "first");
   },
-  /** which of the flow's states the player is in now (null between two): with no video ready, its twin for that (A1, A2) where it has one */
+  /** which of the flow's states the player is in now (null between two): with no video ready, its twin for that (A1, A2, A3) where it has one */
   stateId() {
     const k = S && key(S);
     return (k && ((!videoReady() && BY_KEY[k + ":noad"]) || BY_KEY[k])) || null;
@@ -191,7 +252,7 @@ export const onboarding = {
     open(STATE[sc.at], scenario);
   },
   stop() {
-    if (S) clearInterval(S.timer);
+    if (S) { clearInterval(S.timer); clearInterval(S.tick); }
     const had = !!S; S = null;
     if (had) emit();
   },
@@ -208,22 +269,13 @@ export const onboarding = {
   },
   rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
 
-  // Mission complete: the bonus (a video first), then the 2x coins offer
-  async claimComplete() {
-    const s = S; if (!s || s.busy || s.card !== "complete") return;
-    s.busy = true; emit();
-    await video(s); if (!alive(s)) return;
-    await flyCoins(s, hooks.rect('[data-fly="complete"]'), FLOW.complete.fly, FLOW.complete.coins);
-    if (!alive(s)) return;
-    s.busy = false; s.card = "offer"; emit();
-  },
-  // the 2x coins: only for a video
-  async takeBoost() {
-    const s = S; if (!s || s.busy || s.card !== "offer" || !videoReady()) return;
-    s.busy = true; emit();
-    await video(s); if (!alive(s)) return;
-    s.busy = false; startBoost(s);
-  },
-  // the boost card folds when the Home is scrolled down and opens again at the top
-  setCompact(on) { if (S && S.card === "on" && S.compact !== !!on) { S.compact = !!on; emit(); } },
+  // Mission complete: the bonus (a video first, maybe the double offer), then the 2x coins offer
+  claimComplete() { const s = S; if (s && !s.busy && s.card === "complete") bonus(s); },
+  // the 2x coins: only for a video (then maybe Double Time)
+  takeBoost() { const s = S; if (s && !s.busy && s.card === "offer" && videoReady()) boost(s); },
+  // the double offer: GET DOUBLE / GET NOW! (a video, then twice the coins or the time), or Claim and the X (the reward as it was)
+  takeDouble() { const s = S; if (s && s.answer && videoReady()) answer(s, true); },
+  keep() { const s = S; if (s && s.answer) answer(s, false); },
+  // the boost card folds when the Home is scrolled down and opens again at the top (the boost on, or the offer with no video)
+  setCompact(on) { if (S && (S.card === "on" || S.card === "offer") && S.compact !== !!on) { S.compact = !!on; emit(); } },
 };

@@ -6,6 +6,7 @@ import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
+import { Starburst } from "../ui/onboarding-parts.js";
 
 const A = (f) => "assets/home/" + f;
 const u = (n) => `calc(${n} * var(--u))`;
@@ -76,8 +77,9 @@ export function Goal({ onOpen }) {
 
 /* ---------- the three tiles: Tasks, Money Safe, Roulette ----------
    tasks (of 5) and gems (of 10) are how far the player is (core/progress.js; the design's are 3 and 9). Each bar is the Home/Progress bar:
-   the Track at its full length and the Fill as long as the progress. */
-export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9 }) {
+   the Track at its full length and the Fill as long as the progress. boost: the onboarding's 2x coins are on, and the Tasks and Roulette
+   tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7), as the ad does. */
+export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost }) {
   const bar = (x, y, w, n, of) => html`<span class="bar" style=${pos({ left: x, top: y, width: w })}><i class=${n >= of ? "full" : ""} style=${pos({ width: (w * Math.min(n, of)) / of })}></i></span>`;
   return html`<div class="hm-sec hm-mis">
     <button class="hm-btn hm-tile" style=${pos({ left: 7, width: 324 })} aria-label=${`Tasks, ${tasks} of 5 done`} onClick=${press(onTasks)}>
@@ -87,6 +89,7 @@ export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9 }) {
       <span class="crop" style=${pos({ left: 16.5, top: 91, width: 304, height: 246 })}><img src=${A("m-tasks.webp")} alt="" style="left:0;top:0;width:100%;height:123.38%" /></span>
       <span class="count" style=${pos({ left: 237, top: 357 })}>${tasks}/5</span>
       ${bar(33.94, 378, 188, tasks, 5)}
+      ${boost && html`<${Starburst} kind="2x coins" x=${142.5} y=${71} />`}
     </button>
     <button class="hm-btn hm-tile" style=${pos({ left: 356, width: 325 })} aria-label=${`Money Safe, ${gems} of 10`} onClick=${press(onSafe)}>
       <span class="ttl" style=${pos({ left: 3.5, width: 315 })}>Money Safe</span>
@@ -103,16 +106,19 @@ export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9 }) {
         <span class="crop" style=${pos({ left: -.5, top: 25, width: 326, height: 321 })}><img src=${A("m-wheel.webp")} alt="" style="left:-5.37%;top:-.05%;width:110.43%;height:100.1%" /></span>
         <span class="go"><b>Spin!</b></span>
       </span>
+      ${boost && html`<${Starburst} kind="2x coins" x=${152.5} y=${71} />`}
     </button>
   </div>`;
 }
 
 /* ---------- the ad ---------- */
-export function Ad({ onOpen }) {
+// boost: the onboarding's 2x coins are on, and the ad wears the 2x coins badge too
+export function Ad({ onOpen, boost }) {
   return html`<button class="hm-btn hm-sec hm-ad" aria-label="Watch a video and get 50,000 coins" onClick=${press(onOpen)}>
     <img class="fill" src=${A("ad-bg.webp")} alt="" />
     <img class="f" style="--x:570.2;--y:174.7;--w:317.5;--h:93" src=${A("ad-50000.webp")} alt="" />
     <img class="f" style="--x:896;--y:147;--w:114;--h:134" src=${A("coin.webp")} alt="" />
+    ${boost && html`<${Starburst} kind="2x coins" x=${11} y=${65} />`}
   </button>`;
 }
 

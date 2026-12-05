@@ -2,8 +2,8 @@
   "version": 2,
   "id": "onboarding",
   "name": "Onboarding",
-  "summary": "A new player's first minutes on the Home: a 1, 2, 3 on the tasks card, the welcome reward with its coins flying into the balance, two games to play, then Mission complete and the 2x coins offer.",
-  "about": "The onboarding flow, once: its words, amounts, tasks, scenarios and states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each app. In a string, **words** are the accent (the green of the coach lines); {n} is a task's number and {time} the live boost clock, both filled in by the app; {minutes} is filled in by the build. Each state says where the app is (`at`) and which Figma frame draws it.",
+  "summary": "A new player's first minutes on the Home: a 1, 2, 3 on the tasks card, the welcome reward with its coins flying into the balance, two games to play, then Mission complete and the 2x coins offer; after a claim's video, when another is ready, an offer to double it.",
+  "about": "The onboarding flow, once: its words, amounts, tasks, scenarios and states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each app. In a string, **words** are the accent (the green of the coach lines); {n} is a task's number and {time} the live boost clock, both filled in by the app; {minutes} (the boost's length) and {doubled} (twice it) are filled in by the build. Each state says where the app is (`at`) and which Figma frame draws it.",
   "figma": {
     "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
     "file": "test",
@@ -39,7 +39,7 @@
       "coins": 1000,
       "fly": 12,
       "coach": true,
-      "hint": true
+      "double": true
     },
     {
       "id": "watersort",
@@ -49,7 +49,7 @@
       "coins": 1000,
       "fly": 12,
       "coach": false,
-      "hint": false
+      "double": false
     }
   ],
   "store": "Opening {game} in the App Store…",
@@ -75,11 +75,28 @@
     "text": "Start playing to earn even more!",
     "action": "Claim Now!"
   },
+  "double": {
+    "coins": {
+      "title": "Double Coins",
+      "action": "GET DOUBLE"
+    },
+    "time": {
+      "title": "Double Time",
+      "for": "For",
+      "was": "{minutes} min",
+      "now": "{doubled} min",
+      "action": "GET NOW!",
+      "seconds": 7
+    },
+    "claim": "Claim",
+    "close": "Close"
+  },
   "video": {
     "title": "Rewarded video",
     "note": "Your reward unlocks when it ends",
     "noBoost": "Video is not ready, check your connection.",
-    "offline": "You’re offline. Check your connection."
+    "offline": "You’re offline. Check your connection.",
+    "connecting": "Connecting…"
   },
   "scenarios": {
     "first": {
@@ -100,7 +117,7 @@
     "boost": {
       "name": "2x coins offer",
       "coins": 240878,
-      "at": "D3"
+      "at": "D4"
     }
   },
   "phases": [
@@ -131,14 +148,14 @@
         "T4",
         "T5",
         "T6",
-        "T7"
+        "T7",
+        "T8"
       ]
     },
     {
       "id": "third",
       "name": "The third task",
       "states": [
-        "T8",
         "T9"
       ]
     },
@@ -151,7 +168,9 @@
         "D3",
         "D4",
         "D5",
-        "D6"
+        "D6",
+        "D7",
+        "D8"
       ]
     },
     {
@@ -159,7 +178,8 @@
       "name": "No video ready",
       "states": [
         "A1",
-        "A2"
+        "A2",
+        "A3"
       ]
     }
   ],
@@ -358,18 +378,42 @@
       "next": [
         {
           "to": "T6",
-          "via": "the video ends"
+          "via": "the video ends, and another is ready"
+        },
+        {
+          "to": "T7",
+          "via": "the video ends, no other ready"
         }
       ]
     },
     {
       "id": "T6",
+      "name": "Double coins offer",
+      "kind": "popup",
+      "figma": "31940:8115",
+      "native": null,
+      "web": true,
+      "what": "When the claim's video ends and another is ready: Double Coins over the Home, the task's coins struck out and twice them under. GET DOUBLE plays that video and doubles them; Claim or the X keeps them as they are. No other video ready: no offer, the coins fly at once.",
+      "at": {
+        "popup": "double",
+        "task": 1,
+        "status": "claim"
+      },
+      "next": [
+        {
+          "to": "T7",
+          "via": "GET DOUBLE (a video), Claim or the X"
+        }
+      ]
+    },
+    {
+      "id": "T7",
       "name": "Coins fly from the task",
       "kind": "motion",
       "figma": "31803:14235",
       "native": null,
       "web": true,
-      "what": "The coins fly from the task to the balance.",
+      "what": "The coins fly from the task to the balance (twice as many after GET DOUBLE).",
       "at": {
         "task": 1,
         "status": "claim",
@@ -377,13 +421,13 @@
       },
       "next": [
         {
-          "to": "T7",
+          "to": "T8",
           "via": "the coins land"
         }
       ]
     },
     {
-      "id": "T7",
+      "id": "T8",
       "name": "Task 2 claimed",
       "kind": "motion",
       "figma": "31803:14164",
@@ -396,46 +440,27 @@
       },
       "next": [
         {
-          "to": "T8",
+          "to": "T9",
           "via": "a moment later"
         }
       ]
     },
     {
-      "id": "T8",
+      "id": "T9",
       "name": "Task 3",
       "kind": "card",
       "figma": "31803:14334",
       "native": null,
       "web": true,
-      "what": "The third task comes in and plays as the second did (GO!, the game, Claim!, the video, the coins), without the dim.",
+      "what": "The third task comes in and plays as the second did (GO!, the game, Claim!, the video, the coins), without the dim and without the double offer; its Claimed! pop fills the last dot and Mission complete follows.",
       "at": {
         "task": 2,
         "status": "go"
       },
       "next": [
         {
-          "to": "T9",
-          "via": "played and claimed"
-        }
-      ]
-    },
-    {
-      "id": "T9",
-      "name": "Task 3 claimed",
-      "kind": "motion",
-      "figma": "31803:14630",
-      "native": null,
-      "web": true,
-      "what": "The same Claimed! pop for the third task, and all three dots are full.",
-      "at": {
-        "task": 2,
-        "status": "claimed"
-      },
-      "next": [
-        {
           "to": "D1",
-          "via": "a moment later"
+          "via": "played and claimed (its Claimed! pop, then Mission complete)"
         }
       ]
     },
@@ -472,12 +497,35 @@
       "next": [
         {
           "to": "D3",
-          "via": "the video ends and the coins fly"
+          "via": "the video ends, and another is ready"
+        },
+        {
+          "to": "D4",
+          "via": "the video ends, no other ready: the coins fly"
         }
       ]
     },
     {
       "id": "D3",
+      "name": "Double coins offer, bonus",
+      "kind": "popup",
+      "figma": "31940:8155",
+      "native": null,
+      "web": true,
+      "what": "The same Double Coins offer for Mission complete's bonus, when another video is ready: GET DOUBLE doubles it, Claim or the X keeps it. Then the coins fly and the 2x coins offer comes.",
+      "at": {
+        "popup": "double",
+        "card": "complete"
+      },
+      "next": [
+        {
+          "to": "D4",
+          "via": "GET DOUBLE (a video), Claim or the X, and the coins fly"
+        }
+      ]
+    },
+    {
+      "id": "D4",
       "name": "2x coins offer",
       "kind": "card",
       "figma": "31803:14429",
@@ -489,7 +537,7 @@
       },
       "next": [
         {
-          "to": "D4",
+          "to": "D5",
           "via": "Claim!"
         },
         {
@@ -499,7 +547,7 @@
       ]
     },
     {
-      "id": "D4",
+      "id": "D5",
       "name": "Watching a video, 2x coins",
       "kind": "wait",
       "figma": "31917:8172",
@@ -512,44 +560,67 @@
       },
       "next": [
         {
-          "to": "D5",
-          "via": "the video ends"
-        }
-      ]
-    },
-    {
-      "id": "D5",
-      "name": "2x coins on",
-      "kind": "card",
-      "figma": "31803:14463",
-      "native": null,
-      "web": true,
-      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). When the boost ends the card goes.",
-      "at": {
-        "card": "on"
-      },
-      "next": [
-        {
           "to": "D6",
-          "via": "scroll down"
+          "via": "the video ends, and another is ready"
+        },
+        {
+          "to": "D7",
+          "via": "the video ends, no other ready"
         }
       ]
     },
     {
       "id": "D6",
+      "name": "Double time offer",
+      "kind": "popup",
+      "figma": "31940:8195",
+      "native": null,
+      "web": true,
+      "what": "When the 2x boost's video ends and another is ready: Double Time, the boost's length struck out and twice it. GET NOW! plays that video and the boost runs twice as long; Claim, the X or the countdown running out (7 seconds, on the button) starts it as it was.",
+      "at": {
+        "popup": "time",
+        "card": "offer"
+      },
+      "next": [
+        {
+          "to": "D7",
+          "via": "GET NOW! (a video), Claim, the X or the countdown"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "2x coins on",
+      "kind": "card",
+      "figma": "31803:14463",
+      "native": null,
+      "web": true,
+      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). The Tasks and Roulette tiles and the ad wear a 2x coins badge while it runs. When the boost ends the card and the badges go.",
+      "at": {
+        "card": "on"
+      },
+      "next": [
+        {
+          "to": "D8",
+          "via": "scroll down"
+        }
+      ]
+    },
+    {
+      "id": "D8",
       "name": "2x coins on, scrolled",
       "kind": "card",
       "figma": "31803:14489",
       "native": null,
       "web": true,
-      "what": "Scrolled down, the card folds into one line (2X COINS, It's ON, the clock); back at the top it opens again, and the fox springs back in.",
+      "what": "Scrolled down, the card folds into one line (2X COINS, It's ON, the clock); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
       "at": {
         "card": "on",
         "compact": true
       },
       "next": [
         {
-          "to": "D5",
+          "to": "D7",
           "via": "back at the top"
         }
       ]
@@ -569,7 +640,7 @@
       },
       "next": [
         {
-          "to": "T6",
+          "to": "T7",
           "via": "Claim!"
         }
       ]
@@ -581,14 +652,42 @@
       "figma": "31835:8038",
       "native": null,
       "web": true,
-      "what": "No boost without a video: the light pill says why (another line when offline) where the length and the button were. The card stays, so a player who reconnects can still take it.",
+      "what": "No boost without a video: the fox and the starburst give way to the no-wifi sign, and the light pill says why (another line when offline) where the length and the button were. The card stays, so a player who reconnects can still take it.",
       "at": {
         "card": "offer",
         "noAd": true
       },
       "next": [
         {
-          "to": "D3",
+          "to": "D4",
+          "via": "a video becomes ready"
+        },
+        {
+          "to": "A3",
+          "via": "scroll down"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "2x offer with no video ready, scrolled",
+      "kind": "card",
+      "figma": "31920:111952",
+      "native": null,
+      "web": true,
+      "what": "Scrolled down, the offer with no video folds into one line, as the boost does: the no-wifi sign and Connecting… on the light pill. Back at the top it opens again.",
+      "at": {
+        "card": "offer",
+        "compact": true,
+        "noAd": true
+      },
+      "next": [
+        {
+          "to": "A2",
+          "via": "back at the top"
+        },
+        {
+          "to": "D4",
           "via": "a video becomes ready"
         }
       ]

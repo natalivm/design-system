@@ -1,7 +1,7 @@
 /* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js), from the Figma flow on the page "Home · Components and
-   screen" (frames 31803:12823 ... 31803:14489). It is in the Home's own system: Figma pixels times --u (home.css), the type scale, Plus
+   screen" (frames 31803:12823 ... 31920:111952). It is in the Home's own system: Figma pixels times --u (home.css), the type scale, Plus
    Jakarta Sans Medium and Bold, Baloo for the big words, and the colours of the shared palette (palette.css, --p-...), as in Figma. Each part is styled once and used everywhere it appears: the card, the dots, the buttons
-   with their video icon, the pills, the starburst, 2X COINS. */
+   with their video icon, the pills, the starburst (and its 2x coins badge), 2X COINS, the no-wifi sign, the countdown. */
 
 /* ---------- the purple card above the Tasks, Money Safe and Roulette tiles ---------- */
 .screen.home .ob-sec { z-index: 1; width: calc(1038 * var(--u)); }
@@ -32,9 +32,12 @@
 .ob-btn:disabled { cursor: default; }
 .ob-btn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 2px; }
 .ob-btn .ob-vid { position: relative; left: auto; top: auto; flex: none; }
-/* the hint: Task 2's Claim! with the video icon lights up to say tap it, as the Treasure Trove's Open button does (tt-open-pop and
-   tt-open-shine in trove.css): a pop, a ring going out and a light running across, the same motion at the same speed, here every 3.4s
-   (1.36s of it, then rest) from .6s after it shows */
+/* the hint: every claim button in the flow (the tasks' Claim!, Claim Now!, Mission complete's and the 2x offer's Claim!, GET DOUBLE and
+   GET NOW!) lights up to say tap it, as the Treasure Trove's Open button does (tt-open-pop and tt-open-shine in trove.css): a pop, a ring
+   going out in the button's own colour and a light running across, the same motion at the same speed, here every 3.4s (1.36s of it, then
+   rest) from .6s after it shows */
+.ob-btn { --ring: var(--p-green-300); }
+.ob-btn.go { --ring: var(--p-blue-650); }
 .ob-btn.hint { overflow: hidden; animation: ob-hint-pop 3.4s linear .6s infinite; }
 .ob-btn.hint::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
   background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
@@ -74,21 +77,37 @@
    backwards: the animation holds its start during the delay and lets go at the end, so folding again still hides the fox */
 .ob-card .fox.back { transform-origin: 45% 96%; animation: ob-fox-back .8s .15s backwards; }
 .ob-card.small .fox.back { animation: none; }
-.ob-mv { position: absolute; left: 0; top: 0; transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); transition: transform .45s var(--push); }
-.ob-2x { display: flex; gap: calc(10 * var(--u)); font: 800 calc(72 * var(--u)) / calc(67 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+.ob-mv { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform .45s var(--push);
+  transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))) scale(var(--ms, 1)); }
+/* 2X COINS at --fs: 72 on the boost card, 100 on Double Time (Figma scales the 2X coins there), everything in step with the size */
+.ob-2x { display: flex; gap: calc(var(--fs) * .139 * var(--u)); font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .93 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
  color: var(--p-white); }
+.ob-2x.c { justify-content: center; }
 .ob-2x b { font-weight: inherit; color: transparent;
   background: linear-gradient(180deg, var(--p-yellow-100), var(--p-amber-200)); -webkit-background-clip: text; background-clip: text;
-  filter: drop-shadow(0 calc(4.3 * var(--u)) 0 var(--p-alpha-amber-650-40)); }
+  filter: drop-shadow(0 calc(var(--fs) * .06 * var(--u)) 0 var(--p-alpha-amber-650-40)); }
 .ob-star { pointer-events: none; }
 .ob-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(9 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
 .ob-star path { fill: var(--p-red-500); stroke: var(--p-white); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
 .ob-star .word { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transform: rotate(-5deg);
   font: 800 calc(72 * var(--u)) / calc(69 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; }
+/* the 2x coins badge (Starburst Kind=2x coins) on the Tasks and Roulette tiles and the ad while the boost is on: it pops in, then throbs */
+.ob-star.badge { z-index: 2; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both, ob-throb 2.4s .5s ease-in-out infinite; }
+.ob-star.badge svg { filter: drop-shadow(0 calc(5.28 * var(--u)) calc(2.35 * var(--u)) var(--p-alpha-black-25)); }
+.ob-star.badge path { stroke-width: 3.52; }
+.ob-star.badge .t { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-/* no video ready: the offer cannot be taken; the light pill says why where the length and the button were */
+/* no video ready: the offer cannot be taken; the no-wifi sign is where the fox and the starburst were and the light pill says why where the
+   length and the button were. Folded: the sign and Connecting… (the 2X COINS goes, as the fox does) */
 .ob-card .ob-novideo { display: flex; align-items: center; white-space: normal; line-height: 1.2; font-weight: 500; color: var(--p-navy-350); }
+.ob-card .ob-novideo.c { justify-content: center; }
+.ob-card .twox { transition: transform .45s var(--push), opacity .3s; }
+.ob-card.small.novideo .twox { opacity: 0; }
+.ob-wifi { overflow: visible; animation: ob-pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+.ob-wifi .w { fill: none; stroke: var(--p-white); stroke-width: 12; stroke-linecap: round; }
+.ob-wifi .cut { fill: none; stroke: var(--p-purple-600); stroke-width: 26; stroke-linecap: round; }
+.ob-wifi circle { fill: var(--p-white); }
 
 /* ---------- the layer over the Home: the dim with the card lit, the line, the hand, the 1, 2, 3 ---------- */
 .ob-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
@@ -112,7 +131,7 @@
 .ob-pop { position: absolute; inset: 0; pointer-events: auto; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   opacity: 0; transition: opacity .3s; }
 .ob-pop.on { opacity: 1; }
-.ob-pop-body { position: absolute; left: 0; top: 50%; width: 100%; height: calc(1647 * var(--u)); margin-top: calc(-823 * var(--u));
+.ob-pop-body { position: absolute; left: 0; top: 50%; width: 100%; height: calc(var(--bh, 1647) * var(--u)); margin-top: calc(var(--bh, 1647) * -.5 * var(--u));
   transform: scale(calc(var(--k, 1) * .88)); transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
 .ob-pop.on .ob-pop-body { transform: scale(var(--k, 1)); }
 .ob-pop .t { font-weight: 700; color: var(--p-white); }
@@ -127,7 +146,36 @@
 .ob-pop .ob-pop-text { width: calc(913 * var(--u)); white-space: normal; line-height: 1.26; }
 .ob-pop-art { pointer-events: none; }
 .ob-pop-art .sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; }
-.ob-pop .claim-now { gap: calc(20 * var(--u)); border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
+.ob-pop .pop-btn { gap: calc(20 * var(--u)); border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
+
+/* ---------- the double offer (Double Coins, Double Time): its card, the coin pile, the amounts or the time, GET DOUBLE / GET NOW!, Claim ---------- */
+.ob-offer-card { border-radius: calc(70 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-navy-200)); }
+.ob-offer-art { pointer-events: none; animation: ob-pop .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.ob-x { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ob-x svg { display: block; width: 100%; height: 100%; fill: var(--p-white); }
+/* struck out: a red line across, rising (9 degrees on the coins, 16 on the minutes, as Figma's) */
+.ob-pop s { position: relative; text-decoration: none; }
+.ob-pop s::after { content: ""; position: absolute; left: -4%; right: -4%; top: 50%; height: calc(10 * var(--u)); margin-top: calc(-5 * var(--u));
+  border-radius: calc(5 * var(--u)); background: var(--p-red-500); transform: rotate(-9deg); }
+.ob-pop .ob-doubled { display: flex; align-items: center; justify-content: center; gap: calc(32 * var(--u)); }
+/* twice the coins: Jakarta Bold 100 in gold (yellow/200, yellow/100, yellow/200) with a 3 px yellow/200 line and a shadow 6 px down */
+.ob-doubled b { color: transparent; background: linear-gradient(180deg, var(--p-yellow-200) 16%, var(--p-yellow-100) 48%, var(--p-yellow-200) 84%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: calc(3 * var(--u)) var(--p-yellow-200);
+  filter: drop-shadow(0 calc(6 * var(--u)) calc(1 * var(--u)) var(--p-alpha-black-40)); }
+.ob-doubled img { flex: none; width: calc(106 * var(--u)); height: calc(158 * var(--u)); }
+.ob-pop .ob-for { display: flex; align-items: center; justify-content: center; gap: calc(20 * var(--u)); }
+.ob-for-clock { flex: none; width: calc(81 * var(--u)); height: calc(81 * var(--u)); fill: var(--p-white); }
+.ob-pop .ob-for s { color: var(--p-green-150); }
+.ob-pop .ob-for s::after { left: 5%; right: 5%; height: calc(8 * var(--u)); margin-top: calc(-4 * var(--u)); transform: rotate(-16deg); }
+.ob-pop .pop-btn.timed { padding-left: calc(167 * var(--u)); }
+.ob-keep { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: calc(10 * var(--u)); text-decoration-thickness: calc(5 * var(--u)); }
+.ob-pop .ob-keep { color: var(--p-white); }
+.ob-count { pointer-events: none; }
+.ob-count svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ob-count circle { fill: none; stroke-width: 14; }
+.ob-count .track { stroke: var(--p-navy-200); }
+.ob-count .left { stroke: var(--p-cyan-350); stroke-linecap: butt; transition: stroke-dasharray 1s linear, stroke-dashoffset 1s linear; }
+.ob-count .t.c { display: grid; place-items: center; font-weight: 700; color: var(--p-cyan-350); font-variant-numeric: tabular-nums; }
 
 /* ---------- the waits: the App Store opening, a video playing ---------- */
 .ob-wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: auto; background: var(--p-alpha-black-90); animation: ob-fade .25s ease-out both; }
@@ -152,12 +200,12 @@
   100% { opacity: 1; transform: none; }
 }
 @keyframes ob-hint-pop {
-  0% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green-300) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  0% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--ring) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   8% { scale: 1.08; animation-timing-function: ease-in-out; }
   16% { scale: .98; animation-timing-function: ease-in-out; }
   24% { scale: 1.03; animation-timing-function: ease-in-out; }
   32% { scale: 1; }
-  40% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-green-300) 0%, transparent); }
+  40% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--ring) 0%, transparent); }
   40.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes ob-hint-shine {
@@ -168,7 +216,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ob-card, .ob-art, .ob-dots i, .ob-dots img, .ob-in, .ob-claimed, .ob-star, .ob-star .word, .ob-hole, .ob-line, .ob-hand, .ob-intro, .ob-wait, .ob-pop-art .sparks,
-  .ob-btn.hint, .ob-btn.hint::after { animation: none !important; }
+  .ob-btn.hint, .ob-btn.hint::after, .ob-wifi, .ob-offer-art { animation: none !important; }
+  .ob-count .left { transition: none; }
   .ob-card, .ob-mv, .ob-pop, .ob-pop-body, .ob-in { transition: none; }
 }
 

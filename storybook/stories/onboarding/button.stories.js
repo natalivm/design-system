@@ -8,8 +8,9 @@ export default {
     ...docs(
       "The one action button: blue GO!, green Claim!. With the video icon after the label when it plays a rewarded video first; the " +
         "icon goes when no video is ready. The tasks' size (307 × 91) or the big one (324 × 107). Popup is the welcome reward's " +
-        "Claim Now! (Onboarding/Welcome reward). Hint is the app's, not a Figma property: the button lights up every few seconds " +
-        "(a pop, a ring and a shine, as the Treasure Trove's Open button) to say tap it, as Task 2's Claim! does.",
+        "Claim Now! and the double offer's GET DOUBLE and GET NOW! (Onboarding/Welcome reward, Onboarding/Double offer). Hint is the " +
+        "app's, not a Figma property: the button lights up every few seconds (a pop, a ring in its own colour and a shine, as the " +
+        "Treasure Trove's Open button) to say tap it, as every claim button in the flow does until it is pressed.",
       "Onboarding/Button",
     ),
     stage: { w: 364, h: 147, card: true },
