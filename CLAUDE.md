@@ -25,7 +25,7 @@ rendered by the exported function the screen itself draws it with, never a copy 
 - Screens are built only from instances of the components.
 - A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left
   offset as left padding), the tab bar absolute at the bottom. Switching a variant or hiding a section then moves everything under it,
-  as the app's scroll does (the Home screen frames: Thin to Full on the Boost card pushes the rest down).
+  as the app's scroll does (the Home screen frames: hiding Convert sooner pulls the rest up).
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 

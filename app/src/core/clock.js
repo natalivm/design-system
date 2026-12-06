@@ -16,7 +16,6 @@ export const START = {
   convert: 2 * 3600 + 25 * 60 + 15,   // "Converts to cash in" in the top bar (design: 02:25:15)
   event: 22 * 3600 + 30 * 60,         // "Starts in" on the Events August card and the Treasure Trove (design: 22h:30m)
   banner: 4 * 3600 + 15 * 60 + 25,    // the event banner's timer on the Home (design: 04:15:25)
-  boost: 15 * 60 + 25,                // the 2x coins, It's ON, on the Home of a player of a week (design: 00:15:25)
   july: 4 * 3600 + 15 * 60 + 25,      // the July event on Events, running now (design: 04:15:25)
   tournament: 22 * 3600 + 15 * 60 + 22,   // the weekly tournament on the Leaderboard (design: 22:15:22)
 };

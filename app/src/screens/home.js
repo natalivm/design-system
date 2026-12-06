@@ -11,8 +11,8 @@
    are ui/tab-bar.js, shared with Events and the Leaderboard.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
-   its missions card sits under the Streak and Double your coins, where a player of a week has the 2x coins on (It's ON: the full card at the top of the Home, the thin bar when it is scrolled down), and its coach marks and
-   popups come over this Home), a player of a week gets none of it, and gets Convert sooner and the 2x coins bar instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
+   its missions card, then its 2x coins, sits under the Streak and Double your coins, and its coach marks and popups come over this Home),
+   a player of a week gets none of it (no 2x coins either: it is the onboarding's), and gets Convert sooner instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useRef } from "../../vendor/htm-preact.js";
@@ -24,7 +24,7 @@ import { soon } from "../ui/toast.js";
 import { InstallBlock } from "../ui/install-block.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { TopStrip, ConvertSooner, Banner, StreakRow, WatchEarn, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
-import { MissionCard, BoostCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
+import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
 import { cashout } from "../core/cashout.js";
 import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
@@ -96,8 +96,8 @@ export function Home({ nav }) {
   // starts with the onboarding's amount (become() in core/player.js).
   const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
   useStore(home);
-  const hs = home.state, week = !ob;   // a player of a week: Convert sooner and the 2x coins bar; a first-time player has the onboarding's card
-  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs
+  const hs = home.state, week = !ob;   // a player of a week: Convert sooner; a first-time player has the onboarding's card
+  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs (Figma D7, D8)
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
@@ -113,7 +113,7 @@ export function Home({ nav }) {
       <${Banner} onOpen=${() => nav.go("/trove")} />
       <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
-      ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} home /></section>` : html`<${MissionCard} />`}
+      <${MissionCard} />
       <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
       <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
       <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />

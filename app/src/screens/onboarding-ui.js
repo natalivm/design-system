@@ -12,7 +12,7 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { hms, useRemaining } from "../core/clock.js";
+import { hms } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
@@ -86,37 +86,22 @@ export function CompleteCard({ s }) {
 /** the 2x coins: the offer (for a video), then It's ON with the boost's clock; scrolled down it folds into one line, at the top it opens.
     With no video ready the offer cannot be taken: the no-wifi sign is where the fox and the starburst were, and the message says why, on
     the purple (Figma A2); it folds too, to the sign, the message and Connecting… (A3). Folded, the card is the thin bar, Size=Thin (Figma
-    D8, A3). s: the onboarding's state (its card, compact, left, busy). home: the boost of a player of a week on the Home, It's ON with
-    the boost's live clock (START.boost in core/clock.js): Size=Full at the top of the Home (Figma "Home screen") and folded into the thin
-    bar when the Home is scrolled down, as the onboarding's. */
-export function BoostCard({ s, home }) {
-  return home ? html`<${BoostOnHome} />` : html`<${BoostOffer} s=${s} fold=${foldOnboarding} />`;
-}
-
-const foldOnboarding = (on) => onboarding.setCompact(on);
-
-/** a player of a week's boost: It's ON, there from the start (no slide in), folding with the Home's scroll */
-function BoostOnHome() {
-  const [compact, setCompact] = useState(false), left = useRemaining("boost");
-  return html`<${BoostOffer} s=${{ card: "on", compact, left, busy: false }} fold=${setCompact} cls="home" />`;
-}
-
-/** the offer and the boost, from s: Size=Full, and folded (s.compact, the Home scrolled down) Size=Thin, 121 tall: its parts move to
-    the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its pill. fold(true) when the
-    Home is scrolled down past 40 px, fold(false) back at the top. */
-function BoostOffer({ s, fold, cls = "" }) {
+    D8, A3): its parts move to the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its
+    pill. s: the onboarding's state (its card, compact, left, busy); compact goes on when the Home is scrolled down past 40 px and off back
+    at the top. The 2x coins is the onboarding's only: a player of a week has none. */
+export function BoostCard({ s }) {
   const on = s.card === "on", ad = onboarding.videoReady, small = s.compact && (on || !ad), ref = useRef(null), B = FLOW.boost;
   const art = on || ad;   // the fox and the starburst
   const folded = useRef(s.compact); folded.current = s.compact;
   useEffect(() => {
-    if (!on && ad || !fold) return;   // the offer with a video does not fold
+    if (!on && ad) return;   // the offer with a video does not fold
     const sc = ref.current && ref.current.closest(".hm-scroll");
     if (!sc) return;
     const k = () => sc.getBoundingClientRect().width / 1074;
-    const f = () => { if (!folded.current && sc.scrollTop > 40 * k()) fold(true); else if (folded.current && sc.scrollTop <= 2) fold(false); };
+    const f = () => { if (!folded.current && sc.scrollTop > 40 * k()) onboarding.setCompact(true); else if (folded.current && sc.scrollTop <= 2) onboarding.setCompact(false); };
     sc.addEventListener("scroll", f, { passive: true });
     return () => sc.removeEventListener("scroll", f);
-  }, [on, ad, fold]);
+  }, [on, ad]);
   // the fox pops with a spring (.fox.back in app/onboarding.css) when the boost goes on (back on the Home after its video) and each time
   // the folded card opens again: a new picture each time, so it plays anew
   const opens = useRef({ small, on, n: 0 });
@@ -124,7 +109,7 @@ function BoostOffer({ s, fold, cls = "" }) {
   opens.current.small = small; opens.current.on = on;
   const back = opens.current.n;
   const why = navigator.onLine === false ? FLOW.video.offline : FLOW.video.noBoost;
-  return html`<div ref=${ref}><${Card} h=${small ? 121 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo") + (cls ? " " + cls : "")}>
+  return html`<div ref=${ref}><${Card} h=${small ? 121 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo")}>
     ${art ? html`<img class=${"f ob-art fox" + (back ? " back" : "")} key=${"fox" + back} style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />`
       : html`<span class="ob-mv wifi" style=${small ? "--mx:50;--my:18.9;--ms:.48" : "--mx:80;--my:84"}><${NoWifi} x=${0} y=${0} w=${200} /></span>`}
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
