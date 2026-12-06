@@ -1,5 +1,5 @@
 /* The event's emerald progress bar (Figma "Trove/Emerald bar"): the emerald, the Trove's bar (TroveBar: Figma "Trove/Progress bar", its
-   Track and Fill in the Trove's colours, .tt-track and .tt-fill in trove.css, the same parts as the Trove's header) and the count. One component for the Home event banner (home-cards.js) and the Events August card (events.js), as in Figma; the styles are
+   Track and Fill in the Trove's colours, .tt-track and .tt-fill in trove.css, the parts of Trove/Progress bar) and the count. One component for the Home event banner (home-cards.js), the Events August card (events.js) and the Trove's header (trove.js), as in Figma; the styles are
    .emb in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is the screen's). */
 import { html } from "../../vendor/htm-preact.js";
 

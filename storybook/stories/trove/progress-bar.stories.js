@@ -7,8 +7,8 @@ export default {
   parameters: {
     ...docs(
       "The Treasure Trove's bar, in two parts: the Track at its full length and the Fill, as long as the count. Each colour lives once, " +
-        "on its part. The Trove's header places them (767 long), and so does the emerald bar of the Home event banner and the Events " +
-        "August card (Trove/Emerald bar, 420 long).",
+        "on its part. The event's emerald bar places them (Trove/Emerald bar, 420 long), on the Home event banner, the Events " +
+        "August card and the Trove's header.",
       "Trove/Progress bar",
     ),
     screen: "tt fig",

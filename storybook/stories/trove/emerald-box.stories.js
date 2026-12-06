@@ -6,7 +6,7 @@ export default {
   title: "Trove/Emerald Box",
   parameters: {
     ...docs(
-      "The mystery box of the Treasure Trove: how many are open, what it is, and Open (a video). When the page is in place the box drops " +
+      "The mystery box of the Treasure Trove, on the page's dark green: how many are open, what it is, and Open (a video). When the page is in place the box drops " +
         "in and bounces, then every few seconds it rattles and hops with a pink glow, and Open lights up. Opening it is not built yet.",
       "Trove/Emerald Box",
     ),

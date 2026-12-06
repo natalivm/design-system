@@ -26,8 +26,10 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **A progress bar** is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`,
   `Trove/Progress bar`, `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`, `Referral/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
   length and a Fill resized to the progress; never recolour an instance (an override stops it following).
-- **Shared things are one component.** The event's emerald bar is `Trove/Emerald bar`, used by the Home event banner and the Events
-  August card; the tab bar is one set for the Home, Events and the Leaderboard.
+- **Shared things are one component**, an instance wherever they appear, edited once. The event's title and timer are `Trove/Title`
+  and its emerald bar `Trove/Emerald bar`, used by the Home event banner, the Events August card and the Trove header (`TroveTitle` in
+  `app/src/ui/trove-title.js`, `EmeraldBar` in `app/src/ui/emerald-bar.js`); the tab bar is one set for the Home, Events and the
+  Leaderboard. A property of the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big one.
 
 ## Figma: screens and states
 
@@ -35,6 +37,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left offset
   as left padding; cards side by side in one row with their gap), the tab bar absolute at the bottom. Switching a variant or hiding a
   section moves everything under it, as the app's scroll does.
+- **A full length reuses the screen:** when a screen also has a full-length frame (the whole scroll), the page is one component and
+  both frames are instances of it (`Trove/Page`: "Treasure Trove screen" at the phone's height, "Treasure Trove - full length" hugging
+  the page), so a position is edited once and both follow.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 

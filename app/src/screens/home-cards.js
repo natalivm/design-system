@@ -5,6 +5,7 @@
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
+import { TroveTitle } from "../ui/trove-title.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { Starburst, VideoIcon } from "../ui/onboarding-parts.js";
@@ -48,8 +49,9 @@ export function ConvertSooner({ boosts, busy, onBoost }) {
 }
 
 /* ---------- the event banner (Figma "Home/Event banner") ----------
-   The forest, the title (Win the $4,000 Prize: text, Baloo in yellow with a navy outline), the timer beside Prize, the mystery box on its
-   shadow and the event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box). Once the
+   The forest, the event's title with its timer (Trove/Title: TroveTitle, ui/trove-title.js, shared with the Events August card and the
+   Trove's header), the mystery box on its shadow and the event's emerald bar (ui/emerald-bar.js, shared with the August card, which shows
+   the same forest and box). Once the
    Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
 export function Banner({ onOpen }) {
   const root = useRef(null);
@@ -57,11 +59,7 @@ export function Banner({ onOpen }) {
   const left = useRemaining("banner", 60);   // the label is kept to the minute; the timer counts the seconds
   return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. ${words(left)} left.`} onClick=${press(onOpen)}>
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
-    <span class="t prize" style="--x:98;--y:69;--fs:60">Win the</span>
-    <span class="t prize" style="--x:93;--y:124.2;--fs:100">$4,000</span>
-    <span class="t prize" style="--x:106;--y:243.9;--fs:60">Prize</span>
-    <${ClockIcon} cls="f" style="--x:276;--y:264;--w:45;--h:45;color:var(--p-grey-50)" />
-    <span class="t tick" style="--x:331;--y:264;--fs:36"><${Countdown} id="banner" /></span>
+    <${TroveTitle} x=${93} y=${69} time=${html`<${Countdown} id="banner" />`} />
     <span class="f hm-box-shadow" style="--x:621;--y:330;--w:313;--h:32"></span>
     <span class="f box-hop" style="--x:640;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
     <${EmeraldBar} x=${487} y=${355} />

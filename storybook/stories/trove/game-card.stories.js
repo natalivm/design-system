@@ -11,7 +11,7 @@ export default {
   title: "Trove/Game card",
   parameters: {
     ...docs(
-      "A game in the Treasure Trove's Browse Games: the Home's picture in its emerald version, a dark bar at the foot with 3, 2 or 1 " +
+      "A game on the Treasure Trove, under Play games to get more emeralds: the Home's picture in its emerald version, a dark bar at the foot with 3, 2 or 1 " +
         "emeralds for how fast the game earns (Hyper, Fast, Slow), and the speed. Logo puts the game's logo on its picture (Ball Sort Puzzle).",
       "Trove/Game card",
     ),

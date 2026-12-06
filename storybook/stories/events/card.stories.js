@@ -7,7 +7,7 @@ export default {
   parameters: {
     ...docs(
       "A month's card on Events: its row (Events/Month row) over its picture. August is the $4,000 Treasure Trove, drawn with the Home " +
-        "event banner's pictures, its hopping box and the emerald bar (Trove/Emerald bar); its card opens the event's page. July is the Lucky " +
+        "event banner's pictures, its title with no timer (Trove/Title), its hopping box and the emerald bar (Trove/Emerald bar); its card opens the event's page. July is the Lucky " +
         "Draw, its tickets jumping and flipping with the x2 popping; June is coming soon. On the screen the three come up one after another.",
       "Events/Card",
     ),

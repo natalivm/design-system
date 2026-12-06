@@ -5,9 +5,9 @@ import { docs } from "../figma.js";
 export default {
   title: "Trove/Boost",
   parameters: {
-    ...docs("Play games to get more emeralds, over the green band of the $4000 and the crystal ball: the games follow it on the page.", "Trove/Boost"),
+    ...docs("Under the header: a dark card with the emeralds and the more you collect, the bigger your share of the $4000.", "Trove/Boost"),
     screen: "tt fig",
-    stage: { w: 1080, h: 459 },
+    stage: { w: 1080, h: 190 },
   },
   render: () => html`<${Boost} />`,
 };

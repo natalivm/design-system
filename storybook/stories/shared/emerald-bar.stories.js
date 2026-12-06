@@ -7,7 +7,7 @@ export default {
   parameters: {
     ...docs(
       "The event's emerald bar: the emerald, the Treasure Trove's bar (Track and Fill, in the Trove's colours) and the count. One " +
-        "component for the Home event banner and the Events August card.",
+        "component for the Home event banner, the Events August card and the Treasure Trove's header.",
       "Trove/Emerald bar",
     ),
     stage: { w: 486, h: 109 },

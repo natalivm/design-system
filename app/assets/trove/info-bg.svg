@@ -1,9 +1,0 @@
-<svg width="1080" height="255.764" viewBox="0 0 1080 255.764" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Figma "bg" (31699:119970), turned over as it is in the design: the hills on top -->
-<g transform="rotate(180 540 127.882)">
-<path d="M0 235.501C0 235.501 52.5 253.001 170.5 255.501C288.5 258.001 438 242.001 469 235.501C500 229.001 659.5 210.001 833 209.001C1006.5 208.001 1080 235.501 1080 235.501L1080 0H0V235.501Z" fill="url(#g)"/>
-</g>
-<defs>
-<linearGradient id="g" x1="540" y1="0" x2="540" y2="255.764" gradientUnits="userSpaceOnUse"><stop stop-color="#088577"/><stop offset="1" stop-color="#4AC25B"/></linearGradient>
-</defs>
-</svg>
