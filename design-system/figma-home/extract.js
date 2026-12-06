@@ -1,9 +1,9 @@
 /* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events, Leaderboard, Treasure Trove, Tasks and
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
-   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components",
-   "Onboarding components" on the page PAGE, and "Roulette components" on the page "Home - Roulette" (each section is read on its own
-   page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
+   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components"
+   on the page PAGE, "Onboarding components" on the page "Home - Onboarding" and "Roulette components" on the page "Home - Roulette"
+   (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
    Tasks/Task card, Money Safe/Gem bar, Onboarding/Boost card) is read variant by variant, as "<set> / <variant>". The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */

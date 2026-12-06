@@ -9,8 +9,8 @@ export const FLOW = {
  "figma": {
   "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
   "file": "test",
-  "page": "Home · Components and screen",
-  "pageNode": "31477:3594"
+  "page": "Home - Onboarding",
+  "pageNode": "32016:124391"
  },
  "coach": {
   "intro": "Complete your **TASKS** to earn **BIG!**",

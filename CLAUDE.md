@@ -1,7 +1,7 @@
 # Working rules for this repo
 
-The app (`app/`) is built from the Figma file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen". When building screens
-from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
+The app (`app/`) is built from the Figma file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the
+Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette"). When building screens from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
 `design-system/rules.md` with the app's rules and the steps for a new component (the Storybook's Rules page, `storybook/`): keep them in
 step. A new or changed component gets its story in `storybook/stories/` (title = the Figma name, controls = its Figma properties).
 
