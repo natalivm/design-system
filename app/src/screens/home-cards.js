@@ -156,8 +156,8 @@ function WheelLights({ on }) {
 /* ---------- the three tiles: Tasks, Money Safe, Roulette ----------
    tasks (of 5) and gems (of 10) are how far the player is (core/progress.js; the design's are 3 and 9). Each bar is the Home/Progress bar:
    the Track at its full length and the Fill as long as the progress. The Roulette's wheel lights up once the Home is in place (WheelLights).
-   boost: the onboarding's 2x coins are on, and the Tasks and Roulette tiles wear the 2x coins badge (Starburst Kind=2x coins, Figma D7),
-   as the ad does.
+   boost: the 2x coins is on (a player of a week's, or the onboarding's once its card is on), and the Tasks and Roulette tiles wear the
+   2x coins badge (Starburst Kind=2x coins, Figma D7), as the ad does.
    refresh: no spins are left (core/roulette.js: the round's spins by video and any free ones are gone), and this is when the next round
    comes (ms, as Date.now()): the Roulette tile is still (no lights) and its button says how long is left, the clock and the time, in
    place of Spin! (Figma No spins, Spin label). It still opens the Roulette, which says the same on its button. */
@@ -199,7 +199,7 @@ export function Missions({ onTasks, onSafe, onSpin, tasks = 3, gems = 9, boost, 
 }
 
 /* ---------- the ad ---------- */
-// boost: the onboarding's 2x coins are on, and the ad wears the 2x coins badge too
+// boost: the 2x coins is on (a player of a week's, or the onboarding's), and the ad wears the 2x coins badge too
 export function Ad({ onOpen, boost }) {
   return html`<button class="hm-btn hm-sec hm-ad" aria-label="Watch a video and get 50,000 coins" onClick=${press(onOpen)}>
     <img class="fill" src=${A("ad-bg.webp")} alt="" />

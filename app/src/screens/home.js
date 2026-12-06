@@ -97,7 +97,9 @@ export function Home({ nav }) {
   const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
   useStore(home);
   const hs = home.state, week = !ob;   // a player of a week: Convert sooner and the 2x coins bar; a first-time player has the onboarding's card
-  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs
+  // the 2x coins is on: always for a player of a week (its card runs again at 00:00:00), for a first-time player once the onboarding's
+  // card is on. The Tasks and Roulette tiles and the ad then wear its badge (Figma D7 and D8).
+  const boost = week || (!!ob && ob.card === "on");
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
