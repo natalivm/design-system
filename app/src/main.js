@@ -15,13 +15,11 @@ import { Tasks, Safe, tasksFeature } from "./screens/tasks.js";
 import { onboardingFeature } from "./screens/onboarding-ui.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
 import { rouletteFeature } from "./screens/roulette-ui.js";
-import { Moved } from "./screens/moved.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeature } from "./screens/referral-ui.js";
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
 // August card) and over the Home (its event banner). Tasks and the Money Safe open over the Home, from its tiles.
-// The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus. The
-// prototypes the app used to open full screen (/prototypes/<id>/auto or /manual) are its real screens now: an old link goes to them.
+// The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
@@ -33,7 +31,6 @@ const routes = [
   { pattern: "/referral", screen: ReferralHub },
   { pattern: "/referral/friend/:n", screen: ReferralPass },
   { pattern: "/referral/welcome", screen: ReferralWelcome },
-  { pattern: "/prototypes/:id/:mode", screen: Moved },
 ];
 
 const nav = createNav(document.getElementById("layers"), routes);

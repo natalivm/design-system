@@ -7,9 +7,10 @@ export default {
   title: "Onboarding/Welcome reward",
   parameters: {
     ...docs(
-      "The welcome bonus, over the Home: the title, the coins and sparks (pictures), the amount counting up, a line and Claim Now! " +
-        "(the Popup size of Onboarding/Button, after a video when one is ready). On a screen too short for it, it is drawn smaller, whole.",
-      "Onboarding/Welcome reward",
+      "The welcome bonus, over the Home: the title, the coins and sparks (pictures: the coins are Onboarding/Coin pile), the amount " +
+        "counting up, a line and Claim Now! (the Popup size of Onboarding/Button, after a video when one is ready). On a screen too short " +
+        "for it, it is drawn smaller, whole.",
+      ["Onboarding/Welcome reward", "Onboarding/Coin pile"],
     ),
     frame: "screen",
     layout: "padded",

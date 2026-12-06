@@ -33,7 +33,7 @@
 
 /* the Money Safe: 5/10 in the band and the gems' bar */
 .tk-head .band .t { font-weight: 500; }
-.tk-head .band .tk-of { font-weight: 700; }
+.tk-of { font-weight: 700; line-height: 1.4; color: var(--p-white); }
 .tk-safe-track { border-radius: calc(45 * var(--u)); background: var(--p-orange-800); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-navy-600); }
 .tk-safe-fill { border-radius: calc(45 * var(--u)); background: var(--p-green-100); }
 

@@ -1,11 +1,11 @@
-/* @ds-bundle: {"format":4,"namespace":"Cashout","components":[{"name":"Button"},{"name":"AmountHero"},{"name":"Pill"},{"name":"InfoRow"},{"name":"Countdown"},{"name":"HistoryList"},{"name":"HistoryHeader"},{"name":"HistorySheet"},{"name":"StatTile"},{"name":"InlineMessage"},{"name":"TabBar"},{"name":"CashoutSheet"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Cashout","components":[{"name":"Button"},{"name":"AmountHero"},{"name":"Pill"},{"name":"InfoRow"},{"name":"Countdown"},{"name":"HistoryList"},{"name":"HistoryHeader"},{"name":"HistorySheet"},{"name":"InlineMessage"},{"name":"TabBar"},{"name":"CashoutSheet"}]} */
 (function () {
   if (!window.React) return; // the React scripts did not load: define nothing, so a page's other scripts keep running
   var React = window.React, h = React.createElement;
-  var ASSET = { history: "__HISTORY__", star: "__STAR__", tip: "__TIP__" };
+  var ASSET = { history: "__HISTORY__", tip: "__TIP__" };
   /* The cash-out's words, as design-system/cashout-flow.json had them when this code was detached from the flow (December 2026). The
      website's cash-out components are a record and are not kept in step with Figma any more: the cash out lives in Figma (page "Home -
-     Cash out"), the web app (app/cashout.css, screens/cashout-ui.js) and the native app (CashoutSheet.swift), which read the flow file. */
+     Cash out"), and the web app (app/cashout.css, screens/cashout-ui.js), which reads the flow file. */
   var FLOW = {
     "sheets": {
       "earned": {
@@ -211,12 +211,6 @@
       h(HistoryList, { items: items, currency: props.currency, locale: props.locale }));
   }
 
-  function StatTile(props) {
-    return h("div", { className: "co-stat" },
-      props.icon ? h("img", { src: props.icon === "star" ? ASSET.star : props.icon, alt: "" }) : null,
-      h("div", null, h("div", { className: "co-stat-label" }, props.label), h("div", { className: "co-stat-value" }, props.value)));
-  }
-
   var ICON_ALERT = h("svg", { viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true" },
     h("circle", { cx: 10, cy: 10, r: 8.25, stroke: "currentColor", strokeWidth: 1.5 }),
     h("path", { d: "M10 5.5v5.5", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" }),
@@ -263,7 +257,7 @@
 
   window.Cashout = Object.assign(window.Cashout || {}, {
     Button: Button, AmountHero: AmountHero, Pill: Pill, InfoRow: InfoRow, Countdown: Countdown,
-    HistoryList: HistoryList, HistoryHeader: HistoryHeader, HistorySheet: HistorySheet, StatTile: StatTile, InlineMessage: InlineMessage, TabBar: TabBar, CashoutSheet: CashoutSheet,
+    HistoryList: HistoryList, HistoryHeader: HistoryHeader, HistorySheet: HistorySheet, InlineMessage: InlineMessage, TabBar: TabBar, CashoutSheet: CashoutSheet,
     Copy: Copy, Demo: Demo, format: { money: money, clock: clock }, assets: ASSET
   });
 })();

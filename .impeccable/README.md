@@ -27,8 +27,8 @@ reading past them.
   `--site-muted` over `--site-canvas`, which measures 5.54:1.
 - **`low-contrast` on the boost pop-up body text.** Reported as 1.6:1. The copy is `--ink`
   (`#02266e`) on white, about 13:1. The sampler attributed the header's gradient to a body child.
-- **`bounce-easing`** (advisory). `--bouncy` is `easing-bouncy` in `tokens.json`, mapped to SwiftUI's
-  `.bouncy` and documented as "only the success moment". It is a platform spring, not decoration.
+- **`bounce-easing`** (advisory). `--bouncy` is `easing-bouncy` in `tokens.json`, documented as "only
+  the success moment". It is the success spring, not decoration.
 - **`straggler`** (advisory). Line-breaking is width-dependent; these come and go with the viewport.
 
 ## Re-running

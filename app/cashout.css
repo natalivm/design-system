@@ -1,6 +1,6 @@
 /* The cash-out over the Home (screens/cashout-ui.js), as the Figma page "Home - Cash out" draws it. This file is the cash-out's whole look in
-   the web app, and the app's own: when a cash-out component changes in Figma (the page's section "5 · Components"), change it here and in
-   ios/Cashout/Sources/Screens/CashoutSheet.swift, and nowhere else.
+   the web app, and the app's own: when a cash-out component changes in Figma (the page's section "5 · Components"), change it here, and nowhere
+   else.
 
    The co-* rules started as a copy of the design system's component code (design-system/components/bundle.css, which the website shows);
    that code is not followed any more and does not need to change with Figma. Then what is around the components: the layer, drawn at 393 px

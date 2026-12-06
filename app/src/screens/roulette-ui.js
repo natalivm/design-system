@@ -25,7 +25,7 @@ import { HeadTitle } from "../ui/screen-head.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { rectOf, fly, flyTo } from "../ui/fly.js";
-import { Wheel, Rim, Pin, SuperSpin, Footer, G } from "./roulette-parts.js";
+import { Wheel, Rim, Pin, SuperSpin, Footer, Dim, G } from "./roulette-parts.js";
 
 export function useRoulette() {
   useStore(roulette);
@@ -145,7 +145,7 @@ export function RouletteLayer() {
   const button = s.spinning ? { label: "Spinning…", spinning: true } : out ? { label: hms(wait), clock: true }
     : { label: "Spin it!", video: !free, free, onClick: () => roulette.spin() };
   return html`<div class=${"rlx" + (on ? " on" : "")} ref=${root} role="dialog" aria-modal="true" aria-label="Cash Roulette">
-    <div class="rl-dim"></div>
+    <${Dim} />
     <div class="rl-col">
       <div class="rl-head"><${HeadTitle} lines=${["CASH ROULETTE"]} at=${[0, 40, 1080]} /></div>
       <div class="rl-stage" ref=${stage}>

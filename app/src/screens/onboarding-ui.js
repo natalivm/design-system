@@ -7,16 +7,16 @@
    on .f and .t, relative to the card), the type scale, and the colours of the shared palette (--p-..., as in Figma). The parts
    repeat, so each is drawn once here and used everywhere it appears: the purple Card, the Dots, the action Button with its VideoIcon, the
    Coins amount, the light Pill (plain, or with the clock and a time), the Starburst, the 2X COINS title, the no-wifi sign and the
-   Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json,
-   shared with the native app); this file is how it looks. */
+   Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json);
+   this file is how it looks. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { onboarding, hooks, MISSIONS, rich } from "../core/onboarding.js";
+import { onboarding, hooks, MISSIONS } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { hms, Countdown as CountdownText } from "../core/clock.js";
+import { hms, useRemaining } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
-import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine } from "../ui/onboarding-parts.js";
+import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, TaskIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
@@ -26,8 +26,6 @@ hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
 
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-/** a flow string as markup: **words** are the accent (the coach lines' green) */
-const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
 
 export function useOnboarding() {
   useStore(onboarding);
@@ -52,12 +50,6 @@ export function TasksCard({ s }) {
   </${Card}>`;
 }
 
-const ICON = {
-  pile: html`<span class="f ob-icon pile" style=${at(30, 125, 187, 187)}><img class="f" style=${at(-18, 43, 219, 170)} src=${A("task-pile.webp")} alt="" /></span>`,
-  domino: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-domino.webp")} alt="" />`,
-  watersort: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-watersort.webp")} alt="" />`,
-};
-
 /** one task: its icon, what to do, the coins and the button; Claimed! (green, with a pop) once it is claimed */
 function TaskRow({ s, i }) {
   // the button names the task (Task 2, blue) while it comes in and while its coins fly; otherwise GO!, or Claim! once it is played
@@ -69,7 +61,7 @@ function TaskRow({ s, i }) {
   return html`<div class=${"ob-row " + st}>
     <span class="f ob-panel" style=${at(14, 112, 1009, 215)}></span>
     <span class="ob-in">
-      ${ICON[m.icon]}
+      <${TaskIcon} kind=${m.icon} />
       <span class="t ob-what" style=${at(258, 141, null, null, 48)}>${m.title}</span>
       ${m.game && html`<span class="t ob-game" style=${at(258, 215, null, null, 42)}>in ${m.game}</span>`}
       <${Coins} x=${717} y=${121} n=${m.coins} flyId=${"task" + i} />
@@ -94,37 +86,37 @@ export function CompleteCard({ s }) {
 /** the 2x coins: the offer (for a video), then It's ON with the boost's clock; scrolled down it folds into one line, at the top it opens.
     With no video ready the offer cannot be taken: the no-wifi sign is where the fox and the starburst were, and the message says why, on
     the purple (Figma A2); it folds too, to the sign, the message and Connecting… (A3). Folded, the card is the thin bar, Size=Thin (Figma
-    D8, A3), as is the boost of a player of a week on the Home (size "thin"). */
-export function BoostCard({ s, size, time }) {
-  return size === "thin" ? html`<${BoostThin} time=${time} />` : html`<${BoostOffer} s=${s} />`;
+    D8, A3). s: the onboarding's state (its card, compact, left, busy). home: the boost of a player of a week on the Home, It's ON with
+    the boost's live clock (START.boost in core/clock.js): Size=Full at the top of the Home (Figma "Home screen") and folded into the thin
+    bar when the Home is scrolled down, as the onboarding's. */
+export function BoostCard({ s, home }) {
+  return home ? html`<${BoostOnHome} />` : html`<${BoostOffer} s=${s} fold=${foldOnboarding} />`;
 }
 
-/** Size=Thin: the boost on, as a thin bar (a player of a week's, on the Home): 2X COINS, the It's ON starburst at its Figma size (205 of
-    300), cut at the bar's edges as the variant's Clip cuts it, and the time left, white on the purple. time: the text of Figma's Time; left out, the live countdown
-    (START.boost in core/clock.js) */
-function BoostThin({ time }) {
-  return html`<${Card} h=${121} cls="boost on thin">
-    <${TwoX} x=${85} y=${7} />
-    <${Starburst} x=${453} y=${-39} w=${205.24} fs=${48} word=${FLOW.boost.on} />
-    <${ClockIcon} cls="f" style="--x:717;--y:29.5;--w:62;--h:62;color:var(--p-white)" />
-    <span class="t ob-thin-time" style="--x:783;--y:34;--fs:42">${time || html`<${CountdownText} id="boost" />`}</span>
-  </${Card}>`;
+const foldOnboarding = (on) => onboarding.setCompact(on);
+
+/** a player of a week's boost: It's ON, there from the start (no slide in), folding with the Home's scroll */
+function BoostOnHome() {
+  const [compact, setCompact] = useState(false), left = useRemaining("boost");
+  return html`<${BoostOffer} s=${{ card: "on", compact, left, busy: false }} fold=${setCompact} cls="home" />`;
 }
 
-/** the onboarding's offer and boost, from its state s: Size=Full, and folded (s.compact, the Home scrolled down) Size=Thin, 121 tall: its
-    parts move to the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its pill */
-function BoostOffer({ s }) {
+/** the offer and the boost, from s: Size=Full, and folded (s.compact, the Home scrolled down) Size=Thin, 121 tall: its parts move to
+    the thin bar's places (.ob-mv), the starburst shrinks to 205 wide with its word on 48, the clock leaves its pill. fold(true) when the
+    Home is scrolled down past 40 px, fold(false) back at the top. */
+function BoostOffer({ s, fold, cls = "" }) {
   const on = s.card === "on", ad = onboarding.videoReady, small = s.compact && (on || !ad), ref = useRef(null), B = FLOW.boost;
   const art = on || ad;   // the fox and the starburst
+  const folded = useRef(s.compact); folded.current = s.compact;
   useEffect(() => {
-    if (!on && ad) return;   // the offer with a video does not fold
+    if (!on && ad || !fold) return;   // the offer with a video does not fold
     const sc = ref.current && ref.current.closest(".hm-scroll");
     if (!sc) return;
     const k = () => sc.getBoundingClientRect().width / 1074;
-    const f = () => { const st = onboarding.state; if (!st) return; if (!st.compact && sc.scrollTop > 40 * k()) onboarding.setCompact(true); else if (st.compact && sc.scrollTop <= 2) onboarding.setCompact(false); };
+    const f = () => { if (!folded.current && sc.scrollTop > 40 * k()) fold(true); else if (folded.current && sc.scrollTop <= 2) fold(false); };
     sc.addEventListener("scroll", f, { passive: true });
     return () => sc.removeEventListener("scroll", f);
-  }, [on, ad]);
+  }, [on, ad, fold]);
   // the fox pops with a spring (.fox.back in app/onboarding.css) when the boost goes on (back on the Home after its video) and each time
   // the folded card opens again: a new picture each time, so it plays anew
   const opens = useRef({ small, on, n: 0 });
@@ -132,7 +124,7 @@ function BoostOffer({ s }) {
   opens.current.small = small; opens.current.on = on;
   const back = opens.current.n;
   const why = navigator.onLine === false ? FLOW.video.offline : FLOW.video.noBoost;
-  return html`<div ref=${ref}><${Card} h=${small ? 121 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo")}>
+  return html`<div ref=${ref}><${Card} h=${small ? 121 : 342} cls=${"boost" + (on ? " on" : "") + (small ? " small" : "") + (art ? "" : " novideo") + (cls ? " " + cls : "")}>
     ${art ? html`<img class=${"f ob-art fox" + (back ? " back" : "")} key=${"fox" + back} style=${at(-10, -14, 381, 356)} src=${A("fox-boost.webp")} alt="" />`
       : html`<span class="ob-mv wifi" style=${small ? "--mx:50;--my:18.9;--ms:.48" : "--mx:80;--my:84"}><${NoWifi} x=${0} y=${0} w=${200} /></span>`}
     <span class="t ob-title lim" style=${at(406, 27, null, null, 36)}>${B.title}</span>
@@ -191,16 +183,10 @@ function Coach({ s, scroller }) {
   }, [s.t, s.step]);
   if (!g) return null;
   const line = intro ? FLOW.coach.intro : s.t === 0 ? FLOW.coach.first : fill(FLOW.coach.next, { n: s.t + 1 });
-  const hole = `left:calc(${g.x} * var(--u));top:calc(${g.y} * var(--u));width:calc(${g.w} * var(--u));height:calc(${g.h} * var(--u))`;
-  const block = (x, y, w, h) => html`<div class="ob-block" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`}></div>`;
   return html`<${Fragment}>
-    <div class=${"ob-hole" + (intro ? " shut" : "")} style=${hole}></div>
-    ${intro ? html`<div class="ob-block all"></div>` : html`<${Fragment}>
-      ${block(0, 0, 1074, g.y)}${block(0, g.y + g.h, 1074, g.H - g.y - g.h)}${block(0, g.y, g.x, g.h)}${block(g.x + g.w, g.y, 1074 - g.x - g.w, g.h)}
-    </${Fragment}>`}
-    <p class=${"ob-line" + (intro ? " intro" : "")} style=${`top:calc(${g.y - (intro ? 70 : 53)} * var(--u))`} role="status" key=${line}>${say(line)}</p>
-    ${intro ? html`<${IntroCard} x=${g.x + 3} y=${g.y - 17} dots=${s.dots} />`
-      : html`<img class="ob-hand" style=${`left:calc(${g.bx + 68} * var(--u));top:calc(${g.by + 63} * var(--u))`} src=${A("hand.webp")} alt="" />`}
+    <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} shut=${intro} />
+    <${CoachLine} key=${line} line=${line} intro=${intro} top=${g.y - (intro ? 70 : 53)} />
+    ${intro ? html`<${IntroCard} x=${g.x + 3} y=${g.y - 17} dots=${s.dots} />` : html`<${Hand} x=${g.bx + 68} y=${g.by + 63} />`}
   </${Fragment}>`;
 }
 

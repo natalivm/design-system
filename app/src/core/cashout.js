@@ -1,7 +1,7 @@
 /* The cash-out on the real Home: the Cash out button on the top strip, the sheet it opens, the History in that sheet, and the sheet that
    says the money is on its way. It is a small state machine; the screens (screens/cashout-ui.js, the button in screens/home.js) only draw
    what it says and call its actions. The Figma page "Home - Cash out" draws every state, and design-system/cashout-flow.json says what each
-   one says and where it goes: change the flow there (tools/build.py copies it into cashout-flow.js, the native app reads it too). This file
+   one says and where it goes: change the flow there (tools/build.py copies it into cashout-flow.js). This file
    is what happens, in what order.
 
    There is always a run, so the Home always has a balance to show: the wallet. It starts as the "earned" scenario, a first-time player's

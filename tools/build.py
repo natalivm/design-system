@@ -7,26 +7,22 @@
 Sources                                   Generated
 design-system/tokens.json            ->   design-system/tokens.css
 tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the website's components; the cash-out ones are a record,
-                                          detached from the flow: the cash out is kept in Figma, app/cashout.css and the native app)
+                                          detached from the flow: the cash out is kept in Figma and app/cashout.css)
 tools/src/onboarding-components.src.js,
 tools/src/components.css             ->   design-system/components/onboarding.{js,css}
 tools/src/webapp.html, tools/src/kit.js,
 design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
-                                          beside it (the Onboarding, Cash out and Referral entries of the website's Prototypes tab)
+                                          beside it (the Onboarding, Cash out and Referral entries of the website's Flows tab)
 tools/src/popup.css                  ->   the Popup in design-system/components/onboarding.css (the app's popups are its own)
 tools/src/missions.css, glow.js      ->   the mission rows and the glow in design-system/components/onboarding.{js,css}
                                           (the onboarding, the cash out and the referral are no longer prototypes: they are flows of the
                                           web app, see design-system/*-flow.json)
-tools/src/DesignTokens.swift,
-design-system/tokens.json            ->   ios/Cashout/Sources/DesignTokens.swift, and from it the SwiftTokens preview
 design-system/tokens.json            ->   the Typography preview
-design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js, ios/Cashout/Sources/OnboardingFlow.swift,
-design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js, ios/Cashout/Sources/CashoutFlow.swift
-design-system/tokens.json,
-tools/assets/                        ->   ios/Cashout/Assets.xcassets (every image name in ios/**/*.swift is checked against it)
+design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js
+design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js
 all of the above                     ->   the marked blocks in website/index.html
 """
-import base64, datetime, difflib, hashlib, json, os, re, shutil, subprocess, sys
+import base64, datetime, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
@@ -34,23 +30,22 @@ def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
-GENERATED = ['design-system/tokens.css', 'ios/Cashout/Sources/DesignTokens.swift', 'ios/Cashout/Assets.xcassets', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
-             'design-system/components/onboarding.css', 'design-system/components/SwiftTokens/preview.html',
-             'design-system/components/Typography/preview.html', 'app/src/core/onboarding-flow.js', 'ios/Cashout/Sources/OnboardingFlow.swift',
-             'app/src/core/cashout-flow.js', 'ios/Cashout/Sources/CashoutFlow.swift', 'website/index.html',
+GENERATED = ['design-system/tokens.css', 'design-system/components/bundle.js', 'design-system/components/onboarding.js',
+             'design-system/components/onboarding.css', 'design-system/components/Typography/preview.html',
+             'app/src/core/onboarding-flow.js', 'app/src/core/cashout-flow.js', 'website/index.html',
              'prototype/webapp-prototype.html']
 
 
 def check_website_sections():
-    """Every section of the website's Prototypes page frames the web app at the flow it is named after (data-page="referral":
+    """Every section of the website's Flows page frames the web app at the flow it is named after (data-page="referral":
     prototype/webapp.html?flow=referral). The flows themselves are the app's (startEmbed in app/src/main.js)."""
     page = read(P('website', 'index.html'))
     found = re.findall(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)
     if not found:
-        sys.exit('website/index.html has no Prototypes sections (<section class="page proto-sec" data-page="..."> with an iframe).')
+        sys.exit('website/index.html has no Flows sections (<section class="page proto-sec" data-page="..."> with an iframe).')
     for pg, src in found:
         if src != 'prototype/webapp.html?flow=' + pg:
-            sys.exit('website/index.html: the Prototypes section "%s" frames %s; it must frame prototype/webapp.html?flow=%s.' % (pg, src, pg))
+            sys.exit('website/index.html: the Flows section "%s" frames %s; it must frame prototype/webapp.html?flow=%s.' % (pg, src, pg))
 
 
 def uri(path):
@@ -72,7 +67,7 @@ def tokens_css():
     themes = [x['id'] for x in t['color']['themes']]
     def v(tok, theme):
         val = tok['value']; return val if isinstance(val, str) else val.get(theme, val[themes[0]])
-    out = ['/* Cashout iOS Design System — generated from tokens.json */']
+    out = ['/* BestPlay design system — generated from tokens.json */']
     first = ['  --%s: %s;' % (c['name'], v(c, themes[0])) for c in t['color']['tokens'] + t['shadow']['tokens']]
     out.append(':root, [data-theme="%s"] {\n%s\n}' % (themes[0], '\n'.join(first)))
     for x in themes[1:]:
@@ -98,238 +93,11 @@ def tokens_css():
     write(P('design-system', 'tokens.css'), '\n'.join(out) + '\n')
 
 
-# ---------- iOS tokens ----------
-# How each text style scales with Dynamic Type. This is an iOS mapping, not a design token,
-# so it lives here; every style must be listed, or the build stops rather than guessing .body.
-RELATIVE_TO = {'amount': 'largeTitle', 'large-title': 'largeTitle', 'popup-title': 'largeTitle',
-               'button-large': 'title2', 'popup-body': 'body', 'title1': 'title', 'title2': 'title2',
-               'title3': 'title3', 'headline': 'headline', 'body': 'body', 'callout': 'callout',
-               'subheadline': 'subheadline', 'footnote': 'footnote', 'caption': 'caption', 'tab-label': 'caption2'}
-WEIGHTS = {800: 'heavy', 700: 'bold', 600: 'semibold', 500: 'medium', 400: 'regular'}
-
-
-def camel(name, strip=''):
-    if strip and name.startswith(strip):
-        name = name[len(strip):]
-    head, *rest = name.split('-')
-    return head + ''.join(w[:1].upper() + w[1:] for w in rest)
-
-
-def pt(v):
-    n = float(str(v).replace('px', ''))
-    return str(int(n)) if n == int(n) else str(n)
-
-
-def design_tokens_swift():
-    t = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
-    src = read(P('tools', 'src', 'DesignTokens.swift'))
-    W = 'tools/src/DesignTokens.swift'   # where the /* @gen */ markers live, for the error messages
-
-    pad = max(len(camel(c['name'])) for c in t['color']['tokens'])
-    colors = ['    static let %-*s = Color("%s")' % (pad, camel(c['name']), c['name']) for c in t['color']['tokens']]
-    src = inline(src, 'colors', '\n'.join(colors), W)
-
-    styles = [(s, g) for g in t['type']['groups'] for s in g['styles']]
-    missing = [s['name'] for s, _ in styles if s['name'] not in RELATIVE_TO]
-    assert not missing, 'tokens.json adds text styles with no Dynamic Type mapping in RELATIVE_TO: %s' % missing
-    src = inline(src, 'type-cases', '    case ' + ', '.join(camel(s['name']) for s, _ in styles), W)
-
-    spad = max(len(camel(s['name'])) for s, _ in styles)
-    spec = ['        case .%-*s (%s, .%s, .%s)' % (spad + 1, camel(s['name']) + ':', pt(s['fontSize']),
-                                                   WEIGHTS[s['fontWeight']], RELATIVE_TO[s['name']]) for s, _ in styles]
-    src = inline(src, 'type-spec', '\n'.join(spec), W)
-
-    fams = {s.get('family', g['family']) for s, g in styles}
-    assert fams == {'sans'}, 'DesignTokens.swift sets every style in Plus Jakarta Sans; tokens.json asks for %s' % sorted(fams)
-
-    def group(enum, fam, strip, rename=None):
-        items = [((rename or camel)(c['name'], strip) if rename else camel(c['name'], strip), pt(c['value']))
-                 for c in t[fam]['tokens']]
-        return 'enum %s { static let %s }' % (enum, ', '.join('%s: CGFloat = %s' % (n, v) for n, v in items))
-    metrics = [group('Space', 'spacing', 'space-', lambda n, s: 's' + n[len(s):]),
-               group('Radius', 'radius', 'radius-'), group('Size', 'size', '')]
-    src = inline(src, 'metrics', '\n'.join(metrics), W)
-
-    durs = ['%s: Double = %s' % (camel(c['name'], 'duration-'), float(c['value'].replace('ms', '')) / 1000)
-            for c in t['duration']['tokens']]
-    curves = ['enum Duration { static let %s }' % ', '.join(durs), '', 'enum Curve {']
-    for c in t['easing']['tokens']:
-        pts = c['value'][c['value'].index('(') + 1:c['value'].rindex(')')]
-        curves.append('    /// %s' % c['usage'].strip())
-        curves.append('    static func %s(_ d: Double = Duration.base) -> Animation { .timingCurve(%s, duration: d) }'
-                      % (camel(c['name'], 'easing-'), ', '.join(x.strip() for x in pts.split(','))))
-    curves.append('}')
-    src = inline(src, 'motion', '\n'.join(curves), W)
-
-    out = P('ios', 'Cashout', 'Sources', 'DesignTokens.swift')
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    write(out, src)
-
-
-# ---------- iOS asset catalog ----------
-# Every raster we own sits between 1.3x and 3x of the size it is drawn at, so each one goes in
-# the 2x slot: that is the closest honest declaration, and the views set explicit frames anyway.
-# tools/audit-assets.md records what each would need to be properly 3x.
-XCINFO = {'author': 'xcode', 'version': 1}
-
-
-def _rgba(v):
-    v = v.strip()
-    if v.startswith('#'):
-        h = v[1:]
-        if len(h) == 3:
-            h = ''.join(c * 2 for c in h)
-        return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)] + [1.0]
-    m = re.match(r'rgba?\(([^)]+)\)', v)
-    assert m, 'colour the asset catalog cannot parse: %s' % v
-    parts = [x.strip() for x in m.group(1).split(',')]
-    return [int(parts[0]) / 255, int(parts[1]) / 255, int(parts[2]) / 255,
-            float(parts[3]) if len(parts) > 3 else 1.0]
-
-
-def _colorset(value, themes):
-    def entry(v, dark=False):
-        r, g, b, a = _rgba(v)
-        e = {'idiom': 'universal',
-             'color': {'color-space': 'srgb',
-                       'components': {k: '%.3f' % x for k, x in (('alpha', a), ('red', r), ('green', g), ('blue', b))}}}
-        if dark:
-            e['appearances'] = [{'appearance': 'luminosity', 'value': 'dark'}]
-        return e
-    light = value if isinstance(value, str) else value[themes[0]]
-    out = [entry(light)]
-    if not isinstance(value, str) and len(themes) > 1 and value.get(themes[1], light) != light:
-        out.append(entry(value[themes[1]], dark=True))
-    return {'colors': out, 'info': XCINFO}
-
-
-def ios_assets():
-    """design-system/tokens.json + tools/assets -> ios/Cashout/Assets.xcassets.
-    Returns the imageset names, and the names an art file could have had under other folders but does not have."""
-    t = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
-    themes = [x['id'] for x in t['color']['themes']]
-    root = P('ios', 'Cashout', 'Assets.xcassets')
-    if os.path.isdir(root):
-        shutil.rmtree(root)
-    for d in (root, os.path.join(root, 'Colors'), os.path.join(root, 'Images')):
-        os.makedirs(d)
-        write(os.path.join(d, 'Contents.json'), json.dumps({'info': XCINFO}, indent=2) + '\n')
-
-    for c in t['color']['tokens']:
-        d = os.path.join(root, 'Colors', c['name'] + '.colorset')
-        os.makedirs(d)
-        write(os.path.join(d, 'Contents.json'), json.dumps(_colorset(c['value'], themes), indent=2) + '\n')
-
-    # one imageset per distinct file; identical bytes in two prototype folders share a name
-    files, by_digest, could_have_been = [], {}, set()
-    for folder in sorted(os.listdir(P('tools', 'assets'))):
-        fdir = P('tools', 'assets', folder)
-        if not os.path.isdir(fdir):
-            continue
-        for f in sorted(os.listdir(fdir)):
-            if os.path.splitext(f)[1].lower() not in ('.png', '.jpg', '.svg'):
-                continue
-            could_have_been.update((os.path.splitext(f)[0], folder + '-' + os.path.splitext(f)[0]))
-            full = os.path.join(fdir, f)
-            digest = hashlib.sha256(open(full, 'rb').read()).hexdigest()
-            if digest in by_digest:
-                continue
-            by_digest[digest] = full
-            files.append((folder, f, full))
-
-    stems = [os.path.splitext(f)[0] for _, f, _ in files]
-    images = []
-    for folder, f, full in files:
-        stem, ext = os.path.splitext(f)
-        name = IOS_NAMES.get('%s/%s' % (folder, f), stem)
-        if name == stem and stems.count(stem) > 1:
-            sys.exit('tools/assets: %s/%s and another file are both "%s" but differ. Rename one, or give each its own name in IOS_NAMES '
-                     'in tools/build.py (an image\'s name must not depend on what else is in tools/assets).' % (folder, f, stem))
-        d = os.path.join(root, 'Images', name + '.imageset')
-        os.makedirs(d)
-        shutil.copyfile(full, os.path.join(d, f))
-        if ext.lower() == '.svg':
-            body = {'images': [{'idiom': 'universal', 'filename': f}], 'info': XCINFO,
-                    'properties': {'preserves-vector-representation': True}}
-        else:
-            body = {'images': [{'idiom': 'universal', 'scale': '1x'},
-                               {'idiom': 'universal', 'filename': f, 'scale': '2x'},
-                               {'idiom': 'universal', 'scale': '3x'}], 'info': XCINFO}
-        write(os.path.join(d, 'Contents.json'), json.dumps(body, indent=2) + '\n')
-        images.append(name)
-    return images, could_have_been - set(images)
-
-
-# Image("name") draws nothing, and says nothing, when the catalog has no imageset by that name. An image's name is its file name
-# (without the extension), or its entry in IOS_NAMES, where two different files have the same name. It used to be prefixed with its
-# folder whenever another folder had a file of that name, so removing a folder of art renamed images and broke the Swift build.
-IOS_NAMES = {'icons/coin.svg': 'icons-coin', 'onboarding/coin.svg': 'onboarding-coin',
-             'onboarding/tabbar.jpg': 'onboarding-tabbar', 'prototype/tabbar.jpg': 'prototype-tabbar'}
-SWIFT_PIECE = re.compile(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)    # a string literal, or a comment
-IMAGE_ARG = re.compile(r'\b(?:Image|UIImage|NSImage)\s*\(\s*(?:decorative:\s*|named:\s*)?$')   # what precedes a name
-
-
-def _interpolated(text):
-    """A Swift string with \\( ... ) holes as a regex over image names: the text must match, a hole matches anything."""
-    out, i = [], 0
-    while i < len(text):
-        if text.startswith('\\(', i):
-            depth, i = 1, i + 2
-            while i < len(text) and depth:
-                depth += (text[i] == '(') - (text[i] == ')')
-                i += 1
-            out.append('.+')
-        else:
-            out.append(re.escape(text[i]))
-            i += 1
-    return ''.join(out)
-
-
-def check_swift_images(images, stale):
-    """Stop the build if a .swift file names an image the asset catalog does not have. It checks
-    - the name in Image("..."), Image(decorative: "...") and UIImage(named: "..."); an interpolated one
-      ("fox-\\(n)") must match some imageset;
-    - any other string that is a name an art file could have had but the catalog lacks, which is how the
-      name behind a computed Image(name) goes stale.
-    A computed name cannot be read from the source, so a typo in one that matches no art file is not caught."""
-    names, have, problems = sorted(images), set(images), []
-
-    def hint(name):
-        near = ([n for n in names if n.endswith('-' + name)] or [n for n in names if name.endswith('-' + n)]
-                or difflib.get_close_matches(name, names, n=3, cutoff=0.75))
-        return ' Did you mean %s?' % ' or '.join(near) if near else ''
-
-    for root, dirs, files in os.walk(P('ios')):
-        dirs[:] = [d for d in dirs if d != 'Assets.xcassets']
-        for f in sorted(files):
-            if not f.endswith('.swift'):
-                continue
-            path = os.path.join(root, f)
-            src = read(path)
-            for m in SWIFT_PIECE.finditer(src):
-                if m.group(0)[0] != '"':
-                    continue            # a comment
-                text, where = m.group(0)[1:-1], '%s:%d' % (os.path.relpath(path, ROOT), src.count('\n', 0, m.start()) + 1)
-                if IMAGE_ARG.search(src[max(0, m.start() - 200):m.start()]):
-                    if '\\(' in text:
-                        if not any(re.fullmatch(_interpolated(text), n) for n in names):
-                            problems.append('%s: no imageset matches the interpolated name "%s".' % (where, text))
-                    elif text not in have:
-                        problems.append('%s: Image("%s") draws nothing, there is no imageset by that name.%s' % (where, text, hint(text)))
-                elif text in stale:
-                    problems.append('%s: "%s" is the name an art file in tools/assets would have had, but there is no imageset by that name.%s'
-                                    % (where, text, hint(text)))
-    if problems:
-        sys.exit('Swift names images that ios/Cashout/Assets.xcassets does not have:\n  ' + '\n  '.join(problems)
-                 + '\nThe catalog names are the file names in tools/assets, prefixed with the folder when two folders have the same file name.')
-
-
 # ---------- components ----------
 def bundle_js():
     icons = P('tools', 'assets', 'icons')
     js = read(P('tools', 'src', 'bundle.src.js'))
-    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
-                   'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
+    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'bundle.js'), js)
 
@@ -388,12 +156,6 @@ WEIGHT_NAME = {400: 'Regular 400', 500: 'Medium 500', 600: 'SemiBold 600', 700: 
 
 
 def previews():
-    swift = read(P('ios', 'Cashout', 'Sources', 'DesignTokens.swift'))
-    p = P('design-system', 'components', 'SwiftTokens', 'preview.html'); s = read(p)
-    s, n = re.subn(r"code:\"(?:[^\"\\]|\\.)*\"", lambda m: 'code:' + json.dumps(swift), s, count=1)
-    assert n == 1, 'SwiftTokens preview: code block not found'
-    write(p, s)
-
     tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
     styles = {s['name']: s for g in tok['type']['groups'] for s in g['styles']}
     p = P('design-system', 'components', 'Typography', 'preview.html'); s = read(p)
@@ -401,9 +163,9 @@ def previews():
     rows = json.loads(m.group(1))
     if not any(r['cls'] == 'title1' for r in rows):
         at = next(i for i, r in enumerate(rows) if r['cls'] == 'large-title') + 1
-        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0',
-                         'rel': '.title', 'code': 'Text("Congrats!").font(.ds(.title1))'})
+        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0'})
     for r in rows:
+        r.pop('rel', None); r.pop('code', None)   # the native app's Dynamic Type style and SwiftUI line: there is no native app
         t = styles.get(r['cls'])
         if t:
             r['size'] = '%s / %s' % (t['fontSize'][:-2], t['lineHeight'][:-2])
@@ -438,36 +200,15 @@ def home_page():
 
 
 def site():
-    """dist/: the home page at the root, the web-app page under prototype/ (and a page for each retired prototype's old link, sending it to
-    its flow there), the installable app's manifest, icons and service worker, and the web app under app/, as GitHub
-    Pages serves them."""
+    """dist/: the home page at the root, the web-app page under prototype/, the installable app's manifest, icons and service worker,
+    and the web app under app/, as GitHub Pages serves them."""
     out = P('dist')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
     shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))   # already a complete page: see html_document()
     site_install(out)
-    retired(out)
     build_app(out)
-
-
-# prototypes that became flows of the web app: their old page in dist/prototype/, and where it goes now (the flow's entry on the Prototypes
-# tab, the web app with its scenarios). The cash out was the site's first prototype, so its page was prototype/index.html. The 2x coins and
-# the Quick Survey were prototypes too, never built: their old pages go to the Prototypes tab.
-RETIRED = {'onboarding.html': '../index.html#onboarding', 'index.html': '../index.html#cashout', 'referral.html': '../index.html#referral',
-           'boost.html': '../index.html#onboarding', 'survey.html': '../index.html#onboarding'}
-
-
-def retired(out):
-    """dist/prototype/<page> for each prototype that became a flow (RETIRED). Slack messages, Figma links and home-screen shortcuts still
-    point at the old page, so it is a page that sends them on to the flow's entry on the Prototypes tab. Written after site_install, so the
-    service worker does not keep it for offline use."""
-    for name, target in RETIRED.items():
-        with open(os.path.join(out, 'prototype', name), 'w', encoding='utf-8', newline='\n') as f:
-            f.write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n'
-                    '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-                    '<meta http-equiv="refresh" content="0; url=%(t)s"><script>location.replace("%(t)s");</script></head>\n'
-                    '<body><p>This prototype is now <a href="%(t)s">the web app, on the Prototypes tab</a>.</p></body></html>\n' % {'t': target})
 
 
 def site_install(out):
@@ -548,19 +289,17 @@ def build_app(out):
 # ---------- the flows: design-system/<name>-flow.json ----------
 FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
               'cashout': ('home', 'sheet', 'history')}
-FLOW_STATUSES = ('claim', 'go', 'progress', 'claimed')   # the native app's mission rows (the onboarding's "native" words)
 # where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
 FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
            'popup': ('reward', 'double', 'time'), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
-FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'bonus'),   # {n} {game} {time} are the app's; the build fills the rest
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins'),   # {n} {game} {time} are the app's; the build fills the rest
              'cashout': ('amount', 'convert', 'wait')}     # all three are the app's: the balance, the Home's Convert in time, the clock
 
 
 def flow_load(name='onboarding'):
     """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
-    states (unique ids, a kind, a Figma node or null when the page does not draw it, where they go, the native file and symbol they name) and
-    its phases (every state once). What only one flow has is checked by its own function below. Everything the web app and the native app
-    have to agree on is in the file; the layout is not."""
+    states (unique ids, a kind, a Figma node or null when the page does not draw it, where they go) and its phases (every state once). What
+    only one flow has is checked by its own function below. The words, amounts and states are in the file; the layout is the app's."""
     W = 'design-system/%s-flow.json' % name
     f = json.load(open(P(W), encoding='utf-8'))
     def bad(msg): sys.exit('%s: %s' % (W, msg))
@@ -576,11 +315,6 @@ def flow_load(name='onboarding'):
         if x['figma'] is not None and not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667 (or null)' % (where, x['figma']))
         for nx in x['next']:
             if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
-        if x['native']:   # "File.swift · Type.case": the file has to exist and still say the name
-            fname, _, sym = x['native'].partition(' · ')
-            found = [os.path.relpath(os.path.join(d, fn), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(P('ios', 'Cashout', 'Sources')) for fn in fs if fn == fname]
-            if len(found) != 1: bad('%s: native "%s" is in %d places under ios/Cashout/Sources, it should be in one' % (where, fname, len(found)))
-            if sym and not re.search(r'\b%s\b' % re.escape(sym.split('.')[-1]), read(P(found[0]))): bad('%s: %s has no "%s" any more' % (where, found[0], sym))
     placed = [i for ph in f['phases'] for i in ph['states']]
     if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
 
@@ -612,8 +346,7 @@ def onboarding_key(at):
 
 def _onboarding_checks(f, bad, byid):
     """The onboarding's own: the tasks, where each state puts the web app (its "at", FLOW_AT), the scenarios (each starts at a state), and
-    the amounts the build fills in: {minutes}, {doubled} (twice the minutes) and {coins} in the web app's words, {bonus} and {minutes} in the native app's ("native": the
-    previous design's words, which the native app still shows)."""
+    the amounts the build fills in: {minutes}, {doubled} (twice the minutes) and {coins}."""
     n = len(f['missions'])
     for i, m in enumerate(f['missions']):
         if m['coins'] <= 0 or m['fly'] <= 0: bad('mission %d: coins and fly must be above 0' % i)
@@ -632,12 +365,6 @@ def _onboarding_checks(f, bad, byid):
         k = onboarding_key(at)
         if k in keys: bad('%s and %s are the same moment (%s): the app could not tell which one it is in' % (keys[k], x['id'], k))
         keys[k] = x['id']; x['key'] = k
-    nat = f['native']
-    for k, sc in nat.get('scenarios', {}).items():
-        if any(st not in FLOW_STATUSES for st in sc['missions']): bad('native scenario "%s": mission states are %s' % (k, ', '.join(FLOW_STATUSES)))
-    nat['popups']['reward']['amount']['value'] = f['missions'][0]['coins']
-    nat['popups']['congrats']['amount']['value'] = nat['bonus']['coins']
-
     def filler(fills):
         def fill(v):
             if isinstance(v, str):
@@ -647,9 +374,7 @@ def _onboarding_checks(f, bad, byid):
             if isinstance(v, dict): return {k: x if k == 'about' else fill(x) for k, x in v.items()}
             return v
         return fill
-    f['native'] = filler({'bonus': '{:,}'.format(nat['bonus']['coins']), 'minutes': str(nat['boost']['minutes'])})(nat)
-    web = filler({'minutes': str(f['boost']['minutes']), 'doubled': str(2 * f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})
-    return {k: v if k == 'native' else web(v) for k, v in f.items()}
+    return filler({'minutes': str(f['boost']['minutes']), 'doubled': str(2 * f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})(f)
 
 
 CASHOUT_SHEETS = ('earned', 'empty', 'pending', 'success')
@@ -706,153 +431,24 @@ def _cashout_checks(f, bad, byid):
     return f
 
 
-def _plain(v):
-    """A flow string for the native app: no emphasis marks, and a list of lines joined by \\n."""
-    return re.sub(r'\*{1,2}([^*]+)\*{1,2}', r'\1', '\n'.join(v) if isinstance(v, list) else v)
-
-
-def _swift_str(v):
-    """A Swift string literal; a {name} the app fills in becomes an interpolation of a parameter of that name."""
-    assert not re.search(r'[\x00-\x09\x0b-\x1f\\]', v), 'a flow file has a control character or backslash in %r' % v
-    return re.sub(r'\{(\w+)\}', r'\\(\1)', json.dumps(v, ensure_ascii=False))
-
-
-def _swift_text(name, v, doc=None):
-    v = _plain(v)
-    head = '/// %s\n' % doc if doc else ''
-    params = re.findall(r'\{(\w+)\}', v)
-    if params:
-        return '%sstatic func %s(%s) -> String { %s }' % (head, name, ', '.join('%s: String' % p for p in dict.fromkeys(params)), _swift_str(v))
-    return '%sstatic let %s = %s' % (head, name, _swift_str(v))
-
-
 def onboarding_flow():
     f = flow_load('onboarding')
-    nat = f['native']   # the native app's onboarding is the previous design: its words are these until it is rebuilt
     note = 'generated by tools/build.py from design-system/onboarding-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
-
     write(P('app', 'src', 'core', 'onboarding-flow.js'),
-          '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
-          % (note, json.dumps({k: v for k, v in f.items() if k != 'native'}, indent=1, ensure_ascii=False)))   # the web app has no use for the native app's words
-
-    I = '    '
-    out = ['// ' + note, '', 'import Foundation', '',
-           '/// The onboarding\'s words and numbers, the same ones the web app reads (app/src/core/onboarding-flow.js).', 'enum OnboardingFlow {']
-    out += [I + 'struct Mission { let title: String; let reward: String; let coins: Int; let total: Int }',
-            I + 'static let missions: [Mission] = [']
-    for m in f['missions']:   # a game to play is one level of it
-        title = m['title'] + (' in ' + m['game'] if m['game'] else '')
-        out.append(I * 2 + 'Mission(title: %s, reward: "%s", coins: %d, total: %d),' % (_swift_str(_plain(title)), '{:,}'.format(m['coins']), m['coins'], 1 if m['game'] else 0))
-    out += [I + ']', I + 'static let bonusCoins = %d' % nat['bonus']['coins'], I + 'static let boostMinutes = %d' % nat['boost']['minutes'], '']
-
-    c = nat['card']
-    out += [I + 'enum Card {'] + [I * 2 + x for x in (
-        _swift_text('chip', c['chip']), _swift_text('titleStart', ' '.join(c['title'])), _swift_text('titleProgress', ' '.join(c['titleProgress'])),
-        _swift_text('complete', c['complete']), _swift_text('boost', c['boost']))] + [I + '}', '']
-
-    t = nat['screens']['terms']
-    out += [I + 'enum Terms {']
-    out += [I * 2 + _swift_text('title', t['title']), I * 2 + _swift_text('body', t['body']),
-            I * 2 + 'static let links = [%s]' % ', '.join(_swift_str(x) for x in t['links']), I * 2 + _swift_text('primary', t['primary']), I + '}', '']
-
-    r = nat['screens']['trust']
-    out += [I + 'enum Trust {',
-            I * 2 + 'struct Rating { let source: String; let score: String; let note: String }',
-            I * 2 + 'struct Review { let meta: String; let body: String }',
-            I * 2 + _swift_text('title', r['title']),
-            I * 2 + 'static let ratings = [']
-    out += [I * 3 + 'Rating(source: %s, score: %s, note: %s),' % (_swift_str(x['source']), _swift_str(x['score']), _swift_str(x['note'])) for x in r['ratings']]
-    out += [I * 2 + ']', I * 2 + _swift_text('reviewsTitle', r['reviewsTitle']), I * 2 + 'static let reviews = [']
-    out += [I * 3 + 'Review(meta: %s, body: %s),' % (_swift_str(x['meta']), _swift_str(x['body'])) for x in r['reviews']]
-    out += [I * 2 + ']', I * 2 + _swift_text('cashOutsTitle', r['cashOuts']['title']),
-            I * 2 + 'static let cashOuts = [%s]' % ', '.join(_swift_str(x) for x in r['cashOuts']['items']),
-            I * 2 + _swift_text('cashOutsMore', r['cashOuts']['more']), I * 2 + _swift_text('primary', r['primary']), I * 2 + _swift_text('skip', r['skip']), I + '}', '']
-
-    out += [I + 'struct Popup { let label: String; let title: String; let subtitle: String?; let amount: String?; let text: String?; let action: String; let showsAd: Bool; let dismiss: String? }',
-            I + 'enum Popups {']
-    opt = lambda v: 'nil' if v is None else _swift_str(v)
-    for k, p in nat['popups'].items():
-        a = p['amount']
-        amount = None if a is None else a.get('prefix', '') + '{:,}'.format(a['value'])
-        out.append(I * 2 + 'static let %s = Popup(label: %s, title: %s, subtitle: %s, amount: %s, text: %s, action: %s, showsAd: %s, dismiss: %s)'
-                   % (k, _swift_str(p['label']), _swift_str(p['title']), opt(p['subtitle']), opt(amount), opt(p['text']), _swift_str(p['action']),
-                      'true' if p['ad'] else 'false', opt(p['dismiss'])))
-    out += [I + '}', '']
-
-    out += [I + '/// The coach marks\' lines; \\n is where the line breaks.', I + 'enum Hints {']
-    out += [I * 2 + _swift_text(k, h['say']) for k, h in nat['hints'].items()]
-    out += [I + '}', '']
-
-    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in nat['toasts'].items()] + [I + '}', '']
-    pu = nat['push']
-    out += [I + 'enum Push {', I * 2 + _swift_text('app', pu['app']), I * 2 + _swift_text('when', pu['when']), I * 2 + _swift_text('text', pu['text']), I + '}', '']
-    v = nat['video']
-    out += [I + 'enum Video {', I * 2 + _swift_text('title', v['title']), I * 2 + _swift_text('note', v['note']),
-            I * 2 + '/// when no rewarded video is ready: the congrats button, and the line that replaces the boost button (online, offline)',
-            I * 2 + _swift_text('claim', v['claim']), I * 2 + _swift_text('noBoost', v['noBoost']), I * 2 + _swift_text('offline', v['offline']), I + '}', '}', '']
-    write(P('ios', 'Cashout', 'Sources', 'OnboardingFlow.swift'), '\n'.join(out))
+          '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states.\n   %s */\nexport const FLOW = %s;\n'
+          % (note, json.dumps(f, indent=1, ensure_ascii=False)))
 
 
 def cashout_flow():
     f = flow_load('cashout')
     note = 'generated by tools/build.py from design-system/cashout-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
-
     write(P('app', 'src', 'core', 'cashout-flow.js'),
-          '/* The cash-out flow: its copy, amounts, history, timers, scenarios and states, shared with the native app.\n   %s */\nexport const FLOW = %s;\n'
+          '/* The cash-out flow: its copy, amounts, history, timers, scenarios and states.\n   %s */\nexport const FLOW = %s;\n'
           % (note, json.dumps(f, indent=1, ensure_ascii=False)))
-
-    I = '    '
-    opt = lambda v: 'nil' if v is None else _swift_str(_plain(v))
-    num = lambda v: repr(float(v))
-    txt = lambda ind, name, v, doc: [ind + '/// ' + doc, ind + _swift_text(name, v)]   # a line with its comment, both indented
-    out = ['// ' + note, '', 'import Foundation', '',
-           '/// The cash-out\'s words and numbers, the same ones the web app reads (app/src/core/cashout-flow.js). The Figma page',
-           '/// "%s" draws every state; this is what the screens say in them.' % f['figma']['page'], 'enum CashoutFlow {']
-    out += [I + '/// What one sheet says. The amount is money, or the clock (3:14:03) when showsClock.',
-            I + 'struct Sheet { let eyebrow: String; let sub: String?; let primary: String; let secondary: String?; let showsHistory: Bool; let showsInfo: Bool; let showsClock: Bool }',
-            I + 'enum Sheets {']
-    for k, sh in f['sheets'].items():
-        out.append(I * 2 + 'static let %s = Sheet(eyebrow: %s, sub: %s, primary: %s, secondary: %s, showsHistory: %s, showsInfo: %s, showsClock: %s)'
-                   % (k, _swift_str(sh['eyebrow']), opt(sh['sub']), _swift_str(sh['primary']), opt(sh['secondary']),
-                      'true' if sh['history'] else 'false', 'true' if sh['info'] else 'false', 'true' if sh['amount'] == '{wait}' else 'false'))
-    out += [I + '}'] + txt(I, 'cashing', f['cashing'], 'The Cash out button while the payout is on its way.') + [I + _swift_text('historyPill', f['historyPill'])]
-    out += txt(I, 'info', f['info'], 'The info row; convert is the Home\'s Convert in time as a phrase, "3h 45m".') + txt(I, 'limit', f['limit'], 'The red message at the cap.') + ['']
-    h = f['history']
-    out += [I + 'enum History {',
-            I * 2 + 'struct Entry { let date: String; let status: String; let amount: Double }',
-            I * 2 + _swift_text('title', h['title']), I * 2 + _swift_text('back', h['back'])] + txt(I * 2, 'today', h['today'], 'The date of the payout just made.') + [
-            I * 2 + '/// "paid" -> "Paid"',
-            I * 2 + 'static func label(_ status: String) -> String {',
-            I * 3 + 'switch status {']
-    out += [I * 3 + 'case %s: %s' % (_swift_str(k), _swift_str(v)) for k, v in h['status'].items()]
-    out += [I * 3 + 'default: status', I * 3 + '}', I * 2 + '}',
-            I * 2 + 'static let entries: [Entry] = [']
-    out += [I * 3 + 'Entry(date: %s, status: %s, amount: %s),' % (_swift_str(e['date']), _swift_str(e['status']), num(e['amount'])) for e in h['entries']]
-    out += [I * 2 + ']', I + '}', '']
-    out += [I + '/// After a payout, the stars take this long to convert again (seconds).', I + 'static let waitSeconds = %d' % f['timers']['wait'],
-            I + '/// How long the payout takes to be confirmed (seconds).', I + 'static let payoutSeconds = %s' % repr(f['timers']['payoutMs'] / 1000), '']
-    out += [I + 'enum Toasts {'] + [I * 2 + _swift_text(k, v) for k, v in f['toasts'].items()] + [I + '}', '']
-    out += [I + '/// Where a player can start: the balance, at the cap or not, the clock left, and the payout just made.',
-            I + 'struct Scenario { let name: String; let balance: Double; let atCap: Bool; let wait: Int; let paid: Double? }',
-            I + 'enum Scenarios {']
-    for k, sc in f['scenarios'].items():
-        out.append(I * 2 + 'static let %s = Scenario(name: %s, balance: %s, atCap: %s, wait: %d, paid: %s)'
-                   % (k, _swift_str(sc['name']), num(sc['balance']), 'true' if sc['limit'] else 'false', sc['wait'], 'nil' if sc['paid'] is None else num(sc['paid'])))
-    out += [I + '}', '',
-            I + '/// 2.81 -> "$2.81"',
-            I + 'static func money(_ amount: Double) -> String { amount.formatted(.currency(code: %s)) }' % _swift_str(f['currency']),
-            I + '/// 11643 -> "3:14:03", the clock on the converting sheet',
-            I + 'static func clock(_ seconds: Int) -> String {',
-            I * 2 + 'let s = max(0, seconds)',
-            I * 2 + 'return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s % 3600 / 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)',
-            I + '}',
-            '}', '']
-    write(P('ios', 'Cashout', 'Sources', 'CashoutFlow.swift'), '\n'.join(out))
 
 
 def build_all(with_site=False):
-    tokens_css(); design_tokens_swift(); onboarding_flow(); cashout_flow(); images, stale = ios_assets(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
-    check_swift_images(images, stale)   # last, so a wrong name fails the build only once every generated file is up to date
+    tokens_css(); onboarding_flow(); cashout_flow(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
     if with_site: site()
 
 

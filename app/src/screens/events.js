@@ -18,23 +18,25 @@ import { EmeraldBar } from "../ui/emerald-bar.js";
 const A = (f) => "assets/events/" + f;
 const H = (f) => "assets/home/" + f;
 
-// the arrow at the bottom right of a card (Figma "icon_back", turned round)
+const noop = () => {};
 
-// the row over a card (Figma "Events/Month row"): the calendar, the month and, on the right, when
-function Row({ month, children }) {
+/** the row over a card (Figma "Events/Month row"): the calendar, the month and, on the right, when (words, or words and a countdown);
+    clock (Figma "Clock") puts the clock before a time that counts, tick keeps its digits still as they change */
+export function MonthRow({ month = "August", when = "Starts in 22:30:00", clock = false, tick = false }) {
   return html`<div class="ev-row">
     <img class="f" style="--x:0;--y:0;--w:76;--h:76" src=${A("calendar.png")} alt="" />
     <h2 class="t" style="--x:86;--y:13;--w:400;--fs:48">${month}</h2>
-    ${children}
+    ${clock && html`<${ClockIcon} cls="f" style="--x:729;--y:19;--w:62;--h:62" />`}
+    <p class=${"t r" + (tick ? " tick" : "")} style="--x:0;--y:18;--w:1004;--fs:48">${when}</p>
   </div>`;
 }
 
-function August({ onOpen }) {
+function August({ i, onOpen }) {
   const left = useRemaining("event", 60);
   // the Home event banner's forest, box, title (text, .prize) and emerald bar (ui/emerald-bar.js), laid out in the card's 1038 x 415
   // (Figma: the banner's content moved 5 right and 48.5 up); the box hops as on the banner (.box-hop, trove.css)
-  return html`<section class="ev-card enter" style="--i:0">
-    <${Row} month="August"><p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48">Starts in <${Countdown} id="event" /></p><//>
+  return html`<section class="ev-card enter" style=${`--i:${i}`}>
+    <${MonthRow} month="August" when=${html`Starts in <${Countdown} id="event" />`} tick />
     <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
       <span class="t prize" style="--x:103;--y:36.5;--fs:60">Win the</span>
@@ -47,13 +49,10 @@ function August({ onOpen }) {
   </section>`;
 }
 
-function July() {
+function July({ i }) {
   const left = useRemaining("july", 60);
-  return html`<section class="ev-card enter" style="--i:1">
-    <${Row} month="July">
-      <${ClockIcon} cls="f" style="--x:729;--y:19;--w:62;--h:62" />
-      <p class="t r tick" style="--x:0;--y:18;--w:1004;--fs:48"><${Countdown} id="july" /></p>
-    <//>
+  return html`<section class="ev-card enter" style=${`--i:${i}`}>
+    <${MonthRow} month="July" when=${html`<${Countdown} id="july" />`} clock tick />
     <button class="hm-btn ev-art jul" aria-label=${`Lucky Draw: win real rewards, get more tickets, two times. Ends in ${words(left)}.`} onClick=${press(soon("Lucky Draw"))}>
       <span class="t c" style="--x:407;--y:72;--w:533;--fs:48">Win real rewards!</span>
       <img class="f" style="--x:427.8;--y:150.9;--w:523.4;--h:91.8" src=${A("jul-title.webp")} alt="" />
@@ -66,15 +65,20 @@ function July() {
   </section>`;
 }
 
-function June() {
-  return html`<section class="ev-card enter" style="--i:2">
-    <${Row} month="Jun"><p class="t r" style="--x:0;--y:18;--w:1004;--fs:48">Coming soon</p><//>
+function June({ i }) {
+  return html`<section class="ev-card enter" style=${`--i:${i}`}>
+    <${MonthRow} month="Jun" when="Coming soon" />
     <div class="ev-art soon">
       <img class="f" style="--x:247;--y:162;--w:85;--h:85" src=${A("hourglass.svg")} alt="" />
       <span class="t mid" style="--x:379;--y:180;--w:376;--h:50;--fs:48">Coming soon...</span>
     </div>
   </section>`;
 }
+
+/** a month's card (Figma "Events/Card", Month = August, July or June): its row and its picture. i is its place in the entrance (60 ms
+    apart); onOpen is what August's card does (the Treasure Trove) */
+const MONTH = { August, July, June };
+export const EventCard = ({ month = "August", i = 0, onOpen = noop }) => html`<${MONTH[month]} i=${i} onOpen=${onOpen} />`;
 
 export function Events({ nav }) {
   const root = useRef(null), list = useRef(null);
@@ -85,9 +89,9 @@ export function Events({ nav }) {
       <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />
     </div>
     <div class="ev-scroll" ref=${list}>
-      <${August} onOpen=${() => nav.go("/events/trove")} />
-      <${July} />
-      <${June} />
+      <${EventCard} month="August" i=${0} onOpen=${() => nav.go("/events/trove")} />
+      <${EventCard} month="July" i=${1} />
+      <${EventCard} month="June" i=${2} />
     </div>
     <${TabBar} nav=${nav} on="events" onTop=${() => list.current && list.current.scrollTo({ top: 0, behavior: "smooth" })} />
   </section>`;

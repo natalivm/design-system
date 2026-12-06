@@ -1,7 +1,7 @@
 {
-  "name": "BestPlay Prototypes",
+  "name": "BestPlay Flows",
   "short_name": "BestPlay",
-  "description": "The BestPlay prototypes on your phone: Auto plays each one by itself, Manual lets you tap through it.",
+  "description": "The BestPlay flows on your phone, played in the web app: Auto plays each one by itself, Manual lets you tap through it.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

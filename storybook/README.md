@@ -18,7 +18,11 @@ It opens on http://localhost:6006. `npm run build` writes the static site to `..
   stories render its components with the app's own `render()` (`app/vendor/htm-preact.js`), so there is one copy of Preact.
 - `.storybook/preview.js` imports the app's stylesheets in the app's order and draws each story inside a Home frame (`.screen.home`)
   as wide as the toolbar's **Width** says, so `--u` is one Figma pixel as in the app. A part placed with Figma numbers gets a stage of
-  its Figma size (`parameters.stage = { w, h, card }`); a part of Events adds its screen's classes (`parameters.screen = "ev fig"`).
+  its Figma size (`parameters.stage = { w, h, card, dim }`); a part of Events, the Leaderboard, the Treasure Trove, Tasks or the Money
+  Safe adds its screen's classes, for its colours and its `--u` (`parameters.screen`: `"ev fig"`, `"ld fig"`, `"tt fig"`, `"tk fig
+  tk-tasks"`, `"tk fig tk-safe"`; with `go` its motion plays, as on the screen once it is in place). Each of those screens is drawn from
+  exported parts named after their Figma components (`MonthRow`, `EventCard`, `Row`, `Timer`, `Medals`, `Header`, `EmeraldBox`,
+  `GameCard`, `TaskCard`, `TasksHeader`, `SafeHeader`, `GemBar` ...), so a story renders the code the screen does.
   A Referral part (`stories/referral/rf.js`) is drawn on a `.screen.rf`, the 1080-wide pages: a part of the pages inside their 44
   margins (`page()`), a part of the layer over everything (the popups, the sheet, the notification) in `.rfx` on a stage (`layer()`).
   A cash-out part is drawn in points, as the app draws its cash-out layer: `parameters.points = { w }` (its width in points: 393 for a

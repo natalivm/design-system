@@ -9,10 +9,10 @@ The snapshot comes from tools/figma_snapshot.js run in the Figma file. Figma is 
 colours (Cashout/Color, both modes), spacing, radii and sizes (Cashout/Layout) and text styles: each text token in
 tokens.json names its library style in "figma" (Jakarta/Bold/100, Jakarta/Medium/48, ...), drawn on the 1080 wide
 Figma canvas, so its size in points is the style's size x 393/1080.
-A change is written to tokens.json, and a colour's old hex is replaced in the prototype and component
-sources, unless another token still uses that hex (then it is reported for a person to place). Then
-tools/build.py regenerates everything else from those: tokens.css, ios/Cashout/Sources/DesignTokens.swift,
-the asset catalog, the components, the prototypes and the site. Places in the prototypes that hard-code
+A change is written to tokens.json, and a colour's old hex is replaced in the web-app page and component
+sources (tools/src, design-system/components), unless another token still uses that hex (then it is reported for a person to place). Then
+tools/build.py regenerates everything else from those: tokens.css, the components, the web-app page
+and the site. Places in those sources that hard-code
 a changed size are not changed and are listed instead.
 --apply works out every change before it writes anything. If the writing or the rebuild then fails, it
 puts every file back, so a failed sync leaves the repo as it was.
@@ -129,9 +129,9 @@ def apply(d, tok):
             if v is None: styles[c['name']].pop(k, None)
             else: styles[c['name']][k] = v
     changes = {TOKENS: json.dumps(tok, indent=2, ensure_ascii=False) + '\n'}
-    # The Swift tokens, the asset catalog, tokens.css and the rest are regenerated from tokens.json by the build.
-    if d['layout']: notes.append('Layout values changed: the prototypes hard-code some sizes, so check them by eye.')
-    if d['text']: notes.append('Text styles changed: the prototypes hard-code some font sizes, so check them by eye.')
+    # tokens.css and the rest are regenerated from tokens.json by the build.
+    if d['layout']: notes.append('Layout values changed: the web-app page and the components hard-code some sizes, so check them by eye.')
+    if d['text']: notes.append('Text styles changed: the web-app page and the components hard-code some font sizes, so check them by eye.')
 
     # Old hex -> new hex in sources, only where the old hex belongs to the changed token alone.
     still = {}

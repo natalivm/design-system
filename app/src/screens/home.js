@@ -11,7 +11,7 @@
    are ui/tab-bar.js, shared with Events and the Leaderboard.
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
-   its missions card sits under the Streak and Double your coins, where a player of a week has the 2x coins on as a thin bar (Size=Thin), and its coach marks and
+   its missions card sits under the Streak and Double your coins, where a player of a week has the 2x coins on (It's ON: the full card at the top of the Home, the thin bar when it is scrolled down), and its coach marks and
    popups come over this Home), a player of a week gets none of it, and gets Convert sooner and the 2x coins bar instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
@@ -113,7 +113,7 @@ export function Home({ nav }) {
       <${Banner} onOpen=${() => nav.go("/trove")} />
       <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
-      ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} size="thin" /></section>` : html`<${MissionCard} />`}
+      ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} home /></section>` : html`<${MissionCard} />`}
       <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
       <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
       <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
