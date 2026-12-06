@@ -1908,6 +1908,21 @@
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [48.5, 44.4, 16, 32.1]}
       ]
     },
+    "Referral/Balance": {
+      "id": "32069:2901", "size": [288.5, 87.9],
+      "code": "Balance() in app/src/screens/referral-ui.js: in the Header (Show balance, the welcome bonus) and over the dim of the code accepted, where the +200K fly to; .rf-bal in app/referral.css",
+      "props": {"Balance": "236,378"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 288.5, 87.9]},
+        {"k": "text", "name": "Balance value", "chars": "236,378", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [33, 21.5, 143, 45]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [189.7, 6.1, 50.8, 75.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [189.7, 19.7, 50.8, 50.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [195.4, 25.3, 38.6, 38.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [196.5, 26.4, 38.1, 38.1]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [203.9, 6.1, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [202.6, 6.1, 30, 94]}
+      ]
+    },
     "Referral/Code ticket": {
       "id": "32029:3499", "size": [882.1, 187],
       "code": "CodeTicket() in app/src/screens/referral-ui.js; .rf-ticket in app/referral.css",
@@ -1994,8 +2009,8 @@
     },
     "Referral/Header / Kind=Hub": {
       "id": "32033:3756", "size": [1080, 461.7],
-      "code": "Header() and Balance() (Show balance) in app/src/screens/referral-ui.js; .rf-head, .rf-title, .rf-info and .rf-bal in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
-      "props": {"Show balance": false, "Title": "Referral\nprogram", "Balance": "236,378", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
+      "code": "Header() in app/src/screens/referral-ui.js, Show balance its balance (Balance(), Referral/Balance); .rf-head, .rf-title and .rf-info in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
+      "props": {"Show balance": false, "Title": "Referral\nprogram", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 461.7]},
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.14503812789917, "radius": 0, "box": [972.8, 184.1, 49.5, 49.5]},
@@ -2007,8 +2022,8 @@
     },
     "Referral/Header / Kind=Pass": {
       "id": "32033:3768", "size": [1080, 472.7],
-      "code": "Header() and Balance() (Show balance) in app/src/screens/referral-ui.js; .rf-head, .rf-title, .rf-info and .rf-bal in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
-      "props": {"Show balance": false, "Title": "Referral\nprogram", "Balance": "236,378", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
+      "code": "Header() in app/src/screens/referral-ui.js, Show balance its balance (Balance(), Referral/Balance); .rf-head, .rf-title and .rf-info in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
+      "props": {"Show balance": false, "Title": "Referral\nprogram", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 472.7]},
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.14503812789917, "radius": 0, "box": [972.8, 184.1, 49.5, 49.5]},

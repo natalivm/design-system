@@ -82,7 +82,8 @@ program's state, `app/src/core/referral.js`), styled in `app/referral.css`.
 
 | Figma component | In the app |
 |---|---|
-| `Referral/Header` (set: `Kind` = Hub, Pass; `Show balance`, `Title`, `Balance`, `Eyebrow`, `Amount`, `Per friend`; `Referral/Back` inside) | `Header()` (`kind`, `balance`: `Balance()`, the welcome bonus's); `.rf-head`, `.rf-title`, `.rf-info`, `.rf-bal`; the pattern `app/assets/referral/head.webp`, the foxes `fox-duo.webp` |
+| `Referral/Header` (set: `Kind` = Hub, Pass; `Show balance`, `Title`, `Eyebrow`, `Amount`, `Per friend`; `Referral/Back` and `Referral/Balance` inside, the Balance exposed) | `Header()` (`kind`, `balance`: a `Balance()`, the welcome bonus's); `.rf-head`, `.rf-title`, `.rf-info`; the pattern `app/assets/referral/head.webp`, the foxes `fox-duo.webp` |
+| `Referral/Balance` (`Balance`) | `Balance()`; `.rf-bal`. In the Header (Show balance), and over the dim on the code accepted screen, at the Header's spot (153.9, 131.9), for the +200K to fly to |
 | `Referral/Back` | `Back()`; `.rf-back` (the arrow on `alpha/black 25%`) |
 | `Referral/Tabs` (set: `Selected` = Invite, Referrals; `Reward ready`) | `Tabs()` (`selected`, `ready`: the red pip); `.rf-tabs`, `.rf-tab` |
 | `Referral/Hub card` (`Amount`, `Subtitle`, `Friend gets`; `Referral/Code ticket` inside, `Code`) | `HubCard()`, `CodeTicket()`; `.rf-hub`, `.rf-ticket` |

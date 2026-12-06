@@ -9,7 +9,7 @@ export default {
     ...docs(
       "The top of the referral pages: blue/550 with the white pattern, the two foxes, Back and the \u201ci\u201d (How it works). Hub (the " +
         "invite hub) has the title; Pass (a friend's page, the welcome bonus) has \u201cInvite a friend, get\u201d, the $20 and PER FRIEND. " +
-        "Show balance puts the coins by Back: the welcome bonus's, where its gifts fly to.",
+        "Show balance puts Referral/Balance by Back (its Balance is set on the nested instance): the welcome bonus's, where its gifts fly to.",
       "Referral/Header",
     ),
     ...PAGE, stage: { w: 1080, h: 472.7 },

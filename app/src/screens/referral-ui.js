@@ -84,10 +84,11 @@ const TONE = { Default: "", Done: " done", Inactive: " idle" };
 export const Back = ({ onBack = noop, style = "--x:22;--y:115.4;--w:120.9;--h:120.9" }) =>
   html`<button class="f rf-back" style=${style} aria-label="Back" onClick=${press(onBack)}><${BackIcon} /></button>`;
 
-// the header's balance (Referral/Header's Show balance), by Back
+// Referral/Balance: the coins on alpha/black 25%, by Back: in the Header (Show balance: the welcome bonus) and over the dim of the code
+// accepted, where the +200K fly to
 export const Balance = ({ coins, mark, style }) => html`<div class="rf-bal" data-rf=${mark} style=${style}><span>${typeof coins === "number" ? fmt.coins(coins) : coins}</span><img src=${COIN} alt="coins" /></div>`;
 
-// Referral/Header (Kind=Hub or Pass): blue/550 with the pattern, the two foxes, Back and the "i"; balance is Show balance
+// Referral/Header (Kind=Hub or Pass): blue/550 with the pattern, the two foxes, Back and the "i"; balance (a Balance) is Show balance
 export function Header({ kind = "Hub", title = "Referral\nprogram", eyebrow = "Invite a friend, get", amount = "$20", perFriend = "PER\nFRIEND", balance = null, onBack = noop, onInfo = noop }) {
   const hub = kind === "Hub";
   return html`<header class=${"rf-head" + (hub ? "" : " pass")}>
