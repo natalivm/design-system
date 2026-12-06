@@ -328,8 +328,7 @@ def check_swift_images(images, stale):
 def bundle_js():
     icons = P('tools', 'assets', 'icons')
     js = read(P('tools', 'src', 'bundle.src.js'))
-    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'STAR': os.path.join(icons, 'coin.svg'),
-                   'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
+    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'bundle.js'), js)
 

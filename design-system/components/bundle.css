@@ -74,11 +74,6 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .co-back::after { content: ""; position: absolute; inset: -6px -4px; }   /* a 44 pt target */
 .co-back:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
 
-/* StatTile */
-.co-stat { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-grouped); color: var(--ink); min-width: 0; flex: 1; }
-.co-stat img { width: 32px; height: 32px; flex: none; }
-.co-stat-label { font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-caption-weight); color: var(--ink-secondary); }
-.co-stat-value { font-size: var(--text-title3-size); line-height: var(--text-title3-line); font-weight: var(--text-title3-weight); font-variant-numeric: tabular-nums; }
 
 /* InlineMessage */
 .co-msg { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); }

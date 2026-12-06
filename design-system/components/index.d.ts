@@ -93,13 +93,6 @@ export interface HistorySheetProps {
   onBack?: () => void;
 }
 
-export interface StatTileProps {
-  label: string;
-  value: string;
-  /** "star" for the reward star, or an image URL. */
-  icon?: string;
-}
-
 export interface InlineMessageProps {
   tone?: "danger" | "info";
   children: ReactNode;
@@ -201,7 +194,6 @@ export interface CashoutComponents {
   HistoryList: C<HistoryListProps>;
   HistoryHeader: C<HistoryHeaderProps>;
   HistorySheet: C<HistorySheetProps>;
-  StatTile: C<StatTileProps>;
   InlineMessage: C<InlineMessageProps>;
   TabBar: C<TabBarProps>;
   CashoutSheet: C<CashoutSheetProps>;
