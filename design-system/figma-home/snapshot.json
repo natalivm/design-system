@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', and page 'Engage · Referral flow', section 'Referral components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page component (Trove/Page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', and page 'Engage · Referral flow', section 'Referral components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - Convert sooner": "31995:8764", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen (an instance of Trove/Page)": "31712:2758", "Treasure Trove - full length (an instance of Trove/Page, hugging its height)": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
+  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen (an instance of Trove/Page)": "31712:2758", "Treasure Trove - full length (an instance of Trove/Page, hugging its height)": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -1033,6 +1033,43 @@
         {"k": "text", "name": "Count", "chars": "6/10", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [1, 212, 80, 45]},
         {"k": "text", "name": "Line", "chars": "4 more to open the giftbox", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [115, 212, 466, 45]},
         {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [820.5, 177.5, 88, 60]}
+      ]
+    },
+    "Home/Screen": {
+      "id": "32114:4144", "size": [1074, 2394],
+      "code": "Home({nav, ask}) in app/src/screens/home.js (.screen.home in app/home.css): TopStrip (.hm-head), HomePage in .hm-scroll, TabBar (app/src/ui/tab-bar.js, .hm-tabs). Home screen, Home screen - Convert sooner, the Referral's three Home frames and the Home under each Cash Roulette frame are instances of it",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "instance", "name": "Home/Top strip", "main": "Home/Top strip", "props": {"Zero": false, "Cash label": "Cash out", "Convert label": "Converts to cash in", "Convert time": "02:25:15", "Cash amount": "$99.99", "Balance": "5,900,378"}, "box": [18, 45, 1038, 192]},
+        {"k": "instance", "name": "Home/Page", "main": "Home/Page", "props": {"Invite banner": false, "Convert sooner": false}, "box": [0, 237, 1074, 6608.1]},
+        {"k": "instance", "name": "Tab bar", "main": "Current=Home", "props": {"Tab 4 label": "Profile", "Tab 3 label": "Leaderboard", "Tab 2 label": "Events", "Tab 1 label": "Home", "Current": "Home"}, "box": [-2, 2165, 1080, 229]}
+      ]
+    },
+    "Home/Page": {
+      "id": "32114:4022", "size": [1074, 6608.1],
+      "code": "HomePage({nav, sooner, invite, boost}) in app/src/screens/home.js, in .hm-scroll: the parts of app/src/screens/home-cards.js (ConvertSooner, Banner, StreakRow, WatchEarn, Missions, Ad, Recent, Games, Offer), InviteBanner (app/src/screens/referral-ui.js) and MissionCard (app/src/screens/onboarding-ui.js); their gaps and left offsets in app/home.css (.hm-sec and the rest, .hm-sooner + .hm-banner 10). Home screen - full length is an instance of it",
+      "props": {"Convert sooner": false, "Invite banner": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 6608.1]},
+        {"k": "instance", "name": "Home/Event banner", "main": "Home/Event banner", "props": {"Chip time": "22h:30m", "Chip label": "Starts in", "Chip and i": false}, "box": [23, 22, 1028, 505]},
+        {"k": "instance", "name": "Home/Streak", "main": "Home/Streak", "props": {"Day": "Day 25"}, "box": [21, 543, 237, 255]},
+        {"k": "instance", "name": "Home/Double coins", "main": "Home/Double coins", "props": {"Progress": "200k/400k", "Title": "Double your coins"}, "box": [274, 543, 777, 255]},
+        {"k": "instance", "name": "Home/Watch & Earn", "main": "Home/Watch & Earn", "props": {"Line": "4 more to open the giftbox", "Button label": "Go!", "Count": "6/10", "Title": "Watch & Earn"}, "box": [54, 820, 986, 257]},
+        {"k": "instance", "name": "Home/Tile - Tasks", "main": "Home/Tile - Tasks", "props": {"Count": "3/5", "Title": "Tasks"}, "box": [22, 1153, 325, 441]},
+        {"k": "instance", "name": "Home/Tile - Money Safe", "main": "Home/Tile - Money Safe", "props": {"Count": "9/10", "Title": "Money Safe"}, "box": [371.5, 1153, 325, 441]},
+        {"k": "instance", "name": "Home/Tile - Roulette", "main": "Home/Tile - Roulette", "props": {"No spins": false, "Spin label": "Spin!", "Title": "Roulette"}, "box": [721, 1153, 325, 441]},
+        {"k": "instance", "name": "Home/Ad banner", "main": "Home/Ad banner", "props": {}, "box": [18, 1638, 1038, 293]},
+        {"k": "instance", "name": "Home/Keep Playing", "main": "Home/Keep Playing", "props": {"Title": "Keep Playing"}, "box": [47, 1954, 979.8, 300]},
+        {"k": "instance", "name": "Home/Section title", "main": "Home/Section title", "props": {"Title": "Browse New Games"}, "box": [51, 2277, 587, 65]},
+        {"k": "instance", "name": "Home/Game card - Domino Legends", "main": "Home/Game card - Domino Legends", "props": {}, "box": [17.5, 2382, 1039, 519]},
+        {"k": "instance", "name": "Home/Game card - Yatzy", "main": "Home/Game card - Yatzy", "props": {}, "box": [18, 2941, 1038, 519]},
+        {"k": "instance", "name": "Home/Game card - Water Sort Puzzle", "main": "Home/Game card - Water Sort Puzzle", "props": {}, "box": [18, 3500, 1038, 519]},
+        {"k": "instance", "name": "Home/Game card - Spades Stars", "main": "Home/Game card - Spades Stars", "props": {}, "box": [12, 4059, 1050, 525]},
+        {"k": "instance", "name": "Home/Game card - Domino Legends 2", "main": "Home/Game card - Domino Legends 2", "props": {}, "box": [17.5, 4624, 1039, 519]},
+        {"k": "instance", "name": "Home/Game card - Ball Sort Puzzle", "main": "Home/Game card - Ball Sort Puzzle", "props": {}, "box": [18, 5183, 1038, 519]},
+        {"k": "instance", "name": "Home/Game card - Yatzy 2", "main": "Home/Game card - Yatzy 2", "props": {}, "box": [18, 5742, 1038, 519]},
+        {"k": "instance", "name": "Home/Offer wall", "main": "Home/Offer wall", "props": {"Body": "Check them out, many games available and big payouts!", "Title": "Unique Deals!"}, "box": [18, 6285, 1038, 281.1]}
       ]
     },
     "Tasks/Progress bar / Part=Track": {

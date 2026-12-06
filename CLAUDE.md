@@ -30,7 +30,10 @@ rendered by the exported function the screen itself draws it with, never a copy 
   offset as left padding), the tab bar absolute at the bottom. Switching a variant or hiding a section then moves everything under it,
   as the app's scroll does (the Home screen frames: hiding Convert sooner pulls the rest up).
 - A full-length frame reuses its screen: the page is one component and both frames are instances of it (`Trove/Page`: "Treasure Trove
-  screen" at the phone's height, "Treasure Trove - full length" hugging the page), so a position is edited once and both follow.
+  screen" at the phone's height, "Treasure Trove - full length" hugging the page), so a position is edited once and both follow. Where
+  a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in
+  `Home/Screen`, `HomePage()` in `Home()`); every frame that shows that screen (the Home screens, the Referral's Home frames, the Home
+  under the Cash Roulette) is an instance of it, never a copy of its parts.
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 
