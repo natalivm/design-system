@@ -1,4 +1,4 @@
-/* The parts of the Home that scroll, one function each, in the order they appear: Convert sooner, the event banner (with the Tap bubble),
+/* The parts of the Home that scroll, one function each, in the order they appear: Convert sooner, the event banner,
    the Streak and Double your coins, Watch & Earn, the three tiles, the ad, Keep Playing, Browse New Games and the offer wall (the 2x coins
    card between them is Onboarding/Boost card, in screens/onboarding-ui.js). The numbers are Figma pixels, placed with --x --y --w --h and --fs (see
    home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
@@ -47,25 +47,15 @@ export function ConvertSooner({ boosts, busy, onBoost }) {
   </div>`;
 }
 
-/* ---------- the Tap bubble on the event banner (Figma "Home/Tap bubble") ----------
-   The Treasure Trove has not been opened for a while: a white bubble, tilted, says Tap, and nudges now and then (.hm-tap, home.css). */
-const BUBBLE = "M172.737 17.2644C196.261 20.5184 212.694 42.2265 209.44 65.7507C206.196 89.2008 184.615 105.601 161.176 102.481L147.678 115.679C145.808 117.506 142.716 117.079 141.413 114.812L132.006 98.4491L39.1133 85.5996C15.5891 82.3456 -0.843208 60.6375 2.41081 37.1132C5.66483 13.589 27.3729 -2.8433 50.8972 0.410722L172.737 17.2644Z";
-export function TapBubble({ x, y, word = "Tap" }) {
-  return html`<span class="f hm-tap" style=${`--x:${x};--y:${y};--w:222;--h:131`} aria-hidden="true">
-    <svg class="f" style="--x:5.74;--y:5.48;--w:212;--h:121" viewBox="0 0 212 121"><path d=${BUBBLE} /></svg>
-    <span class="t" style="--x:79.75;--y:21.2;--fs:42">${word}</span>
-  </span>`;
-}
-
 /* ---------- the event banner (Figma "Home/Event banner") ----------
    The forest, the title (Win the $4,000 Prize: text, Baloo in yellow with a navy outline), the timer beside Prize, the mystery box on its
-   shadow, the event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box) and, when
-   the Trove has not been opened for a while, the Tap bubble. Once the Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
-export function Banner({ onOpen, tap }) {
+   shadow and the event's emerald bar (ui/emerald-bar.js, shared with the Events August card, which shows the same forest and box). Once the
+   Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
+export function Banner({ onOpen }) {
   const root = useRef(null);
   const ready = useEntered(root);
   const left = useRemaining("banner", 60);   // the label is kept to the minute; the timer counts the seconds
-  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. ${words(left)} left.${tap ? " Tap to open it." : ""}`} onClick=${press(onOpen)}>
+  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. ${words(left)} left.`} onClick=${press(onOpen)}>
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
     <span class="t prize" style="--x:98;--y:69;--fs:60">Win the</span>
     <span class="t prize" style="--x:93;--y:124.2;--fs:100">$4,000</span>
@@ -76,7 +66,6 @@ export function Banner({ onOpen, tap }) {
     <span class="f box-hop" style="--x:640;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
     <${EmeraldBar} x=${487} y=${355} />
     <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>
-    ${tap && html`<${TapBubble} x=${705} y=${38} />`}
   </button>`;
 }
 
