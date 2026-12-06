@@ -100,10 +100,10 @@
 .ob-star.badge path { stroke-width: 3.52; }
 .ob-star.badge .t { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-/* Size=Thin: the folded card (.small), and a player of a week's boost on the Home (.thin: no fade in, it is there from the start). The
-   starburst 205 wide with its word on 48 (Starburst w, fs), cut at the bar's edges (in Figma it is in the variant's Clip), the clock
-   white with no pill */
-.ob-card.thin { animation: none; overflow: hidden; }
+/* Size=Thin: the folded card (.small). The starburst 205 wide with its word on 48 (Starburst w, fs), cut at the bar's edges (in Figma it
+   is in the variant's Clip), the clock white with no pill. A player of a week's boost on the Home (.home) is there from the start: no
+   slide in, no stamp */
+.ob-card.home, .ob-card.home .ob-star .word { animation: none; }
 .ob-card .ob-thin-time { color: var(--p-white); font-variant-numeric: tabular-nums; }
 /* no video ready: the offer cannot be taken; the no-wifi sign is where the fox and the starburst were and the message says why, white on the
    purple, where the length and the button were. Folded: the sign, the message and Connecting… in the light pill (the 2X COINS goes, as the

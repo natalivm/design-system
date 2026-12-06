@@ -163,9 +163,9 @@ def previews():
     rows = json.loads(m.group(1))
     if not any(r['cls'] == 'title1' for r in rows):
         at = next(i for i, r in enumerate(rows) if r['cls'] == 'large-title') + 1
-        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0',
-                         'rel': '.title', 'code': 'Text("Congrats!").font(.ds(.title1))'})
+        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0'})
     for r in rows:
+        r.pop('rel', None); r.pop('code', None)   # the native app's Dynamic Type style and SwiftUI line: there is no native app
         t = styles.get(r['cls'])
         if t:
             r['size'] = '%s / %s' % (t['fontSize'][:-2], t['lineHeight'][:-2])

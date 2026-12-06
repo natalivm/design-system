@@ -1,6 +1,6 @@
 # TabBar
 
-The four root destinations, drawn by the system TabView.
+The four root destinations.
 
-- Use SF Symbols; the selected tab is tinted blue-500
+- The selected tab is tinted blue-500
 - Never draw the tab bar or safe area into a screen
