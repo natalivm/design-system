@@ -19,6 +19,8 @@ It opens on http://localhost:6006. `npm run build` writes the static site to `..
 - `.storybook/preview.js` imports the app's stylesheets in the app's order and draws each story inside a Home frame (`.screen.home`)
   as wide as the toolbar's **Width** says, so `--u` is one Figma pixel as in the app. A part placed with Figma numbers gets a stage of
   its Figma size (`parameters.stage = { w, h, card }`); a part of Events adds its screen's classes (`parameters.screen = "ev fig"`).
+  A Referral part (`stories/referral/rf.js`) is drawn on a `.screen.rf`, the 1080-wide pages: a part of the pages inside their 44
+  margins (`page()`), a part of the layer over everything (the popups, the sheet, the notification) in `.rfx` on a stage (`layer()`).
   A cash-out part is drawn in points, as the app draws its cash-out layer: `parameters.points = { w }` (its width in points: 393 for a
   sheet, 361 for what sits in one) scales it to the Width, as the app scales the layer to the screen.
 - The app's pictures are served from `app/assets/` (`staticDirs` in `.storybook/main.js`), at the same relative paths as in the app;

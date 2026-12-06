@@ -1,7 +1,7 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components', and page 'Home - Roulette', section 'Roulette components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', and page 'Engage · Referral flow', section 'Referral components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
   "_screens": {"section": "31518:1860", "Home screen": "31518:1861", "Home screen - Convert sooner": "31995:8764", "Home screen - full length": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove screen": "31712:2758", "Treasure Trove - full length": "31712:2567", "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"]},
   "palette": {
@@ -1897,6 +1897,550 @@
         {"k": "text", "name": "Label", "chars": "Spin it!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [307, 54, 203, 76]},
         {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [640, 61, 96.2, 62.7]},
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [640, 61, 96.2, 62.7]}
+      ]
+    },
+    "Referral/Back": {
+      "id": "32029:3495", "size": [120.9, 120.9],
+      "code": "Back() in app/src/screens/referral-ui.js; .rf-back in app/referral.css (the arrow is BackIcon, app/src/ui/kit.js)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000", "stroke": "", "weight": 0, "radius": 0, "box": [11, 11, 98.9, 98.9]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [48.5, 44.4, 16, 32.1]}
+      ]
+    },
+    "Referral/Code ticket": {
+      "id": "32029:3499", "size": [882.1, 187],
+      "code": "CodeTicket() in app/src/screens/referral-ui.js; .rf-ticket in app/referral.css",
+      "props": {"Code": "7K2Q-X9PM"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 882.1, 187]},
+        {"k": "text", "name": "Label", "chars": "Your invite code", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 33, 280, 45]},
+        {"k": "text", "name": "Code", "chars": "7K2Q-X9PM", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [44, 78, 367, 76]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 5.541985034942627, "radius": 0, "box": [781.1, 85.9, 27.7, 27.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 5.541985034942627, "radius": 0, "box": [771.1, 73.3, 25.2, 27.7]}
+      ]
+    },
+    "Referral/Tabs / Selected=Invite": {
+      "id": "32033:3652", "size": [992.1, 131.9],
+      "code": "Tabs() in app/src/screens/referral-ui.js; .rf-tabs, .rf-tab and .pip (Reward ready) in app/referral.css",
+      "props": {"Reward ready": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 2745.343505859375, "box": [0, 0, 992.1, 131.9]},
+        {"k": "text", "name": "Invite Friends", "chars": "Invite Friends", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [95.8, 36, 310, 60]},
+        {"k": "text", "name": "My referrals", "chars": "My referrals", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [603.3, 36, 276, 60]}
+      ]
+    },
+    "Referral/Tabs / Selected=Referrals": {
+      "id": "32033:3658", "size": [992.1, 131.9],
+      "code": "Tabs() in app/src/screens/referral-ui.js; .rf-tabs, .rf-tab and .pip (Reward ready) in app/referral.css",
+      "props": {"Reward ready": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 2745.343505859375, "box": [0, 0, 992.1, 131.9]},
+        {"k": "text", "name": "Invite Friends", "chars": "Invite Friends", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [95.8, 36, 310, 60]},
+        {"k": "text", "name": "My referrals", "chars": "My referrals", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [603.3, 36, 276, 60]}
+      ]
+    },
+    "Referral/Earnings card": {
+      "id": "32033:3664", "size": [992.1, 305.5],
+      "code": "EarningsCard() in app/src/screens/referral-ui.js; .rf-earn in app/referral.css",
+      "props": {"Cash": "$0.00", "Coins": "75K"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 305.5]},
+        {"k": "text", "name": "Label", "chars": "My referral earnings", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 44, 345, 45]},
+        {"k": "text", "name": "Cash value", "chars": "$0.00", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [44, 118.3, 227, 91]},
+        {"k": "text", "name": "Cash label", "chars": "Cash", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 214.8, 88, 45]},
+        {"k": "text", "name": "Coins value", "chars": "75K", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [516.6, 118.3, 132, 91]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [665.1, 116.5, 63.5, 94.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [665.1, 133.4, 63.5, 63.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [672.2, 140.5, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [673.6, 141.8, 47.6, 47.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [682.8, 116.5, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [681.2, 116.5, 30, 94]},
+        {"k": "text", "name": "Coins label", "chars": "Coins", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [516.6, 216.6, 100, 45]}
+      ]
+    },
+    "Referral/Empty state": {
+      "id": "32033:3715", "size": [992.1, 828.6],
+      "code": "EmptyState() in app/src/screens/referral-ui.js; .rf-empty in app/referral.css; app/assets/referral/fox-phone.webp",
+      "props": {"Title": "No friends yet", "Text": "Share your code. When a friend joins and plays, they show up here and you earn up to $20 each."},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "No friends yet", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [292.5, 577.1, 407, 76]},
+        {"k": "text", "name": "Text", "chars": "Share your code. When a friend joins and plays, they show up here and you earn up to $20 each.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [97.6, 669.6, 796.9, 159]}
+      ]
+    },
+    "Referral/Hub card": {
+      "id": "32033:3719", "size": [992.1, 704.8],
+      "code": "HubCard() in app/src/screens/referral-ui.js; .rf-hub in app/referral.css",
+      "props": {"Amount": "$20", "Subtitle": "per friend through 7 milestones", "Friend gets": "2,000,000"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:teal/700 #0a5345 55]", "stroke": "", "weight": 0, "radius": 65.9542007446289, "box": [0, 0, 992.1, 704.8]},
+        {"k": "text", "name": "Eyebrow", "chars": "Earn up to", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [396, 66, 200, 53]},
+        {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [398, 119, 196, 126]},
+        {"k": "text", "name": "Subtitle", "chars": "per friend through 7 milestones", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [185.5, 277.9, 621, 53]},
+        {"k": "text", "name": "Text", "chars": "Your friend gets up to", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [167.7, 396.4, 372, 45]},
+        {"k": "text", "name": "Amount", "chars": "2,000,000", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [556.2, 396.4, 201, 45]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [773.6, 381, 50.8, 75.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [773.6, 394.6, 50.8, 50.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [779.3, 400.2, 38.6, 38.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [780.4, 401.3, 38.1, 38.1]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.000003814697266, "fill": "var:amber/400 #ea7e00", "box": [787.8, 381, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.000003814697266, "fill": "var:yellow/100 #ffed26", "box": [786.5, 381, 24, 76]},
+        {"k": "instance", "name": "Code ticket", "main": "Referral/Code ticket", "props": {"Code": "7K2Q-X9PM"}, "box": [55, 462.8, 882.1, 187]},
+        {"k": "text", "name": "Label", "chars": "Your invite code", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [98.9, 495.8, 280, 45]},
+        {"k": "text", "name": "Code", "chars": "7K2Q-X9PM", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [98.9, 540.8, 367, 76]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 5.541985034942627, "radius": 0, "box": [836.1, 548.8, 27.7, 27.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 5.541985034942627, "radius": 0, "box": [826, 536.2, 25.2, 27.7]}
+      ]
+    },
+    "Referral/Header / Kind=Hub": {
+      "id": "32033:3756", "size": [1080, 461.7],
+      "code": "Header() and Balance() (Show balance) in app/src/screens/referral-ui.js; .rf-head, .rf-title, .rf-info and .rf-bal in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
+      "props": {"Show balance": false, "Title": "Referral\nprogram", "Balance": "236,378", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 461.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.14503812789917, "radius": 0, "box": [972.8, 184.1, 49.5, 49.5]},
+        {"k": "text", "name": "Title", "chars": "Referral\nprogram", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [66, 230.8, 305, 182]},
+        {"k": "instance", "name": "Back arrow", "main": "Referral/Back", "props": {}, "box": [22, 115.4, 120.9, 120.9]},
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 0, "box": [33, 126.4, 98.9, 98.9]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [70.5, 159.8, 16, 32.1]}
+      ]
+    },
+    "Referral/Header / Kind=Pass": {
+      "id": "32033:3768", "size": [1080, 472.7],
+      "code": "Header() and Balance() (Show balance) in app/src/screens/referral-ui.js; .rf-head, .rf-title, .rf-info and .rf-bal in app/referral.css; app/assets/referral/head.webp (the pattern) and fox-duo.webp",
+      "props": {"Show balance": false, "Title": "Referral\nprogram", "Balance": "236,378", "Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 472.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.14503812789917, "radius": 0, "box": [972.8, 184.1, 49.5, 49.5]},
+        {"k": "text", "name": "Eyebrow", "chars": "Invite a friend, get", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [66, 236.3, 316, 45]},
+        {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [66, 286.8, 196, 126]},
+        {"k": "text", "name": "Per friend", "chars": "PER\nFRIEND", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [283.9, 304.8, 130, 90]},
+        {"k": "instance", "name": "Back arrow", "main": "Referral/Back", "props": {}, "box": [22, 115.4, 120.9, 120.9]},
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 0, "box": [33, 126.4, 98.9, 98.9]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [70.5, 159.8, 16, 32.1]}
+      ]
+    },
+    "Referral/Code input / State=Empty": {
+      "id": "32035:3540", "size": [904, 132],
+      "code": "CodeInput() in app/src/screens/referral-ui.js; .rf-fld (.bad: Error) in app/referral.css",
+      "props": {"Code": "R4XB-82TN"},
+      "layers": [
+        {"k": "text", "name": "Input text", "chars": "Enter code", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [42.6, 36, 252, 60]},
+        {"k": "text", "name": "Label", "chars": "Redeem", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [674.1, 36, 196, 60]}
+      ]
+    },
+    "Referral/Code input / State=Filled": {
+      "id": "32035:3546", "size": [904, 132],
+      "code": "CodeInput() in app/src/screens/referral-ui.js; .rf-fld (.bad: Error) in app/referral.css",
+      "props": {"Code": "R4XB-82TN"},
+      "layers": [
+        {"k": "text", "name": "Input text", "chars": "R4XB-82TN", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [42.6, 33, 301, 66]},
+        {"k": "text", "name": "Label", "chars": "Redeem", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [674.1, 36, 196, 60]}
+      ]
+    },
+    "Referral/Code input / State=Error": {
+      "id": "32035:3552", "size": [904, 132],
+      "code": "CodeInput() in app/src/screens/referral-ui.js; .rf-fld (.bad: Error) in app/referral.css",
+      "props": {"Code": "R4XB-82TN"},
+      "layers": [
+        {"k": "text", "name": "Input text", "chars": "R4XB-82TN", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [42.6, 33, 301, 66]},
+        {"k": "text", "name": "Label", "chars": "Redeem", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [674.1, 36, 196, 60]}
+      ]
+    },
+    "Referral/Redeem box": {
+      "id": "32035:3554", "size": [992.1, 307.3],
+      "code": "RedeemBox() in app/src/screens/referral-ui.js, from the state in Redeem(); .rf-redeem, .rf-err and .note in app/referral.css",
+      "props": {"Title": "Got an invite code?", "Error message": "That code doesn't exist. Check it and try again.", "Note": "Code filled in from your friend's invite link. Tap Redeem to use it.", "Error": false, "Show note": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 307.3]},
+        {"k": "text", "name": "Title", "chars": "Got an invite code?", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [44, 44, 450, 60]},
+        {"k": "instance", "name": "Code input", "main": "State=Empty", "props": {"Code": "R4XB-82TN", "State": "Empty"}, "box": [44, 131.5, 904.1, 131.9]},
+        {"k": "text", "name": "Input text", "chars": "Enter code", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [86.6, 167.4, 252, 60]},
+        {"k": "text", "name": "Label", "chars": "Redeem", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [718.2, 167.4, 196, 60]}
+      ]
+    },
+    "Referral/Progress bar / Part=Track": {
+      "id": "32029:3483", "size": [110, 22],
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
+      ]
+    },
+    "Referral/Progress bar / Part=Fill": {
+      "id": "32029:3484", "size": [110, 22],
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
+      ]
+    },
+    "Referral/Progress bar / Part=Ready": {
+      "id": "32029:3485", "size": [110, 22],
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
+      ]
+    },
+    "Referral/Segments": {
+      "id": "32029:3487", "size": [596, 22],
+      "code": "Segments() in app/src/screens/referral-ui.js; .rf-seg in app/referral.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Segment 1", "main": "Part=Track", "props": {"Part": "Track"}, "box": [0, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 2", "main": "Part=Track", "props": {"Part": "Track"}, "box": [86.7, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 3", "main": "Part=Track", "props": {"Part": "Track"}, "box": [173.4, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 4", "main": "Part=Track", "props": {"Part": "Track"}, "box": [260.1, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 5", "main": "Part=Track", "props": {"Part": "Track"}, "box": [346.9, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 6", "main": "Part=Track", "props": {"Part": "Track"}, "box": [433.6, 0, 75.7, 22]},
+        {"k": "instance", "name": "Segment 7", "main": "Part=Track", "props": {"Part": "Track"}, "box": [520.3, 0, 75.7, 22]}
+      ]
+    },
+    "Referral/Avatar / Tone=Default": {
+      "id": "32031:3485", "size": [120.9, 120.9],
+      "code": "Avatar() in app/src/screens/referral-ui.js; .rf-av (.done, .idle) in app/referral.css",
+      "props": {"Number": "1"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 60.45801544189453, "box": [0, 0, 120.9, 120.9]},
+        {"k": "text", "name": "Number", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [50.5, 30.5, 20, 60]}
+      ]
+    },
+    "Referral/Avatar / Tone=Done": {
+      "id": "32031:3488", "size": [120.9, 120.9],
+      "code": "Avatar() in app/src/screens/referral-ui.js; .rf-av (.done, .idle) in app/referral.css",
+      "props": {"Number": "1"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 60.45801544189453, "box": [0, 0, 120.9, 120.9]},
+        {"k": "text", "name": "Number", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:teal/600 #0a705c", "box": [50.5, 30.5, 20, 60]}
+      ]
+    },
+    "Referral/Avatar / Tone=Inactive": {
+      "id": "32031:3491", "size": [120.9, 120.9],
+      "code": "Avatar() in app/src/screens/referral-ui.js; .rf-av (.done, .idle) in app/referral.css",
+      "props": {"Number": "1"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 60.45801544189453, "box": [0, 0, 120.9, 120.9]},
+        {"k": "text", "name": "Number", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [50.5, 30.5, 20, 60]}
+      ]
+    },
+    "Referral/Pill / Tone=Earned": {
+      "id": "32031:3495", "size": [277.9, 87.9],
+      "code": "Pill() in app/src/screens/referral-ui.js; .rf-pill (.mute) in app/referral.css",
+      "props": {"Label": "$20 earned"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 2745.343505859375, "box": [0, 0, 277.9, 87.9]},
+        {"k": "text", "name": "Pill label", "chars": "$20 earned", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:teal/600 #0a705c", "box": [38.5, 21.5, 201, 45]}
+      ]
+    },
+    "Referral/Pill / Tone=Muted": {
+      "id": "32031:3498", "size": [277.9, 87.9],
+      "code": "Pill() in app/src/screens/referral-ui.js; .rf-pill (.mute) in app/referral.css",
+      "props": {"Label": "$20 earned"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 2745.343505859375, "box": [0, 0, 277.9, 87.9]},
+        {"k": "text", "name": "Pill label", "chars": "$20 earned", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [38.5, 21.5, 201, 45]}
+      ]
+    },
+    "Referral/Badge / State=Done": {
+      "id": "32031:3503", "size": [93.4, 93.4],
+      "code": "Badge() in app/src/screens/referral-ui.js; .rf-no (.done, .ready) in app/referral.css",
+      "props": {"Number": "3"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 46.717559814453125, "box": [0, 0, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [32.3, 37.4, 28.9, 20.6]}
+      ]
+    },
+    "Referral/Badge / State=Ready": {
+      "id": "32031:3506", "size": [93.4, 93.4],
+      "code": "Badge() in app/src/screens/referral-ui.js; .rf-no (.done, .ready) in app/referral.css",
+      "props": {"Number": "3"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 46.717559814453125, "box": [0, 0, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [35.2, 24.2, 23, 45]}
+      ]
+    },
+    "Referral/Badge / State=Locked": {
+      "id": "32031:3509", "size": [93.4, 93.4],
+      "code": "Badge() in app/src/screens/referral-ui.js; .rf-no (.done, .ready) in app/referral.css",
+      "props": {"Number": "3"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46.717559814453125, "box": [0, 0, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [35.2, 24.2, 23, 45]}
+      ]
+    },
+    "Referral/Reward / Kind=Cash": {
+      "id": "32031:3514", "size": [289.7, 45],
+      "code": "Reward() in app/src/screens/referral-ui.js; .rf-rw in app/referral.css",
+      "props": {"Label": "You get:", "Value": "+$0.50"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "You get:", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 0, 142, 45]},
+        {"k": "text", "name": "Value", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:teal/600 #0a705c", "box": [155.7, 0, 134, 45]}
+      ]
+    },
+    "Referral/Reward / Kind=Coins": {
+      "id": "32031:3521", "size": [354.2, 75.7],
+      "code": "Reward() in app/src/screens/referral-ui.js; .rf-rw in app/referral.css",
+      "props": {"Label": "You get:", "Value": "+$0.50"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "You get:", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 15.3, 142, 45]},
+        {"k": "text", "name": "Value", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [155.7, 15.3, 134, 45]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [303.5, 0, 50.8, 75.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [303.5, 13.5, 50.8, 50.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [309.2, 19.2, 38.6, 38.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [310.2, 20.3, 38.1, 38.1]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:amber/400 #ea7e00", "box": [317.6, 0, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [316.3, 0, 24, 76]}
+      ]
+    },
+    "Referral/Friend row": {
+      "id": "32032:3490", "size": [992.1, 252.8],
+      "code": "FriendRow() in app/src/screens/referral-ui.js, the friends by Refs(); .rf-fr and .rf-claim (Claim) in app/referral.css",
+      "props": {"Name": "Friend #1", "Status": "Joined 3 days ago · 2/7", "Claim": false, "Pill": false, "Chevron": true},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 252.8]},
+        {"k": "instance", "name": "Avatar", "main": "Tone=Default", "props": {"Number": "1", "Tone": "Default"}, "box": [38.5, 38.5, 120.9, 120.9]},
+        {"k": "text", "name": "Number", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [88.9, 68.9, 20, 60]},
+        {"k": "text", "name": "Name", "chars": "Friend #1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [192.4, 46.4, 219, 60]},
+        {"k": "text", "name": "Status", "chars": "Joined 3 days ago · 2/7", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [192.4, 106.4, 387, 45]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:grey/500 #6a6e72", "weight": 5.496183395385742, "radius": 0, "box": [919.2, 82.9, 16, 32.1]},
+        {"k": "instance", "name": "Segments", "main": "Referral/Segments", "props": {}, "box": [38.5, 192.4, 915.1, 22]},
+        {"k": "instance", "name": "Segment 1", "main": "Part=Track", "props": {"Part": "Track"}, "box": [38.5, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 2", "main": "Part=Track", "props": {"Part": "Track"}, "box": [170.8, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 3", "main": "Part=Track", "props": {"Part": "Track"}, "box": [303.1, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 4", "main": "Part=Track", "props": {"Part": "Track"}, "box": [435.4, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 5", "main": "Part=Track", "props": {"Part": "Track"}, "box": [567.7, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 6", "main": "Part=Track", "props": {"Part": "Track"}, "box": [700, 192.4, 121.3, 22]},
+        {"k": "instance", "name": "Segment 7", "main": "Part=Track", "props": {"Part": "Track"}, "box": [832.3, 192.4, 121.3, 22]}
+      ]
+    },
+    "Referral/Milestone row": {
+      "id": "32032:3530", "size": [992.1, 228.4],
+      "code": "MilestoneRow() in app/src/screens/referral-ui.js, the 7 by Milestones(); .rf-row (.ready), .chips2 and .rf-claim.claim in app/referral.css",
+      "props": {"Title": "New friend earns $2", "Progress": "$2.10 / $2", "Streak": "3/7 days", "Show progress": true, "Show streak": false, "Ready": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 228.4]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "3", "State": "Locked"}, "box": [33, 67.5, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [68.2, 91.7, 23, 45]},
+        {"k": "text", "name": "Title", "chars": "New friend earns $2", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [159.4, 33, 799.7, 45]},
+        {"k": "text", "name": "Text", "chars": "$2.10 / $2", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [181.4, 91.7, 173, 45]},
+        {"k": "instance", "name": "Reward", "main": "Kind=Cash", "props": {"Value": "+$0.50", "Label": "You get:", "Kind": "Cash"}, "box": [159.4, 150.5, 289.7, 45]},
+        {"k": "text", "name": "Label", "chars": "You get:", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [159.4, 150.5, 142, 45]},
+        {"k": "text", "name": "Value", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:teal/600 #0a705c", "box": [315.1, 150.5, 134, 45]}
+      ]
+    },
+    "Referral/Rewards summary": {
+      "id": "32033:3686", "size": [992.1, 197.9],
+      "code": "RewardsSummary() in app/src/screens/referral-ui.js; .rf-mine and .rf-gift in app/referral.css",
+      "props": {"Count": "2/7"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 197.9]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [79.1, 90, 50.6, 32.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [76.1, 82.6, 56.6, 11.9]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:yellow/100 #ffed26", "weight": 5.358778953552246, "radius": 0, "box": [88.9, 74.7, 31, 10.4]},
+        {"k": "text", "name": "Title", "chars": "Your rewards", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [197.9, 46.9, 306, 60]},
+        {"k": "text", "name": "Count", "chars": "2/7", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [805.6, 61.9, 60, 45]},
+        {"k": "instance", "name": "Progress", "main": "Referral/Segments", "props": {}, "box": [197.9, 128.9, 596, 22]},
+        {"k": "instance", "name": "Segment 1", "main": "Part=Track", "props": {"Part": "Track"}, "box": [197.9, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 2", "main": "Part=Track", "props": {"Part": "Track"}, "box": [284.6, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 3", "main": "Part=Track", "props": {"Part": "Track"}, "box": [371.3, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 4", "main": "Part=Track", "props": {"Part": "Track"}, "box": [458, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 5", "main": "Part=Track", "props": {"Part": "Track"}, "box": [544.7, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 6", "main": "Part=Track", "props": {"Part": "Track"}, "box": [631.4, 128.9, 75.7, 22]},
+        {"k": "instance", "name": "Segment 7", "main": "Part=Track", "props": {"Part": "Track"}, "box": [718.1, 128.9, 75.7, 22]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:grey/500 #6a6e72", "weight": 5.496183395385742, "radius": 0, "box": [919.2, 82.9, 16, 32.1]}
+      ]
+    },
+    "Referral/Pass card / Kind=Friend": {
+      "id": "32035:3576", "size": [992.1, 573.9],
+      "code": "PassCard() in app/src/screens/referral-ui.js, Show progress from progressOf(); .rf-pass, .rf-who and .rf-prog in app/referral.css",
+      "props": {"Show progress": true, "Name": "Friend #1", "Joined": "Joined with your code 3 days ago", "Earn up to": "$20", "Count": "2/7 claimed", "Label": "Your friend earned since joining", "Earned": "$2.10", "Goal": "$0.90 to go until $3", "Note": "Only money earned after joining counts", "Show goal": true, "Ready": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 573.9]},
+        {"k": "instance", "name": "Avatar", "main": "Tone=Default", "props": {"Number": "1", "Tone": "Default"}, "box": [44, 58.5, 120.9, 120.9]},
+        {"k": "text", "name": "Number", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [94.4, 89, 20, 60]},
+        {"k": "text", "name": "Name", "chars": "Friend #1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [197.9, 44, 219, 60]},
+        {"k": "text", "name": "Joined", "chars": "Joined with your code 3 days ago", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [197.9, 104, 543.3, 90]},
+        {"k": "text", "name": "Label", "chars": "Earn up to", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [774.1, 58.5, 174, 45]},
+        {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:teal/600 #0a705c", "box": [830.1, 103.5, 118, 76]},
+        {"k": "text", "name": "Label", "chars": "Your friend earned since joining", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 232.4, 543, 45]},
+        {"k": "text", "name": "Earned", "chars": "$2.10", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [44, 288.4, 195, 91]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [44, 390.4, 904.1, 27.5]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [44, 390.4, 632.1, 27.5]},
+        {"k": "text", "name": "Goal", "chars": "$0.90 to go until $3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [44, 428.9, 342, 45]},
+        {"k": "text", "name": "Note", "chars": "Only money earned after joining counts", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 484.9, 672, 45]}
+      ]
+    },
+    "Referral/Pass card / Kind=Welcome": {
+      "id": "32035:3593", "size": [992.1, 544.8],
+      "code": "PassCard() in app/src/screens/referral-ui.js, Show progress from progressOf(); .rf-pass, .rf-who and .rf-prog in app/referral.css",
+      "props": {"Show progress": true, "Name": "Friend #1", "Joined": "Joined with your code 3 days ago", "Earn up to": "$20", "Count": "2/7 claimed", "Label": "Your friend earned since joining", "Earned": "$2.10", "Goal": "$0.90 to go until $3", "Note": "Only money earned after joining counts", "Show goal": true, "Ready": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 43.96946716308594, "box": [0, 0, 992.1, 544.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [81.1, 96.2, 46.7, 30.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [78.3, 89.3, 52.2, 11]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:yellow/100 #ffed26", "weight": 4.9465651512146, "radius": 0, "box": [90.1, 82.1, 28.6, 9.6]},
+        {"k": "text", "name": "Name", "chars": "Friend #1", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [197.9, 74.4, 219, 60]},
+        {"k": "text", "name": "Count", "chars": "2/7 claimed", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:teal/600 #0a705c", "box": [741.1, 81.9, 207, 45]},
+        {"k": "text", "name": "Label", "chars": "Your friend earned since joining", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 203.4, 543, 45]},
+        {"k": "text", "name": "Earned", "chars": "$2.10", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [44, 259.4, 195, 91]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [44, 361.3, 904.1, 27.5]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [44, 361.3, 632.1, 27.5]},
+        {"k": "text", "name": "Goal", "chars": "$0.90 to go until $3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [44, 399.8, 342, 45]},
+        {"k": "text", "name": "Note", "chars": "Only money earned after joining counts", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [44, 455.8, 672, 45]}
+      ]
+    },
+    "Referral/Section title": {
+      "id": "32040:336", "size": [331, 66],
+      "code": "SectionTitle() in app/src/screens/referral-ui.js; .rf-h2 in app/referral.css",
+      "props": {"Title": "Your rewards"},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "Your rewards", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [0, 0, 331, 66]}
+      ]
+    },
+    "Referral/Note": {
+      "id": "32040:338", "size": [992, 45],
+      "code": "Note() in app/src/screens/referral-ui.js; .rf-foot (.warn: a streak reset) in app/referral.css",
+      "props": {"Text": "Cash rewards go straight to your Money Balance."},
+      "layers": [
+        {"k": "text", "name": "Cash rewards go straight to your Money Balance.", "chars": "Cash rewards go straight to your Money Balance.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 0, 992, 45]}
+      ]
+    },
+    "Referral/Home banner / Kind=Invite": {
+      "id": "32035:3620", "size": [1047, 329.8],
+      "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
+      "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "text", "name": "Eyebrow", "chars": "Invite a friend, get", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 33, 316, 45]},
+        {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [55, 83.5, 196, 126]},
+        {"k": "text", "name": "Per friend", "chars": "PER\nFRIEND", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [272.9, 101.5, 130, 90]},
+        {"k": "text", "name": "Caption", "chars": "Paid in cash as they play", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [123.7, 215, 416, 45]}
+      ]
+    },
+    "Referral/Home banner / Kind=Friends": {
+      "id": "32035:3630", "size": [1047, 329.8],
+      "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
+      "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [55, 71.5, 492, 76]},
+        {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 152.9, 522.1, 90]}
+      ]
+    },
+    "Referral/Home banner / Kind=Claim": {
+      "id": "32035:3635", "size": [1047, 329.8],
+      "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
+      "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:teal/700 #0a5345 55]", "stroke": "", "weight": 0, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [55, 71.5, 492, 76]},
+        {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [55, 152.9, 522.1, 90]},
+        {"k": "text", "name": "Count", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [50.2, 29.7, 15, 45]}
+      ]
+    },
+    "Referral/Home banner / Kind=Welcome": {
+      "id": "32035:3642", "size": [1047, 329.8],
+      "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
+      "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 10, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [55, 71.5, 492, 76]},
+        {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [55, 152.9, 522.1, 90]}
+      ]
+    },
+    "Referral/Claim popup": {
+      "id": "32036:3540", "size": [948.1, 1596.7],
+      "code": "ClaimPopup() in app/src/screens/referral-ui.js, in Won() and Recap(); .rf-pop in app/referral.css; the Coin pile is the onboarding's, app/assets/onboarding/coin-pile.webp",
+      "props": {"Show next reward": true, "Title": "Milestone 3 reached!", "Amount": "+$0.50", "Message": "Your friend earned $2.\nYour reward went straight to your Money Balance."},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 10, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 71.45038604736328, "box": [0, 0, 948.1, 1596.7]},
+        {"k": "text", "name": "Title", "chars": "Milestone 3 reached!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [55, 66, 838.2, 252]},
+        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [54.9, 328.9, 838.2, 471.9]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [55, 811.8, 838.2, 126]},
+        {"k": "text", "name": "Subtitle", "chars": "Your friend earned $2.\nYour reward went straight to your Money Balance.", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [55, 948.8, 838.2, 198]},
+        {"k": "text", "name": "Label", "chars": "NEXT REWARD", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [93.4, 1185.3, 255, 45]},
+        {"k": "text", "name": "Reward", "chars": "New friend earns $3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [93.4, 1230.3, 346, 45]},
+        {"k": "text", "name": "Amount", "chars": "+$1.50", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [690.7, 1200.3, 164, 60]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Awesome!", "Tone": "Claim", "Size": "Popup"}, "box": [65.5, 1357.7, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Awesome!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [316.5, 1411.7, 315, 76]}
+      ]
+    },
+    "Referral/How it works": {
+      "id": "32036:3616", "size": [948.1, 1408.6],
+      "code": "HowItWorks() in app/src/screens/referral-ui.js, in How(); .rf-how and .rf-ul in app/referral.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 71.45038604736328, "box": [0, 0, 948.1, 1408.6]},
+        {"k": "text", "name": "Eyebrow", "chars": "Referral program", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [325.5, 60.5, 297, 45]},
+        {"k": "text", "name": "Title", "chars": "How it works", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [55, 231.9, 838.2, 91]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [91.5, 404.2, 14.8, 14.8]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [84.5, 425.2, 28.9, 11.1]},
+        {"k": "text", "name": "Text", "chars": "One code per player. Share yours; you can use one friend's code too.", "font": "Plus Jakarta Sans Bold + Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 366.8, 717.3, 106]},
+        {"k": "instance", "name": "Glyph", "main": "Onboarding/Coin", "props": {}, "box": [73.6, 532, 50.8, 75.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [73.6, 545.5, 50.8, 50.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [79.2, 551.2, 38.6, 38.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [80.3, 552.2, 38.1, 38.1]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:amber/400 #ea7e00", "box": [87.7, 532, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [86.4, 532, 24, 76]},
+        {"k": "text", "name": "Text", "chars": "Only money earned after joining counts toward your friend's targets.", "font": "Plus Jakarta Sans Bold + Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 516.8, 717.3, 106]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [88.6, 729.8, 22.7, 35]},
+        {"k": "text", "name": "Text", "chars": "7 milestones pay up to $20. The last three also need a 7, 14 and 30-day streak.", "font": "Plus Jakarta Sans Bold + Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 666.8, 717.3, 159]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [81.4, 905.2, 35, 35]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [81.4, 905.2, 35, 35]},
+        {"k": "text", "name": "Text", "chars": "Targets are shown in your local currency.", "font": "Plus Jakarta Sans Bold + Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 869.7, 717.3, 106]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.534351348876953, "radius": 0, "box": [81.4, 1055.2, 35, 35]},
+        {"k": "text", "name": "Text", "chars": "Cash goes to your Money Balance the moment you claim it.", "font": "Plus Jakarta Sans Bold + Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 1019.7, 717.3, 106]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Got it", "Tone": "Claim", "Size": "Popup"}, "box": [65.5, 1169.7, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Got it", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [392.5, 1223.7, 163, 76]}
+      ]
+    },
+    "Referral/Share sheet": {
+      "id": "32036:3659", "size": [1080, 1178.7],
+      "code": "ShareSheet() in app/src/screens/referral-ui.js, in Share(); .rf-sheet in app/referral.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1080, 1178.7]},
+        {"k": "shape", "name": "Grabber", "fill": "var:alpha/navy-350 15% #053183", "stroke": "", "weight": 0, "radius": 8.244275093078613, "box": [485, 27.5, 109.9, 13.7]},
+        {"k": "text", "name": "Title", "chars": "Share your code", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [44, 79.7, 992.1, 76]},
+        {"k": "text", "name": "Title", "chars": "BestPlay invite", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [87.9, 227.1, 258, 45]},
+        {"k": "text", "name": "Text", "chars": "Join me on BestPlay with my code 7K2Q-X9PM and get 200K coins to start!\nhttps://bestplay.onelink.me/IZ8a/7K2Q-X9PM", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "mixed", "box": [87.9, 283.1, 904.1, 212]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 6.870229244232178, "radius": 0, "box": [101.7, 641.5, 55, 49.8]},
+        {"k": "text", "name": "Label", "chars": "Messages", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [61.2, 764.5, 136, 35]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 6.870229244232178, "radius": 0, "box": [307.1, 638, 55, 55]},
+        {"k": "text", "name": "Label", "chars": "WhatsApp", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [263.6, 764.5, 142, 35]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 6.870229244232178, "radius": 0, "box": [510.8, 643.2, 58.4, 44.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 6.870229244232178, "radius": 0, "box": [512.5, 650.1, 55, 20.6]},
+        {"k": "text", "name": "Label", "chars": "Mail", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [513, 764.5, 54, 35]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 6.870229244232178, "radius": 0, "box": [721.4, 648.3, 48.1, 34.4]},
+        {"k": "text", "name": "Label", "chars": "Notes", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [704.9, 764.5, 81, 35]},
+        {"k": "text", "name": "Label", "chars": "More", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [915.8, 764.5, 70, 35]},
+        {"k": "text", "name": "Label", "chars": "Copy message", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [87.9, 868.4, 349, 60]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 4.58015251159668, "radius": 0, "box": [957.7, 891.5, 25.2, 25.2]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 4.58015251159668, "radius": 0, "box": [948.5, 880.1, 22.9, 25.2]},
+        {"k": "text", "name": "Label", "chars": "Cancel", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [87.9, 989.3, 164, 60]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 4.58015251159668, "radius": 0, "box": [950.8, 1005.6, 27.5, 27.5]}
+      ]
+    },
+    "Referral/Push notification": {
+      "id": "32036:3706", "size": [1036, 217],
+      "code": "PushNotification() in app/src/screens/referral-ui.js, in Push(); .rf-push in app/referral.css",
+      "props": {"Message": "Your friend reached milestone 3. Claim $0.50 now."},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 65.9542007446289, "box": [0, 0, 1036, 217]},
+        {"k": "text", "name": "App", "chars": "BestPlay", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [175.9, 33, 155, 45]},
+        {"k": "text", "name": "When", "chars": "now", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [929.1, 33, 74, 45]},
+        {"k": "text", "name": "Message", "chars": "Your friend reached milestone 3. Claim $0.50 now.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 78, 827.2, 106]}
+      ]
+    },
+    "Referral/Cash landed": {
+      "id": "32040:340", "size": [1080, 548],
+      "code": "CashLanded() in app/src/screens/referral-ui.js, in CashCard(); .cfhome, .cfplus and .cfmsg in app/referral.css (the Top strip is the Home's TopStrip)",
+      "props": {"Added": "+$0.50", "Message": "+$0.50 added to your cash balance", "Hint": "Tap anywhere to continue"},
+      "layers": [
+        {"k": "text", "name": "Added", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:green/200 #11d933", "box": [868, 0, 179, 60]},
+        {"k": "text", "name": "Message", "chars": "+$0.50 added to your cash balance", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [82, 286, 915, 182]},
+        {"k": "text", "name": "Hint", "chars": "Tap anywhere to continue", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [82, 495, 915, 53]}
       ]
     }
   }

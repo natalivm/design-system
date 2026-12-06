@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "design-system/figma-home/snapshot.json"
 PALETTE_CSS = ROOT / "app/palette.css"
-CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css", ROOT / "app/onboarding.css", ROOT / "app/roulette.css"]
+CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css", ROOT / "app/onboarding.css", ROOT / "app/roulette.css", ROOT / "app/referral.css"]
 TOL = 0.6   # Figma pixels
 # the type scale, in Figma pixels (the screens are 1080 wide), one set per font and weight, as the library's text styles are named
 # (Jakarta/Medium/28, Jakarta/Bold/36, Baloo/Regular/72, ...): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
@@ -207,16 +207,16 @@ def check_type(snap):
         for layer in comp["layers"]:
             if layer["k"] != "text" or not isinstance(layer.get("size"), (int, float)):
                 continue
-            size, font = round(layer["size"], 2), str(layer.get("font", ""))
-            kind = scale_of(font)
-            if kind is None:
-                print(f"FONT     {cname}: '{layer['chars'][:30]}' is in {font}: the styles are Plus Jakarta Sans Medium and Bold, Baloo and Pixelify (QUARTZO is gone)")
-                bad += 1
-                continue
-            if size in SCALES[kind]:
-                continue
-            print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {kind} {size:g}, not a size of {kind} {sorted(SCALES[kind])} (Figma)")
-            bad += 1
+            size = round(layer["size"], 2)
+            # a text in more than one style (a bold run in a Medium 42 sentence) has each of them, joined by " + ", on its scale
+            for font in str(layer.get("font", "")).split(" + "):
+                kind = scale_of(font)
+                if kind is None:
+                    print(f"FONT     {cname}: '{layer['chars'][:30]}' is in {font}: the styles are Plus Jakarta Sans Medium and Bold, Baloo and Pixelify (QUARTZO is gone)")
+                    bad += 1
+                elif size not in SCALES[kind]:
+                    print(f"TYPE     {cname}: '{layer['chars'][:30]}' is {kind} {size:g}, not a size of {kind} {sorted(SCALES[kind])} (Figma)")
+                    bad += 1
     files = sorted(SRC.rglob("*.js")) + [p for p in sorted((ROOT / "app").glob("*.css"))]
     pat = re.compile(r"--fs:\s*([0-9.]+)|font-size:\s*calc\(([0-9.]+) \* var\(--u\)\)|font:\s*(\d+)\s+calc\(([0-9.]+) \* var\(--u\)\)|\bat\((?:[^(),]+,){4}\s*([0-9.]+)\)|font-size:\"?\s*\+\s*u\(([0-9.]+)\)")
     weight_pat = re.compile(r"font-weight:\s*(\d+)")
@@ -234,10 +234,10 @@ def check_type(snap):
                 if size not in allowed:
                     print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {size:g}{' ' + kind if kind else ''}, not a size of {sorted(allowed)}")
                     bad += 1
-    # the screens drawn in points on a 393 wide phone (cash out, referral): a size is a token (var(--text-*), var(--f-*)), or for the
-    # Home's invite banner a calc(N * var(--p)) whose N is a token's point size (a style's Figma size x 393/1080)
+    # the screens drawn in points on a 393 wide phone (the cash out): a size is a token (var(--text-*), var(--f-*)), or a
+    # calc(N * var(--p)) whose N is a token's point size (a style's Figma size x 393/1080)
     points = {round(x * 393 / 1080, 2) for k in ("Jakarta Medium", "Jakarta Bold") for x in SCALES[k]}
-    for f in (ROOT / "app" / "cashout.css", ROOT / "app" / "referral.css"):
+    for f in (ROOT / "app" / "cashout.css",):
         for i, line in enumerate(f.read_text().splitlines(), 1):
             for m in re.finditer(r"font-size:\s*([0-9.]+)px|font:[^;]*?\b([0-9.]+)px|font-size:\s*calc\(([0-9.]+) \* var\(--p\)\)", line):
                 sizes += 1

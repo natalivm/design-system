@@ -17,3 +17,12 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 /* a cash-out part, in points (parameters.points): the font and ink the app's layer gives it (.cox in app/cashout.css) */
 .sb-co { margin: 0 auto; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .sb-co button { font-family: inherit; }
+/* a Referral part of the pages (stories/referral/rf.js): on the page's grey (the frame is a .screen.rf), inside its 44 margins, its own gap
+   above it dropped */
+.sb-rf { padding: 0 calc(44 * var(--u)); }
+.sb-rf > :first-child { margin-top: 0; }
+.sb-rf .sb-col { display: flex; flex-direction: column; gap: calc(44 * var(--u)); }
+.sb-rf .sb-row { display: flex; }
+.sb-rf .sb-pad { padding: calc(44 * var(--u)); }
+/* Referral/Back sits on the header's blue */
+.sb-blue { position: absolute; inset: 0; background: var(--p-blue-550); }
