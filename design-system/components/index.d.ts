@@ -1,6 +1,6 @@
-/** BestPlay design system components. Web previews of SwiftUI views; props mirror the Swift initializers. The cash-out components
+/** BestPlay design system components, the website's previews. The cash-out components
  *  are a record: they were detached from design-system/cashout-flow.json and from Figma, and keep the words and look they had then.
- *  The cash out itself is kept in Figma, app/cashout.css and ios/Cashout/Sources/Screens/CashoutSheet.swift.
+ *  The cash out itself is kept in Figma and app/cashout.css.
  *  bundle.js and onboarding.js are plain scripts (not modules): load React 18 first, then they add
  *  every component to `window.Cashout`. */
 import type { CSSProperties, ReactNode } from "react";

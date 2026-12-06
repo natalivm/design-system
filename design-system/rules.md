@@ -93,8 +93,8 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Shared parts live in `app/src/ui/`** (`tab-bar.js`, `screen-head.js`, `emerald-bar.js`, `onboarding-parts.js`); a part used by one
   screen stays next to it (`app/src/screens/home-cards.js`). Its styles go in its feature's stylesheet (`app/home.css`,
   `app/onboarding.css`, …).
-- **Words live in the feature's flow** (`design-system/onboarding-flow.json` for the onboarding), shared with the native app; the
-  component is how they look.
+- **Words live in the feature's flow** (`design-system/onboarding-flow.json` for the onboarding); the component is how
+  they look.
 - **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion. The one that keeps
   going is the Roulette tile's wheel, lit as at a fair: its sections one after another and the bulbs on its rim in turns (`WheelLights`),
   while there are spins left; with none (the round is over) it is still and the tile counts down to the next round (`No spins`).

@@ -5,7 +5,7 @@
   var ASSET = { history: "__HISTORY__", tip: "__TIP__" };
   /* The cash-out's words, as design-system/cashout-flow.json had them when this code was detached from the flow (December 2026). The
      website's cash-out components are a record and are not kept in step with Figma any more: the cash out lives in Figma (page "Home -
-     Cash out"), the web app (app/cashout.css, screens/cashout-ui.js) and the native app (CashoutSheet.swift), which read the flow file. */
+     Cash out"), and the web app (app/cashout.css, screens/cashout-ui.js), which reads the flow file. */
   var FLOW = {
     "sheets": {
       "earned": {

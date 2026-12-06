@@ -7,8 +7,8 @@
    on .f and .t, relative to the card), the type scale, and the colours of the shared palette (--p-..., as in Figma). The parts
    repeat, so each is drawn once here and used everywhere it appears: the purple Card, the Dots, the action Button with its VideoIcon, the
    Coins amount, the light Pill (plain, or with the clock and a time), the Starburst, the 2X COINS title, the no-wifi sign and the
-   Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json,
-   shared with the native app); this file is how it looks. */
+   Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json);
+   this file is how it looks. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";

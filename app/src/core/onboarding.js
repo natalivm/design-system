@@ -20,7 +20,7 @@
 import { FLOW } from "./onboarding-flow.js";
 import { createStore } from "./store.js";
 
-/* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which the native app reads too, and
+/* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which
    tools/build.py copies into onboarding-flow.js. Change the flow there. This file is what happens, in what order. */
 /** a flow string with its emphasis: "Play **10 levels** in *Kitchen Ninja*" is [["Play "], ["10 levels", "strong"], [" in "], ["Kitchen Ninja", "em"]] */
 export function rich(str) {

@@ -3,7 +3,7 @@
   "id": "onboarding",
   "name": "Onboarding",
   "summary": "A new player's first minutes on the Home: a 1, 2, 3 on the tasks card, the welcome reward with its coins flying into the balance, two games to play, then Mission complete and the 2x coins offer; after a claim's video, when another is ready, an offer to double it.",
-  "about": "The onboarding flow, once: its words, amounts, tasks, scenarios and states. tools/build.py turns it into app/src/core/onboarding-flow.js (the web app) and ios/Cashout/Sources/OnboardingFlow.swift (the native app); both are generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in each app. In a string, **words** are the accent (the green of the coach lines); {n} is a task's number and {time} the live boost clock, both filled in by the app; {minutes} (the boost's length) and {doubled} (twice it) are filled in by the build. Each state says where the app is (`at`) and which Figma frame draws it.",
+  "about": "The onboarding flow, once: its words, amounts, tasks, scenarios and states. tools/build.py turns it into app/src/core/onboarding-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are the accent (the green of the coach lines); {n} is a task's number and {time} the live boost clock, both filled in by the app; {minutes} (the boost's length) and {doubled} (twice it) are filled in by the build. Each state says where the app is (`at`) and which Figma frame draws it.",
   "figma": {
     "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
     "file": "test",
@@ -189,7 +189,6 @@
       "name": "1, 2, 3",
       "kind": "coach",
       "figma": "31803:12823",
-      "native": null,
       "web": true,
       "what": "The Home dims and the tasks card comes up big, with the fox: its three dots fill one by one (1, 2, 3, the frames 12823, 12847 and 12873), then the first task.",
       "at": {
@@ -207,7 +206,6 @@
       "name": "First task",
       "kind": "coach",
       "figma": "31803:12899",
-      "native": null,
       "web": true,
       "what": "Task 1: claim your reward. Only the card is lit and the hand points at GO!.",
       "at": {
@@ -227,7 +225,6 @@
       "name": "Welcome reward",
       "kind": "popup",
       "figma": "31803:12937",
-      "native": null,
       "web": true,
       "what": "The welcome reward over the Home. Claim Now! plays a rewarded video first (its icon says so); with no video ready it claims at once and the icon is gone.",
       "at": {
@@ -247,7 +244,6 @@
       "name": "Coins fly to the balance",
       "kind": "motion",
       "figma": "31803:14033",
-      "native": null,
       "web": true,
       "what": "The coins fly from the reward to the balance, which counts up; the button reads Task 1 while they fly. Every claim ends this way.",
       "at": {
@@ -267,7 +263,6 @@
       "name": "Task 1 claimed",
       "kind": "motion",
       "figma": "31803:14136",
-      "native": null,
       "web": true,
       "what": "The row turns green and says Claimed!, and the first dot fills, both with a pop.",
       "at": {
@@ -286,7 +281,6 @@
       "name": "Task 2 comes in",
       "kind": "card",
       "figma": "31803:14193",
-      "native": null,
       "web": true,
       "what": "The second task slides in, its button reading Task 2.",
       "at": {
@@ -305,7 +299,6 @@
       "name": "Task 2",
       "kind": "coach",
       "figma": "31803:14561",
-      "native": null,
       "web": true,
       "what": "Great job! Now Task 2: the card is lit again and the hand points at GO!.",
       "at": {
@@ -325,7 +318,6 @@
       "name": "Opening the game",
       "kind": "wait",
       "figma": "31803:14606",
-      "native": null,
       "web": true,
       "what": "GO! opens the game in the App Store; the player installs it and plays a level. The web app stands in for it with a line over the dim.",
       "at": {
@@ -344,7 +336,6 @@
       "name": "Task 2 to claim",
       "kind": "card",
       "figma": "31803:14514",
-      "native": null,
       "web": true,
       "what": "Back on the Home the task is done: Claim! with the video icon, lighting up every few seconds (a pop, a ring and a shine, as the Treasure Trove's Open button) to say tap it.",
       "at": {
@@ -367,7 +358,6 @@
       "name": "Watching a video",
       "kind": "wait",
       "figma": "31803:14618",
-      "native": null,
       "web": true,
       "what": "A rewarded video plays; the reward unlocks when it ends. Every button with the video icon does this first.",
       "at": {
@@ -391,7 +381,6 @@
       "name": "Double coins offer",
       "kind": "popup",
       "figma": "31940:8115",
-      "native": null,
       "web": true,
       "what": "When the claim's video ends and another is ready: Double Coins over the Home, the task's coins struck out and twice them under. GET DOUBLE plays that video and doubles them; Claim or the X keeps them as they are. No other video ready: no offer, the coins fly at once.",
       "at": {
@@ -411,7 +400,6 @@
       "name": "Coins fly from the task",
       "kind": "motion",
       "figma": "31803:14235",
-      "native": null,
       "web": true,
       "what": "The coins fly from the task to the balance (twice as many after GET DOUBLE).",
       "at": {
@@ -431,7 +419,6 @@
       "name": "Task 2 claimed",
       "kind": "motion",
       "figma": "31803:14164",
-      "native": null,
       "web": true,
       "what": "Claimed!, with the second dot filling: the same pop as the first task.",
       "at": {
@@ -450,7 +437,6 @@
       "name": "Task 3",
       "kind": "card",
       "figma": "31803:14334",
-      "native": null,
       "web": true,
       "what": "The third task comes in and plays as the second did (GO!, the game, Claim!, the video, the coins), without the dim and without the double offer; its Claimed! pop fills the last dot and Mission complete follows.",
       "at": {
@@ -469,7 +455,6 @@
       "name": "Mission complete",
       "kind": "card",
       "figma": "31803:14378",
-      "native": null,
       "web": true,
       "what": "The card turns into Mission complete: the fox with its coins, three full dots and the bonus to claim (with a video).",
       "at": {
@@ -487,7 +472,6 @@
       "name": "Watching a video, bonus",
       "kind": "wait",
       "figma": "31918:8349",
-      "native": null,
       "web": true,
       "what": "Mission complete's bonus is a rewarded video: Claim! plays it (the same line over the dim as Task 2's), then its coins fly to the balance and the 2x coins offer comes.",
       "at": {
@@ -510,7 +494,6 @@
       "name": "Double coins offer, bonus",
       "kind": "popup",
       "figma": "31940:8155",
-      "native": null,
       "web": true,
       "what": "The same Double Coins offer for Mission complete's bonus, when another video is ready: GET DOUBLE doubles it, Claim or the X keeps it. Then the coins fly and the 2x coins offer comes.",
       "at": {
@@ -529,7 +512,6 @@
       "name": "2x coins offer",
       "kind": "card",
       "figma": "31803:14429",
-      "native": null,
       "web": true,
       "what": "Then the limited offer: 2x coins for 15 minutes, for a rewarded video.",
       "at": {
@@ -551,7 +533,6 @@
       "name": "Watching a video, 2x coins",
       "kind": "wait",
       "figma": "31917:8172",
-      "native": null,
       "web": true,
       "what": "The 2x coins are a rewarded video: Claim! plays it (the same line over the dim as Task 2's), and the boost goes on when it ends.",
       "at": {
@@ -574,7 +555,6 @@
       "name": "Double time offer",
       "kind": "popup",
       "figma": "31940:8195",
-      "native": null,
       "web": true,
       "what": "When the 2x boost's video ends and another is ready: Double Time, the boost's length struck out and twice it. GET NOW! plays that video and the boost runs twice as long; Claim, the X or the countdown running out (7 seconds, on the button) starts it as it was.",
       "at": {
@@ -593,7 +573,6 @@
       "name": "2x coins on",
       "kind": "card",
       "figma": "31803:14463",
-      "native": null,
       "web": true,
       "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). The Tasks and Roulette tiles and the ad wear a 2x coins badge while it runs. When the boost ends the card and the badges go.",
       "at": {
@@ -611,7 +590,6 @@
       "name": "2x coins on, scrolled",
       "kind": "card",
       "figma": "31803:14489",
-      "native": null,
       "web": true,
       "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
       "at": {
@@ -630,7 +608,6 @@
       "name": "Claim with no video ready",
       "kind": "card",
       "figma": "31835:7834",
-      "native": null,
       "web": true,
       "what": "No rewarded video ready (none loaded, or offline): Claim! loses its video icon and claims at once. The same for Claim Now! and Mission complete.",
       "at": {
@@ -650,7 +627,6 @@
       "name": "2x offer with no video ready",
       "kind": "card",
       "figma": "31835:8038",
-      "native": null,
       "web": true,
       "what": "No boost without a video: the fox and the starburst give way to the no-wifi sign, and the light pill says why (another line when offline) where the length and the button were. The card stays, so a player who reconnects can still take it.",
       "at": {
@@ -673,7 +649,6 @@
       "name": "2x offer with no video ready, scrolled",
       "kind": "card",
       "figma": "31920:111952",
-      "native": null,
       "web": true,
       "what": "Scrolled down, the offer with no video folds into the thin bar, as the boost does: the no-wifi sign, the message and Connecting… on the light pill. Back at the top it opens again.",
       "at": {
@@ -692,191 +667,5 @@
         }
       ]
     }
-  ],
-  "native": {
-    "about": "The native app's onboarding is still the previous design (the terms, the coach marks, the three popups). These are its words until it is rebuilt on the new one; the web app does not read them.",
-    "card": {
-      "chip": "3d 8h",
-      "title": [
-        "Complete the",
-        "missions"
-      ],
-      "titleProgress": [
-        "Fast track to",
-        "max earnings!"
-      ],
-      "complete": "Missions complete",
-      "boost": "2x coins · {time}"
-    },
-    "bonus": {
-      "coins": 1500,
-      "fly": {
-        "single": 20,
-        "double": 28
-      }
-    },
-    "boost": {
-      "minutes": 15
-    },
-    "toasts": {
-      "missionDone": "Mission done. Claim your coins!",
-      "boostOn": "2x coins for {minutes} minutes",
-      "boostOff": "2x coins has ended",
-      "allDone": "All missions complete"
-    },
-    "screens": {
-      "terms": {
-        "title": "Terms and conditions",
-        "body": "To continue playing, confirm that you agree to our Terms of Service and have read our Privacy Policy.",
-        "links": [
-          "Terms of Service",
-          "Privacy Policy"
-        ],
-        "primary": "Accept"
-      },
-      "trust": {
-        "title": [
-          "Trusted by",
-          "10M+ users"
-        ],
-        "ratings": [
-          {
-            "source": "Google reviews",
-            "score": "4.6",
-            "note": "Based on 123 reviews"
-          },
-          {
-            "source": "Trustpilot",
-            "score": "4.8 / 5",
-            "note": "Based on 456 reviews"
-          }
-        ],
-        "reviewsTitle": "Don’t believe us? Check our reviews",
-        "reviews": [
-          {
-            "meta": "Player review · placed 2 days ago",
-            "body": "Cashed out twice already. Took about a day both times, no fuss."
-          },
-          {
-            "meta": "Player review · placed a week ago",
-            "body": "The missions make it worth opening every day."
-          }
-        ],
-        "cashOuts": {
-          "title": "Cash outs with",
-          "items": [
-            "PayPal",
-            "Amazon"
-          ],
-          "more": "and many more!"
-        },
-        "primary": "Continue",
-        "skip": "Skip"
-      }
-    },
-    "hints": {
-      "hint0": {
-        "say": [
-          "Collect *game coins!*"
-        ],
-        "target": [
-          "coins"
-        ],
-        "hand": "coins",
-        "next": true
-      },
-      "hint1": {
-        "say": [
-          "In *{time}* your coins",
-          "turn into **money**"
-        ],
-        "target": [
-          "convert"
-        ],
-        "hand": "convert",
-        "next": true
-      },
-      "hint2": {
-        "say": [
-          "Complete your *tasks*",
-          "to earn **big!**"
-        ],
-        "target": [
-          "missions"
-        ],
-        "hand": "row2",
-        "next": true
-      },
-      "first": {
-        "say": [
-          "First task:",
-          "claim your reward!"
-        ],
-        "target": [
-          "row0"
-        ],
-        "hand": "btn0",
-        "next": false
-      },
-      "second": {
-        "say": [
-          "Now start your",
-          "second task!"
-        ],
-        "target": [
-          "row1"
-        ],
-        "hand": "btn1",
-        "next": false
-      }
-    },
-    "popups": {
-      "reward": {
-        "label": "Welcome reward",
-        "title": "Welcome reward!",
-        "subtitle": null,
-        "amount": {
-          "prefix": "+"
-        },
-        "text": "Start playing to earn even more!",
-        "action": "Awesome!",
-        "ad": false,
-        "dismiss": null
-      },
-      "congrats": {
-        "label": "Missions complete",
-        "title": "Congrats!",
-        "subtitle": "Missions complete!",
-        "amount": {
-          "x2": true
-        },
-        "text": null,
-        "action": "Get double",
-        "ad": true,
-        "dismiss": "Claim {bonus}"
-      },
-      "boost": {
-        "label": "2x boost",
-        "title": "Congrats!",
-        "subtitle": "Get a 2x coins boost",
-        "amount": null,
-        "text": "2x coins · {minutes} min",
-        "action": "Boost now",
-        "ad": true,
-        "dismiss": "Skip"
-      }
-    },
-    "push": {
-      "app": "BestPlay",
-      "when": "now",
-      "text": "Fast track to max earnings! 1 of 3 done, keep going."
-    },
-    "video": {
-      "title": "Rewarded video",
-      "note": "Your reward unlocks when it ends",
-      "claim": "Claim",
-      "noBoost": "No video is ready right now, so the boost is not available.",
-      "offline": "You’re offline. Check your internet connection to get the boost."
-    }
-  }
+  ]
 }

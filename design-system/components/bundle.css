@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap");
 
-/* Cashout iOS components. Every value comes from tokens.css. Sizes are iOS points rendered 1:1 as px. */
+/* The website's cash-out components. Every value comes from tokens.css. Sizes are iOS points rendered 1:1 as px. */
 body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
 .co-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); max-width: 393px; box-sizing: border-box; }
 .co-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }

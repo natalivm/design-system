@@ -1,8 +1,8 @@
 # CashoutSheet
 
 The cash-out screen as a sheet, as Figma's CashoutSheet set and the page "Home - Cash out" drew it when this code was detached
-(December 2026). It is a record for the website and is not changed with Figma any more: the cash out is kept in Figma,
-app/cashout.css (the web app) and ios/Cashout/Sources/Screens/CashoutSheet.swift.
+(December 2026). It is a record for the website and is not changed with Figma any more: the cash out is kept in Figma and
+app/cashout.css (the web app).
 
 - Earned: Cash out / Keep playing, with the History pill
 - Empty: Play games / Back to home
