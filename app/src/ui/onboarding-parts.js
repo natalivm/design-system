@@ -1,11 +1,12 @@
 /* The onboarding's parts, drawn once and used wherever they appear (screens/onboarding-ui.js puts them together; the Storybook shows each).
    Each is a Figma component in the section "Onboarding components" (page "Home - Onboarding"), with the same properties:
    Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount), Pill (Show time, Time), Starburst (Kind,
-   Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close) and WaitLine (Line). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
+   Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close), WaitLine (Line), and the coach's: CoachLine (Coach line:
+   Accent, Accent text, Line; and Intro line), Hand, Dim and TaskIcon (Task icon/Welcome, Domino, WaterSort). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
    and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
 import { html } from "../../vendor/htm-preact.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { MISSIONS } from "../core/onboarding.js";
+import { MISSIONS, rich } from "../core/onboarding.js";
 import { press } from "./kit.js";
 import { ClockIcon } from "./screen-head.js";
 
@@ -94,3 +95,33 @@ export const WaitLine = ({ line }) => html`<div class="ob-wait" role="status"><p
 
 /** the purple card everything in the onboarding sits on */
 export const Card = ({ h, cls = "", children }) => html`<div class=${"ob-card " + cls} style=${`--ch:${h}`} data-ob="card">${children}</div>`;
+
+/* ---------- the coach, over the Home ---------- */
+
+/** a flow string as markup: **words** are the accent (the coach lines' green) */
+const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
+
+/** the coach's line over the dim (Figma "Onboarding/Coach line": the Accent text in green, when Accent is on, then the Line), or during the
+    1, 2, 3 the bigger one with a black stroke (Figma "Onboarding/Intro line", intro). line is a flow string ("**Great job!** Now Task 2");
+    top is where its foot sits, in Figma pixels of the Home; it is centred on the screen */
+export const CoachLine = ({ line, intro = false, top = 0 }) => html`<p class=${"ob-line" + (intro ? " intro" : "")} style=${`top:calc(${top} * var(--u))`} role="status">${say(line)}</p>`;
+
+/** the hand pointing at the button to press (Figma "Onboarding/Hand"), tapping; x, y: its top left */
+export const Hand = ({ x = 0, y = 0 }) => html`<img class="ob-hand" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u))`} src=${A("hand.webp")} alt="" />`;
+
+/** the dim over the Home (Figma "Onboarding/Dim", alpha/black 90%) with one place lit, the card (x, y, w, h, on a screen W wide and H
+    tall): what is dim cannot be pressed (four blocks round the hole). shut: all of it dim, for the 1, 2, 3 (the big card goes over it) */
+export function Dim({ x = 0, y = 0, w = 0, h = 0, W = 1074, H = 2394, shut = false }) {
+  const box = (x, y, w, h) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`;
+  const block = (x, y, w, h) => html`<div class="ob-block" style=${box(x, y, w, h)}></div>`;
+  return html`<div class=${"ob-hole" + (shut ? " shut" : "")} style=${box(x, y, w, h)}></div>
+    ${shut ? html`<div class="ob-block all"></div>` : html`${block(0, 0, W, y)}${block(0, y + h, W, H - y - h)}${block(0, y, x, h)}${block(x + w, y, W - x - w, h)}`}`;
+}
+
+/** a task's icon on its row (Figma "Onboarding/Task icon/Welcome", "/Domino" and "/WaterSort": kind pile, domino or watersort) */
+const ICON = {
+  pile: html`<span class="f ob-icon pile" style=${at(30, 125, 187, 187)}><img class="f" style=${at(-18, 43, 219, 170)} src=${A("task-pile.webp")} alt="" /></span>`,
+  domino: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-domino.webp")} alt="" />`,
+  watersort: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-watersort.webp")} alt="" />`,
+};
+export const TaskIcon = ({ kind = "pile" }) => ICON[kind];

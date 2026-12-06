@@ -32,20 +32,21 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Tab bar` (set: `Current` = Home, Events, Leaderboard) | `TabBar` in `app/src/ui/tab-bar.js` (`on`); `.hm-tabs`, `.tab` in `app/home.css` |
 | `Screen title` | `HeadTitle` in `app/src/ui/screen-head.js` (`lines` = `Line 1` and, with `Two lines`, `Line 2`); `.head-title` in `app/events.css`. In SwiftUI: `ScreenTitle` in `ios/Cashout/Sources/Components/ScreenTitle.swift` |
 | `Band` (`Text`, `Show text`) | `Band` in `app/src/ui/screen-head.js`; `.band` |
-| `Events/Month row` (`Month`, `When`, `Clock`) | `Row()` in `app/src/screens/events.js`; `.ev-row` |
-| `Events/Card` (set: `Month` = August, July, June) | `August()`, `July()`, `June()` in `app/src/screens/events.js`; `.ev-card`, `.ev-art` (`.aug`, `.jul`). August shows the Home event banner's pictures and its `Trove/Emerald bar` |
-| `Trove/Header` | the `.tt-head` in `Trove()`, `app/src/screens/trove.js`; `app/trove.css` |
-| `Trove/Emerald Box` | `Trove()`: `.tt-box`, `.tt-n`, `.tt-h`, `.tt-p`, `.tt-open` (the video mark `app/assets/trove/video.svg`) |
-| `Trove/Boost` | `Trove()`: `.tt-more`, `.tt-boost` |
-| `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`SPEED`); `.tt-game`, `.tt-bar` |
-| `Trove/See previous rewards` | `Trove()`: `.tt-prev` |
-| `Tasks/Task card` (set: `Reward` × `Bar` × `State`; `Task`, `Where`, `Coins`, `Gems`) | `Card()` in `app/src/screens/tasks.js` (`State` Done = `progress.done`); `.tk-card`, `.tk-play.done` in `app/tasks.css` |
-| `Tasks/Header` (one component: booleans `Task 1` to `Task 5` turn each check mark on, `Label` the band text) | `Tasks()` (`progress.dots()`); `.tk-dot`, `.tk-tick` |
-| `Money Safe/Header` (one component: `Label`, and the nested `Gem bar` instance) | `Safe()`; the safe is cut out of the picture so it lands and wiggles (`.tk-safe-pic`) |
-| `Money Safe/Gem bar` (set: `Gems` = 5 to 10, only the count and the bar) | `Safe()` (`progress.gems()`); `.tk-safe-fill` |
-| `Leaderboard/Timer` (`Time`) | the `.ld-timer` in `Leaders()`, `app/src/screens/leaders.js`; `app/leaders.css` |
-| `Leaderboard/Medals` (`Medals`) | the `.ld-medals` in `Leaders()` |
-| `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js`; `.ld-row.gold` … `.ld-row.you` |
+| `Events/Month row` (`Month`, `When`, `Clock`) | `MonthRow()` in `app/src/screens/events.js` (`month`, `when`, `clock`); `.ev-row` |
+| `Events/Card` (set: `Month` = August, July, June) | `EventCard()` (`month`) in `app/src/screens/events.js`, drawing `August()`, `July()` or `June()`; `.ev-card`, `.ev-art` (`.aug`, `.jul`). August shows the Home event banner's pictures and its `Trove/Emerald bar` |
+| `Trove/Header` | `Header()` in `app/src/screens/trove.js` (`time`, `count`, `fill`); `.tt-head` in `app/trove.css` |
+| `Trove/Emerald Box` | `EmeraldBox()` (`opened`, `onOpen`): `.tt-box`, `.tt-n`, `.tt-title`, `.tt-p`, `.tt-open` (the video mark `app/assets/trove/video.svg`) |
+| `Trove/Boost` | `Boost()`: `.tt-more`, `.tt-boost` |
+| `Trove/Game card` (set: `Speed` = Hyper, Fast, Slow; `Logo`) | `GameCard()` in `trove.js` (`speed`, `logo`, `art`; `SPEED`); `.tt-game`, `.tt-bar` |
+| `Trove/See previous rewards` | `PreviousRewards()`: `.tt-prev` |
+| `Trove/Progress bar` (set: `Part` = Track, Fill) | `TroveBar()` (`part`) in `app/src/ui/emerald-bar.js`, on the Trove's header and in `EmeraldBar()`; `.tt-track`, `.tt-fill` |
+| `Tasks/Task card` (set: `Reward` × `Bar` × `State`; `Task`, `Where`, `Coins`, `Gems`) | `TaskCard()` in `app/src/screens/tasks.js` (`reward`, `bar`, `done`, `task`, `where`, `coins`, `gems`; the screen's `Card()` sets `done` = `progress.done`); `.tk-card`, `.tk-play.done` in `app/tasks.css`; its bar is `Tasks/Progress bar` (`.tk-track`) |
+| `Tasks/Header` (one component: booleans `Task 1` to `Task 5` turn each check mark on, `Label` the band text) | `TasksHeader()` (`label`, `tasks`: five on or off; `Tasks()` passes `progress.dots()`); `.tk-dot`, `.tk-tick` |
+| `Money Safe/Header` (one component: `Label`, and the nested `Gem bar` instance) | `SafeHeader()` (`label`, `gems`); the safe is cut out of the picture so it lands and wiggles (`.tk-safe-pic`) |
+| `Money Safe/Gem bar` (set: `Gems` = 5 to 10, only the count and the bar) | `GemBar()` (`gems`; `Safe()` passes `progress.gems()`); `.tk-of`, `.tk-safe-track`, `.tk-safe-fill` (`Money Safe/Progress bar`) |
+| `Leaderboard/Timer` (`Time`) | `Timer()` (`time`) in `app/src/screens/leaders.js`; `.ld-timer` in `app/leaders.css` |
+| `Leaderboard/Medals` (`Medals`) | `Medals()` (`medals`); `.ld-medals` |
+| `Leaderboard/Row` (set: `Kind` = Gold, Silver, Bronze, Plain, You; `Rank`, `Name`, `Score`) | `Row()` in `app/src/screens/leaders.js` (`kind`, `rank`, `name`, `score`); `.ld-row.gold` … `.ld-row.you` |
 | `Onboarding/Card` | `Card()` in `app/src/ui/onboarding-parts.js` (with the other parts down to `Onboarding/2X coins`; the rows below it are in `app/src/screens/onboarding-ui.js`); `.ob-card` in `app/onboarding.css` (the purple card under every state of the tasks card) |
 | `Onboarding/Dots` (`Task 1` to `Task 3`) | `Dots()`; `.ob-dots` (the 1, 2, 3's: `.ob-dots.big`), a done dot with its check |
 | `Onboarding/Button` (set: `Tone` = Go, Claim × `Size` = Card, Big, Popup; `Label`, `Video`) | `Button()` (the popups' size: `.pop-btn` in `Reward()` and `DoubleOffer()`); `.ob-btn.go`, `.ob-btn.claim`. `Video` is the nested `Onboarding/Video icon` (`VideoIcon()`, `.ob-vid`), off when no video is ready. Every claim button in the flow lights up until it is pressed (`.ob-btn.hint`, the app's, not a property) |
@@ -54,16 +55,16 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Onboarding/Starburst` (set: `Kind` = Word, 2x coins; `Word`) | `Starburst()` (`kind`; `w` and `fs` for a smaller one); `.ob-star` (Boost!, It’s ON; its star and word box scale with the instance, the word keeps its style, so the Thin boost card's is 205 wide with the word on Baloo 48), `.ob-star.badge`: the 2x coins badge on the Tasks and Roulette tiles and the ad while the boost is on (`Missions()` and `Ad()` in `app/src/screens/home-cards.js`, frames `D7`, `D8`) |
 | `Onboarding/2X coins` | `TwoX()` (`fs`: 72, or 100 on Double Time, where Figma scales the instance); `.ob-2x` |
 | `Onboarding/No wifi`, `Onboarding/Countdown` (`Seconds`), `icon_close` | `NoWifi()` (`.ob-wifi`), `Countdown()` (`.ob-count`), `CloseIcon()` |
-| `Onboarding/Task row` (`Title`, `Game`, `Game line`, `Icon`, `Claimed`; `Coins` and `Button` exposed) | `TaskRow()`; `.ob-row`, `.ob-panel`, `.ob-claimed`. `Icon` swaps `Onboarding/Task icon/Welcome`, `/Domino`, `/WaterSort` (`ICON`) |
+| `Onboarding/Task row` (`Title`, `Game`, `Game line`, `Icon`, `Claimed`; `Coins` and `Button` exposed) | `TaskRow()`; `.ob-row`, `.ob-panel`, `.ob-claimed`. `Icon` swaps `Onboarding/Task icon/Welcome`, `/Domino`, `/WaterSort` (`TaskIcon()` in `app/src/ui/onboarding-parts.js`, `kind` pile, domino, watersort) |
 | `Onboarding/Tasks card` (`Dots` and `Task row` exposed) | `TasksCard()` |
 | `Onboarding/Mission complete` (`Coins` and `Button` exposed) | `CompleteCard()`; `.ob-card.done` |
 | `Onboarding/Intro card` (`Dots` exposed) | `IntroCard()`; `.ob-intro`, `.ob-intro-bg` |
 | `Onboarding/Boost card` (set: `Size` = Full, Thin; `Length`, `Claim`, `Clock`, `No video`, `Art`, `Message`, `Short message`, `Time`; on Full the length and the clock are `Onboarding/Pill`) | `BoostCard()` (`s`, `size`, `time`); `.ob-card.boost`, `.ob-card.novideo` (Art off: `Onboarding/No wifi` where the fox and the starburst were), `.ob-novideo` (Message, white with no pill). Size = Thin (121 tall) is the card folded while the Home is scrolled down (`.ob-card.small`: It’s ON, or the offer with no video: the sign, Message and the Connecting… pill), and the boost of a player of a week on the Home (`size="thin"`, `.ob-card.thin`): 2X COINS, the starburst 205 wide with It’s ON on `Baloo/Regular/48`, inside the variant's `Clip` so the bar cuts it (`overflow: hidden` in the app), and the white clock with `Time`. There is no Compact any more |
-| `Onboarding/Coach line` (`Accent`, `Accent text`, `Line`), `Onboarding/Intro line`, `Onboarding/Wait line` (`Line`) | the line in `Coach()` (`.ob-line`, `.ob-line.intro`); the Wait line is `WaitLine()` (`line`) in `app/src/ui/onboarding-parts.js`, `.ob-wait`, which the onboarding's `Wait()` and the Cash Roulette's spin by video show (Rewarded video, while its video plays) |
+| `Onboarding/Coach line` (`Accent`, `Accent text`, `Line`), `Onboarding/Intro line`, `Onboarding/Wait line` (`Line`) | `CoachLine()` (`line`, its `**words**` the accent; `intro` for the Intro line) in `app/src/ui/onboarding-parts.js`, shown by `Coach()` (`.ob-line`, `.ob-line.intro`); the Wait line is `WaitLine()` (`line`) in `app/src/ui/onboarding-parts.js`, `.ob-wait`, which the onboarding's `Wait()` and the Cash Roulette's spin by video show (Rewarded video, while its video plays) |
 | `Onboarding/Welcome reward` (`Amount`; `Button` exposed) | `Reward()`; `.ob-pop` (the coin pile and the sparks are pictures) |
 | `Onboarding/Double offer` (set: `Offer` = Coins, Time; `Amount`, `Doubled`, `Was`, `Now`) | `DoubleOffer()` (`kind` "double" or "time"); `.ob-pop.offer`, `.ob-offer-card`, `.ob-doubled`, `.ob-for`, `.ob-x`, `.ob-keep`. Shown after a claim's video only when another video is ready; Doubled is twice Amount, Was and Now the boost's length and twice it (`FLOW.double`) |
 | `Onboarding/Coin pile` | a picture, `app/assets/onboarding/coin-pile.webp` (the coins and their shadow, transparent): the welcome reward's and the double offers' |
-| `Onboarding/Hand`, `Onboarding/Dim`, `Onboarding/Flying coins` | the hand in `Coach()` (`.ob-hand`); the dim `.ob-hole`, `.ob-block`; the flying coins are the app's own, `fly()` in `app/src/ui/fly.js` |
+| `Onboarding/Hand`, `Onboarding/Dim`, `Onboarding/Flying coins` | `Hand()` (`.ob-hand`) and `Dim()` (the card lit, or `shut`: `.ob-hole`, `.ob-block`) in `app/src/ui/onboarding-parts.js`, shown by `Coach()`; the flying coins are the app's own, `fly()` in `app/src/ui/fly.js` |
 | `Roulette/Wheel` (ten `Roulette/Section` and the `Roulette/Hub`) | `Wheel()` in `app/src/screens/roulette-parts.js` (with the other Roulette parts; the layer is `RouletteLayer()` in `app/src/screens/roulette-ui.js`, the logic `app/src/core/roulette.js`); `.rl-disc` in `app/roulette.css`, which the spin turns. The ten prizes, clockwise from the pin, are `SECTIONS` in `core/roulette.js` |
 | `Roulette/Section` (set: `Prize` = Coins, Cash, Spins; `Amount`; `Wedge` exposed) | `Section()` (`prize`, `amount`, `colour`, `win`: the one that won lights up); `.rl-sec`, `.rl-num`. Its box is the slice, the centre at the middle of its bottom edge; the words read outward |
 | `Roulette/Wedge` (set: `Colour` = Orange, Red, Blue, Purple, Green) | `Wedge()`; `.rl-wedge.<colour> .fill`, `.rl-wedge .edge` (the gold edge, 5 px inside each side) |
@@ -74,7 +75,7 @@ The Home, Events and the Leaderboard exist in Figma as **components**, and the s
 | `Roulette/Super Spin bar` (set: `Spins` = 0 to 10, only the bar and the count; as `Money Safe/Gem bar`) | `SpinBar()` (`spins`); `Roulette/Progress bar` 846 x 80, the Track in `alpha/white 40%` (it shows on the dim) at full length and the Fill 846 x spins / 10 (none at 0); the count inside it on `Jakarta/Bold/52`, white with a `navy/600` outline (`.rl-track`, `.rl-fill`, `.rl-count`) |
 | `Roulette/Button` (`Label`, `Video`, `Free`, `Spinning`, `Clock`; one component, no variants) | `Button()` (`label`, `video`, `free`, `spinning`, `clock`); `.rl-btn`, `.rl-btn.spinning`, `.rl-free`, `.rl-lbl`. `Video` is `Onboarding/Video icon` (`VideoIcon()`). `Clock`: no spins left, the clock (the library's `icon_time_left`, white; `ClockIcon` in the app) before the label, which is the time until the next round, and it does not answer (`.rl-btn.wait`, `.rl-wait`); the label sits in a centred row with it |
 | `Roulette/Footer` (`Spins`, on `Jakarta/Medium/48`: the spins left in the round, free ones and by video; `Button` exposed) | `Footer()` (`spins`, `button`, `onClose`); `.rl-spins` (it pops when free spins land), `.rl-close` |
-| `Roulette/Dim` | `.rl-dim` (`alpha/black 75%`, under the Cash Roulette; the onboarding's `Onboarding/Dim` is 90%) |
+| `Roulette/Dim` | `Dim()` in `app/src/screens/roulette-parts.js`, `.rl-dim` (`alpha/black 75%`, under the Cash Roulette; the onboarding's `Onboarding/Dim` is 90%) |
 
 The referral's components (page "Engage · Referral flow", section "Referral components") are drawn the Home's way, on the 1080-wide
 screens: each is a part in `app/src/screens/referral-ui.js` taking its properties (the pages and the layer put them together from the

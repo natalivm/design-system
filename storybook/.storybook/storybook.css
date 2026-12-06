@@ -26,3 +26,12 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-rf .sb-pad { padding: calc(44 * var(--u)); }
 /* Referral/Back sits on the header's blue */
 .sb-blue { position: absolute; inset: 0; background: var(--p-blue-550); }
+/* a Leaderboard row is a list item: its list, with no marker or indent */
+.sb-list { margin: 0; padding: 0; list-style: none; }
+/* the Money Safe's Gem bar sits on its band: the band behind it, on its stage */
+.sb-stage > .band.sb-band { left: 0; top: 0; width: 100%; height: 100%; }
+/* the onboarding's dim covers the Home: on its stage, clipped to it, over a light stand-in for the Home */
+.sb-clip { position: absolute; inset: 0; overflow: hidden; }
+.sb-home { position: absolute; inset: 0; background: var(--p-grey-50); }
+/* a part placed where its parent has it (a task icon at 30, 125 on its row): moved back to the corner of its stage */
+.sb-at { position: absolute; left: calc(var(--ax) * var(--u)); top: calc(var(--ay) * var(--u)); }

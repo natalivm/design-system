@@ -1,13 +1,16 @@
-/* The event's emerald progress bar (Figma "Trove/Emerald bar"): the emerald, the Trove's bar (Track and Fill, in the Trove's colours) and
-   the count. One component for the Home event banner (home-cards.js) and the Events August card (events.js), as in Figma; the styles are
+/* The event's emerald progress bar (Figma "Trove/Emerald bar"): the emerald, the Trove's bar (TroveBar: Figma "Trove/Progress bar", its
+   Track and Fill in the Trove's colours, .tt-track and .tt-fill in trove.css, the same parts as the Trove's header) and the count. One component for the Home event banner (home-cards.js) and the Events August card (events.js), as in Figma; the styles are
    .emb in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is the screen's). */
 import { html } from "../../vendor/htm-preact.js";
 
-export function EmeraldBar({ x, y }) {
+/** a part of the Trove's bar (Figma "Trove/Progress bar", Part = Track or Fill): the Track at full length, the Fill as long as the count */
+export const TroveBar = ({ part = "Track", x = 0, y = 0, w, h }) => html`<span class=${"f tt-" + part.toLowerCase()} style=${`--x:${x};--y:${y};--w:${w};--h:${h}`}></span>`;
+
+export function EmeraldBar({ x, y, count = "1000 /  2000" }) {
   return html`<span class="emb" style=${`--x:${x};--y:${y}`} aria-hidden="true">
-    <span class="f emb-track" style="--x:66;--y:24.8;--w:420;--h:59.5"></span>
-    <span class="f emb-fill" style="--x:66;--y:25;--w:220;--h:59"></span>
-    <span class="t c emb-count" style="--x:153.4;--y:26;--w:271;--fs:42">1000 /  2000</span>
+    <${TroveBar} part="Track" x=${66} y=${24.8} w=${420} h=${59.5} />
+    <${TroveBar} part="Fill" x=${66} y=${25} w=${220} h=${59} />
+    <span class="t c emb-count" style="--x:153.4;--y:26;--w:271;--fs:42">${count}</span>
     <img class="f" style="--x:0;--y:0;--w:129.5;--h:109" src="assets/trove/emerald.webp" alt="" />
   </span>`;
 }

@@ -105,8 +105,10 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 1. **Figma: make the component** in its feature's section, with properties (booleans, text, a variant only where the layout changes, a
    small nested component for a small part that varies). Colours from variables, every text on a text style of the scale.
 2. **Figma: use it.** Place instances in the screens (three states for a screen with progress).
-3. **App: draw it.** One function, its props named after the Figma properties, in `app/src/ui/` if more than one screen uses it. Its
-   styles in the feature's stylesheet, its colours the palette's (`var(--p-…)`), its sizes in Figma pixels with `--u`.
+3. **App: draw it.** One exported function, its props named after the Figma properties, in `app/src/ui/` if more than one screen uses
+   it; the screen draws it with that function, never with its own copy of the markup (a part placed on a long page gets x and y, and
+   draws its layers in its own frame). Its styles in the feature's stylesheet, scoped to the screen's class, not to a wrapper only the
+   screen has, so the story draws it the same; its colours the palette's (`var(--p-…)`), its sizes in Figma pixels with `--u`.
 4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
    `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
    and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`); a cash-out
@@ -123,6 +125,6 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - [ ] Properties, not a variant per state; small nested components for small parts that vary
 - [ ] The screens built from instances, three states for progress
 - [ ] Pictures for illustrations, no baked corners, nothing added that is not in the design
-- [ ] A Storybook page: title the Figma name, controls the Figma properties
+- [ ] A Storybook page: title the Figma name, controls the Figma properties, drawn by the function the screen uses
 - [ ] The component in `snapshot.json` with its `code` line
 - [ ] `figma_home_sync.py check` and `build.py --check` pass, the Storybook builds

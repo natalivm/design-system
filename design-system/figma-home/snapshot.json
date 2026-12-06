@@ -425,7 +425,7 @@
     },
     "Leaderboard/Timer": {
       "id": "31669:3343", "size": [321, 87],
-      "code": ".ld-timer in Leaders() (app/src/screens/leaders.js), ClockIcon from app/src/ui/screen-head.js; app/leaders.css (var(--p-blue-550)); the time counts down from START.tournament in app/src/core/clock.js",
+      "code": "Timer({time}) in app/src/screens/leaders.js, on the Band; ClockIcon from app/src/ui/screen-head.js; .ld-timer in app/leaders.css (var(--p-blue-550)); the time counts down from START.tournament in app/src/core/clock.js",
       "props": {"Time": "22:15:22"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7480", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 82.19747924804688, "box": [0, 0, 321, 87]},
@@ -436,7 +436,7 @@
     },
     "Leaderboard/Medals": {
       "id": "31669:3575", "size": [321, 87],
-      "code": ".ld-medals in Leaders() (app/src/screens/leaders.js); app/leaders.css (var(--p-grey-50), var(--p-navy-350)); art app/assets/leaders/medal.webp",
+      "code": "Medals({medals}) in app/src/screens/leaders.js; .ld-medals in app/leaders.css (var(--p-grey-50), var(--p-navy-350)); art app/assets/leaders/medal.webp",
       "props": {"Medals": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 321, 87]},
@@ -445,7 +445,7 @@
     },
     "Events/Month row": {
       "id": "31669:3776", "size": [1038, 105],
-      "code": "Row() in app/src/screens/events.js; .ev-row in app/events.css; calendar app/assets/events/calendar.png",
+      "code": "MonthRow({month, when, clock}) in app/src/screens/events.js (when: words, or words and a Countdown; tick for a countdown); .ev-row in app/events.css; calendar app/assets/events/calendar.png",
       "props": {"Month": "August", "When": "Starts in 22:30:00", "Clock": false},
       "layers": [
         {"k": "text", "name": "month", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [86, 13, 167, 60]},
@@ -454,7 +454,7 @@
     },
     "Leaderboard/Row / Kind=Gold": {
       "id": "31670:2718", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind gold); .ld-row.gold in app/leaders.css (var(--p-yellow-200), var(--p-yellow-100)); crown app/assets/leaders/crown-*.webp",
+      "code": "Row({kind: \"gold\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.gold in app/leaders.css (var(--p-yellow-200), var(--p-yellow-100)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:yellow/200 #ffcb10", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:yellow/200 #ffcb10 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -466,7 +466,7 @@
     },
     "Leaderboard/Row / Kind=Silver": {
       "id": "31670:2832", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind silver); .ld-row.silver in app/leaders.css (var(--p-cyan-200), var(--p-cyan-200)); crown app/assets/leaders/crown-*.webp",
+      "code": "Row({kind: \"silver\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.silver in app/leaders.css (var(--p-cyan-200), var(--p-cyan-200)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:cyan/200 #bce8e7", "stroke": "GLINEAR[var:cyan/200 #bce8e7 0, var:cyan/350 #08d8fd 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -478,7 +478,7 @@
     },
     "Leaderboard/Row / Kind=Bronze": {
       "id": "31670:2946", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind bronze); .ld-row.bronze in app/leaders.css (var(--p-amber-200), var(--p-yellow-200)); crown app/assets/leaders/crown-*.webp",
+      "code": "Row({kind: \"bronze\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.bronze in app/leaders.css (var(--p-amber-200), var(--p-yellow-200)); crown app/assets/leaders/crown-*.webp",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:amber/200 #faa83e", "stroke": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -490,7 +490,7 @@
     },
     "Leaderboard/Row / Kind=Plain": {
       "id": "31670:3060", "size": [1018, 219],
-      "code": "Row() in app/src/screens/leaders.js (kind plain); .ld-row.plain in app/leaders.css (var(--p-grey-50), var(--p-blue-100)); star app/assets/leaders/rank-star.svg",
+      "code": "Row({kind: \"plain\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.plain in app/leaders.css (var(--p-grey-50), var(--p-blue-100)); star app/assets/leaders/rank-star.svg",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 46, "box": [0, 0, 1018, 219]},
@@ -503,7 +503,7 @@
     },
     "Leaderboard/Row / Kind=You": {
       "id": "31670:3166", "size": [1052, 226],
-      "code": "Row() in app/src/screens/leaders.js (kind you); .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
+      "code": "Row({kind: \"you\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:green/300 #77c826", "stroke": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
@@ -517,7 +517,7 @@
     },
     "Events/Card / Month=August": {
       "id": "31714:4439", "size": [1038, 520],
-      "code": "August() in app/src/screens/events.js: Row and the Treasure Trove card (.ev-art.aug), which opens screens/trove.js (#/events/trove); counts down from START.event in app/src/core/clock.js; the Home event banner's art (app/assets/home/banner-bg.webp, banner-box.webp; the box hops, .box-hop in app/trove.css) and its emerald bar (Trove/Emerald bar)",
+      "code": "August() in app/src/screens/events.js, drawn by EventCard({month: \"August\"}): MonthRow and the Treasure Trove card (.ev-art.aug), which opens /events/trove: the Home event banner's pictures, the hopping box (.box-hop) and EmeraldBar (app/src/ui/emerald-bar.js)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
@@ -536,7 +536,7 @@
     },
     "Events/Card / Month=July": {
       "id": "31714:4460", "size": [1038, 520],
-      "code": "July() in app/src/screens/events.js; .ev-art.jul, .ev-pill (var(--p-pink-500)) in app/events.css; art app/assets/events/jul-title.webp, jul-tickets.webp; counts down from START.july",
+      "code": "July() in app/src/screens/events.js, drawn by EventCard({month: \"July\"}): MonthRow with the clock; .ev-art.jul, .ev-pill (var(--p-pink-500)), .ev-x2 in app/events.css; tickets app/assets/events/jul-tickets.webp",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
@@ -555,7 +555,7 @@
     },
     "Events/Card / Month=June": {
       "id": "31714:4483", "size": [1038, 520],
-      "code": "June() in app/src/screens/events.js; .ev-art.soon in app/events.css (var(--p-blue-300)); hourglass app/assets/events/hourglass.svg",
+      "code": "June() in app/src/screens/events.js, drawn by EventCard({month: \"June\"}); .ev-art.soon in app/events.css (var(--p-blue-300)); hourglass app/assets/events/hourglass.svg",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/300 #a5b1cc", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
@@ -570,7 +570,7 @@
     },
     "Trove/Header": {
       "id": "31712:2406", "size": [1080, 768],
-      "code": "the .tt-head in Trove(), app/src/screens/trove.js; app/trove.css (.tt-timer, .tt-track, .tt-fill, .tt-count); banner app/assets/trove/banner.webp; counts down from START.event",
+      "code": "Header({time, ends, count, fill}) in app/src/screens/trove.js (.tt-head); app/trove.css (.tt-timer, .tt-count); the bar is TroveBar (app/src/ui/emerald-bar.js); banner app/assets/trove/banner.webp; counts down from START.event",
       "props": {},
       "layers": [
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 550]},
@@ -596,7 +596,7 @@
     },
     "Trove/Emerald Box": {
       "id": "31712:2449", "size": [1080, 500],
-      "code": "Trove(): .tt-box, .tt-shadow, .tt-n, .tt-h, .tt-p, .tt-open in app/src/screens/trove.js and app/trove.css (the video mark app/assets/trove/video.svg)",
+      "code": "EmeraldBox({opened, onOpen}) in app/src/screens/trove.js: .tt-box, .tt-shadow, .tt-n, .tt-title, .tt-p, .tt-open in app/trove.css (the video mark app/assets/trove/video.svg)",
       "props": {},
       "layers": [
         {"k": "text", "name": "0/2", "chars": "0/2", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [169, 394, 109, 76]},
@@ -610,7 +610,7 @@
     },
     "Trove/Boost": {
       "id": "31712:2467", "size": [1080, 459],
-      "code": "Trove(): .tt-more and .tt-boost (crystal app/assets/trove/crystal.webp)",
+      "code": "Boost() in app/src/screens/trove.js: .tt-more and .tt-boost in app/trove.css (crystal app/assets/trove/crystal.webp)",
       "props": {},
       "layers": [
         {"k": "text", "name": "Play games to get more emeralds", "chars": "Play games to get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [89, 22, 902, 88]},
@@ -620,7 +620,7 @@
     },
     "Trove/See previous rewards": {
       "id": "31712:2478", "size": [784, 194],
-      "code": "Trove(): .tt-prev (app/assets/trove/rewards.webp, arrow.svg)",
+      "code": "PreviousRewards({onOpen}) in app/src/screens/trove.js: .tt-prev in app/trove.css (app/assets/trove/rewards.webp, arrow.svg)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7479", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 107, "box": [7, 20, 784, 153]},
@@ -630,7 +630,7 @@
     },
     "Trove/Game card / Speed=Hyper": {
       "id": "31712:2479", "size": [1006, 506],
-      "code": "GameCard() in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
+      "code": "GameCard({name, art, speed, logo}) in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
       "props": {"Logo": false},
       "layers": [
         {"k": "shape", "name": "Bar", "fill": "GLINEAR[var:navy/600 #0d1b3a 50, var:alpha/black 40% #000000@40 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 394, 1006, 112]},
@@ -640,7 +640,7 @@
     },
     "Trove/Game card / Speed=Fast": {
       "id": "31712:2497", "size": [1006, 506],
-      "code": "GameCard() in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
+      "code": "GameCard({name, art, speed, logo}) in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
       "props": {"Logo": false},
       "layers": [
         {"k": "shape", "name": "Bar", "fill": "GLINEAR[var:navy/600 #0d1b3a 50, var:alpha/black 40% #000000@40 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 394, 1006, 112]},
@@ -650,7 +650,7 @@
     },
     "Trove/Game card / Speed=Slow": {
       "id": "31712:2526", "size": [1006, 506],
-      "code": "GameCard() in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
+      "code": "GameCard({name, art, speed, logo}) in app/src/screens/trove.js (SPEED: hyper 3 emeralds, fast 2, slow 1); .tt-game, .tt-bar in app/trove.css; pictures are the Home's (GAMES in home-cards.js, app/assets/home/game-*.webp)",
       "props": {"Logo": false},
       "layers": [
         {"k": "shape", "name": "Bar", "fill": "GLINEAR[var:navy/600 #0d1b3a 50, var:alpha/black 40% #000000@40 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 394, 1006, 112]},
@@ -660,7 +660,7 @@
     },
     "Tasks/Task card / Reward=Coins, Bar=On, State=Play": {
       "id": "31713:2798", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
@@ -679,7 +679,7 @@
     },
     "Tasks/Task card / Reward=Coins, Bar=On, State=Done": {
       "id": "31713:2822", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
@@ -698,7 +698,7 @@
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Play": {
       "id": "31713:2846", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
@@ -715,7 +715,7 @@
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Done": {
       "id": "31713:2871", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
@@ -732,7 +732,7 @@
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Play": {
       "id": "31713:2896", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
@@ -747,7 +747,7 @@
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Done": {
       "id": "31713:2915", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 48, 445, 83]},
@@ -762,7 +762,7 @@
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Play": {
       "id": "31713:2934", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
@@ -775,7 +775,7 @@
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Done": {
       "id": "31713:2954", "size": [986, 306],
-      "code": "Card() in app/src/screens/tasks.js (State Done = progress.done); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
         {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/650 #1154d0", "box": [255, 76, 445, 83]},
@@ -788,7 +788,7 @@
     },
     "Tasks/Header": {
       "id": "31719:4127", "size": [1080, 551],
-      "code": "Tasks() in app/src/screens/tasks.js (Task 1-5 on = progress.dots(); Label 'All tasks done' at 5); .tk-pill, .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
+      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5); .tk-pill, .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
@@ -812,7 +812,7 @@
     },
     "Money Safe/Gem bar / Gems=5": {
       "id": "31719:4572", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 126, 66]},
@@ -823,7 +823,7 @@
     },
     "Money Safe/Gem bar / Gems=6": {
       "id": "31719:4581", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -834,7 +834,7 @@
     },
     "Money Safe/Gem bar / Gems=7": {
       "id": "31719:4590", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [26, 7.5, 123, 66]},
@@ -845,7 +845,7 @@
     },
     "Money Safe/Gem bar / Gems=8": {
       "id": "31719:4599", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 127, 66]},
@@ -856,7 +856,7 @@
     },
     "Money Safe/Gem bar / Gems=9": {
       "id": "31719:4608", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -867,7 +867,7 @@
     },
     "Money Safe/Gem bar / Gems=10": {
       "id": "31719:4617", "size": [600, 95],
-      "code": "Safe() in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-safe-track, .tk-safe-fill",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [11, 7.5, 152, 66]},
@@ -878,7 +878,7 @@
     },
     "Money Safe/Header": {
       "id": "31719:4627", "size": [1080, 551],
-      "code": "Safe() in app/src/screens/tasks.js (Label 'Safe is ready' at 10); the safe is cut out of the picture (assets/tasks/safe.webp, .tk-safe-pic: lands, then wiggles)",
+      "code": "SafeHeader({label, gems}) in app/src/screens/tasks.js (Label 'Safe is ready' at 10; GemBar inside); the safe is cut out of the picture (assets/tasks/safe.webp, .tk-safe-pic: lands, then wiggles)",
       "props": {"Label": "Open a safe "},
       "layers": [
         {"k": "shape", "name": "Rectangle 7396", "fill": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, -3, 1080, 456.3]},
@@ -1032,7 +1032,7 @@
     },
     "Tasks/Progress bar / Part=Track": {
       "id": "31753:3377", "size": [388, 33],
-      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450); placed by Card() in app/src/screens/tasks.js",
+      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/200 #b9b9b9", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 388, 33]}
@@ -1040,7 +1040,7 @@
     },
     "Tasks/Progress bar / Part=Fill": {
       "id": "31753:3378", "size": [204, 33],
-      "code": "the task card bar: .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450); placed by Card() in app/src/screens/tasks.js",
+      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/450 #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 204, 33]}
@@ -1048,7 +1048,7 @@
     },
     "Money Safe/Progress bar / Part=Track": {
       "id": "31753:3388", "size": [371, 51],
-      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100); placed by Safe() in app/src/screens/tasks.js",
+      "code": "the gem bar, in GemBar() (app/src/screens/tasks.js): .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:orange/800 #401d02", "stroke": "var:navy/600 #0d1b3a", "weight": 2, "radius": 45, "box": [0, 0, 371, 51]}
@@ -1056,7 +1056,7 @@
     },
     "Money Safe/Progress bar / Part=Fill": {
       "id": "31753:3389", "size": [209, 51],
-      "code": "the gem bar: .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100); placed by Safe() in app/src/screens/tasks.js",
+      "code": "the gem bar, in GemBar() (app/src/screens/tasks.js): .tk-safe-track (Track) and .tk-safe-fill (Fill) in app/tasks.css, colours var(--p-orange-800), var(--p-navy-600), var(--p-green-100)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 209, 51]}
@@ -1064,7 +1064,7 @@
     },
     "Trove/Progress bar / Part=Track": {
       "id": "31757:3377", "size": [767, 63],
-      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
+      "code": "TroveBar({part: \"Track\" | \"Fill\"}) in app/src/ui/emerald-bar.js: .tt-track and .tt-fill in app/trove.css, on the Trove header and in EmeraldBar (the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/700 #0a5345", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 767, 63]}
@@ -1072,7 +1072,7 @@
     },
     "Trove/Progress bar / Part=Fill": {
       "id": "31757:3378", "size": [375, 63],
-      "code": "the emerald bar: .tt-track and .tt-fill in app/trove.css (the Trove header), .emb-track and .emb-fill in app/trove.css (Trove/Emerald bar: the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
+      "code": "TroveBar({part: \"Track\" | \"Fill\"}) in app/src/ui/emerald-bar.js: .tt-track and .tt-fill in app/trove.css, on the Trove header and in EmeraldBar (the Home event banner and the Events August card); colours var(--p-teal-700), var(--p-cyan-150)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 375, 63]}
@@ -1080,7 +1080,7 @@
     },
     "Trove/Emerald bar": {
       "id": "31783:3197", "size": [486, 109],
-      "code": "EmeraldBar() in app/src/ui/emerald-bar.js (the Home event banner and the Events August card); .emb, .emb-track, .emb-fill, .emb-count in app/trove.css; colours var(--p-teal-700), var(--p-cyan-150); art app/assets/trove/emerald.webp",
+      "code": "EmeraldBar({x, y, count}) in app/src/ui/emerald-bar.js (the Home event banner and the Events August card), its bar TroveBar; .emb, .emb-count in app/trove.css",
       "props": {"Count": "1000 /  2000"},
       "layers": [
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [66, 24.8, 420, 59.5]},
@@ -1139,13 +1139,13 @@
     },
     "Onboarding/Hand": {
       "id": "31830:5473", "size": [257, 257],
-      "code": "the hand in Coach() in app/src/screens/onboarding-ui.js; .ob-hand in app/onboarding.css; app/assets/onboarding/hand.webp",
+      "code": "Hand({x, y}) in app/src/ui/onboarding-parts.js, shown by Coach(); .ob-hand in app/onboarding.css; app/assets/onboarding/hand.webp",
       "props": {},
       "layers": []
     },
     "Onboarding/Dim": {
       "id": "31830:5474", "size": [1074, 2394],
-      "code": ".ob-hole, .ob-block and .ob-wait (var(--p-alpha-black-90)) in app/onboarding.css",
+      "code": "Dim({x, y, w, h, shut}) in app/src/ui/onboarding-parts.js (.ob-hole, .ob-block), shown by Coach(); the waits are on the same dim (.ob-wait); var(--p-alpha-black-90) in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]}
@@ -1153,7 +1153,7 @@
     },
     "Onboarding/Task icon/Welcome": {
       "id": "31830:5475", "size": [187, 187],
-      "code": "ICON.pile in app/src/screens/onboarding-ui.js; .ob-icon.pile in app/onboarding.css; app/assets/onboarding/task-pile.webp",
+      "code": "TaskIcon({kind: \"pile\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/task-pile.webp, on .ob-icon.pile",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 38, "box": [0, 0, 187, 187]}
@@ -1161,13 +1161,13 @@
     },
     "Onboarding/Task icon/Domino": {
       "id": "31830:5477", "size": [187, 187],
-      "code": "ICON.domino in app/src/screens/onboarding-ui.js; app/assets/onboarding/game-domino.webp",
+      "code": "TaskIcon({kind: \"domino\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/game-domino.webp",
       "props": {},
       "layers": []
     },
     "Onboarding/Task icon/WaterSort": {
       "id": "31830:5479", "size": [187, 187],
-      "code": "ICON.watersort in app/src/screens/onboarding-ui.js; app/assets/onboarding/game-watersort.webp",
+      "code": "TaskIcon({kind: \"watersort\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/game-watersort.webp",
       "props": {},
       "layers": []
     },
@@ -1395,7 +1395,7 @@
     },
     "Onboarding/Coach line": {
       "id": "31833:5588", "size": [549, 66],
-      "code": "the line in Coach() in app/src/screens/onboarding-ui.js; .ob-line in app/onboarding.css; the words are coach in design-system/onboarding-flow.json",
+      "code": "CoachLine({line}) in app/src/ui/onboarding-parts.js, shown by Coach() in app/src/screens/onboarding-ui.js; .ob-line in app/onboarding.css; the words are coach in design-system/onboarding-flow.json (**words** are the accent)",
       "props": {"Accent": true, "Accent text": "Great job!", "Line": "Now Task 2"},
       "layers": [
         {"k": "text", "name": "Accent", "chars": "Great job!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/150 #78f293", "box": [0, 0, 255, 66]},
@@ -1404,7 +1404,7 @@
     },
     "Onboarding/Intro line": {
       "id": "31833:5591", "size": [680, 152],
-      "code": "the line in Coach() during the 1, 2, 3 in app/src/screens/onboarding-ui.js; .ob-line.intro in app/onboarding.css",
+      "code": "CoachLine({line, intro: true}) in app/src/ui/onboarding-parts.js, during the 1, 2, 3 in Coach(); .ob-line.intro in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Line", "chars": "Complete your TASKS to earn BIG!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "mixed", "box": [0, 0, 680, 152]}
@@ -1600,7 +1600,7 @@
     },
     "Roulette/Dim": {
       "id": "31951:647", "size": [1080, 2400],
-      "code": ".rl-dim in app/roulette.css (RouletteLayer in app/src/screens/roulette-ui.js)",
+      "code": "Dim() in app/src/screens/roulette-parts.js (.rl-dim in app/roulette.css), under the wheel in RouletteLayer()",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]}

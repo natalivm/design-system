@@ -6,9 +6,10 @@ export default {
   title: "Onboarding/Coins",
   parameters: {
     ...docs(
-      "Coins, in one format everywhere: the number (Plus Jakarta Sans Bold 60, navy), then the Home's coin, 24 apart. On a task row " +
-        "and on Mission complete's pill.",
-      "Onboarding/Coins",
+      "Coins, in one format everywhere: the number (Plus Jakarta Sans Bold 60, navy), then the Home's coin (Onboarding/Coin, a picture), " +
+        "24 apart. On a task row and on Mission complete's pill. A claim flies coins from there to the balance (Onboarding/Flying coins): " +
+        "the app flies its own, as every claim on the Home does.",
+      ["Onboarding/Coins", "Onboarding/Coin", "Onboarding/Flying coins"],
     ),
     stage: { w: 300, h: 135 },
   },

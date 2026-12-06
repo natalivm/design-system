@@ -12,6 +12,7 @@
      Button    Spin it! (Video: the video icon; Free: the ribbon; Spinning: grey, it does not answer; Clock: no spins left, the time
                until the next round, and it does not answer)
      Footer    SPINS AVAILABLE, the Button and Close x
+     Dim       the dim over the Home behind it (alpha/black 75%)
 
    They are in the Home's own system (home.css): Figma pixels times --u, placed with the numbers Figma gives (--x --y --w --h --fs on .f and
    .t), the type scale, and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/roulette.css. The coin and the
@@ -62,6 +63,9 @@ export function Section({ prize = "coins", amount = "250", colour = "green", win
 }
 
 /** Roulette/Hub: the star in the middle (a picture) */
+/** the dim over the Home behind the Cash Roulette (Figma "Roulette/Dim", palette alpha/black 75%) */
+export const Dim = () => html`<div class="rl-dim"></div>`;
+
 export const Hub = () => html`<img class="rl-hub" src=${R("hub.webp")} alt="" />`;
 
 /* ---------- Roulette/Wheel: the disc that turns ----------

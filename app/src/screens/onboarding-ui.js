@@ -10,13 +10,13 @@
    Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json,
    shared with the native app); this file is how it looks. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { onboarding, hooks, MISSIONS, rich } from "../core/onboarding.js";
+import { onboarding, hooks, MISSIONS } from "../core/onboarding.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hms, Countdown as CountdownText } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
-import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine } from "../ui/onboarding-parts.js";
+import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, TaskIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
@@ -26,8 +26,6 @@ hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
 
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-/** a flow string as markup: **words** are the accent (the coach lines' green) */
-const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
 
 export function useOnboarding() {
   useStore(onboarding);
@@ -52,12 +50,6 @@ export function TasksCard({ s }) {
   </${Card}>`;
 }
 
-const ICON = {
-  pile: html`<span class="f ob-icon pile" style=${at(30, 125, 187, 187)}><img class="f" style=${at(-18, 43, 219, 170)} src=${A("task-pile.webp")} alt="" /></span>`,
-  domino: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-domino.webp")} alt="" />`,
-  watersort: html`<img class="f ob-icon" style=${at(30, 125, 187, 187)} src=${A("game-watersort.webp")} alt="" />`,
-};
-
 /** one task: its icon, what to do, the coins and the button; Claimed! (green, with a pop) once it is claimed */
 function TaskRow({ s, i }) {
   // the button names the task (Task 2, blue) while it comes in and while its coins fly; otherwise GO!, or Claim! once it is played
@@ -69,7 +61,7 @@ function TaskRow({ s, i }) {
   return html`<div class=${"ob-row " + st}>
     <span class="f ob-panel" style=${at(14, 112, 1009, 215)}></span>
     <span class="ob-in">
-      ${ICON[m.icon]}
+      <${TaskIcon} kind=${m.icon} />
       <span class="t ob-what" style=${at(258, 141, null, null, 48)}>${m.title}</span>
       ${m.game && html`<span class="t ob-game" style=${at(258, 215, null, null, 42)}>in ${m.game}</span>`}
       <${Coins} x=${717} y=${121} n=${m.coins} flyId=${"task" + i} />
@@ -191,16 +183,10 @@ function Coach({ s, scroller }) {
   }, [s.t, s.step]);
   if (!g) return null;
   const line = intro ? FLOW.coach.intro : s.t === 0 ? FLOW.coach.first : fill(FLOW.coach.next, { n: s.t + 1 });
-  const hole = `left:calc(${g.x} * var(--u));top:calc(${g.y} * var(--u));width:calc(${g.w} * var(--u));height:calc(${g.h} * var(--u))`;
-  const block = (x, y, w, h) => html`<div class="ob-block" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`}></div>`;
   return html`<${Fragment}>
-    <div class=${"ob-hole" + (intro ? " shut" : "")} style=${hole}></div>
-    ${intro ? html`<div class="ob-block all"></div>` : html`<${Fragment}>
-      ${block(0, 0, 1074, g.y)}${block(0, g.y + g.h, 1074, g.H - g.y - g.h)}${block(0, g.y, g.x, g.h)}${block(g.x + g.w, g.y, 1074 - g.x - g.w, g.h)}
-    </${Fragment}>`}
-    <p class=${"ob-line" + (intro ? " intro" : "")} style=${`top:calc(${g.y - (intro ? 70 : 53)} * var(--u))`} role="status" key=${line}>${say(line)}</p>
-    ${intro ? html`<${IntroCard} x=${g.x + 3} y=${g.y - 17} dots=${s.dots} />`
-      : html`<img class="ob-hand" style=${`left:calc(${g.bx + 68} * var(--u));top:calc(${g.by + 63} * var(--u))`} src=${A("hand.webp")} alt="" />`}
+    <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} shut=${intro} />
+    <${CoachLine} key=${line} line=${line} intro=${intro} top=${g.y - (intro ? 70 : 53)} />
+    ${intro ? html`<${IntroCard} x=${g.x + 3} y=${g.y - 17} dots=${s.dots} />` : html`<${Hand} x=${g.bx + 68} y=${g.by + 63} />`}
   </${Fragment}>`;
 }
 
