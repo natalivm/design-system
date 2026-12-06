@@ -62,11 +62,6 @@
 .hm-banner .hm-more { -webkit-text-stroke: calc(4 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
 /* the box's shadow on the grass: Figma's ellipse, alpha/black 50% at half opacity, blurred */
 .hm-box-shadow { border-radius: 50%; background: var(--p-alpha-black-50); opacity: .5; filter: blur(calc(2 * var(--u))); }
-/* the Tap bubble (Home/Tap bubble): white, tilted, with its soft shadow; it nudges every few seconds, as if tapped. None with reduced motion */
-.hm-tap { pointer-events: none; transform-origin: 62% 90%; animation: hm-tap 3s ease-in-out 1s infinite; }
-.hm-tap svg { overflow: visible; fill: var(--p-white); filter: drop-shadow(0 calc(2 * var(--u)) calc(1 * var(--u)) var(--p-alpha-black-25)); }
-.hm-tap .t { font-weight: 700; color: var(--p-teal-700); transform-origin: 0 0; transform: rotate(7.875deg); }
-@keyframes hm-tap { 0%, 70%, 100% { transform: none; } 76% { transform: scale(.9); } 84% { transform: scale(1.06); } 92% { transform: scale(.98); } }
 
 /* the Streak and Double your coins, side by side under the banner */
 .hm-row { width: calc(1032 * var(--u)); height: calc(255 * var(--u)); margin-top: calc(16 * var(--u)); }
@@ -95,7 +90,7 @@
 .hm-we.full .hm-gift { animation-duration: 1.6s; }
 @keyframes hm-gift { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-6deg) scale(1.03); } 88% { transform: rotate(5deg) scale(1.03); } 92% { transform: rotate(-3deg); } 96% { transform: rotate(2deg); } }
 .hm-we + .hm-mis { margin-top: calc(64 * var(--u)); }
-@media (prefers-reduced-motion: reduce) { .hm-tap, .hm-gift { animation: none; } .hm-we-bar.done { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hm-gift { animation: none; } .hm-we-bar.done { transition: none; } }
 
 /* the three tiles: Tasks, Money Safe, Roulette */
 .hm-mis { width: calc(1038 * var(--u)); height: calc(474 * var(--u)); }

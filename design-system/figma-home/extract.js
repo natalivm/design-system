@@ -1,13 +1,13 @@
 /* Read-only. Paste into a use_figma call (file xx3Wl01iiG5MWSoqtC0vz8) to read the Home, Events, Leaderboard, Treasure Trove, Tasks and
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
-   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components",
-   "Onboarding components" on the page PAGE, and "Roulette components" on the page "Home - Roulette" (each section is read on its own
-   page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
+   SECTIONS are "Home components", "Events and Leaderboard components" and "Events, Treasure Trove, Tasks and Money Safe components"
+   on the page PAGE, "Onboarding components" on the page "Home - Onboarding", "Roulette components" on the page "Home - Roulette" and
+   "Referral components" on the page "Engage · Referral flow" (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
    Tasks/Task card, Money Safe/Gem bar, Onboarding/Boost card) is read variant by variant, as "<set> / <variant>". The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '31830:5441', '31950:617'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '31830:5441', '31950:617', '31445:911'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);
@@ -61,6 +61,8 @@ const read = (comp, name, defs) => {
     if (n.type === 'TEXT') {
       let font = 'mixed', size = 'mixed';
       try { if (n.fontName !== figma.mixed) font = n.fontName.family + ' ' + n.fontName.style; if (n.fontSize !== figma.mixed) size = n.fontSize; } catch (e) {}
+      // a text in more than one style (a bold run in a Medium 42 sentence): its styles, in order, joined by " + "
+      if (font === 'mixed') try { font = [...new Set(n.getStyledTextSegments(['fontName']).map(s => s.fontName.family + ' ' + s.fontName.style))].join(' + '); } catch (e) {}
       layers.push({ k: 'text', name: n.name, chars: n.characters, font, size, fill: paints(n, 'fills'), box: g });
     } else if (n.type === 'INSTANCE') {
       let main = ''; try { main = (n.mainComponent && n.mainComponent.name) || ''; } catch (e) {}

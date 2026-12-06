@@ -38,8 +38,8 @@ import { FLOW } from "../core/onboarding-flow.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
 
 // the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit; and the Home's own states: Convert
-// sooner with its boosts or gone (the two Figma frames), Watch & Earn empty, as designed and full (three states of progress), and the
-// Tap bubble on the banner. main.js calls it once.
+// sooner with its boosts or gone (the two Figma frames) and Watch & Earn empty, as designed and full (three states of progress). main.js
+// calls it once.
 export function homeFeature(nav) {
   const group = () => {
     debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
@@ -51,8 +51,6 @@ export function homeFeature(nav) {
       { label: "None left (no strip)", pick: st.boosts === 0, run: () => home.setBoosts(0) }] });
     debug.set("home-watch", { title: "Watch & Earn", scope: ["/"], items: [0, 6, VIDEOS].map((n) => (
       { label: `${n}/${VIDEOS}`, pick: st.watched === n, run: () => home.setWatched(n) })) });
-    debug.set("home-tap", { title: "Event banner", scope: ["/"], items: [
-      { label: "Tap bubble", pick: home.tap, run: () => home.setTap(!home.tap) }] });
   };
   group();
   player.subscribe(group);
@@ -112,7 +110,7 @@ export function Home({ nav }) {
 
     <div class="hm-scroll" ref=${scroller}>
       ${week && hs.boosts > 0 && html`<${ConvertSooner} boosts=${hs.boosts} busy=${!!hs.ad} onBoost=${() => home.boost()} />`}
-      <${Banner} tap=${home.tap} onOpen=${() => { home.sawTrove(); nav.go("/trove"); }} />
+      <${Banner} onOpen=${() => nav.go("/trove")} />
       <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
       <${InviteBanner} nav=${nav} />
       ${week ? html`<section class="hm-sec ob-sec" aria-label="2x coins: it's on"><${BoostCard} size="thin" /></section>` : html`<${MissionCard} />`}

@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the Cash Roulette on its own page, "Home - Roulette") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
@@ -24,7 +24,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Small nested components** for what varies in a small part of a big one, exposed on the instance (`Money Safe/Gem bar` inside
   `Money Safe/Header`), so the big component is not copied once per state.
 - **A progress bar** is one component per feature (`Tasks/Progress bar`, `Money Safe/Progress bar`, `Home/Progress bar`,
-  `Trove/Progress bar`, `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
+  `Trove/Progress bar`, `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`, `Referral/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
   length and a Fill resized to the progress; never recolour an instance (an override stops it following).
 - **Shared things are one component.** The event's emerald bar is `Trove/Emerald bar`, used by the Home event banner and the Events
   August card; the tab bar is one set for the Home, Events and the Leaderboard.
@@ -68,7 +68,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **A smaller copy keeps its style:** an instance drawn smaller has its shapes scaled and its words on a smaller style of the scale
   (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/48`, the size nearest its scaled 49), never a scaled text off the scale.
 - **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
-  393-point screens (cash out, referral) the type tokens of `design-system/tokens.json`, each naming its style.
+  393-point screens (the cash out) the type tokens of `design-system/tokens.json`, each naming its style.
 - Every time a feature is added or changed, unify its type, in Figma and in the app. `python3 tools/figma_home_sync.py check` fails on
   a size off its weight's scale.
 

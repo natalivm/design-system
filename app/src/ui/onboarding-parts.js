@@ -1,5 +1,5 @@
 /* The onboarding's parts, drawn once and used wherever they appear (screens/onboarding-ui.js puts them together; the Storybook shows each).
-   Each is a Figma component in the section "Onboarding components" (page "Home · Components and screen"), with the same properties:
+   Each is a Figma component in the section "Onboarding components" (page "Home - Onboarding"), with the same properties:
    Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount), Pill (Show time, Time), Starburst (Kind,
    Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close) and WaitLine (Line). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
    and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
