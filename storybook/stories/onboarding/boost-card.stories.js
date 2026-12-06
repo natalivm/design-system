@@ -10,8 +10,8 @@ export default {
       "pressed). With no video ready the offer cannot be taken: the no-wifi sign is where the fox and the starburst were (Art off, No " +
       "video on) and a white line says why. Once taken, It’s ON with the boost's clock. When the Home is scrolled down the card folds " +
       "into the thin bar (Size=Thin) and opens again at the top: It’s ON on a smaller starburst with the clock in white, or the offer " +
-      "with no video, the no-wifi sign, the line and Connecting… (the offer with a video does not fold). A player of a week has the " +
-      "boost on from the start, with its live clock: the full card at the top of the Home, the thin bar when the Home is scrolled down.",
+      "with no video, the no-wifi sign, the line and Connecting… (the offer with a video does not fold). It is the onboarding's only: " +
+      "a player of a week has no 2x coins.",
     "Onboarding/Boost card",
   ),
   argTypes: {
@@ -32,9 +32,3 @@ export const NoVideo = { name: "Offer, no video", args: { video: false } };
 export const NoVideoFolded = { name: "Offer, no video, folded (Thin)", args: { video: false, size: "thin" } };
 export const On = { name: "It’s ON", args: { card: "on", left: 899 } };
 export const Folded = { name: "It’s ON, folded (Thin)", args: { card: "on", size: "thin", left: 754 } };
-/** a player of a week's boost, as the Home draws it: the full card with the live clock (scrolling the Home folds it, see Folded) */
-export const Home = {
-  name: "On the Home (a player of a week)",
-  argTypes: { size: { table: { disable: true } }, card: { table: { disable: true } }, video: { table: { disable: true } }, left: { table: { disable: true } } },
-  render: () => html`<section class="hm-sec ob-sec"><${BoostCard} home /></section>`,
-};

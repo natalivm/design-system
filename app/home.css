@@ -71,7 +71,7 @@
 .hm-dc-track { border-radius: calc(30 * var(--u)); background: var(--p-blue-500); }
 .hm-dc-fill { border-radius: calc(30 * var(--u)); background: var(--p-green-200); }
 
-/* the onboarding's card, or a player of a week's 2x coins (Onboarding/Boost card), under the Streak and Double your coins */
+/* the onboarding's card (its tasks, then its 2x coins, Onboarding/Boost card), under the Streak and Double your coins */
 .hm-row + .ob-sec { margin-top: calc(22 * var(--u)); }
 
 /* Watch & Earn: the title, the ten pills, the count and what is left, the giftbox and Go! */

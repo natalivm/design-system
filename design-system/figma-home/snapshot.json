@@ -1360,7 +1360,7 @@
     },
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js (BoostOffer(): the offer and It’s ON, from the onboarding's state, and a player of a week's boost on the Home, BoostCard home, at the top of the Home as in the frame Home screen; folded, while the Home is scrolled down, it is Size=Thin); .ob-card.boost, .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, and the line (Message) in white",
+      "code": "BoostCard() in app/src/screens/onboarding-ui.js (the offer and It’s ON, from the onboarding's state; folded, while the Home is scrolled down, it is Size=Thin; the onboarding's only, a player of a week has no 2x coins); .ob-card.boost, .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, and the line (Message) in white",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
@@ -1382,7 +1382,7 @@
     },
     "Onboarding/Boost card / Size=Thin": {
       "id": "32002:9373", "size": [1038, 121],
-      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostOffer() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv), for the onboarding and for a player of a week's boost on the Home (BoostCard home, app/src/screens/home.js). .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 48 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left, or for a player of a week START.boost in app/src/core/clock.js); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
+      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostCard() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv). .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 48 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 121]},
