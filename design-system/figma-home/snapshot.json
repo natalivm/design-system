@@ -2396,7 +2396,7 @@
       "code": "Back() in app/src/screens/referral-ui.js; .rf-back in app/referral.css (the arrow is BackIcon, app/src/ui/kit.js)",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000", "stroke": "", "weight": 0, "radius": 0, "box": [11, 11, 98.9, 98.9]},
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 0, "box": [11, 11, 98.9, 98.9]},
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [48.5, 44.4, 16, 32.1]}
       ]
     },
@@ -2818,7 +2818,7 @@
       "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
       "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff@40", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
         {"k": "text", "name": "Eyebrow", "chars": "Invite a friend, get", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 33, 316, 45]},
         {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [55, 83.5, 196, 126]},
         {"k": "text", "name": "Per friend", "chars": "PER\nFRIEND", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [272.9, 101.5, 130, 90]},
@@ -2830,7 +2830,7 @@
       "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
       "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff@40", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
         {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [55, 71.5, 492, 76]},
         {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 152.9, 522.1, 90]}
       ]
@@ -2908,7 +2908,7 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1080, 1178.7]},
-        {"k": "shape", "name": "Grabber", "fill": "var:alpha/navy-350 15% #053183", "stroke": "", "weight": 0, "radius": 8.244275093078613, "box": [485, 27.5, 109.9, 13.7]},
+        {"k": "shape", "name": "Grabber", "fill": "var:alpha/navy-350 15% #053183@15", "stroke": "", "weight": 0, "radius": 8.244275093078613, "box": [485, 27.5, 109.9, 13.7]},
         {"k": "text", "name": "Title", "chars": "Share your code", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [44, 79.7, 992.1, 76]},
         {"k": "text", "name": "Title", "chars": "BestPlay invite", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [87.9, 227.1, 258, 45]},
         {"k": "text", "name": "Text", "chars": "Join me on BestPlay with my code 7K2Q-X9PM and get 200K coins to start!\nhttps://bestplay.onelink.me/IZ8a/7K2Q-X9PM", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "mixed", "box": [87.9, 283.1, 904.1, 212]},
