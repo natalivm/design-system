@@ -242,8 +242,9 @@ export function pageRows(qualified) {
   const block = HEAD, box = HEAD + (qualified ? BLOCK : 0) + 40, strip = box + 500, games = strip + STRIP, prev = games + GAMES_H;
   return { block, box, strip, games, prev, end: prev + PREV };
 }
-// how many emeralds fly to the bar when the player is back from a game, by what it gave (core/trove.js GAIN)
-const flying = (gain) => (gain >= 750 ? 9 : gain >= 330 ? 6 : 4);
+// how many emeralds fly to the bar when the player is back from a game or a box, by what it gave (core/trove.js GAIN, BOX_GAIN): a
+// shower of them, more the more it gave
+const flying = (gain) => (gain >= 750 ? 24 : gain >= 330 ? 18 : 12);
 
 // a number counting from one value to another, easing out, then done(); go: the page is in place (until then it shows where it starts).
 // At once with reduced motion.
