@@ -18,6 +18,7 @@ import "../../app/onboarding.css";
 import "../../app/cashout.css";
 import "../../app/referral.css";
 import "../../app/roulette.css";
+import "../../app/help.css";
 import "./storybook.css";
 
 const WIDTH = { phone: 412, half: 537, figma: 1074 };
@@ -63,6 +64,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "Roulette", "Referral", "Cash out"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "Roulette", "Referral", "Cash out", "Help"] },
   },
 };
