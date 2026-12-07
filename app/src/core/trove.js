@@ -11,8 +11,8 @@
        value in its small decimals (the page calls settle() when it is there). Crossing 2000 puts up You are in (popup "in").
      - coming to the page from elsewhere (enter()), the share counts down from what the player last saw (seen) to what it is now: others
        collected meanwhile (trend "down": Your share is dropping, with the nudge to play).
-     - on the Home, a reminder (remind, set when the run starts and after every game): Get More (popup "more") before 2000, Keep Going
-       ("going") after. Keep Playing opens the Trove page.
+     - on the Home, a reminder (remind, set after every game, and at the start of a run met in the middle, the debug menu's): Get More
+       (popup "more") before 2000, Keep Going ("going") after. Keep Playing opens the Trove page.
      - the event ends (end(): the debug menu, or the story): on the Home, You won ("won") with the prize, what the player collected, their
        share and what all players collected; or, not qualified, Oh no ("missed", Okay; "notify" with notifications off, Notify me!).
        Claim! (claim()) shows the prize over the Home and flies it to Cash out (the popups' layer calls claimed() when it has landed; the
@@ -50,10 +50,11 @@ export const WINNERS = [
   ["Isabelle M", 550000], ["Lulu K", 481250], ["Olivero S", 440000], ["Mimi R", 412500], ["Noah P", 385000], ["Ava T", 357500],
 ].map(([name, mine], i) => ({ rank: i + 1, name, mine, prize: Math.round(PRIZE * mine / END_TOTAL * 100) / 100 }));
 
-// where the debug menu starts it (the Figma frames), each a player in the middle of the event
+// where the debug menu starts it (the Figma frames): the event from its start, the first (where the app and the website's flow start), then
+// a player in the middle of it
 export const SCENARIOS = {
+  none: { name: "From the start · 0/2000", mine: 0, remind: false },
   almost: { name: "Almost qualified · 1250/2000", mine: 1250 },
-  none: { name: "None collected · 0/2000", mine: 0, remind: false },
   qualified: { name: "Qualified · 2750", mine: 2750, games: 2 },
   won: { name: "Event over · won", mine: 3080, over: true },
   missed: { name: "Event over · missed", mine: 1250, over: true },
@@ -61,7 +62,7 @@ export const SCENARIOS = {
 
 const store = createStore(), emit = () => store.emit();
 let S = null;
-S = fresh("almost", false);
+S = fresh("none", false);
 
 function fresh(scenario, on) {
   const sc = SCENARIOS[scenario];
@@ -111,13 +112,13 @@ export const trove = {
   get previous() { return S.previous || SAMPLE; },
 
   /** a scenario of the debug menu (SCENARIOS), live */
-  start(scenario = "almost") { if (!SCENARIOS[scenario]) throw new Error(scenario); S = fresh(scenario, true); emit(); },
+  start(scenario = "none") { if (!SCENARIOS[scenario]) throw new Error(scenario); S = fresh(scenario, true); emit(); },
   /** one state of the flow as it is drawn, for the website (embed's show): a scenario with some of its fields set */
   pose(scenario, fields) { S = fresh(scenario, true); Object.assign(S, fields); emit(); },
-  /** a new player: the event as it is for one (live for a player of a week) */
-  reset(on) { S = fresh("almost", on); emit(); },
+  /** a new player: the event as it is for one (live for a player of a week), from its start */
+  reset(on) { S = fresh("none", on); emit(); },
   /** the event stops being live (another flow on the website, a first-time player) */
-  stop() { if (S.on || S.popup) { S = fresh("almost", false); emit(); } },
+  stop() { if (S.on || S.popup) { S = fresh("none", false); emit(); } },
 
   /** the page comes in: count from the share the player last saw to what it is now (called while the page draws, so it is told just
       after) */

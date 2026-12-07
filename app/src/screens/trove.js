@@ -277,11 +277,8 @@ export function troveFeature(nav) {
     setTimeout(off, 2000);
   };
   const toTrove = () => { if (PAGE.includes(pattern())) return; if (pattern() !== "/") nav.home(); when(() => pattern() === "/", () => nav.go("/trove")); };
-  const start = (id) => {
-    trove.start(id);
-    const sc = SCENARIOS[id];
-    if (sc.remind === false && !sc.over) toTrove(); else nav.home();
-  };
+  // a scenario starts on the Home: the event's banner (from the start), its reminder (in the middle) or its result (over)
+  const start = (id) => { trove.start(id); nav.home(); };
   const end = () => { nav.home(); when(() => pattern() === "/", () => trove.end()); };
   const ACT = {
     play: { label: "Play Domino Legends", run: () => { toTrove(); when(() => PAGE.includes(pattern()), () => setTimeout(() => trove.play("Domino Legends", "hyper", 0), 500)); } },
@@ -344,7 +341,7 @@ export function troveFeature(nav) {
   return {
     id: "trove", name: "Treasure Trove",
     machine: {
-      start: (id = "almost") => { if (!SCENARIOS[id]) throw new Error(id); start(id); },
+      start: (id = "none") => { if (!SCENARIOS[id]) throw new Error(id); start(id); },
       show: (id) => { if (!SHOW[id]) return false; SHOW[id](); return true; },
       stateId,
       subscribe: (f) => { const a = trove.subscribe(f), b = nav.subscribe(f); return () => { a(); b(); }; },
@@ -357,16 +354,19 @@ export function troveFeature(nav) {
 
 /* ---------- Play: the story, tapped through ----------
    What a player would tap now, for the website's web-app page (core/embed.js; tools/src/kit.js taps it): a control, null to wait, or
-   "done". From the scenario it starts at, with the same buttons as someone playing by hand: Get More on the Home, Keep Playing, the
-   share dropping on the page, a game (Domino Legends, the hyper one) until the player has 2000 and one game more (You're in on the way),
-   back to the Home, Keep Going (its X), then the event ends (nobody taps that: Play makes it happen after a pause), You won and Claim!
-   (the prize flies to Cash out), or Oh no and Okay. Then the next event: the banner, See previous rewards, the winners. */
+   "done". From the scenario it starts at, with the same buttons as someone playing by hand. From the start: the Home's event banner, the
+   page with no share yet, a game (Domino Legends, the hyper one) and its emeralds, back to the Home where Get More is up, Keep Playing,
+   the share dropping on the page, games until the player has 2000 and one game more (You're in on the way), back to the Home, Keep Going
+   (its X), then the event ends (nobody taps that: Play makes it happen after a pause), You won and Claim! (the prize flies to Cash out),
+   or Oh no and Okay. Then the next event: the banner, See previous rewards, the winners. Met in the middle (almost), it starts at Get
+   More. */
 function troveStory(nav, end) {
   const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
   const pattern = () => (nav.route && nav.route.pattern) || "";
   const run = trove.state.run;
   const waits = {};
+  let away = false;   // from the start: once, after the first game, back to the Home (Get More), so the share has dropped on return
   // true once ms have passed since this wait (by its name) began
   const after = (name, ms) => { const now = Date.now(); waits[name] = waits[name] || now; return now - waits[name] >= ms; };
   return () => {
@@ -385,7 +385,10 @@ function troveStory(nav, end) {
     }
     // collect: until 2000, and one game more
     if (s.mine < GOAL + GAIN.hyper) {
-      if (page) return q('.tt-game[data-at="0"]');
+      if (page) {
+        if (s.scenario === "none" && s.games === 1 && !away) { away = true; return q(".scr-back"); }
+        return q('.tt-game[data-at="0"]');
+      }
       if (p === "/") return s.remind ? null : q(".hm-banner");
       return q(".scr-back");
     }
