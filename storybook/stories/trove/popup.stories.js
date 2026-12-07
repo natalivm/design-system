@@ -12,16 +12,15 @@ export default {
     ...docs(
       "The Treasure Trove's popups, over the dim. Progress: Get More! on the Home before 2000 emeralds (the bar and the barrel), You’re " +
         "in! on the page at 2000 (Passed and the full barrel, no bar), Keep Going! on the Home after it (the bar, the X, the forest alone); " +
-        "Keep Playing opens the page. Won: You won! when the event ends, all solid: the title on a gold ribbon over the card's top, " +
+        "Keep Playing opens the page. Won: You won! when the event ends, all solid: the title on the card's top in green, down to its hill, " +
         "Trove/Prize (the pot in its sparks, the prize on its plaque), then what the player collected, their share and what all players " +
-        "collected on three tiles; Claim! flies the prize to Cash out. Missed: Oh no! when it ends short of 2000, with Okay!; " +
-        "Notify: the same with notifications off, the title in a speech bubble and Notify me!. Count is its emerald bar's, Art and the " +
-        "Button's Label and Tone are its nested instances', and so is Prize (Trove/Prize's). Drawn from its card's top (Figma y 687), the " +
-        "ribbon 30 over it.",
+        "collected on three tiles (Trove/Stat, exposed on the popup: Collected, Share, Total, each its Value); Claim! flies the prize to Cash out. Missed: Oh no! when it ends short of 2000, with Okay!; " +
+        "Notify: the same with notifications off and Notify me!; both have the title in a speech bubble. Count is its emerald bar's, Art and the " +
+        "Button's Label and Tone are its nested instances', and so is Prize (Trove/Prize's). Drawn from its card's top (Figma y 687).",
       "Trove/Popup",
     ),
     screen: "tp",
-    stage: { w: 1074, h: 1436, dim: true },   // the card, and the ribbon of You won! 30 over its top
+    stage: { w: 1074, h: 1406, dim: true },   // the card
   },
   argTypes: {
     layout: { name: "Layout", control: "inline-radio", options: Object.keys(LAYOUT) },
@@ -35,15 +34,15 @@ export default {
     button: { name: "Label (Button)", control: "text" },
     tone: { name: "Tone (Button)", control: "inline-radio", options: ["Claim", "Go"] },
     prize: { name: "Prize (Trove/Prize)", control: "text" },
-    collected: { name: "Collected", control: "text" },
-    share: { name: "Share", control: "text" },
-    total: { name: "Total", control: "text" },
+    collected: { name: "Value (Collected)", control: "text" },
+    share: { name: "Value (Share)", control: "text" },
+    total: { name: "Value (Total)", control: "text" },
   },
   args: { layout: "Progress", title: "Get More!", text: "Only 750 left to collect", bar: true, count: "1250 /  2000", passed: false, close: false, art: "Barrel",
-    button: "Keep Playing", tone: "Claim", prize: "$0.56", collected: "3,080", share: "0.014%", total: "22,000,000" },
+    button: "Keep Playing", tone: "Claim", prize: "$0.56", collected: "3,080", share: "0.0140%", total: "22,000,000" },
   render: ({ layout, art, tone, count, ...a }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(count.trim());
-    return html`<div class="f" style="--x:0;--y:30;--w:1074;--h:1406">
+    return html`<div class="f" style="--x:0;--y:0;--w:1074;--h:1406">
       <${TrovePopup} layout=${LAYOUT[layout]} art=${ART[art]} tone=${tone.toLowerCase()} count=${count} done=${m ? m[1] / m[2] : 1} ...${a} />
     </div>`;
   },

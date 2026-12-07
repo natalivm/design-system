@@ -1,19 +1,21 @@
 /* The $4,000 Treasure Trove, the event's page, from the Figma design (file "test", page "Home · Components and screen"): Trove/Page, the
    whole page, which the screens "Treasure Trove screen" and "- full length" are each an instance of, made of Trove/Header, Trove/Share,
-   Trove/Boost, Trove/Emerald Box (with Trove/Box button), Trove/Section title, Trove/Game card and Trove/See previous rewards (section
-   "Events, Treasure Trove, Tasks and Money Safe components", Trove/Share in "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the
+   two Trove/Stat, Trove/Boost, Trove/Emerald Box (with Trove/Box button), Trove/Section title, Trove/Game card and Trove/See previous
+   rewards (section "Events, Treasure Trove, Tasks and Money Safe components", Trove/Share and Trove/Stat in "Treasure Trove flow
+   components"), and the states of the section "Treasure Trove flow". It opens from the
    Home's event banner and from the August card on Events; Back, in the top-left corner, is where it came from.
 
    At the top, over everything: the forest with the pot of gold, the event's title with its countdown (Trove/Title, the Home event banner's,
    ui/trove-title.js), the green hills and "Emeralds Earned" with the event's emerald bar (ui/emerald-bar.js). Under it the page scrolls, on
-   its dark green: the player's share of the $4,000 (growing, dropping or none yet), the Boost ("the more you collect, the bigger your
+   its dark green: the player's share of the $4,000 (growing, dropping or none yet), what the others have collected and the share as a
+   percentage (two Trove/Stat tiles, ui/trove-stat.js, the tiles of You won!), the Boost ("the more you collect, the bigger your
    share"), the Emerald Box (two boxes to open, each a rewarded video and then its emeralds; then Available in, until they are back),
    "Play games to get more emeralds" and the Home's games (home-cards.js) in their emerald version, a dark bar at the foot with 3,
    2 or 1 emeralds for how fast the game earns. Last, "See previous rewards", which opens the winners of the event before (TroveRewards).
    trove.css says how it is sized (Figma pixels, 1080 wide).
 
    What happens is the event's state machine, core/trove.js: coming in, the share counts from what the player saw last to what it is now
-   (down, when others have collected meanwhile); a box opens (its rewarded video over the page) or a game plays ("Playing …"), then the
+   (down, when others have collected meanwhile: Others collected counts up with it, and the percentage down); a box opens (its rewarded video over the page) or a game plays ("Playing …"), then the
    emeralds fly from the box or the card to the bar and the share counts up; 2000 qualify (You're in, a popup: screens/trove-popups.js, with the reminders on the Home, the result when the
    event ends and the prize flying to Cash out). troveFeature puts the event in the debug menu and is the Trove flow on the website.
 
@@ -28,7 +30,8 @@ import { ClockIcon } from "../ui/screen-head.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { flyTo, rectOf } from "../ui/fly.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
-import { trove, SCENARIOS, GOAL, WINNERS, BOXES, boxReady, countOf, cents as centsOf } from "../core/trove.js";
+import { trove, SCENARIOS, GOAL, PRIZE, WINNERS, BOXES, boxReady, countOf, cents as centsOf } from "../core/trove.js";
+import { TroveStat, percent } from "../ui/trove-stat.js";
 import { useStore } from "../core/store.js";
 import { fmt } from "../core/format.js";
 import { debug } from "../core/debug.js";
@@ -36,6 +39,7 @@ import { embed } from "../core/embed.js";
 import { player, become } from "../core/player.js";
 import { cashout } from "../core/cashout.js";
 import { roulette } from "../core/roulette.js";
+import { onboarding } from "../core/onboarding.js";
 import { referral } from "../core/referral.js";
 import { reducedMotion } from "../core/platform.js";
 import { GAMES } from "./home-cards.js";
@@ -175,10 +179,11 @@ export function Share({ trend = "up", cents = "$0.34", more = "719208", nudge = 
   </div>`;
 }
 
-/* where Trove/Page has each part: each row's top padding is the gap above it (Header 646; Share 459, 158 of them above it; Boost 260, 70
-   above; Section title 205, 117 above; Games, 33 above, 74 between the cards; See previous rewards 296, 102 above) */
-const SHARE = 804, BOOST = 1175, BOX = 1435, TITLE = 2052;
-const CARD_TOP = 2173, CARD_STEP = 580;   // the first card, and one card to the next (506 tall, 74 apart)
+/* where Trove/Page has each part: each row's top padding is the gap above it (Header 646; Share 459, 158 of them above it; Stats 290, 70
+   above, two Trove/Stat 495 wide, 16 apart, from 37; Boost 260, 70 above; Emerald Box 570, 70 above; Section title 205, 117 above; Games,
+   33 above, 74 between the cards; See previous rewards 296, 102 above) */
+const SHARE = 804, STATS = 1175, BOOST = 1465, BOX = 1725, TITLE = 2342;
+const CARD_TOP = 2463, CARD_STEP = 580;   // the first card, and one card to the next (506 tall, 74 apart)
 const END = CARD_TOP + CARD_STEP * (GAMES.length - 1) + 506;   // the foot of the last card
 // how many emeralds fly to the bar when the player is back from a game, by what it gave (core/trove.js GAIN)
 const flying = (gain) => (gain >= 750 ? 9 : gain >= 330 ? 6 : 4);
@@ -222,10 +227,13 @@ export function Trove({ nav }) {
   useEffect(() => () => trove.leave(), []);
   useEffect(() => { if (s.boxAt && boxLeft <= 0) trove.boxesBack(); });   // the wait has run out while on the page
   // the share counts to where it is (2 s up, 2.4 s down), then the page tells the event it is seen
-  const shown = useTween(s.from, s.target, s.run + ":" + s.count, ready, s.trend === "down" ? 2400 : 2000, () => {
+  const ms = s.trend === "down" ? 2400 : 2000;
+  const shown = useTween(s.from, s.target, s.run + ":" + s.count, ready, ms, () => {
     const t = trove.state;
     if (t === s && t.busy && !t.gain && !t.playing) trove.settle();
   });
+  // what the others have collected, counted with it (up while the share drops), and the share as a part of everything (Trove/Stat)
+  const others = useTween(s.ofrom, s.oto, s.run + ":" + s.count, ready, ms, noop);
   // back from a game: its emeralds fly from its card to the bar's emerald, and are counted in when they land
   const flown = useRef(null);
   useEffect(() => {
@@ -243,6 +251,10 @@ export function Trove({ nav }) {
     <div class="tt-body">
       <div class="tt-page" style=${`--end:${END + 102 + 194 + 69}`}>
         <${Share} y=${SHARE} trend=${s.trend} cents=${cents} more=${more} />
+        <dl class="f tt-stats" style=${frame(37, STATS, 1006, 220)}>
+          <${TroveStat} picture="Emeralds" label="Others collected" value=${fmt.coins(Math.round(others))} w=${495} />
+          <${TroveStat} picture="Pot" label="Your share" value=${percent(shown / PRIZE)} w=${495} />
+        </dl>
         <${Boost} y=${BOOST} />
         <${EmeraldBox} y=${BOX} opened=${`${s.opened}/${BOXES}`} state=${boxReady(s) ? "Open" : "Waiting"} time=${boxTime(boxLeft)} onOpen=${() => trove.open()} />
         <${SectionTitle} x=${89} y=${TITLE} />
@@ -285,15 +297,16 @@ export function TroveRewards({ nav }) {
 }
 
 /* ---------- the feature: the debug menu, the reminder on the Home, and the flow the website plays ----------
-   Live for a player of a week in the app, and in the Trove flow on the website (core/embed.js). The debug menu ("trove" and "trove-act",
+   Live in the app for every player, the first-time one and the one of a week, each from the event's start (0 emeralds, two boxes to
+   open) whenever they become that player; on the website, in the Trove flow only (core/embed.js). The debug menu ("trove" and "trove-act",
    which the website's web-app page shows beside the phone) starts the event as one of the Figma states (SCENARIOS), and makes happen what
    nobody taps: a game played, others collecting, the event ending, notifications off. The reminder (Get More, Keep Going) comes up on the
-   Home a moment after it is on top, when nothing else is over it. */
+   Home a moment after it is on top, when nothing else is over it (not the onboarding's dim, its popups or its waits either). */
 const SCOPE = ["/", "/events", "/trove", "/events/trove", "/trove/rewards", "/events/trove/rewards"];
 const PAGE = ["/trove", "/events/trove"];
 
 export function troveFeature(nav) {
-  const live = () => (embed ? embed.flow === "trove" : player.scenario === "week");
+  const live = () => (embed ? embed.flow === "trove" : true);
   const pattern = () => (nav.route && nav.route.pattern) || "";
   // once nav is somewhere (the Home is reached through history, so it comes a moment later), then f
   const when = (where, f) => {
@@ -325,8 +338,8 @@ export function troveFeature(nav) {
   // the reminder: on the Home, once it is on top and nothing else is over it (the cash out, the Roulette, the Referral's popups)
   let later = 0;
   const quiet = () => {
-    const r = referral.state;
-    return !cashout.state.view && !roulette.state.open && !(r && (r.share || r.info || r.won || r.recap || r.cf || r.push));
+    const r = referral.state, o = onboarding.state;
+    return !cashout.state.view && !roulette.state.open && !(r && (r.share || r.info || r.won || r.recap || r.cf || r.push)) && !(o && (o.step || o.popup || o.wait));
   };
   const remind = () => {
     clearTimeout(later);
@@ -334,10 +347,10 @@ export function troveFeature(nav) {
     if (!s.on || !s.remind || s.popup || s.phase !== "on" || pattern() !== "/") return;
     later = setTimeout(() => { if (pattern() === "/" && quiet()) trove.remind(); }, 900);
   };
-  // a new player: the event as it is for them (live or not)
-  player.subscribe(() => { if (live() !== trove.state.on) trove.reset(live()); });
+  // a new player (become(), core/player.js: the start sheet, the debug menu, the website's flows): the event from its start, for them
+  player.subscribe(() => trove.reset(live()));
   trove.subscribe(group); trove.subscribe(remind);
-  nav.subscribe(remind);
+  nav.subscribe(remind); onboarding.subscribe(remind);
   player.subscribe(group);
   if (live()) trove.reset(true);
   group();

@@ -3,10 +3,10 @@
 
      Trove/Popup (Layout = Progress, Missed, Notify, Won), 1074 x 2394 over the dim, its card at 687: Get More! on the Home before 2000
        (the emerald bar and the barrel), You're in! on the page at 2000 (Qualification Passed and the full barrel), Keep Going! on the Home
-       after it (the bar and its X), You won! when the event ends (the title on a gold ribbon over the card's top, Trove/Prize, and what the
-       player collected, their share and all players' on three solid tiles), Oh no! when it ends short of 2000 (the fox, Qualification
-       Missed: Okay!, or Notify me! with notifications off, the title in a speech bubble). Its parts: Trove/Popup card (the card with the
-       forest), Trove/Popup art, Trove/Qualification, Trove/Prize, Trove/Emerald bar (ui/emerald-bar.js) and Onboarding/Button (the
+       after it (the bar and its X), You won! when the event ends (the title on the card's top in green/400, its foot a hill, Trove/Prize, and what the
+       player collected, their share and all players' on three solid tiles: Trove/Stat, ui/trove-stat.js), Oh no! when it ends short of 2000 (the fox, Qualification
+       Missed: Okay!, or Notify me! with notifications off; the title in a speech bubble). Its parts: Trove/Popup card (the card with the
+       forest), Trove/Popup art, Trove/Qualification, Trove/Prize, Trove/Stat, Trove/Emerald bar (ui/emerald-bar.js) and Onboarding/Button (the
        onboarding's .ob-btn, Size = Popup).
      Trove/Prize: the pot of gold in the onboarding's reward sparks, the prize on a plaque under it; on You won! and on Trove/Claim, in the
        same place, so it stays put when Claim! is pressed.
@@ -23,6 +23,7 @@ import { fmt } from "../core/format.js";
 import { reducedMotion } from "../core/platform.js";
 import { press, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
+import { TroveStat, percent } from "../ui/trove-stat.js";
 import { CloseIcon, at } from "../ui/onboarding-parts.js";
 import { flyTo, rectOf } from "../ui/fly.js";
 
@@ -53,14 +54,15 @@ export const TrovePrize = ({ prize = "$0.56", x = 124, y = 40, potRef }) => html
   <span class="tp-plaque" style=${at(0, 561, null, 190)}><span class="trv-num">${prize}</span></span>
 </span>`;
 
-// You won's ribbon (Figma "Ribbon", 1024 x 210, over the card's top edge): the band yellow/200 with its shine yellow/100 and shade
-// amber/200, the tails amber/200 notched at the ends, folded under the band (amber/600)
-const Ribbon = () => html`<svg class="f tp-ribbon" style=${at(25, -30, 1024, 210)} viewBox="0 0 1024 210" aria-hidden="true">
-  <path class="rb-tail" d="M0 50H164V210H0L48 130ZM1024 50H860V210H1024L976 130Z" /><path class="rb-fold" d="M104 170H164V210ZM920 170H860V210Z" />
-  <rect class="rb-band" x="104" width="816" height="170" /><rect class="rb-shine" x="104" width="816" height="12" /><rect class="rb-tail" x="104" y="156" width="816" height="14" />
+// You won's head (Figma "Ribbon" > "Mask group"): the card's top in green/400, its foot the card's hill turned over (Figma "bg", the hill
+// of Trove/Popup card mirrored), inside the card's rounded corners; the title is on it
+const HILL = "M0 235.501C0 235.501 52.5 253.001 170.5 255.501C288.5 258.001 438 242.001 469 235.501C500 229.001 659.5 210.001 833 209.001C1006.5 208.001 1080 235.501 1080 235.501L1080 0H0Z";
+const WonHead = () => html`<svg class="f tp-head" style=${at(59, 0, 956, 260)} viewBox="59 0 956 260" aria-hidden="true">
+  <defs><clipPath id="tp-head-card"><rect x="59" width="956" height="1406" rx="70" /></clipPath></defs>
+  <g clip-path="url(#tp-head-card)"><path transform="matrix(-1 0 0 1 1060 -11)" d=${HILL} /></g>
 </svg>`;
 
-// the speech bubble of Oh no! with notifications off (Figma "Bubble": a white rounded box and its tail, one shape)
+// the speech bubble of Oh no! (Figma "Bubble": a white rounded box and its tail, one shape), the title teal/600 in it
 const Bubble = () => html`<svg class="f tp-bubble" style=${at(280, 55, 504, 207)} viewBox="280 55 504 207" aria-hidden="true">
   <rect x="280" y="55" width="504" height="169" rx="82" /><path d="M625 187h114l-57 72z" />
 </svg>`;
@@ -70,20 +72,20 @@ const Bubble = () => html`<svg class="f tp-bubble" style=${at(280, 55, 504, 207)
       bar, count, done          the emerald bar (Bar) and its count, how full it is      passed: Qualification Passed (Passed)
       close                     the X (Close)          art: barrel, full, fox or none (the Art instance)
       button, tone              the button's words and colour: claim (green) or go (blue) (the Button instance)
-      prize, collected, share, total   You won's prize (Trove/Prize's Prize) and its three tiles
+      prize, collected, share, total   You won's prize (Trove/Prize's Prize) and its three tiles (Trove/Stat, exposed: each one's Value)
     off: the buttons do nothing (it is on its way in or out); onButton, onClose: what they do. Drawn from its card's top. */
 export function TrovePopup({ layout = "progress", title = "Get More!", text = "Only 750 left to collect", bar = true, count = "1250 /  2000", done = 1250 / GOAL,
   passed = false, close = false, art = "barrel", button = "Keep Playing", tone = "claim",
-  prize = "$0.56", collected = "3,080", share = "0.014%", total = "22,000,000", off = false, onButton = noop, onClose = noop }) {
+  prize = "$0.56", collected = "3,080", share = "0.0140%", total = "22,000,000", off = false, onButton = noop, onClose = noop }) {
   const oh = layout === "missed" || layout === "notify";
   const heading = layout === "won" ? "You won!" : oh ? "Oh no!" : title;
   return html`<div class=${"tp-card-area " + layout}>
     <${PopupCard} />
-    ${layout === "notify" && html`<${Bubble} />`}
+    ${oh && html`<${Bubble} />`}
     ${layout === "won" ? html`<${Fragment}>
       <${TrovePrize} prize=${prize} />
-      <${Ribbon} />
-      <h2 class="t c trv-num tp-ribbon-title" style=${at(129, -23, 816, null, 100)}>${heading}</h2>
+      <${WonHead} />
+      <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}>${heading}</h2>
     </${Fragment}>` : html`<h2 class="t c tp-title" style=${at(59, 71, 956, null, 100)}>${heading}</h2>`}
     ${close && html`<button class="f ob-x tp-x" style=${at(920, 35, 62, 62)} aria-label="Close" disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>`}
     ${layout === "progress" && html`<${Fragment}>
@@ -98,9 +100,9 @@ export function TrovePopup({ layout = "progress", title = "Get More!", text = "O
       <p class="t c tp-text" style=${at(178, 873, 719, 250, 48)}>${text}</p>
     </${Fragment}>`}
     ${layout === "won" && html`<dl class="f tp-tiles" style=${at(119, 834, 836, 220)}>
-      <div><dt>You collected</dt><dd><img src=${A("emerald.webp")} style="--w:71" alt="" />${collected}</dd></div>
-      <div><dt>Your share</dt><dd><img src=${A("pot.webp")} style="--w:48" alt="" />${share}</dd></div>
-      <div><dt>All players</dt><dd><img src=${A("emeralds.webp")} style="--w:60" alt="" />${total}</dd></div>
+      <${TroveStat} picture="Emerald" label="You collected" value=${collected} />
+      <${TroveStat} picture="Pot" label="Your share" value=${share} />
+      <${TroveStat} picture="Emeralds" label="All players" value=${total} />
     </dl>`}
     <button class=${"f ob-btn tp-btn " + tone} style=${at(129, 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>${button}</button>
   </div>`;
@@ -128,8 +130,8 @@ function useShown(value, ms = 320) {
   return { v: last.current, show: open || mounted, on: on && open };
 }
 
-// the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's, the
-// ribbon of You won! 30 over its top); measured each time it is drawn (shown), and again when the window changes
+// the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's);
+// measured each time it is drawn (shown), and again when the window changes
 function useFit(host, shown) {
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
@@ -149,7 +151,7 @@ function propsOf(s, kind) {
     case "in": return { title: "You’re in!", text: "Hurray! You collected enough emeralds to qualify for the event", bar: false, passed: true, art: "full" };
     case "going": return { ...bar, title: "Keep Going!", text: "The more emeralds you get, the bigger your share!", close: true, art: "none" };
     case "won": return { layout: "won", button: "Claim!", prize: fmt.cash(prizeOf(s)), collected: fmt.coins(s.mine),
-      share: (partOf(s) * 100).toFixed(3) + "%", total: fmt.coins(totalOf(s)) };
+      share: percent(partOf(s)), total: fmt.coins(totalOf(s)) };
     case "missed": return { layout: "missed", text: LEAVE, button: "Okay!", tone: "go" };
     case "notify": return { layout: "notify", text: LEAVE, button: "Notify me!" };
   }

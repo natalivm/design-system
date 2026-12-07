@@ -186,7 +186,7 @@
 /* Trove/Popup card: teal/600, rounded 70, its shadow alpha/navy-350 75%; the forest picture is square and the card rounds it */
 .tp-card { overflow: hidden; border-radius: calc(70 * var(--u)); background: var(--p-teal-600); box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-75); }
 .tp .tp-title { line-height: 1.26; }
-.tp .notify .tp-title { color: var(--p-teal-600); }
+.tp .notify .tp-title, .tp .missed .tp-title { color: var(--p-teal-600); }
 .tp-bubble { fill: var(--p-white); }
 .tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
 .tp-pop.on .tp-art { animation: tp-pop .5s .08s cubic-bezier(.34, 1.56, .64, 1) both; }
@@ -197,13 +197,8 @@
 .tp .tp-qual .t { line-height: 1.25; }
 /* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60 */
 .tp .tp-btn { border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
-/* You won, all solid (no see-through boxes): the ribbon over the card's top (yellow/200, its shine yellow/100, shade and tails amber/200,
-   folds amber/600), its title Baloo 100 in white with the big numbers' navy/600 outline */
-.tp-ribbon .rb-band { fill: var(--p-yellow-200); }
-.tp-ribbon .rb-shine { fill: var(--p-yellow-100); }
-.tp-ribbon .rb-tail { fill: var(--p-amber-200); }
-.tp-ribbon .rb-fold { fill: var(--p-amber-600); }
-.tp .tp-ribbon-title { color: var(--p-white); line-height: 1.57; font-variant-numeric: normal; }
+/* You won, all solid (no see-through boxes): the card's top green/400 down to its hill, the title Bold 100 white on it */
+.tp-head path { fill: var(--p-green-400); }
 /* Trove/Prize: the sparks twinkle over what is under them (as the onboarding's reward: ob-twinkle, onboarding.css); the plaque teal/700,
    rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
 .tp-sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
@@ -213,14 +208,15 @@
   font-size: calc(100 * var(--u)); line-height: 1.57; white-space: nowrap; }
 /* the three tiles: teal/700 rounded 36, 268 wide and 16 apart; the picture 60 tall, the number Bold 42 white, the label under it Medium 28
    cyan/200 */
-.tp-tiles { display: flex; gap: calc(16 * var(--u)); margin: 0; }
-.tp-tiles div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); width: calc(268 * var(--u)); height: 100%;
+/* Trove/Stat (ui/trove-stat.js): a figure on a solid tile, teal/700; three on You won! (.tp-tiles), two on the Trove page (.tt-stats) */
+.tp-tiles, .tt-stats { display: flex; gap: calc(16 * var(--u)); margin: 0; }
+.tp-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); width: calc(var(--sw, 268) * var(--u)); height: 100%;
   border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
-.tp-tiles dt { order: 2; font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.25; color: var(--p-cyan-200); }
-.tp-tiles dd { order: 1; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); margin: 0; font-size: calc(42 * var(--u)); font-weight: 700; color: var(--p-white);
+.tp-stat dt { order: 2; font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.25; color: var(--p-cyan-200); }
+.tp-stat dd { order: 1; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); margin: 0; font-size: calc(42 * var(--u)); font-weight: 700; color: var(--p-white);
   line-height: 1.26; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tp-tiles dd img { width: calc(var(--w) * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
-.tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title { animation: tp-drop .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-stat dd img { width: calc(var(--w) * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+.tp-pop.on .tp-won-title { animation: tp-drop .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
 .tp-pop.on .tp-pot { animation: tp-pop .5s .12s cubic-bezier(.34, 1.56, .64, 1) both; }
 .tp-pop.on .tp-plaque { animation: tp-pop .45s .3s cubic-bezier(.34, 1.56, .64, 1) both; }
 
@@ -235,5 +231,5 @@
 @keyframes tp-drop { from { translate: 0 calc(-60 * var(--u)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
-  .tp-pop.on .tp-art, .tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks { animation: none; }
+  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks { animation: none; }
 }

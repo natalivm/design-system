@@ -15,7 +15,7 @@ export default {
         "\"Treasure Trove screen\" is an instance of it, the phone's 2400, and \"Treasure Trove - full length\" another, as tall as the " +
         "page, so moving a part there moves it on both. The header stays still while the rest scrolls under it. Three states, as in " +
         "Figma's Treasure Trove flow: none collected (the event's start: two Emerald Boxes to open), a few (both boxes open and " +
-        "waiting to come back; the share counts down from what the player saw last: others collected meanwhile) and qualified (the " +
+        "waiting to come back; the share counts down from what the player saw last, and Others collected up: others collected meanwhile) and qualified (the " +
         "boxes are back, to grow the share).",
       "Trove/Page",
     ),

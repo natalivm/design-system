@@ -23,10 +23,12 @@
        cash-out's wallet, core/cashout.js, gets it). Then the next event starts, at 0, and the Previous rewards page (/trove/rewards)
        has the one that ended (previous).
 
-     on:        the event is live for this player (the Trove flow on the website, a player of a week in the app)
+     on:        the event is live (in the app for every player, from its start; on the website in the Trove flow)
      mine:      the player's emeralds          others: everyone else's, at the run's start (more as time goes: othersNow)
      phase:     "on" while the event runs, "over" once it has ended and its result is up
      seen:      the share the player last saw on the page (null: never), from/target: what the page counts from and to now
+     oseen:     what the others had collected when the player last saw it (null: never), ofrom/oto: what the page counts from and to now
+                (Others collected, beside the share as a percentage: Trove/Stat)
      trend:     "up", "down" or "none" (no emeralds yet): Trove/Share's Trend
      playing:   the game that is open, or null          gain: emeralds back from a game, on their way to the bar
      busy:      something is on its way (the emeralds, the count, the claim): nothing to tap
@@ -78,8 +80,8 @@ function fresh(scenario, on) {
   const s = { scenario, on, run: (S ? S.run : 0) + 1, t0: Date.now(), mine: sc.mine, others: OTHERS, phase: "on", seen: null, from: 0, target: 0,
     trend: sc.mine ? "up" : "none", playing: null, gain: 0, busy: false, popup: null, notify: S ? S.notify : true, claim: null, claimed: false,
     games: sc.games || 0, remind: sc.remind !== false, previous: S ? S.previous : null, pendingIn: false, count: 0, last: null, page: false,
-    opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, boxing: false };
-  if (sc.mine) s.seen = share(s.mine, s.others - AN_HOUR);
+    opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, boxing: false, oseen: null, ofrom: OTHERS, oto: OTHERS };
+  if (sc.mine) { s.seen = share(s.mine, s.others - AN_HOUR); s.oseen = s.others - AN_HOUR; }
   if (sc.over) { s.phase = "over"; s.remind = false; s.popup = resultOf(s); }
   return s;
 }
@@ -100,7 +102,7 @@ export function cents(v) { const t = Math.max(0, v).toFixed(8), i = t.indexOf(".
 /** the count on the emerald bar: "1250 /  2000" (Figma's two spaces), the emeralds alone once qualified */
 export const countOf = (mine) => (mine >= GOAL ? String(mine) : `${mine} /  ${GOAL}`);
 /** the emerald bar of the Home event banner and the Events August card: the player's emeralds, from 0 / 2000 (as the event starts, and
-    where it is not live: a first-time player, the website's other flows, the Storybook). said: the count in words, for a screen reader */
+    where it is not live: the website's other flows, the Storybook). said: the count in words, for a screen reader */
 export function barOf(s = S) {
   return { count: countOf(s.mine), done: Math.min(1, s.mine / GOAL), said: s.mine >= GOAL ? `${s.mine}, qualified` : `${s.mine} of ${GOAL}` };
 }
@@ -109,6 +111,9 @@ const resultOf = (s) => (s.mine >= GOAL ? "won" : s.notify ? "missed" : "notify"
 export const boxReady = (s = S) => s.opened < BOXES && !s.boxAt;
 // the wait has run out: the boxes are back
 function due(s) { if (s.boxAt && Date.now() >= s.boxAt) { s.opened = 0; s.boxAt = 0; } }
+
+// the page counts the others' emeralds from what the player saw last to what they are now, with the share
+function counted(s) { const o = othersNow(s); s.ofrom = s.oseen == null ? o : s.oseen; s.oto = o; s.oseen = o; }
 
 // the next event: from nothing, with the one that ended kept for Previous rewards
 function next(s, prize) {
@@ -128,9 +133,9 @@ export const trove = {
   start(scenario = "none") { if (!SCENARIOS[scenario]) throw new Error(scenario); S = fresh(scenario, true); emit(); },
   /** one state of the flow as it is drawn, for the website (embed's show): a scenario with some of its fields set */
   pose(scenario, fields) { S = fresh(scenario, true); Object.assign(S, fields); emit(); },
-  /** a new player: the event as it is for one (live for a player of a week), from its start */
+  /** a new player: the event from its start (live in the app, for a first-time player as for one of a week) */
   reset(on) { S = fresh("none", on); emit(); },
-  /** the event stops being live (another flow on the website, a first-time player) */
+  /** the event stops being live (another flow on the website) */
   stop() { if (S.on || S.popup) { S = fresh("none", false); emit(); } },
 
   /** the page comes in: count from the share the player last saw to what it is now (called while the page draws, so it is told just
@@ -138,7 +143,7 @@ export const trove = {
   enter() {
     const s = S, now = shareOf(s);
     s.page = true;
-    due(s);
+    due(s); counted(s);
     s.trend = s.mine === 0 ? "none" : s.seen != null && now < s.seen - 1e-9 ? "down" : "up";
     s.from = s.seen == null ? now : s.seen; s.target = now; s.count++;
     s.busy = s.busy || s.from !== now;
@@ -147,11 +152,16 @@ export const trove = {
   },
   /** the page has gone: what it was counting is seen */
   leave() { const s = S; if (!s.page) return; s.page = false; if (s.busy && !s.gain && !s.playing && s.claim == null) { s.seen = s.target; s.busy = false; } emit(); },
-  /** others collect a lot (the debug menu): the share drops, at once if the page is open, else when it next opens */
+  /** others collect a lot (the debug menu): the share drops and Others collected counts up, at once if the page is open, else when it
+      next opens */
   others(n = 400000) {
     const s = S;
     s.others += n;
-    if (s.page && s.phase === "on" && s.mine > 0 && !s.busy) { s.from = s.seen == null ? s.target : s.seen; s.target = shareOf(s); s.trend = "down"; s.busy = true; s.count++; }
+    if (s.page && s.phase === "on" && !s.busy) {
+      counted(s);
+      if (s.mine > 0) { s.from = s.seen == null ? s.target : s.seen; s.target = shareOf(s); s.trend = "down"; s.busy = true; }
+      s.count++;
+    }
     emit();
   },
   /** the count on the page has got there */
@@ -198,6 +208,7 @@ export const trove = {
     const was = s.mine;
     s.mine += s.gain; s.gain = 0;
     s.from = s.seen == null ? shareOf({ ...s, mine: was }) : s.seen; s.target = shareOf(s); s.trend = "up"; s.busy = true; s.count++;
+    counted(s);
     if (was < GOAL && s.mine >= GOAL) s.pendingIn = true;
     emit();
   },
