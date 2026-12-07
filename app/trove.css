@@ -55,6 +55,10 @@
 .tt .tt-title { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-yellow-100); }
 .tt-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
 .tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-200); color: var(--p-white); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
+/* Trove/Box button, Waiting: both boxes open, "Available in:" (Medium 28) over the clock and the time (Bold 36); it does not invite a tap */
+.tt .tt-open .tt-in { font-weight: 500; }
+.tt-open.wait, .tt.go .tt-open.wait { animation: none; cursor: default; }
+.tt-open.wait::after { content: none; }
 
 /* the title over the games (Figma "Trove/Section title") */
 .tt .tt-more { font-weight: 500; }

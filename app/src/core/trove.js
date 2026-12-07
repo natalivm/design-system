@@ -2,10 +2,14 @@
    draw what it says and call its actions. Figma: page "Home · Components and screen", section "Treasure Trove flow" (Trove 1 to Trove 11)
    and its components (section "Treasure Trove flow components": Trove/Share, Trove/Popup, Trove/Qualification, Trove/Claim).
 
-   The player collects emeralds by playing the games on the Trove page; 2000 of them (GOAL) qualify for the event. When it ends, the $4,000
+   The player collects emeralds from the Emerald Box and by playing the games on the Trove page; 2000 of them (GOAL) qualify for the event. When it ends, the $4,000
    (PRIZE) is shared out by the emeralds: the player's share is PRIZE x their emeralds / everyone's. Everyone else keeps collecting all the
-   time (RATE a second), so while the player is away their share drops, and a game puts it up again:
+   time (RATE a second), so while the player is away their share drops, and a box or a game puts it up again:
 
+     - the Emerald Box (open()): two boxes (BOXES) to open as the event starts, each a rewarded video (boxing, VIDEO_MS), then its
+       emeralds (BOX_GAIN) fly from the box to the bar, as a game's do. With both open the box waits (boxAt: Available in, BOX_WAIT),
+       then they are back (boxesBack(): when the wait runs out, the debug menu, the story), before and after qualifying: past 2000 they
+       keep growing the share. Two boxes and a Hyper game are the 1250 of the Figma state "a few collected".
      - a game card plays the game (playing, PLAY_MS: the game is open), then the player is back on the page with its emeralds (gain, by
        the game's speed: GAIN), which fly to the emerald bar (the page calls collect() when they land); the share counts up to its new
        value in its small decimals (the page calls settle() when it is there). Crossing 2000 puts up You are in (popup "in").
@@ -29,6 +33,8 @@
      popup:     null, "more", "in", "going", "won", "missed" or "notify"
      notify:    the player has notifications on (Oh no then says Okay, not Notify me)
      claim:     the prize being claimed (the claim moment), or null      games: games played this event
+     opened:    boxes opened of the two          boxAt: when they are back (ms), 0 while there are boxes to open
+     boxing:    a box's rewarded video is playing
      count:     a new count of the share on the page (it changes each time one starts)      last: the game played last
      page:      the Trove page is open (enter() and leave(), from the page)
      previous:  the event that ended: { mine, prize, rank } (Previous rewards) */
@@ -41,6 +47,9 @@ const OTHERS = 14400000, RATE = 6000;
 // emeralds a game gives, by its speed on the game card (Figma Trove/Game card Speed): 1250 + a Hyper game is 2000
 export const GAIN = { hyper: 750, fast: 330, slow: 110 };
 export const PLAY_MS = 2200;
+// the Emerald Box: two to open, then a wait until they are back (Figma "Available in: 2h 45 m"); each one's video, as long as the Home's
+export const BOXES = 2, BOX_GAIN = 250, BOX_WAIT = (2 * 60 + 45) * 60;
+const VIDEO_MS = 1900;
 // what the player had seen an hour before the run starts: the first visit shows the drop
 const AN_HOUR = 400000;
 // the event before this one, until one ends in the app (Figma Trove 11 · Previous rewards)
@@ -54,7 +63,7 @@ export const WINNERS = [
 // a player in the middle of it
 export const SCENARIOS = {
   none: { name: "From the start · 0/2000", mine: 0, remind: false },
-  almost: { name: "Almost qualified · 1250/2000", mine: 1250 },
+  almost: { name: "Almost qualified · 1250/2000", mine: 1250, opened: BOXES },
   qualified: { name: "Qualified · 2750", mine: 2750, games: 2 },
   won: { name: "Event over · won", mine: 3080, over: true },
   missed: { name: "Event over · missed", mine: 1250, over: true },
@@ -68,7 +77,8 @@ function fresh(scenario, on) {
   const sc = SCENARIOS[scenario];
   const s = { scenario, on, run: (S ? S.run : 0) + 1, t0: Date.now(), mine: sc.mine, others: OTHERS, phase: "on", seen: null, from: 0, target: 0,
     trend: sc.mine ? "up" : "none", playing: null, gain: 0, busy: false, popup: null, notify: S ? S.notify : true, claim: null, claimed: false,
-    games: sc.games || 0, remind: sc.remind !== false, previous: S ? S.previous : null, pendingIn: false, count: 0, last: null, page: false };
+    games: sc.games || 0, remind: sc.remind !== false, previous: S ? S.previous : null, pendingIn: false, count: 0, last: null, page: false,
+    opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, boxing: false };
   if (sc.mine) s.seen = share(s.mine, s.others - AN_HOUR);
   if (sc.over) { s.phase = "over"; s.remind = false; s.popup = resultOf(s); }
   return s;
@@ -95,6 +105,10 @@ export function barOf(s = S) {
   return { count: countOf(s.mine), done: Math.min(1, s.mine / GOAL), said: s.mine >= GOAL ? `${s.mine}, qualified` : `${s.mine} of ${GOAL}` };
 }
 const resultOf = (s) => (s.mine >= GOAL ? "won" : s.notify ? "missed" : "notify");
+/** there is a box to open */
+export const boxReady = (s = S) => s.opened < BOXES && !s.boxAt;
+// the wait has run out: the boxes are back
+function due(s) { if (s.boxAt && Date.now() >= s.boxAt) { s.opened = 0; s.boxAt = 0; } }
 
 // the next event: from nothing, with the one that ended kept for Previous rewards
 function next(s, prize) {
@@ -124,6 +138,7 @@ export const trove = {
   enter() {
     const s = S, now = shareOf(s);
     s.page = true;
+    due(s);
     s.trend = s.mine === 0 ? "none" : s.seen != null && now < s.seen - 1e-9 ? "down" : "up";
     s.from = s.seen == null ? now : s.seen; s.target = now; s.count++;
     s.busy = s.busy || s.from !== now;
@@ -150,7 +165,7 @@ export const trove = {
   /** a game card: the game opens, and when the player is back its emeralds are on their way (key: which card, where they fly from) */
   play(name, speed, key = name) {
     const s = S;
-    if (s.phase !== "on" || s.playing || s.busy || s.popup) return false;
+    if (s.phase !== "on" || s.playing || s.boxing || s.busy || s.popup) return false;
     s.playing = name; s.last = key; emit();
     setTimeout(() => {
       if (S !== s) return;
@@ -159,6 +174,23 @@ export const trove = {
     }, PLAY_MS);
     return true;
   },
+  /** the Emerald Box's Open: a rewarded video, then the box's emeralds are on their way, from the box (last "box"); the second one starts
+      the wait until the boxes are back */
+  open() {
+    const s = S;
+    due(s);
+    if (s.phase !== "on" || s.playing || s.boxing || s.busy || s.popup || !boxReady(s)) return false;
+    s.boxing = true; emit();
+    setTimeout(() => {
+      if (S !== s) return;
+      s.boxing = false; s.opened++; s.gain = BOX_GAIN; s.last = "box"; s.busy = true; s.remind = true;
+      if (s.opened >= BOXES) s.boxAt = Date.now() + BOX_WAIT * 1000;
+      emit();
+    }, VIDEO_MS);
+    return true;
+  },
+  /** the boxes are back (the wait has run out; the debug menu, the story): two to open again */
+  boxesBack() { const s = S; if (boxReady(s)) return; s.opened = 0; s.boxAt = 0; emit(); },
   /** the emeralds have landed on the bar: count them in, and the share up */
   collect() {
     const s = S;

@@ -603,16 +603,39 @@
     },
     "Trove/Emerald Box": {
       "id": "31712:2449", "size": [1080, 500],
-      "code": "EmeraldBox({opened, onOpen}) in app/src/screens/trove.js: .tt-box, .tt-shadow, .tt-title, .tt-p, .tt-open in app/trove.css (the box app/assets/trove/box.webp, the video mark app/assets/trove/video.svg)",
-      "props": {},
+      "code": "EmeraldBox({opened, state, time, onOpen}) in app/src/screens/trove.js: .tt-box, .tt-shadow, .tt-title, .tt-p in app/trove.css (the box app/assets/trove/box.webp); its button BoxButton (Trove/Box button, exposed); opened and the wait from core/trove.js (opened, boxAt, BOXES, BOX_GAIN, BOX_WAIT)",
+      "props": {"Opened": "0/2"},
       "layers": [
-        {"k": "text", "name": "0/2", "chars": "0/2", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [169, 394, 109, 76]},
+        {"k": "text", "name": "Opened", "chars": "0/2", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [169, 394, 109, 76]},
         {"k": "text", "name": "Emerald Box", "chars": "Emerald Box", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [525, 17, 408, 113]},
         {"k": "text", "name": "Open the box to collect your emeralds", "chars": "Open the box to collect your emeralds ", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [532, 153, 456, 106]},
         {"k": "shape", "name": "Ellipse 1421", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [36, 323, 376, 35]},
-        {"k": "shape", "name": "Rectangle 7300", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 116, "box": [515, 378, 431, 106]},
+        {"k": "instance", "name": "Box button", "main": "State=Open", "props": {"Time": "2h 45 m", "State": "Open"}, "box": [515, 378, 431, 106]},
+        {"k": "shape", "name": "Button", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 116, "box": [515, 378, 431, 106]},
         {"k": "text", "name": "Open", "chars": "Open", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [662, 399, 133, 60]},
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [847, 413, 56.1, 36.6]}
+      ]
+    },
+    "Trove/Box button / State=Open": {
+      "id": "32157:9211", "size": [431, 106],
+      "code": "BoxButton({state, time, onOpen}) in app/src/screens/trove.js: .tt-open, .tt-open.wait, .tt-in in app/trove.css (the video mark app/assets/trove/video.svg; the clock ClockIcon from app/src/ui/screen-head.js); the time boxTime(seconds), counted down to core/trove.js boxAt",
+      "props": {"Time": "2h 45 m"},
+      "layers": [
+        {"k": "shape", "name": "Button", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 431, 106]},
+        {"k": "text", "name": "Open", "chars": "Open", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [147, 21, 133, 60]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [332, 35, 56.1, 36.6]}
+      ]
+    },
+    "Trove/Box button / State=Waiting": {
+      "id": "32157:9219", "size": [431, 106],
+      "code": "BoxButton({state, time, onOpen}) in app/src/screens/trove.js: .tt-open, .tt-open.wait, .tt-in in app/trove.css (the video mark app/assets/trove/video.svg; the clock ClockIcon from app/src/ui/screen-head.js); the time boxTime(seconds), counted down to core/trove.js boxAt",
+      "props": {"Time": "2h 45 m"},
+      "layers": [
+        {"k": "shape", "name": "Button", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 431, 106]},
+        {"k": "text", "name": "Available in", "chars": "Available in:", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [11.1, 6.8, 408.9, 41.7]},
+        {"k": "text", "name": "Time", "chars": "2h 45 m", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [161.5, 46, 188.5, 57]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [106, 50, 49, 49]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [112.1, 56.1, 36.8, 36.8]}
       ]
     },
     "Trove/Boost": {
@@ -1153,22 +1176,23 @@
     },
     "Trove/Page": {
       "id": "32107:3300", "size": [1080, 2400],
-      "code": "Trove() in app/src/screens/trove.js: the page, its parts placed where Trove/Page has them (SHARE, BOOST, TITLE, CARD_TOP, CARD_STEP; Trove/Share at SHARE, its trend from app/src/core/trove.js); .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). The screens Treasure Trove screen and Treasure Trove - full length are instances of it, and so is every page of the flow (T1 to T11, \"Treasure Trove flow\")",
+      "code": "Trove() in app/src/screens/trove.js: the page, its parts placed where Trove/Page has them (SHARE, BOOST, BOX, TITLE, CARD_TOP, CARD_STEP; Trove/Emerald Box at BOX, its Opened and its button's State and Time from app/src/core/trove.js; Trove/Share at SHARE, its trend from app/src/core/trove.js); .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). The screens Treasure Trove screen and Treasure Trove - full length are instances of it, and so is every page of the flow (T1 to T11, \"Treasure Trove flow\")",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {}, "box": [0, 0, 1080, 646]},
         {"k": "instance", "name": "Trove/Share", "main": "Trend=Up", "props": {"Nudge": "Others are collecting. Play to win it back!", "More": "719208", "Cents": "$0.34", "Trend": "Up"}, "box": [0, 804, 1080, 301]},
         {"k": "instance", "name": "Trove/Boost", "main": "Trove/Boost", "props": {}, "box": [0, 1175, 1080, 190]},
-        {"k": "instance", "name": "Trove/Section title", "main": "Trove/Section title", "props": {"Title": "Play games to get more emeralds"}, "box": [89, 1482, 902, 88]},
-        {"k": "instance", "name": "Game card - Domino Legends", "main": "Speed=Hyper", "props": {"Logo": false, "Speed": "Hyper"}, "box": [33, 1603, 1006, 506]},
-        {"k": "instance", "name": "Game card - Yatzy", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 2183, 1006, 506]},
-        {"k": "instance", "name": "Game card - Water Sort Puzzle", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 2763, 1006, 506]},
-        {"k": "instance", "name": "Game card - Spades Stars", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 3343, 1006, 506]},
-        {"k": "instance", "name": "Game card - Domino Legends 2", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 3923, 1006, 506]},
-        {"k": "instance", "name": "Game card - Ball Sort Puzzle", "main": "Speed=Fast", "props": {"Logo": true, "Speed": "Fast"}, "box": [33, 4503, 1006, 506]},
-        {"k": "instance", "name": "Game card - Yatzy 2", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 5083, 1006, 506]},
-        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 5691, 784, 194]}
+        {"k": "instance", "name": "Trove/Emerald Box", "main": "Trove/Emerald Box", "props": {"Opened": "0/2"}, "box": [0, 1435, 1080, 500]},
+        {"k": "instance", "name": "Trove/Section title", "main": "Trove/Section title", "props": {"Title": "Play games to get more emeralds"}, "box": [89, 2052, 902, 88]},
+        {"k": "instance", "name": "Game card - Domino Legends", "main": "Speed=Hyper", "props": {"Logo": false, "Speed": "Hyper"}, "box": [33, 2173, 1006, 506]},
+        {"k": "instance", "name": "Game card - Yatzy", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 2753, 1006, 506]},
+        {"k": "instance", "name": "Game card - Water Sort Puzzle", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 3333, 1006, 506]},
+        {"k": "instance", "name": "Game card - Spades Stars", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 3913, 1006, 506]},
+        {"k": "instance", "name": "Game card - Domino Legends 2", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 4493, 1006, 506]},
+        {"k": "instance", "name": "Game card - Ball Sort Puzzle", "main": "Speed=Fast", "props": {"Logo": true, "Speed": "Fast"}, "box": [33, 5073, 1006, 506]},
+        {"k": "instance", "name": "Game card - Yatzy 2", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 5653, 1006, 506]},
+        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 6261, 784, 194]}
       ]
     },
     "Trove/Share / Trend=Up": {
