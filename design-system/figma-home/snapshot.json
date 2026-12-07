@@ -1330,7 +1330,6 @@
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
         {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 678]},
@@ -1367,7 +1366,7 @@
       "props": {"Text": "You only 750 emeralds to qualify", "Bell": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
-        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": true}, "box": [59, 687, 956, 1406]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "text", "name": "Title", "chars": "750 left", "font": "Plus Jakarta Sans Bold", "size": "mixed", "fill": "var:white #ffffff", "box": [59, 1380, 956, 126]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": false, "Title": false}, "box": [-3, 687, 1080, 646]},
@@ -1406,7 +1405,6 @@
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
         {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 678]},
@@ -1443,7 +1441,6 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": true, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
@@ -1490,7 +1487,6 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": false, "Title": false}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
