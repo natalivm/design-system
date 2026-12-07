@@ -1334,7 +1334,8 @@ main { padding-top: 28px; }
   <div class="protos-main">
 <!-- The onboarding, the first cash out, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
-     (data-page="referral": ?flow=referral); tools/build.py checks it. -->
+     (data-page="referral": ?flow=referral); tools/build.py checks it. Only the flow picked in the list is shown, and only its frame
+     is in the page: the script below takes the others out (runFlows). -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
   <article class="panel proto-panel">
     <div class="proto-head">
@@ -2223,7 +2224,7 @@ main { padding-top: 28px; }
   /* ---------- build: overview ---------- */
   var T = TOKENS, colorN = T.color.tokens.length, typeN = T.type.groups.reduce(function (n, g) { return n + g.styles.length; }, 0);
   /* the count under the headline: the flows played in the web app itself (the Flows tab) */
-  [[document.querySelectorAll(".proto-frame").length, "flows in the web app"]].forEach(function (c) {
+  [[document.querySelectorAll("#protos .proto-sec").length, "flows in the web app"]].forEach(function (c) {
     var li = el("li"); li.appendChild(el("b", null, String(c[0]))); li.appendChild(document.createTextNode(c[1])); document.getElementById("counts").appendChild(li);
   });
   var synced = T.meta && T.meta.synced;
@@ -2443,6 +2444,21 @@ main { padding-top: 28px; }
     });
   }
   var protos = document.getElementById("protos");
+  /* Only the flow picked in the list runs. Each flow is the web app in a frame, and a frame shares this page's history: with every
+     flow on the page, six apps ran at once and a Back in one could step onto this page's own entry (the page jumped to the top, to
+     the onboarding) or another flow's. A flow that is not picked has no frame: taking it out ends its app and its history entries.
+     Picked again, its frame goes back in and the flow starts afresh. */
+  var flows = [].map.call(protos.querySelectorAll(".proto-sec"), function (sec) {
+    var f = sec.querySelector(".proto-frame");
+    return { sec: sec, frame: f, host: f && f.parentNode };
+  });
+  function runFlows() {
+    flows.forEach(function (x) {
+      if (!x.frame) return;
+      if (!x.sec.hidden && !x.frame.parentNode) x.host.appendChild(x.frame);
+      else if (x.sec.hidden && x.frame.parentNode) x.frame.remove();
+    });
+  }
   var SITE_TITLE = document.title;
   var bar = document.querySelector(".bar");
   function barHeight() {
@@ -2457,9 +2473,10 @@ main { padding-top: 28px; }
     pages.forEach(function (p) {
       if (p === overview) return;
       var pid = p.getAttribute("data-page");
-      p.hidden = top || (tab === "flows" ? TAB[pid] !== "flows" : pid !== id);
+      p.hidden = top || pid !== id;   // on the Flows tab, only the flow picked in the list
     });
     protos.hidden = top || tab !== "flows";
+    runFlows();
     markProto(id);
     markNav(id);
     document.body.setAttribute("data-route", id);
@@ -2472,13 +2489,13 @@ main { padding-top: 28px; }
     protos.querySelectorAll(".sublist a").forEach(function (a) { if (a.getAttribute("data-sub") === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
   function land(top, id, focus) {
-    if (!top && TAB[id] === "flows" && id !== PROTO) {
-      var sec = document.querySelector('[data-page="' + id + '"]'), head = sec.querySelector("h2");
-      sec.scrollIntoView({ block: "start" });
-      /* Focus goes with the scroll when the visitor moved (a link in the list, Back): the next Tab then starts inside
-         that flow instead of in the first one, which scrolled the page back up. Not on a first load of #referral. */
-      if (focus && head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
-    } else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+    /* A flow is the only one on the page, at the top. Focus goes to it when the visitor moved (a link in the list, Back): the next
+       Tab then starts inside that flow. Not on a first load of #referral. */
+    if (focus && !top && TAB[id] === "flows") {
+      var head = document.querySelector('[data-page="' + id + '"] h2');
+      if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    }
   }
   // The skip link moves focus to <main> and leaves the route alone: its href (#main) is not a page, and the router would send it to the Overview.
   document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("main").focus(); });
@@ -2486,18 +2503,6 @@ main { padding-top: 28px; }
   [].forEach.call(document.querySelectorAll(".hero-acts a, .sublist a, .mainnav a, .footnav a, .brand"), function (a) {
     a.addEventListener("click", function (e) { if (location.hash === a.getAttribute("href")) { e.preventDefault(); show(true); } });
   });
-  // While you scroll the Flows tab, the list marks the section you are reading.
-  if (window.IntersectionObserver) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting || protos.hidden) return;
-        var pid = en.target.getAttribute("data-page");
-        markProto(pid);
-        if (location.hash !== "#" + pid && history.replaceState) history.replaceState(null, "", "#" + pid);
-      });
-    }, { rootMargin: "-35% 0px -60% 0px" });
-    [].forEach.call(protos.querySelectorAll(".proto-sec"), function (p) { spy.observe(p); });
-  }
   window.addEventListener("hashchange", function () { show(true); });
   show(false);
   // A link straight to a tab (e.g. #referral) lands on it once the page has finished laying out.
