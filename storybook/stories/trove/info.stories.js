@@ -9,8 +9,9 @@ export default {
       "The foot of the Treasure Trove's header (Trove/Header), on the green hill. Bar: before the player has 2000 emeralds, Qualifying " +
         "Emeralds and the event's emerald bar (Trove/Emerald bar). Share: once qualified, Grow your share and the player's share in " +
         "dollars, its cents big and five decimals after them small, so a few emeralds more or less can be seen (it counts as they come " +
-        "in, and down when others have collected meanwhile), with an arrow before it while it counts (Trend: green up, yellow down, " +
-        "in the number's navy outline). Result: on Previous rewards, the player's part of everything collected and their prize.",
+        "in, and down when others have collected meanwhile), with an arrow before it while it counts (Trove/Trend, nested and " +
+        "exposed: Trend, green up, pink down, in the number's navy outline). Result: on Previous rewards, the player's part of " +
+        "everything collected and their prize.",
       "Trove/Info",
     ),
     screen: "tt fig",

@@ -89,12 +89,15 @@ export const Amount = ({ cents = "$0.02", more = "76338", x = 0, y = 0, cls = ""
   <span style="--fs:100">${cents}</span><span style="--fs:60">${more}</span>
 </p>`;
 
-/** which way the player's share has gone (trend "up": their own emeralds came in, green; "down": others collected meanwhile, yellow;
-    null: none): an arrow beside the share, on the page while it counts and a moment after (the page fades it: .tt.trend in trove.css);
-    x, y, w where it sits (as tall as it is 1.2 times wide) */
-const arrow = (trend) => html`<path transform=${trend === "down" ? "rotate(180 20 24)" : null} d="M20 0 L40 22 H28 V48 H12 V22 H0 Z" />`;
-export const TrendArrow = ({ trend = null, x = 0, y = 0, w = 54 }) => trend && html`<svg class=${"f tt-trend " + trend} style=${frame(x, y, w, w * 1.2)}
-    viewBox="0 0 40 48" role="img" aria-label=${trend === "up" ? "Your share went up" : "Your share went down"}>${arrow(trend)}</svg>`;
+/** which way the player's share has gone (Figma "Trove/Trend", 54 x 64.8, Trend = None, Up or Down): trend "up", their own emeralds
+    came in, green; "down", others collected meanwhile, pink; null, none. An arrow beside the share, on the page while it counts and a
+    moment after (the page fades it: .tt.trend in trove.css). outline: the big number's navy outline (Outline, beside the header's);
+    x, y, w where it sits (as tall as it is 1.2 times wide), or inline: in a line of text, before the words (Trove/Share box) */
+export const TrendArrow = ({ trend = null, outline = false, inline = false, x = 0, y = 0, w = 54 }) => trend && html`<svg
+    class=${`${inline ? "in" : "f"} tt-trend ${trend}${outline ? " outline" : ""}`} style=${inline ? null : frame(x, y, w, w * 1.2)} viewBox="0 0 40 48"
+    role=${inline ? null : "img"} aria-hidden=${inline ? "true" : null} aria-label=${inline ? null : trend === "up" ? "Your share went up" : "Your share went down"}>
+  <path transform=${trend === "down" ? "rotate(180 20 24)" : null} d="M20 0 L40 22 H28 V48 H12 V22 H0 Z" />
+</svg>`;
 
 /** the foot of the header (Figma "Trove/Info", 1080 x 170, Show = Bar, Share or Result): "Qualifying Emeralds" and the emerald bar
     (count, done) before 2000; "Grow your share" and the share (cents, more) after; "Your share", the part of everything collected (part)
@@ -106,7 +109,7 @@ export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, cents =
       <${EmeraldBar} x=${487} y=${30} count=${count} done=${done} />`}
     ${show === "Share" && html`
       <p class="t" style="--x:106;--y:62;--fs:36">Grow your share</p>
-      <${TrendArrow} trend=${trend} x=${462} y=${52} w=${54} />
+      <${TrendArrow} trend=${trend} outline x=${462} y=${52} w=${54} />
       <${Amount} x=${537} y=${10} cents=${cents} more=${more} />`}
     ${show === "Result" && html`
       <p class="t" style="--x:106;--y:62;--fs:36">Your share</p>
@@ -132,17 +135,24 @@ export function Header({ title = true, picture = true, foot = "Bar", ended = fal
   </div>`;
 }
 
+/** Your share's box in the block (Figma "Trove/Share box", 214 x 72, Trend = None, Up or Down; nested in Trove/Share block and exposed
+    on it): the share (Share) on its box and, with a trend ("up", "down" or null), the arrow before it (Trove/Trend, in the line, so the
+    two are centred in the box) and the box ringed in the arrow's colour; x, y where it sits in the block */
+export const ShareBox = ({ share = "0.014%", trend = null, x = 0, y = 0 }) => html`<div class="f tt-sbox" style=${frame(x, y, 214, 72)}>
+  <span class="f tt-tile" style="--x:0;--y:0;--w:214;--h:72"></span>
+  ${trend && html`<span class=${"f tt-ring " + trend} style="--x:0;--y:0;--w:214;--h:72"></span>`}
+  <span class="t c" style="--x:0;--y:9.5;--w:214;--fs:42" aria-hidden="true"><${TrendArrow} trend=${trend} inline />${share}</span>
+</div>`;
+
 /** Grow your share (Figma "Trove/Share block", 853 x 331, the designer's block of Keep Going!): the stack of emeralds on its shadow, what
-    all players have collected (All), what the player has (Mine, in yellow) and their share of it (Share); x, y where it sits. Its small
-    emerald is where the emeralds land once the player is qualified (.tt-blk-gem); the emeralds sparkle. trend ("up", "down" or null):
-    which way the share has gone, the arrow before it (in the line, so the two are centred in the box) and its box ringed in the arrow's
-    colour */
+    all players have collected (All), what the player has (Mine, in yellow) and their share of it (Trove/Share box: share, and trend,
+    which way it has gone); x, y where it sits. Its small emerald is where the emeralds land once the player is qualified (.tt-blk-gem);
+    the emeralds sparkle */
 export const ShareBlock = ({ all = "22,000,000", mine = "3,080", share = "0.014%", trend = null, x = 0, y = 0 }) => html`<div class="f tt-block" style=${frame(x, y, 853, 331)}
     role="group" aria-label=${`Grow your share: all players collected ${all} emeralds, you collected ${mine}, your share is ${share}${trend ? `, ${trend}` : ""}`}>
   <span class="f tt-blk-shadow" style="--x:63;--y:196;--w:256;--h:63"></span>
   <span class="f tt-tile" style="--x:368;--y:74;--w:485;--h:72"></span>
   <span class="f tt-tile" style="--x:368;--y:240;--w:214;--h:72"></span>
-  <span class="f tt-tile" style="--x:639;--y:240;--w:214;--h:72"></span>
   <span class="t tt-lab" style="--x:360;--y:14;--fs:36" aria-hidden="true">All Emeralds collected</span>
   <img class="f tt-blk-gem" style="--x:777;--y:9;--w:71;--h:60" src=${A("emerald.webp")} alt="" />
   <${Sparkles} x=${777} y=${9} w=${71} h=${60} at=${GLINTS.emerald} scale=${0.55} delay=${1.2} />
@@ -150,8 +160,7 @@ export const ShareBlock = ({ all = "22,000,000", mine = "3,080", share = "0.014%
   <span class="t tt-lab" style="--x:360;--y:190;--fs:36" aria-hidden="true">You collected</span>
   <span class="t c tt-mine" style="--x:368;--y:249.5;--w:214;--fs:42" aria-hidden="true">${mine}</span>
   <span class="t tt-lab" style="--x:655;--y:190;--fs:36" aria-hidden="true">Your share</span>
-  ${trend && html`<span class=${"f tt-ring " + trend} style="--x:639;--y:240;--w:214;--h:72"></span>`}
-  <span class="t c" style="--x:639;--y:249.5;--w:214;--fs:42" aria-hidden="true">${trend && html`<svg class=${"tt-trend in " + trend} viewBox="0 0 40 48">${arrow(trend)}</svg>`}${share}</span>
+  <${ShareBox} x=${639} y=${240} share=${share} trend=${trend} />
   <img class="f" style="--x:54.2;--y:84.2;--w:242.5;--h:167" src=${A("gem-stack.webp")} alt="" />
   <${Sparkles} x=${54.2} y=${84.2} w=${242.5} h=${167} at=${GLINTS.stack} period=${4.2} />
 </div>`;
