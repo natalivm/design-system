@@ -7,7 +7,7 @@
        Intro, coming into the game on the Home: the forest, the fox with his sack, the title with its timer, the emerald bar at 0, the box
          (it hops now and then, as on the Home's banner) and "Start collecting Emeralds"; Go to Event (a video mark) opens the page, a tap beside it leaves the player on the Home.
        More (Get More!), on the Home before 2000: the forest with the emerald pile, the title moved left, the bar, "750 left" and how many
-         are needed; Keep Playing opens the page.
+         are needed, on the plain card (its forest picture would show its ground under the header); Keep Playing opens the page.
        In (You're in!), on the page at 2000: Qualification Passed, the title, the words; Keep Playing is a rewarded video.
        Going (Keep Going!), on the Home after 2000: the header with "Grow your share" and the share at its foot, the share block (the
          designer's block: a stack of emeralds, all players' emeralds, the player's, their share), centred on the card; Keep Playing
@@ -111,7 +111,7 @@ export function TrovePopup({ layout = "more", text = "You only 750 emeralds to q
   const notify = layout === "missed" && bell;
   const label = button || (notify ? "Notify me!" : own);
   return html`<div class=${"tp-card-area " + layout}>
-    <${PopupCard} forest=${layout === "more" || layout === "won"} />
+    <${PopupCard} forest=${layout === "won"} />
     ${layout === "intro" && html`<${Fragment}>
       <${Top} foot=${null} time=${time} ends=${ends}><${EmeraldBar} x=${235} y=${540} count=${count} done=${done} /></${Top}>
       <span class="f tp-shadow" style=${at(364, 947, 341, 32)}></span>

@@ -111,6 +111,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   going is the Roulette tile's wheel, lit as at a fair: its sections one after another and the bulbs on its rim in turns (`WheelLights`),
   while there are spins left; with none (the round is over) it is still and the tile counts down to the next round (`No spins`).
 - **Don't add elements that are not in the design.**
+- **Clean up after a fix.** Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose
+  frame beside the components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or
+  file the fix replaced. Nothing is kept for later.
 
 ## Making a new component
 
@@ -137,6 +140,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - [ ] Properties, not a variant per state; small nested components for small parts that vary
 - [ ] The screens built from instances, three states for progress
 - [ ] Pictures for illustrations, no baked corners, nothing added that is not in the design
+- [ ] The sketches and old copies the fix replaced deleted, in Figma and in the repo
 - [ ] A Storybook page: title the Figma name, controls the Figma properties, drawn by the function the screen uses
 - [ ] The component in `snapshot.json` with its `code` line
 - [ ] `figma_home_sync.py check` and `build.py --check` pass, the Storybook builds

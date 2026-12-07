@@ -122,8 +122,8 @@
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 505],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner, .hm-box-shadow, .hm-more in app/home.css; the title and its timer are Trove/Title (TroveTitle in app/src/ui/trove-title.js, .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (app/src/ui/emerald-bar.js); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; Time counts down from START.banner in app/src/core/clock.js",
-      "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false},
+      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner, .hm-box-shadow, .hm-more in app/home.css; the title and its timer are Trove/Title (TroveTitle in app/src/ui/trove-title.js, .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (app/src/ui/emerald-bar.js), with Get more emeralds (Bar); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; Time counts down from START.banner in app/src/core/clock.js. Ended (the event has ended, its reward collected, and the next one is not ready: core/trove.js phase ended, Figma Trove 15): Event Ended under the title (Trove/Qualification Status=Ended, Qualification in app/src/ui/qualification.js), Bar off and the title's Timer off; it opens Previous rewards",
+      "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false, "Ended": false, "Bar": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 505]},
         {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [93, 69, 395, 272.8]},
@@ -133,7 +133,7 @@
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [276, 275, 45, 45]},
         {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [281.6, 280.6, 33.8, 33.8]},
         {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [331, 275, 157, 45]},
-        {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [621, 330, 313, 32]},
+        {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [594, 330, 313, 32]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Fill": false, "Count": "0 /  2000"}, "box": [487, 355, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [553, 379.8, 420, 59.5]},
         {"k": "text", "name": "Count", "chars": "0 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [640.4, 381, 271, 53]},
@@ -1107,7 +1107,7 @@
       "props": {"Convert sooner": false, "Invite banner": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 6608.1]},
-        {"k": "instance", "name": "Home/Event banner", "main": "Home/Event banner", "props": {"Chip time": "22h:30m", "Chip label": "Starts in", "Chip and i": false}, "box": [23, 22, 1028, 505]},
+        {"k": "instance", "name": "Home/Event banner", "main": "Home/Event banner", "props": {"Bar": true, "Chip time": "22h:30m", "Chip label": "Starts in", "Ended": false, "Chip and i": false}, "box": [23, 22, 1028, 505]},
         {"k": "instance", "name": "Home/Streak", "main": "Home/Streak", "props": {"Day": "Day 25"}, "box": [21, 543, 237, 255]},
         {"k": "instance", "name": "Home/Double coins", "main": "Home/Double coins", "props": {"Progress": "200k/400k", "Title": "Double your coins"}, "box": [274, 543, 777, 255]},
         {"k": "instance", "name": "Home/Watch & Earn", "main": "Home/Watch & Earn", "props": {"Line": "4 more to open the giftbox", "Button label": "Go!", "Count": "6/10", "Title": "Watch & Earn"}, "box": [54, 820, 986, 257]},
@@ -1329,7 +1329,6 @@
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
         {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 678]},
@@ -1366,7 +1365,7 @@
       "props": {"Text": "You only 750 emeralds to qualify", "Bell": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
-        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": true}, "box": [59, 687, 956, 1406]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "text", "name": "Title", "chars": "750 left", "font": "Plus Jakarta Sans Bold", "size": "mixed", "fill": "var:white #ffffff", "box": [59, 1380, 956, 126]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": false, "Title": false}, "box": [-3, 687, 1080, 646]},
@@ -1405,7 +1404,6 @@
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
         {"k": "shape", "name": "bg color", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 678]},
@@ -1442,7 +1440,6 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": true, "Picture": true, "Title": true}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
@@ -1489,7 +1486,6 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {"Forest": false}, "box": [59, 687, 956, 1406]},
-        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {"Ended": false, "Foot": false, "Picture": false, "Title": false}, "box": [-3, 687, 1080, 646]},
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [-3, 687, 1080, 550]},
@@ -2395,7 +2391,7 @@
       "code": "Back() in app/src/screens/referral-ui.js; .rf-back in app/referral.css (the arrow is BackIcon, app/src/ui/kit.js)",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000", "stroke": "", "weight": 0, "radius": 0, "box": [11, 11, 98.9, 98.9]},
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 0, "box": [11, 11, 98.9, 98.9]},
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.954198360443115, "radius": 0, "box": [48.5, 44.4, 16, 32.1]}
       ]
     },
@@ -2817,7 +2813,7 @@
       "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
       "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff@40", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
         {"k": "text", "name": "Eyebrow", "chars": "Invite a friend, get", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 33, 316, 45]},
         {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [55, 83.5, 196, 126]},
         {"k": "text", "name": "Per friend", "chars": "PER\nFRIEND", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [272.9, 101.5, 130, 90]},
@@ -2829,7 +2825,7 @@
       "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
       "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:cyan/450 #05b8fa 55, var:cyan/150 #6bfaff 100]", "stroke": "var:alpha/white 40% #ffffff@40", "weight": 5.496183395385742, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
         {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [55, 71.5, 492, 76]},
         {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [55, 152.9, 522.1, 90]}
       ]
@@ -2907,7 +2903,7 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1080, 1178.7]},
-        {"k": "shape", "name": "Grabber", "fill": "var:alpha/navy-350 15% #053183", "stroke": "", "weight": 0, "radius": 8.244275093078613, "box": [485, 27.5, 109.9, 13.7]},
+        {"k": "shape", "name": "Grabber", "fill": "var:alpha/navy-350 15% #053183@15", "stroke": "", "weight": 0, "radius": 8.244275093078613, "box": [485, 27.5, 109.9, 13.7]},
         {"k": "text", "name": "Title", "chars": "Share your code", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [44, 79.7, 992.1, 76]},
         {"k": "text", "name": "Title", "chars": "BestPlay invite", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [87.9, 227.1, 258, 45]},
         {"k": "text", "name": "Text", "chars": "Join me on BestPlay with my code 7K2Q-X9PM and get 200K coins to start!\nhttps://bestplay.onelink.me/IZ8a/7K2Q-X9PM", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "mixed", "box": [87.9, 283.1, 904.1, 212]},

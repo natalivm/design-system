@@ -32,6 +32,7 @@ import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
 import { press, useEntered, useCount, BackButton } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { Qualification } from "../ui/qualification.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
@@ -79,14 +80,8 @@ const Hills = () => html`<svg class="f tt-hills" style="--x:0;--y:0;--w:1080;--h
   <g class="front" transform="translate(0 437)">${LEAVES_FRONT.map((d) => html`<path d=${d} />`)}</g>
 </svg>`;
 
-/** Qualification Passed (cyan), Missed (red) or Event Ended (red, smaller) (Figma "Trove/Qualification", Status: 549 x 99, Ended 331 x
-    79); x, y where it sits */
-export const Qualification = ({ status = "passed", x = 0, y = 0 }) => {
-  const ended = status === "ended", w = ended ? 331 : 549, h = ended ? 79 : 99;
-  return html`<span class=${"f tp-qual " + status} style=${frame(x, y, w, h)}>
-    <span class="t c" style=${`--x:0;--y:${ended ? 17 : 20};--w:${w};--fs:${ended ? 36 : 48}`}>${ended ? "Event Ended" : `Qualification ${status === "passed" ? "Passed" : "Missed"}`}</span>
-  </span>`;
-};
+// Qualification Passed, Missed or Event Ended (Figma "Trove/Qualification"): ui/qualification.js, shared with the Home event banner
+export { Qualification };
 
 /** the share in dollars as "Grow your share" writes it: the cents big (Figma Cents, Baloo 100) and the decimals after them small (More,
     Baloo 60), on one baseline; x, y where it sits (its top left) */
@@ -242,8 +237,9 @@ export function pageRows(qualified) {
   const block = HEAD, box = HEAD + (qualified ? BLOCK : 0) + 40, strip = box + 500, games = strip + STRIP, prev = games + GAMES_H;
   return { block, box, strip, games, prev, end: prev + PREV };
 }
-// how many emeralds fly to the bar when the player is back from a game, by what it gave (core/trove.js GAIN)
-const flying = (gain) => (gain >= 750 ? 9 : gain >= 330 ? 6 : 4);
+// how many emeralds fly to the bar when the player is back from a game or a box, by what it gave (core/trove.js GAIN, BOX_GAIN): a
+// shower of them, more the more it gave
+const flying = (gain) => (gain >= 750 ? 24 : gain >= 330 ? 18 : 12);
 
 // a number counting from one value to another, easing out, then done(); go: the page is in place (until then it shows where it starts).
 // At once with reduced motion.
@@ -387,6 +383,7 @@ export function troveFeature(nav) {
     play: { label: "Play Domino Legends", run: () => onPage(() => trove.play("Domino Legends", "hyper", 0)) },
     others: { label: "Others collect 400,000", run: () => trove.others() },
     end: { label: "The event ends", run: end },
+    begin: { label: "The next event starts", run: () => trove.begin() },
   };
   const group = () => {
     if (!live()) { debug.remove("trove"); debug.remove("trove-act"); return; }
@@ -418,7 +415,7 @@ export function troveFeature(nav) {
   if (live()) trove.reset(true);
   group();
 
-  // the frames of Figma's "Treasure Trove flow", for the website's state links (embed's show): Trove 1 to Trove 14
+  // the frames of Figma's "Treasure Trove flow", for the website's state links (embed's show): Trove 1 to Trove 15
   const go = (path) => () => { if (pattern() !== path) nav.go(path); };
   const waiting = () => ({ opened: BOXES, boxAt: Date.now() + BOX_WAIT * 1000 });
   const SHOW = {
@@ -436,6 +433,7 @@ export function troveFeature(nav) {
     T12: () => trove.pose("missed", { notify: true, popup: "missed" }),
     T13: () => trove.pose("missed", { notify: false, popup: "notify" }),
     T14: () => { trove.pose("almost", { remind: false }); go("/trove/rewards")(); },
+    T15: () => trove.pose("ended", {}),
   };
   const POPUP = { intro: "T1", more: "T6", in: "T7", going: "T9", won: "T10", missed: "T12", notify: "T13" };
   const stateId = () => {
@@ -443,6 +441,7 @@ export function troveFeature(nav) {
     if (s.claim != null) return "T11";
     if (POPUP[s.popup]) return POPUP[s.popup];
     if (/rewards$/.test(p)) return "T14";
+    if (s.phase === "ended" && p === "/") return "T15";
     if (PAGE.includes(p)) return s.video === "box" ? "T3" : s.playing ? "T5" : s.mine >= GOAL ? "T8" : boxReady(s) ? "T2" : "T4";
     return null;
   };
@@ -467,8 +466,8 @@ export function troveFeature(nav) {
    video, an hour off the wait), a game (Domino Legends, the hyper one), back to the Home where Get More is up, Keep Playing, games until
    the player has 2000 (You're in, its Keep Playing a video), one more game to grow the share; back to the Home, Keep Going and Keep
    Playing, back again, then the event ends (Play makes that happen, after a pause), You won and Claim! (the prize flies to Cash out), or
-   Oh no and Okay. Then the next event: the banner, See previous rewards, the winners. Met in the middle (almost: the boxes open,
-   waiting), it starts at Get More. */
+   Oh no and Okay. Then the event has ended and the next one is not ready: the banner says Event Ended and opens Previous rewards, the
+   winners. Met in the middle (almost: the boxes open, waiting), it starts at Get More. */
 function troveStory(nav, end) {
   const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
@@ -487,7 +486,7 @@ function troveStory(nav, end) {
       const b = top(".tpx .tp-pop.on .tp-btn");
       return b && !b.disabled ? b : null;
     }
-    // the event that ended has made way for the next one: the winners of the one that ended
+    // the event has ended (the banner says Event Ended), or has made way for the next one: the winners of the one that ended
     if (s.run !== run || s.phase !== "on") {
       if (/rewards$/.test(p)) return after("rewards", 3500) ? "done" : null;
       if (page) return q(".tt-prev");

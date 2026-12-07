@@ -102,7 +102,7 @@ export function Events({ nav }) {
       <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />
     </div>
     <div class="ev-scroll" ref=${list}>
-      <${EventCard} month="August" i=${0} onOpen=${() => nav.go("/events/trove")} />
+      <${EventCard} month="August" i=${0} onOpen=${() => nav.go(trove.state.phase === "ended" ? "/events/trove/rewards" : "/events/trove")} />
       <${EventCard} month="July" i=${1} />
       <${EventCard} month="June" i=${2} />
     </div>

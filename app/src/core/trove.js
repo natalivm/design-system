@@ -1,5 +1,5 @@
 /* The $4,000 Treasure Trove, the event: a small state machine. The page (screens/trove.js) and the popups (screens/trove-popups.js) only
-   draw what it says and call its actions. Figma: page "Home · Components and screen", section "Treasure Trove flow" (Trove 1 to Trove 14)
+   draw what it says and call its actions. Figma: page "Home · Components and screen", section "Treasure Trove flow" (Trove 1 to Trove 15)
    and its components (section "Treasure Trove flow components": Trove/Info, Trove/Share block, Trove/Popup, Trove/Qualification,
    Trove/Prize, Trove/Bell, Trove/Page).
 
@@ -26,12 +26,15 @@
      - the event ends (end(): the debug menu, or the story): on the Home, You won ("won") with the prize and the share block; or, not
        qualified, Oh no ("missed", Okay; "notify" with notifications off: Notify me!, with the bell). Claim! (claim()) shows the prize
        over the Home and flies it to Cash out (the popups' layer calls claimed() when it has landed; the cash-out's wallet,
-       core/cashout.js, gets it). Then the next event starts, at 0, and the Previous rewards page (/trove/rewards) has the one that
-       ended (previous), its header saying Event Ended with the player's share.
+       core/cashout.js, gets it). Then the event has ended (phase "ended", Figma Trove 15), the prize collected (or Oh no's Okay or
+       Notify me tapped), and the next one is not ready yet: the Home's banner says Event Ended, its title with no timer and no emerald
+       bar, and opens the Previous rewards page (/trove/rewards), which has the one that ended (previous), its header saying Event
+       Ended with the player's share. When the next event starts (begin(): the debug menu, until a server says so) it is at 0.
 
      on:        the event is live (in the app for every player, from its start; on the website in the Trove flow)
      mine:      the player's emeralds          others: everyone else's, at the run's start (more as time goes: othersNow)
-     phase:     "on" while the event runs, "over" once it has ended and its result is up
+     phase:     "on" while the event runs, "over" once it has ended and its result is up, "ended" once the result is dealt with and
+                until the next event starts (begin())
      seen:      the share the player last saw on the page (null: never), from/target: what the page counts from and to now
      oseen:     what all players had collected when the player last saw it (null: never), ofrom/oto: what the page counts from and to now
                 (All Emeralds collected, on the share block)
@@ -76,6 +79,7 @@ export const SCENARIOS = {
   qualified: { name: "Qualified · 2750", mine: 2750, games: 2 },
   won: { name: "Event over · won", mine: 3080, over: true },
   missed: { name: "Event over · missed", mine: 1250, over: true },
+  ended: { name: "Event ended · next one not ready", mine: 0, ended: true },
 };
 
 const store = createStore(), emit = () => store.emit();
@@ -90,6 +94,7 @@ function fresh(scenario, on) {
     opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, oseen: null, ofrom: OTHERS, oto: OTHERS };
   if (sc.mine) { s.seen = share(s.mine, s.others - AN_HOUR); s.oseen = s.others - AN_HOUR + s.mine; }
   if (sc.over) { s.phase = "over"; s.remind = false; s.popup = resultOf(s); }
+  if (sc.ended) { s.phase = "ended"; s.remind = false; }
   return s;
 }
 
@@ -132,11 +137,12 @@ function watch(s, kind, f) {
 // the page counts all players' emeralds from what the player saw last to what they are now, with the share
 function counted(s) { const o = othersNow(s) + s.mine; s.ofrom = s.oseen == null ? o : s.oseen; s.oto = o; s.oseen = o; }
 
-// the next event: from nothing, with the one that ended kept for Previous rewards (no intro: the player is in the game already)
+// the result is dealt with: the event has ended, kept for Previous rewards, and the next one, from nothing, waits to start (begin(); no
+// intro then: the player is in the game already)
 function next(s, prize) {
   const prev = { mine: s.mine, prize, rank: prize > 0 ? SAMPLE.rank : null };
-  S = fresh("none", s.on);
-  S.previous = prev; S.claimed = prize > 0; S.remind = false; S.intro = false;
+  S = fresh("ended", s.on);
+  S.previous = prev; S.claimed = prize > 0;
   emit();
 }
 
@@ -259,6 +265,8 @@ export const trove = {
   /** notifications on or off (the debug menu): which Oh no the player gets */
   setNotify(on) { S.notify = on; if (S.popup === "missed" || S.popup === "notify") S.popup = resultOf(S); emit(); },
 
+  /** the next event starts (the debug menu), from 0: the banner has its title's timer and the emerald bar again */
+  begin() { const s = S; if (s.phase !== "ended") return; s.phase = "on"; s.scenario = "none"; s.t0 = Date.now(); emit(); },
   /** the event ends: its result on the Home */
   end() { const s = S; if (s.phase !== "on" || s.playing || s.video) return; s.phase = "over"; s.busy = false; s.gain = 0; s.popup = resultOf(s); emit(); },
   /** Claim! on You won: the prize over the Home, on its way to Cash out */

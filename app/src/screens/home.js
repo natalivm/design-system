@@ -109,7 +109,7 @@ export function HomePage({ nav, sooner = 0, invite = null, boost = false }) {
   }, [sooner]);
   return html`
     ${(sooner > 0 || leaving) && html`<${ConvertSooner} boosts=${sooner} busy=${!!hs.ad} fold=${leaving} onBoost=${() => home.boost()} />`}
-    <${Banner} onOpen=${() => nav.go("/trove")} />
+    <${Banner} onOpen=${() => nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />
     <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
     ${invite}
     <${MissionCard} />

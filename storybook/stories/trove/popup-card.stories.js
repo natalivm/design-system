@@ -6,8 +6,8 @@ export default {
   title: "Trove/Popup card",
   parameters: {
     ...docs(
-      "The card every Treasure Trove popup sits on: dark green, rounded. With Forest (Get More! and You won!) the emerald forest over its " +
-        "top and its hill, turned over, fading from green into the card; the others have the event's header on their top instead.",
+      "The card every Treasure Trove popup sits on: dark green, rounded. With Forest (You won!) the emerald forest over its " +
+        "top and its hill, turned over, fading from green into the card; the others, Get More! too, have the event's header on their top instead.",
       "Trove/Popup card",
     ),
     screen: "tp",
