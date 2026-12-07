@@ -60,6 +60,19 @@
 .tt-block .t { font-weight: 700; color: var(--p-white); }
 .tt-block .t.tt-lab { font-weight: 500; color: var(--p-cyan-200); }
 .tt-block .t.tt-mine { color: var(--p-yellow-100); }
+/* which way the share has gone (TrendArrow): green up as the player's own emeralds come in, yellow down when others collected meanwhile;
+   Your share's box ringed in the same colour. On the page they pop in as the count starts and fade a moment after it (--trend-ms) */
+.tt-trend { overflow: visible; }
+.tt-trend.in { display: inline-block; width: .6em; height: .72em; margin-right: .14em; vertical-align: -.04em; }
+.tt-trend.up { fill: var(--p-green-100); } .tt-trend.down { fill: var(--p-yellow-100); }
+/* beside the header's big number it has the number's navy/600 outline, 8 px outside (the arrow is 54 wide on 40: 16 px is 11.85) */
+.tt-info .tt-trend path { stroke: var(--p-navy-600); stroke-width: 11.85; stroke-linejoin: round; paint-order: stroke fill; }
+.tt-ring { border-radius: calc(21 * var(--u)); box-shadow: inset 0 0 0 calc(5 * var(--u)) currentColor; }
+.tt-ring.up { color: var(--p-green-100); } .tt-ring.down { color: var(--p-yellow-100); }
+.tt.trend .tt-trend, .tt.trend .tt-ring { animation: tt-trend var(--trend-ms, 4s) ease-out both; }
+@keyframes tt-trend { 0% { opacity: 0; transform: scale(.6); } 8% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tt.trend .tt-trend, .tt.trend .tt-ring { animation-name: tt-trend-still; } }
+@keyframes tt-trend-still { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 /* the emeralds' sparkle (ui/sparkle.js): white four-pointed glints with a cyan/150 glow, each lighting up, turning and fading in its turn
    (animation-delay on each), over the emerald pictures; none with reduced motion */
