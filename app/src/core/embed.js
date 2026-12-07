@@ -1,6 +1,6 @@
-/* The app inside a page of the website: the web-app page (prototype/webapp.html?flow=referral, the Onboarding, Cash out and Referral entries
-   of the Flows tab) frames it at ?flow=referral. It starts that flow on the Home (as its feature says: onboardingFeature, cashoutFeature,
-   referralFeature, next to each one's screens), with no launch animation, no "who is playing" sheet, no debug button and no update checks. &scenario=limit starts one of the
+/* The app inside a page of the website: the web-app page (prototype/webapp.html?flow=referral, the Onboarding, Cash out, Referral,
+   Treasure Trove and Help entries of the Flows tab) frames it at ?flow=referral. It starts that flow on the Home (as its feature says:
+   onboardingFeature, cashoutFeature, referralFeature, troveFeature, helpFeature, next to each one's screens), with no launch animation, no "who is playing" sheet, no debug button and no update checks. &scenario=limit starts one of the
    flow's scenarios instead of the first; &state=H3 opens one state of the flow (its show()), and postMessage({ type: "flow-show",
    state: "H4" }) another: a way to screenshot or test a single state.
 

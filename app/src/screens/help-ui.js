@@ -18,7 +18,9 @@ import { TabBar } from "../ui/tab-bar.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { fmt } from "../core/format.js";
-import { help, POPULAR, BY_ID, USER_ID, MAX, search } from "../core/help.js";
+import { help, POPULAR, BY_ID, USER_ID, MAX, BESTY, search, answer } from "../core/help.js";
+import { embed } from "../core/embed.js";
+import { become } from "../core/player.js";
 import { cashout } from "../core/cashout.js";
 import { InviteBanner } from "./referral-ui.js";
 
@@ -265,17 +267,22 @@ export const NoResults = ({ title = "No questions match “withdraw bitcoin”",
   <${ChatButton} size="Small" text=${action} icon=${withIcon} onOpen=${onAsk} />
 </div>`;
 
-/** All questions: the search, the list (what the search keeps), the chat button */
+// the All questions on screen (the latest): only it empties the search when it goes, not one sliding away under a new one
+let searching = 0;
+
+/** All questions: the search (what is typed is kept in core/help.js, and emptied when the page is left), the list (what the search
+    keeps), the chat button */
 export function AllQuestions({ nav }) {
   const root = useRef(null);
   const ready = useEntered(root), w = useWidget();
-  const [q, setQ] = useState("");
+  const q = help.state.query;
+  useEffect(() => { const me = ++searching; return () => { if (me === searching) help.find(""); }; }, []);
   const list = search(q);
   const ask = () => { help.open({ draft: q.trim() }); chatOf(nav)(); };
   return html`<section class=${"screen hp fig" + (ready ? " go" : "")} ref=${root}>
     <div class="hp-scroll">
       <div class="hp-top"><${HelpBack} onBack=${() => nav.back()} /></div>
-      <${SearchBar} value=${q} onInput=${setQ} onClear=${() => setQ("")} />
+      <${SearchBar} value=${q} onInput=${(v) => help.find(v)} onClear=${() => help.find("")} />
       <${Heading} text=${q.trim() ? (list.length === 1 ? "1 question" : list.length + " questions") : "All Questions"} />
       ${list.length
         ? html`<ul class="hp-list">${list.map((x, i) => html`<${QuestionCard} key=${x.id} i=${i} icon=${x.icon} text=${x.q} onOpen=${() => nav.go("/profile/help/all/q/" + x.id)} />`)}</ul>`
@@ -426,13 +433,14 @@ export function Chat({ nav, params = {} }) {
     vv.addEventListener("resize", f); vv.addEventListener("scroll", f);
     return () => { vv.removeEventListener("resize", f); vv.removeEventListener("scroll", f); };
   }, []);
-  // to the bottom on a new message, unless the player is reading further up; always for their own
+  // to the bottom on a new message or the dots, unless the player is reading further up; always for their own. Both counted on their
+  // own: Besty's message and the end of its dots come in one render, and the message is taller than the dots were
   const count = s.log.length + (s.typing ? 1 : 0), mine = s.log.length && s.log[s.log.length - 1].from === "you";
   const near = useRef(true);
   useEffect(() => {
     const el = list.current;
     if (el && (near.current || mine)) el.scrollTo({ top: el.scrollHeight, behavior: count > 3 ? "smooth" : "auto" });
-  }, [count]);
+  }, [s.log.length, s.typing]);
   const onScroll = (e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120; };
   // where a question of Besty's opens: the answers of the list the chat was opened from
   const open = (id) => {
@@ -453,13 +461,51 @@ export function Chat({ nav, params = {} }) {
   </section>`;
 }
 
-/* ---------- the debug menu ---------- */
+/* ---------- the debug menu, and the flow the website plays ----------
+   The debug dashboard's Help groups: where to start from ("help": the Profile, the Help home, All questions, an answer, the chat, the chat
+   as designed), the chat's conversation ("help-chat"), the chat button's option ("help-widget") and an answer's "Did this fix it?"
+   ("help-answer"). What it returns is the Help flow of the website's Flows tab (core/embed.js: prototype/webapp.html?flow=help), which
+   shows those groups beside the phone, on a player of a week; each state is a frame of Figma's section "Help screens" (STATES).
+   main.js calls it once. */
+const SCOPE = ["/", ...HELP_ROUTES, ...ANSWER_ROUTES, ...CHAT_ROUTES];
+const SCENARIOS = {
+  profile: { name: "The Profile", path: "/profile" },
+  home: { name: "The Help home", path: "/profile/help" },
+  all: { name: "All questions", path: "/profile/help/all" },
+  answer: { name: "An answer", path: "/profile/help/q/coins" },
+  chat: { name: "Chat with Besty", path: "/profile/chat" },
+  designed: { name: "The chat as designed", path: "/profile/chat", run: () => help.sample() },
+};
 
-// the debug dashboard's Help groups: the chat's conversation, the chat button's option, an answer's "Did this fix it?". main.js calls it once.
+// the messages of the chat as Figma's frames draw them: Besty's hello, the player's words, and what Besty answers to them (core/help.js)
+const hello = () => BESTY.hello.map((text) => ({ from: "besty", text }));
+const you = (text, more) => ({ from: "you", text, ...more });
+const replyTo = (text, step = null) => answer(text, step).lines.map(([text, more]) => ({ from: "besty", text, ...more }));
+// an answer's page: a popular question from the Help home, the others from All questions
+const answerAt = (id) => (POPULAR.some((x) => x.id === id) ? "/profile/help/q/" : "/profile/help/all/q/") + id;
+// the page on top (not the one sliding away under it), once it is drawn
+const onTop = (sel) => { const l = [...document.querySelectorAll(".layer.on")].pop(); return l && l.querySelector(sel); };
+const scrollEnd = () => { const el = onTop(".hp-scroll"); if (el) el.scrollTop = el.scrollHeight; };
+
 export function helpFeature(nav) {
   const idOf = () => { const m = /\/q\/([^/]+)$/.exec(nav.path); return m ? m[1] : null; };
+  let scenario = "profile";
+  // once nav is somewhere (the Home is reached through history, so it comes a moment later), then f
+  const when = (ok, f) => {
+    if (ok()) { f(); return; }
+    const off = nav.subscribe(() => { if (ok()) { off(); f(); } });
+    setTimeout(off, 2000);
+  };
+  // a path from the Home, as a player gets there (the Profile tab, then its pages); then, once it is drawn, what the state needs of it
+  const to = (path, then) => {
+    const go = () => { if (path !== "/") nav.go(path); if (then) when(() => nav.path === path, () => setTimeout(then, 80)); };
+    if (nav.path === "/") go(); else { nav.home(); when(() => nav.path === "/", go); }
+  };
+  const start = (id) => { scenario = id; help.reset(true); to(SCENARIOS[id].path); if (SCENARIOS[id].run) SCENARIOS[id].run(); group(); };
   const group = () => {
     const s = help.state;
+    debug.set("help", { title: "Help", scope: SCOPE, items: Object.entries(SCENARIOS).map(([id, sc]) => ({
+      label: sc.name, pick: !!embed && scenario === id, run: () => start(id) })) });
     debug.set("help-chat", { title: "Chat with Besty", scope: CHAT_ROUTES, items: [
       { label: "As designed (coins missing)", run: () => help.sample() },
       { label: "New conversation", run: () => help.reset() },
@@ -473,13 +519,147 @@ export function helpFeature(nav) {
       { label: "Not answered", pick: !fb, run: () => id && help.feedback(id, null) },
       { label: "YES!", pick: fb === "yes", run: () => id && help.feedback(id, "yes") },
       { label: "NO", pick: fb === "no", run: () => id && help.feedback(id, "no") }] });
-    debug.set("help-go", { title: "Help", scope: ["/", "/profile"], items: [
-      { label: "Help home", run: () => nav.go("/profile/help") },
-      { label: "All questions", run: () => nav.go("/profile/help/all") },
-      { label: "Chat with Besty", run: () => nav.go("/profile/chat") }] });
   };
   group();
   help.subscribe(group);
   nav.subscribe(group);
+
+  /* the frames of Figma's section "Help screens", for the website's state links (embed's show, ?state=): each id is its frame's name
+     ("Profile": profile; "All questions - search “payout”": all-search; "Answer - Face check not working": answer-face; "Chat - from an
+     answer's NO": chat-no). The full-length frames are the same pages, scrolled */
+  const chat = (log, more) => () => { help.pose({ log, ...more }); to("/profile/chat"); };
+  const STATES = {
+    profile: () => to("/profile"),
+    home: () => to("/profile/help"),
+    // Help home - scrolled, the chat button: as far down as the page goes. Figma's frame moves the page up 788, past its end (2425 tall
+    // in a frame of 2337): a phone of that size has 88 to scroll, so Chat now stays in sight and the button does not come
+    "home-scrolled": () => to("/profile/help", scrollEnd),
+    all: () => to("/profile/help/all"),
+    "all-search": () => to("/profile/help/all", () => help.find("payout")),
+    "all-none": () => to("/profile/help/all", () => help.find("withdraw bitcoin")),   // nothing found
+    // chat button dragged (Option 2): on the left, half way down the room it has (Figma's at 22, 1180 of the 2337)
+    "all-drag": () => { help.setWidget("drag"); help.place({ side: "left", y: 0.54 }); to("/profile/help/all"); },
+    ...Object.fromEntries(Object.keys(BY_ID).map((id) => ["answer-" + id, () => to(answerAt(id))])),
+    "answer-yes": () => { help.feedback("coins", "yes"); to(answerAt("coins"), scrollEnd); },   // YES! (Lots of coins, small payout?)
+    "answer-no": () => { help.feedback("coins", "no"); to(answerAt("coins"), scrollEnd); },     // NO (the same)
+    "answer-gone": () => to("/profile/help/q/gone"),                                            // not here any more
+    "chat-hello": chat(hello()),
+    "chat-designed": () => { help.sample(); to("/profile/chat"); },                             // as designed (coins missing)
+    "chat-typing": chat([...hello(), you("My coins are missing")], { typing: true }),          // Besty is typing
+    "chat-found": chat([...hello(), you("How do payouts work?"), ...replyTo("How do payouts work?")]),   // Besty found a question
+    "chat-unsure": chat([...hello(), you("Can I play offline?"), ...replyTo("Can I play offline?")]),   // Besty is not sure
+    "chat-handed": () => {                                                                       // handed to support
+      help.sample();
+      const s = help.state;
+      help.pose({ log: [...s.log, you(s.draft), ...replyTo(s.draft, s.step)] });
+      to("/profile/chat");
+    },
+    "chat-offline": () => { help.setOffline(true); chat([...hello(), you("My coins are missing", { failed: true })])(); },   // offline (not sent)
+    "chat-no": () => { help.feedback("coins", "no"); to(answerAt("coins") + "/chat"); },         // from an answer's NO: Besty knows which
+    "chat-search": () => to("/profile/help/all/chat", () => { help.find("withdraw bitcoin"); help.open({ draft: "withdraw bitcoin" }); }),   // from a search (Ask Besty)
+    "chat-keyboard": () => to("/profile/chat", () => { const box = onTop(".hp-comp textarea"); if (box) box.focus(); }),   // keyboard open: the phone's own
+  };
+  const stateId = () => {
+    const s = help.state, p = nav.path;
+    if (p === "/profile") return "profile";
+    if (p === "/profile/help") return "home";
+    if (p === "/profile/help/all") return s.query.trim() ? (search(s.query).length ? "all-search" : "all-none") : s.widget === "drag" ? "all-drag" : "all";
+    const id = idOf();
+    if (id) return !BY_ID[id] ? "answer-gone" : id === "coins" && s.feedback[id] ? "answer-" + s.feedback[id] : "answer-" + id;
+    if (!/\/chat$/.test(p)) return null;
+    const last = s.log[s.log.length - 1] || {};
+    if (s.log.some((m) => m.failed)) return "chat-offline";
+    if (s.typing) return "chat-typing";
+    if (last.hand) return "chat-handed";
+    if (last.link === "all") return "chat-unsure";
+    if (s.log.some((m) => m.link)) return "chat-found";
+    if (s.step === "restart") return "chat-designed";
+    if (s.seen) return "chat-no";
+    if (s.draft && p.startsWith("/profile/help/all/")) return "chat-search";
+    return s.log.length === BESTY.hello.length ? "chat-hello" : null;
+  };
+  return {
+    id: "help", name: "Help",
+    machine: {
+      start: (id = "profile") => { if (!SCENARIOS[id]) throw new Error(id); start(id); },
+      show: (id) => { if (!STATES[id]) return false; STATES[id](); return true; },
+      stateId,
+      subscribe: (f) => { const a = help.subscribe(f), b = nav.subscribe(f); return () => { a(); b(); }; },
+    },
+    scenario: () => scenario,
+    setup: () => { become("week"); help.reset(true); },
+    story: () => helpStory(nav),
+  };
 }
 
+/* ---------- Play: the story, tapped through ----------
+   What a player would tap now, for the website's web-app page (core/embed.js; tools/src/kit.js taps it): a control, null to wait, or
+   "done". From the Profile: Need a hand? Ask Besty, the Help home, the first question (Lots of coins, small payout?), YES! and the happy
+   fox, Change answer, NO: the chat, where Besty knows which answer did not help, and the designed conversation typed in (coins missing,
+   Solitaire, restarted but still missing) until Besty hands it to the support team; back to the answer (the sad fox), back to the Help
+   home, See all questions, a search for "payout" (three questions), cleared, then "withdraw bitcoin" (nothing found) and Ask Besty: the
+   chat with those words in the box, sent, and Besty not sure, with All questions. From another start it picks up at that point. */
+const SAY = ["Hi! I haven't received my coins after playing a game.", "Solitaire", "Yes, but my coins are still missing"];
+
+function helpStory(nav) {
+  const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
+  const waits = {};
+  let here = null;           // the path the story is on: its waits start again on each new one
+  let read = false;          // an answer has been read: the Help home's next tap is See all questions
+  let yes = false;           // YES! has been tapped once (then Change answer, then NO)
+  let searched = false;      // All questions: "payout" searched (and cleared)
+  // the chat: words already in the box when it opened (sent as they are); how long the conversation was then (it is kept between visits:
+  // what Besty said on an earlier one does not count) and how many messages of the player's it had
+  let given = false, from = 0, base = 0;
+  const typer = { key: null, n: 0 };
+  // true once ms have passed since this wait (by its name) began, on this page
+  const after = (name, ms) => { const now = Date.now(); waits[name] = waits[name] || now; return now - waits[name] >= ms; };
+  // a few more letters each call (every 300 ms), as a player types; true once the words are all there
+  const typeOut = (key, text, set) => {
+    if (typer.key !== key) { typer.key = key; typer.n = 0; }
+    if (typer.n >= text.length) return true;
+    typer.n = Math.min(text.length, typer.n + 4);
+    set(text.slice(0, typer.n));
+    return false;
+  };
+  const mine = (s) => s.log.filter((m) => m.from === "you").length;
+  return () => {
+    const s = help.state, p = nav.path;
+    if (p !== here) {
+      here = p;
+      for (const k in waits) delete waits[k];
+      if (/\/chat$/.test(p)) { given = !!s.draft.trim(); from = s.log.length; base = mine(s); }
+    }
+    if (s.typing) return null;
+    if (p === "/") return [...document.querySelectorAll(".layer.on .hm-tabs .tab")].find((b) => /Profile/.test(b.textContent)) || null;
+    if (p === "/profile") return after("look", 1200) ? q(".hp-pcard.ask") : null;
+    if (p === "/profile/help") return read ? (after("back", 900) ? q(".hp-more") : null) : (after("look", 1200) ? q(".hp-q") : null);
+    if (/\/q\/[^/]+$/.test(p)) {
+      read = true;
+      const fb = s.feedback[p.split("/").pop()];
+      if (fb === "no") return after("sorry", 1500) ? q(".hp-back") : null;
+      if (fb === "yes") return after("thanks", 1800) ? q(".hp-undo") : null;
+      if (!yes) { if (!after("read", 1500)) return null; yes = true; return q(".hp-fb .yes"); }
+      return after("again", 900) ? q(".hp-fb .no") : null;
+    }
+    if (p === "/profile/help/all") {
+      if (!searched) {
+        if (!after("look", 1000) || !typeOut("payout", "payout", (t) => help.find(t)) || !after("results", 1800)) return null;
+        searched = true;
+        return q(".hp-clear");
+      }
+      if (!typeOut("bitcoin", "withdraw bitcoin", (t) => help.find(t))) return null;
+      return after("none", 1300) ? q(".hp-none .hp-go") : null;
+    }
+    if (/\/chat$/.test(p)) {
+      const last = s.log.length > from ? s.log[s.log.length - 1] : {};
+      if (last.hand) return after("handed", 2200) ? q(".hp-cback") : null;
+      if (last.link === "all") return after("unsure", 2500) ? "done" : null;
+      if (given) { if (!after("given", 1200)) return null; given = false; return q(".hp-send"); }
+      const k = mine(s) - base;
+      if (k >= SAY.length || !typeOut(p + k, SAY[k], (t) => help.type(t))) return null;
+      return after("send" + k, 500) ? q(".hp-send") : null;
+    }
+    return q(".scr-back");
+  };
+}
