@@ -60,7 +60,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **Keep the palette small:** merge colours that look alike, rather than adding a near-duplicate. Add a colour only when a new feature's
   new state needs one the palette does not have, and add it to the library, never as a loose hex.
 - **Text:** dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of
-  the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
+  the inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white, except the Help's
+  (the Profile, the Help home, the questions and answers, the chat with Besty): white, with its cards, notes and Besty's bubbles
+  in the light blue `blue/50`. It is a service of its own, apart from the other popups, and the surveys will use its look too.
 - **In the app** the palette is `app/palette.css` (`--p-navy-350`, …, each named after the variable's WEB code syntax), and the screens
   use it directly, as their layers do in Figma: a layer filled with `blue/550` is `var(--p-blue-550)`. No colour names of a screen's own
   (a custom property for a colour is only a setting that changes: `--s-band`, the band's colour on each screen, or a leaderboard row's

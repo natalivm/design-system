@@ -209,7 +209,7 @@ export function Profile({ nav }) {
 /** the top of the Help home (Figma "Help/Hero"): the picture, the thinking fox and its question bubble, Ask Besty, the pill (Status:
     Available 24/7, or You're offline with its dot grey, Offline) and Chat now */
 export const HelpHero = ({ online = true, status = online ? "Available 24/7" : "You're offline", at, onBack = noop, onChat = noop }) => html`<header class="hp-hero">
-  <img class="f" style="--x:-2;--y:-2;--w:1080;--h:730" src=${A("hero-bg.webp")} alt="" />
+  <img class="f" style="--x:0;--y:0;--w:1080;--h:781" src=${A("hero-bg.webp")} alt="" />
   <${HelpBack} glass onBack=${onBack} />
   <img class="f" style="--x:46;--y:110;--w:430;--h:471" src=${A("fox-think.webp")} alt="" />
   <span class="f hp-ask" style="--x:364;--y:125;--w:96;--h:96" aria-hidden="true">${icon("bubble")}<b>?</b></span>

@@ -8,7 +8,7 @@ const n = BY_ID.legit.blocks[1];
 export default {
   title: "Help/Note",
   parameters: {
-    ...docs("The light card of an answer, 977 wide, cyan/50: the orange/450 \"i\" and what is worth knowing (Jakarta Bold 42, then " +
+    ...docs("The light card of an answer, 977 wide, blue/50: the orange/450 \"i\" and what is worth knowing (Jakarta Bold 42, then " +
       "Medium 42).", "Help/Note"),
     ...HP,
   },

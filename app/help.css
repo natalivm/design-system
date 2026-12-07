@@ -6,7 +6,8 @@
    margin-top, the cards' paddings and gaps are the components'. Every class here starts with `hp-` (the screen is .screen.hp, sized like
    Events and the Leaderboard: .screen.fig in events.css). */
 
-.screen.hp { --u: calc(100cqw / 1080); }
+/* the Help's pages are white, not the grey of the other screens (CLAUDE.md): it is a service of its own, its look used for surveys too */
+.screen.hp { --u: calc(100cqw / 1080); background: var(--p-white); }
 .hp-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(120 * var(--u)); }
 .hp-scroll::-webkit-scrollbar { display: none; }
 .hp b { font-weight: 700; }
@@ -24,8 +25,8 @@
 .hp-h3 { margin: 0 0 calc(10 * var(--u)) calc(48 * var(--u)); font: 700 calc(52 * var(--u)) / 1.25 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .hp-h2 { margin: calc(80 * var(--u)) 0 calc(10 * var(--u)) calc(50 * var(--u)); font: 700 calc(48 * var(--u)) / 1.25 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 
-/* a card: white on the grey page, 46 round, the design's soft shadow */
-.hp-card { display: flex; align-items: center; border-radius: calc(46 * var(--u)); background: var(--p-white); box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25); }
+/* a card: the light blue (blue/50) on the white page, 46 round, the design's soft shadow */
+.hp-card { display: flex; align-items: center; border-radius: calc(46 * var(--u)); background: var(--p-blue-50); box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25); }
 
 /* ---------- Help/Question card: 1000 wide, at least 170 tall, 30 apart; the tile 110 x 111 at 40, the words from 186, the chevron ---------- */
 .hp-list { display: flex; flex-direction: column; gap: calc(30 * var(--u)); margin: calc(52 * var(--u)) 0 0; padding: 0; list-style: none; }
@@ -36,10 +37,10 @@
 .hp-qt { flex: 1; font-size: calc(42 * var(--u)); font-weight: 500; line-height: 1.25; }
 .hp-more { display: block; margin: calc(80 * var(--u)) auto 0; padding: calc(20 * var(--u)) calc(40 * var(--u)); color: var(--p-blue-550); font: 700 calc(48 * var(--u)) / 1.25 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 
-/* ---------- Help/Hero: the picture (to 730), the blue under it to 781, the fox, the bubble, Ask Besty, the pill, Chat now ---------- */
-.hp-hero { position: relative; height: calc(var(--safe-t) + 781 * var(--u)); overflow: hidden; background: linear-gradient(var(--p-alpha-white-0) calc(var(--safe-t) + 678 * var(--u)), var(--p-blue-550) 0); color: var(--p-white); }
+/* ---------- Help/Hero: the picture (all of it, to 781), the fox, the bubble, Ask Besty, the pill, Chat now ---------- */
+.hp-hero { position: relative; height: calc(var(--safe-t) + 781 * var(--u)); overflow: hidden; color: var(--p-white); }
 .hp-hero > .f, .hp-hero > .t { margin-top: var(--safe-t); }
-.hp-hero > img.f:first-child { top: calc(var(--y) * var(--u)); height: calc(var(--safe-t) + 730 * var(--u)); object-fit: cover; object-position: bottom; margin-top: 0; }
+.hp-hero > img.f:first-child { top: 0; height: calc(var(--safe-t) + 781 * var(--u)); object-fit: cover; object-position: bottom; margin-top: 0; }
 .hp-ask { display: grid; place-items: center; color: var(--p-white); }
 .hp-ask .hp-ic { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hp-ask b { position: relative; color: var(--p-blue-650); font: 800 calc(100 * var(--u)) / 1 "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; margin-top: calc(8 * var(--u)); }
@@ -95,8 +96,8 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-avatar i { border-radius: 50%; background: var(--p-blue-400); }
 .hp-avatar i + i { border-radius: calc(118 * var(--u)); }
 .hp-pbody { display: flex; flex-direction: column; align-items: center; padding-top: calc(13 * var(--u)); }
-/* Help/Money card: 982 x 240, Medium 48 blue/400, Bold 100 */
-.hp-money { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(982 * var(--u)); height: calc(240 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-white); }
+/* Help/Money card: 982 x 240, blue/50, Medium 48 blue/400, Bold 100 */
+.hp-money { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(982 * var(--u)); height: calc(240 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-blue-50); }
 .hp-money span { color: var(--p-blue-400); font-size: calc(48 * var(--u)); font-weight: 500; }
 .hp-money b { font: 700 calc(100 * var(--u)) / 1.1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .screen.hp .hp-pbody > .hm-invite { margin: calc(70 * var(--u)) 0 0; }   /* the Referral's banner (referral.css), as on the Home */
@@ -121,9 +122,9 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-foot { margin: calc(90 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)); color: var(--p-grey-500); font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.5; text-align: center; overflow-wrap: anywhere; user-select: text; }
 
 /* ---------- an answer ---------- */
-/* Help/Answer head: 585 tall, light blue to the page (blue/150 to cyan/50, Figma's angle), the picture 302 x 292 at 69, 185 with its
+/* Help/Answer head: 585 tall, light blue (blue/150 at 15 % to blue/50 at 74 %, Figma's angle), the picture 302 x 292 at 69, 185 with its
    shadow, the words from 438: Bold 60 navy, Medium 48 blue/450, centred on the picture */
-.hp-ahead { position: relative; min-height: calc(var(--safe-t) + 585 * var(--u)); background: linear-gradient(163.6deg, var(--p-blue-150) 6%, var(--p-cyan-50) 54%); }
+.hp-ahead { position: relative; min-height: calc(var(--safe-t) + 585 * var(--u)); background: linear-gradient(163.6deg, var(--p-blue-150) 15%, var(--p-blue-50) 74%); }
 .hp-ahead > .f { margin-top: var(--safe-t); filter: drop-shadow(0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-black-25)); object-fit: contain; }
 .hp-atx { position: relative; display: flex; flex-direction: column; justify-content: center; gap: calc(26 * var(--u)); min-height: calc(var(--safe-t) + 585 * var(--u)); margin-left: calc(438 * var(--u)); padding: calc(var(--safe-t) + 150 * var(--u)) calc(50 * var(--u)) calc(60 * var(--u)) 0; }
 .hp-atx h1 { margin: 0; font: 700 calc(60 * var(--u)) / 1.2 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
@@ -137,8 +138,8 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-dot { display: grid; place-items: center; flex: none; width: calc(69 * var(--u)); height: calc(69 * var(--u)); border-radius: 50%; background: var(--p-blue-550); color: var(--p-white); font: 700 calc(52 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .hp-dot.ok { background: var(--p-green-300); }
 .hp-dot svg { width: 100%; height: 100%; fill: none; stroke: var(--p-white); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-/* Help/Note: 977 wide, cyan/50, the orange "i" 63 x 64 at 37, Bold 42 and Medium 42 from 130 */
-.hp-note { display: flex; gap: calc(30 * var(--u)); width: calc(977 * var(--u)); margin: calc(60 * var(--u)) 0 0 calc(51.5 * var(--u)); padding: calc(48 * var(--u)) calc(50 * var(--u)) calc(52 * var(--u)) calc(37 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-cyan-50); }
+/* Help/Note: 977 wide, blue/50, the orange "i" 63 x 64 at 37, Bold 42 and Medium 42 from 130 */
+.hp-note { display: flex; gap: calc(30 * var(--u)); width: calc(977 * var(--u)); margin: calc(60 * var(--u)) 0 0 calc(51.5 * var(--u)); padding: calc(48 * var(--u)) calc(50 * var(--u)) calc(52 * var(--u)) calc(37 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-blue-50); }
 .hp-note + .hp-note { margin-top: calc(40 * var(--u)); }
 .hp-i { display: grid; place-items: center; flex: none; width: calc(63 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(26 * var(--u)); background: var(--p-orange-450); color: var(--p-white); font: 800 calc(48 * var(--u)) / 1 "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; }
 .hp-note > div > b { display: block; font-size: calc(42 * var(--u)); font-weight: 700; line-height: 1.25; }
@@ -174,15 +175,15 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); }
 .hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-200); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-grey-100); }
-/* Help/Bubble: Besty's white with its picture 131 before it, yours blue/150 on the right; 40 round, Medium 42, at most 616 wide */
+/* Help/Bubble: Besty's blue/50 with its picture 131 before it, yours blue/125 on the right; 40 round, Medium 42, at most 616 wide */
 .hp-msg { display: flex; align-items: flex-start; gap: calc(40 * var(--u)); animation: hp-in .3s ease-out both; }
 .hp-msg.you { justify-content: flex-end; }
-.hp-bub { display: flex; flex-direction: column; gap: calc(18 * var(--u)); max-width: calc(616 * var(--u)); padding: calc(32 * var(--u)) calc(40 * var(--u)); border-radius: calc(40 * var(--u)); background: var(--p-white); font-size: calc(42 * var(--u)); font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; white-space: pre-wrap; }
-.hp-msg.you .hp-bub { max-width: calc(760 * var(--u)); background: var(--p-blue-150); }
+.hp-bub { display: flex; flex-direction: column; gap: calc(18 * var(--u)); max-width: calc(616 * var(--u)); padding: calc(32 * var(--u)) calc(40 * var(--u)); border-radius: calc(40 * var(--u)); background: var(--p-blue-50); font-size: calc(42 * var(--u)); font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; white-space: pre-wrap; }
+.hp-msg.you .hp-bub { max-width: calc(760 * var(--u)); background: var(--p-blue-125); }
 .hp-bub p { margin: 0; }
 @keyframes hp-in { from { transform: translateY(calc(20 * var(--u))); opacity: 0; } to { transform: none; opacity: 1; } }
-/* a question Besty found: a small card in the bubble */
-.hp-link { display: flex; align-items: center; gap: calc(24 * var(--u)); padding: calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)); border-radius: calc(30 * var(--u)); background: var(--p-cyan-50); font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.25; text-align: left; white-space: normal; }
+/* a question Besty found: a small white card in the bubble */
+.hp-link { display: flex; align-items: center; gap: calc(24 * var(--u)); padding: calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)); border-radius: calc(30 * var(--u)); background: var(--p-white); font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.25; text-align: left; white-space: normal; }
 .hp-link .hp-tile { width: calc(90 * var(--u)); height: calc(90 * var(--u)); }
 .hp-link .hp-tile img { width: calc(70 * var(--u)); height: calc(68 * var(--u)); }
 .hp-link > span:nth-child(2) { flex: 1; }
@@ -196,8 +197,8 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-bub.typing i:nth-child(2) { animation-delay: .15s; } .hp-bub.typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes hp-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(calc(-10 * var(--u))); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-msg { animation: none; } .hp-bub.typing i { animation: none; opacity: .8; } }
-/* Help/Composer: a line on top, the box (a 3 px blue line, Medium 48, up to four lines), send 137 across (blue/550, the arrow white) */
-.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(max(var(--safe-b), 40 * var(--u)) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-grey-100); background: var(--p-grey-50); }
+/* Help/Composer: blue/50, a line on top, the box (a 3 px blue line, Medium 48, up to four lines), send 137 across (blue/550, the arrow white) */
+.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(max(var(--safe-b), 40 * var(--u)) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-grey-100); background: var(--p-blue-50); }
 .hp-comp textarea { flex: 1; min-width: 0; min-height: calc(139 * var(--u)); max-height: calc(4 * 60 * var(--u) + 76 * var(--u)); padding: calc(35 * var(--u)) calc(50 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-550); border-radius: calc(70 * var(--u)); outline: 0; background: var(--p-white); color: var(--p-navy-350); font: 500 calc(48 * var(--u)) / calc(60 * var(--u)) var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); resize: none; overflow-y: auto; scrollbar-width: none; }
 .hp-comp textarea::placeholder { color: var(--p-grey-500); }
 .hp-comp textarea:focus { box-shadow: 0 0 0 calc(6 * var(--u)) var(--p-alpha-navy-350-15); }

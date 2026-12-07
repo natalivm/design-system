@@ -6,8 +6,8 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Bubble",
   parameters: {
-    ...docs("One turn of the chat: the messages one side sent in a row, in one bubble (40 round, Jakarta Medium 42). Besty's is white, " +
-      "with its picture (131) before it, 616 wide at most; yours is blue/150, on the right. A question Besty found is a small card in " +
+    ...docs("One turn of the chat: the messages one side sent in a row, in one bubble (40 round, Jakarta Medium 42). Besty's is blue/50, " +
+      "with its picture (131) before it, 616 wide at most; yours is blue/125, on the right. A question Besty found is a small card in " +
       "its bubble that opens the answer (the bubble ends there: what Besty says next is a new one), See all questions a link after " +
       "\"not sure\"; a message of yours sent with no connection says Not sent, and a tap sends it again.", "Help/Bubble"),
     ...HP,

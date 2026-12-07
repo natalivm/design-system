@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Profile card",
   parameters: {
-    ...docs("A card of the Profile, 982 wide: Ask (the green/400 tile with the chat, Need a hand? Ask Besty, which opens the Help home) " +
+    ...docs("A card of the Profile, 982 wide, blue/50 with the design's soft shadow: Ask (the green/400 tile with the chat, Need a hand? Ask Besty, which opens the Help home) " +
       "and Learn (the yellow/200 tile with the rocket, which opens the answer on earning more). Title Jakarta Medium 48, Subtitle " +
       "Medium 42 grey/500.", "Help/Profile card"),
     ...HP,

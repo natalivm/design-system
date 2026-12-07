@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Money card",
   parameters: {
-    ...docs("What the player has earned, on the Profile: Total money earned (Jakarta Medium 48, blue/400) and the amount (Bold 100). " +
+    ...docs("What the player has earned, on the Profile, a blue/50 card 982 x 240: Total money earned (Jakarta Medium 48, blue/400) and the amount (Bold 100). " +
       "In the app it is the wallet plus what was just cashed out (core/cashout.js).", "Help/Money card"),
     ...HP,
   },

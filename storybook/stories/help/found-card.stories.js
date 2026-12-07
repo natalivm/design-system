@@ -7,7 +7,7 @@ import { ICONS } from "./hp.js";
 export default {
   title: "Help/Found card",
   parameters: {
-    ...docs("A question Besty found, in its bubble: cyan/50, 30 round, the question's picture in a blue/100 tile (Icon), the question " +
+    ...docs("A question Besty found, in its bubble: white, 30 round, the question's picture in a blue/100 tile (Icon), the question " +
       "(Jakarta Bold 36) and the chevron. A tap opens the answer. The app's: the design showed answers only as pages.", "Help/Found card"),
     ...HP,
   },

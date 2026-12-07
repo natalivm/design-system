@@ -50,7 +50,9 @@ rendered by the exported function the screen itself draws it with, never a copy 
   colour on the Home and in the onboarding is one palette colour), never a second name for it. A colour nothing uses any more goes.
 - Keep the palette small: merge colours that look alike into one, rather than adding a near-duplicate.
 - Dark text is one navy (palette `navy/350`, #053183). Other text is white, the grey of the
-  inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white.
+  inactive tabs, the task cards' blue, or an accent. Pages are `grey/50` (#f5f4f4), not pure white, except the Help's
+  (the Profile, the Help home, the questions and answers, the chat with Besty): white, with its cards, notes and Besty's bubbles
+  in the light blue `blue/50`. It is a service of its own, apart from the other popups, and the surveys will use its look too.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
   only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100` for titles
   and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans

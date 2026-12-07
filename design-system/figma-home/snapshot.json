@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Treasure Trove flow components": "32188:10306", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 14 Previous rewards; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463"], "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293"]},
+  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 14 Previous rewards; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463"], "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -19,7 +19,9 @@
     "navy/400": {"hex": "#002c5a", "css": "--p-navy-400"},
     "navy/600": {"hex": "#0d1b3a", "css": "--p-navy-600"},
     "navy/700": {"hex": "#171b20", "css": "--p-navy-700"},
+    "blue/50": {"hex": "#eef5fd", "css": "--p-blue-50"},
     "blue/100": {"hex": "#dfe5f2", "css": "--p-blue-100"},
+    "blue/125": {"hex": "#d2e0fe", "css": "--p-blue-125"},
     "blue/150": {"hex": "#b8ceff", "css": "--p-blue-150"},
     "blue/200": {"hex": "#b2b3fa", "css": "--p-blue-200"},
     "blue/300": {"hex": "#a5b1cc", "css": "--p-blue-300"},
@@ -3230,7 +3232,7 @@
       "code": "QuestionCard() in app/src/screens/help-ui.js (HelpHome, AllQuestions); .hp-qwrap, .hp-q, .hp-qt in app/help.css; Icon swaps Help/Question icon (QuestionIcon)",
       "props": {"Icon": "32246:46", "Question": "Lots of coins, small payout?"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1000, 170]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1000, 170]},
         {"k": "instance", "name": "icon", "main": "Help/Question icon/Coins", "props": {}, "box": [52, 43.5, 86, 83]},
         {"k": "text", "name": "question", "chars": "Lots of coins, small payout?", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [186, 58.5, 713.5, 53]},
         {"k": "instance", "name": "Help/Icon/Chevron", "main": "Tone=Light", "props": {"Tone": "Light"}, "box": [935.5, 64.5, 20.5, 41]},
@@ -3278,7 +3280,7 @@
       "code": "FoundCard() in app/src/screens/help-ui.js (a Bubble line with a link); .hp-link, .hp-tile in app/help.css",
       "props": {"Icon": "32246:46", "Question": "Lots of coins, small payout?"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 536, 126]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 536, 126]},
         {"k": "instance", "name": "icon", "main": "Help/Question icon/Coins", "props": {}, "box": [28, 29, 70, 68]},
         {"k": "text", "name": "question", "chars": "Lots of coins, small payout?", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [132, 18, 335.5, 90]},
         {"k": "instance", "name": "Help/Icon/Chevron", "main": "Tone=Light", "props": {"Tone": "Light"}, "box": [491.5, 42.5, 20.5, 41]},
@@ -3290,7 +3292,6 @@
       "code": "HelpHero() in app/src/screens/help-ui.js (HelpHome; Offline from help.online); .hp-hero, .hp-hero-t, .hp-hero-s, .hp-pill in app/help.css; art app/assets/help/hero-bg.webp, fox-think.webp",
       "props": {"Status": "Available 24/7", "Offline": false},
       "layers": [
-        {"k": "shape", "name": "blue", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 678, 1080, 103]},
         {"k": "instance", "name": "Back", "main": "Background=Picture", "props": {"Background": "Picture"}, "box": [41, 41, 120, 120]},
         {"k": "instance", "name": "Help/Icon/Arrow", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [70, 75, 62, 52]},
         {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [70, 75, 62, 52]},
@@ -3322,7 +3323,7 @@
       "code": "MoneyCard() in app/src/screens/help-ui.js (the cash of app/src/core/store.js); .hp-money in app/help.css",
       "props": {"Label": "Total money earned", "Amount": "$0.15"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 240]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 240]},
         {"k": "text", "name": "label", "chars": "Total money earned", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/400 #3396ea", "box": [266, 27, 450, 60]},
         {"k": "text", "name": "amount", "chars": "$0.15", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [355, 87, 272, 126]}
       ]
@@ -3332,7 +3333,7 @@
       "code": "ProfileCard kind=\"Ask\" in app/src/screens/help-ui.js (opens Help home); .hp-pcard.ask in app/help.css",
       "props": {"Title": "Need a hand? Ask Besty", "Subtitle": "Instant answers, 24/7", "Show subtitle": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 189]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 189]},
         {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [69, 56.5, 78, 76]},
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [69, 56.5, 78, 76]},
         {"k": "text", "name": "title", "chars": "Need a hand? Ask Besty", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [212, 34, 665.5, 60]},
@@ -3346,7 +3347,7 @@
       "code": "ProfileCard kind=\"Learn\" in app/src/screens/help-ui.js (opens the coins answer); .hp-pcard.learn in app/help.css",
       "props": {"Title": "Need a hand? Ask Besty", "Subtitle": "Instant answers, 24/7", "Show subtitle": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 189]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 189]},
         {"k": "instance", "name": "icon", "main": "Help/Icon/Rocket", "props": {}, "box": [69, 56.5, 78, 76]},
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [69, 56.5, 78, 76]},
         {"k": "text", "name": "title", "chars": "Need a hand? Ask Besty", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [212, 34, 665.5, 60]},
@@ -3382,7 +3383,7 @@
       "code": "AnswerHead() in app/src/screens/help-ui.js; .hp-ahead in app/help.css; Icon swaps Help/Question icon",
       "props": {"Icon": "32246:46", "Title": "Lots of coins, small payout?", "Subtitle": "The more active you are, the bigger the earnings"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/150 #b8ceff 6, var:cyan/50 #eaf7fa 54]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 585]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/150 #b8ceff 15, var:blue/50 #eef5fd 74]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 585]},
         {"k": "instance", "name": "Back", "main": "Background=Picture", "props": {"Background": "Picture"}, "box": [41, 41, 120, 120]},
         {"k": "instance", "name": "Help/Icon/Arrow", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [70, 75, 62, 52]},
         {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [70, 75, 62, 52]},
@@ -3406,7 +3407,7 @@
       "code": "Note() in app/src/screens/help-ui.js (Blocks); .hp-note in app/help.css",
       "props": {"Title": "More coins than last time, but less cash?", "Text": "Your payout is based on your activity in the games, not only on coins."},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 977, 326]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 977, 326]},
         {"k": "text", "name": "i", "chars": "i", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [61.5, 42, 14, 76]},
         {"k": "text", "name": "title", "chars": "More coins than last time, but less cash?", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [130, 48, 797, 106]},
         {"k": "text", "name": "text", "chars": "Your payout is based on your activity in the games, not only on coins.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [130, 168, 797, 106]}
@@ -3493,7 +3494,7 @@
       "code": "Composer() in app/src/screens/help-ui.js (send off until there is text; MAX 500 in app/src/core/help.js); .hp-comp, .hp-send in app/help.css",
       "props": {"Text": "My coins are missing"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
         {"k": "text", "name": "text", "chars": "Ask Besty anything…", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [87, 84.5, 735, 60]},
         {"k": "instance", "name": "Help/Icon/Send", "main": "Help/Icon/Send", "props": {}, "box": [945.5, 83.5, 64, 64]},
         {"k": "shape", "name": "icon", "fill": "", "stroke": "var:white #ffffff", "weight": 7, "radius": 0, "box": [956.2, 96.8, 40, 37.3]}
@@ -3504,10 +3505,17 @@
       "code": "Composer value in app/src/screens/help-ui.js (Enter sends, Shift+Enter a new line, grows to 4 lines); .hp-comp, .hp-send in app/help.css",
       "props": {"Text": "My coins are missing"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
         {"k": "text", "name": "text", "chars": "My coins are missing", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [87, 84.5, 735, 60]},
         {"k": "instance", "name": "Help/Icon/Send", "main": "Help/Icon/Send", "props": {}, "box": [945.5, 83.5, 64, 64]},
         {"k": "shape", "name": "icon", "fill": "", "stroke": "var:white #ffffff", "weight": 7, "radius": 0, "box": [956.2, 96.8, 40, 37.3]}
+      ]
+    },
+    "Help/Keyboard": {
+      "id": "32297:2150", "size": [1080, 786],
+      "code": "not drawn by the app: the phone's own keyboard (a picture in Figma, on Chat - keyboard open); Chat() in app/src/screens/help-ui.js keeps the box above it (--kb, from the visual viewport)",
+      "props": {},
+      "layers": [
       ]
     },
     "Help/Profile page": {
@@ -3515,7 +3523,7 @@
       "code": "ProfilePage() in app/src/screens/help-ui.js (Invite banner: Referral/Home banner, InviteBanner from the Referral feature, when the feature is on); .hp-pbody in app/help.css",
       "props": {"Invite banner": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3185.8]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3185.8]},
         {"k": "instance", "name": "Help/Profile head", "main": "Help/Profile head", "props": {}, "box": [0, 0, 1080, 466]},
         {"k": "instance", "name": "Help/Money card", "main": "Help/Money card", "props": {"Amount": "$0.15", "Label": "Total money earned"}, "box": [49, 479, 982, 240]},
         {"k": "instance", "name": "Referral/Home banner", "main": "Kind=Invite", "props": {"Count": "1", "Caption": "Paid in cash as they play", "Per friend": "PER\nFRIEND", "Amount": "$20", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Eyebrow": "Invite a friend, get", "Kind": "Invite"}, "box": [16.5, 789, 1047, 329.8]},
@@ -3538,7 +3546,7 @@
       "code": "Profile() in app/src/screens/help-ui.js: ProfilePage scrolling under the Tab bar (Current=Profile); .hp-scroll in app/help.css",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2337]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2337]},
         {"k": "instance", "name": "Help/Profile page", "main": "Help/Profile page", "props": {"Invite banner": true}, "box": [0, 0, 1080, 3185.8]},
         {"k": "instance", "name": "Tab bar", "main": "Current=Profile", "props": {"Tab 4 label": "Profile", "Tab 3 label": "Leaderboard", "Tab 2 label": "Events", "Tab 1 label": "Home", "Current": "Profile"}, "box": [0, 2108, 1080, 229]}
       ]
@@ -3548,7 +3556,7 @@
       "code": "HelpHome() in app/src/screens/help-ui.js (POPULAR in app/src/core/help.js); .hp-list in app/help.css; the Chat widget floats over it",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2425]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2425]},
         {"k": "instance", "name": "Help/Hero", "main": "Help/Hero", "props": {"Offline": false, "Status": "Available 24/7"}, "box": [0, 0, 1080, 781]},
         {"k": "instance", "name": "Help/Heading", "main": "Help/Heading", "props": {"Text": "Popular questions"}, "box": [48, 837, 455, 66]},
         {"k": "instance", "name": "Help/Question card", "main": "Help/Question card", "props": {"Question": "Lots of coins, small payout?", "Icon": "32246:46"}, "box": [40, 955, 1000, 170]},
@@ -3565,7 +3573,7 @@
       "code": "AllQuestions() in app/src/screens/help-ui.js (search() in app/src/core/help.js; NoResults when nothing matches); .hp-list in app/help.css",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3213]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3213]},
         {"k": "instance", "name": "Help/Back", "main": "Background=Page", "props": {"Background": "Page"}, "box": [41, 41, 120, 120]},
         {"k": "instance", "name": "Help/Search bar", "main": "State=Empty", "props": {"Text": "coins", "State": "Empty"}, "box": [37.5, 180, 1005, 119]},
         {"k": "instance", "name": "Help/Heading", "main": "Help/Heading", "props": {"Text": "All Questions"}, "box": [48, 355, 334, 66]},
