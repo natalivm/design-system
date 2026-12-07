@@ -279,7 +279,9 @@ export function Trove({ nav }) {
   useEffect(() => { if (!trove.state.page) trove.enter(); }, [s.run]);             // a new run while it is open (the debug menu)
   useEffect(() => () => trove.leave(), []);
   useEffect(() => { if (s.boxAt && boxLeft <= 0) trove.boxesBack(); });   // the wait has run out while on the page
-  const qualified = s.mine >= GOAL && !s.gain;
+  // past 2000 the page stays qualified while a game's or a box's emeralds fly in (they land on the share block's emerald); the player
+  // crossing 2000 has fewer until they land, so the bar takes those and the page turns over as they are counted in
+  const qualified = s.mine >= GOAL;
   // the share counts to where it is (2 s up, 2.4 s down), then the page tells the event it is seen
   const ms = s.target < s.from ? 2400 : 2000;
   const shown = useTween(s.from, s.target, s.run + ":" + s.count, ready, ms, () => {
