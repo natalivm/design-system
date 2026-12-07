@@ -165,6 +165,11 @@
   62%, 100% { opacity: 0; background-position: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow, .tt-open, .tt-open::after { animation: none; } }
+/* out of stock (Trove/Emerald Box State = Waiting): the box is grey (Figma's picture at saturation -1) and still, its shadow with it; -1h
+   still lights up. It greys as the last box's emeralds leave it. */
+.tt-box { transition: filter .4s ease; }
+.tt-box.out { filter: grayscale(1); }
+.tt-box.out, .tt-shadow.out { animation: none; }
 
 /* ---------- the flow (Figma "Treasure Trove flow components" and "Treasure Trove flow"; core/trove.js, screens/trove-popups.js) ---------- */
 
