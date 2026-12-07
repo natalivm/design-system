@@ -1,9 +1,9 @@
-/* The tabs at the bottom of the Home, Events and the Leaderboard (Figma: the "Tab bar" component). It is one bar for the three: the same
-   sizes everywhere (home.css, .hm-tabs), so the debug "i" sits above it on each, and the tab of the screen you are on is blue.
+/* The tabs at the bottom of the Home, Events, the Leaderboard and the Profile (Figma: the "Tab bar" component). It is one bar for the four:
+   the same sizes everywhere (home.css, .hm-tabs), so the debug "i" sits above it on each, and the tab of the screen you are on is blue.
 
-   The three are one stack: Events and the Leaderboard open over the Home, so the phone's back goes to the Home from either. From the Home a
-   tab slides its screen in; between Events and the Leaderboard a tab swaps the screen in place; Home goes back. The tab of the screen you
-   are on takes its list to the top. Profile says it is coming next, until it is built. */
+   The four are one stack: Events, the Leaderboard and the Profile open over the Home, so the phone's back goes to the Home from any. From
+   the Home a tab slides its screen in; between the other three a tab swaps the screen in place; Home goes back. The tab of the screen you
+   are on takes its list to the top. A tab with no screen yet (no path) would say it is coming next. */
 import { html } from "../../vendor/htm-preact.js";
 import { press } from "./kit.js";
 import { soon } from "./toast.js";
@@ -15,7 +15,7 @@ const TABS = [
   { id: "home", path: "/", label: "Home", icon: "tab-home.svg", at: [11.52, 11.52, 69.12, 69.12] },
   { id: "events", path: "/events", label: "Events", icon: "tab-events.svg", at: [4.68, -4.28, 84, 92] },
   { id: "leaders", path: "/leaders", label: "Leaderboard", icon: "tab-leaders.svg", at: [11.64, 17.28, 69.12, 69.12] },
-  { id: "profile", label: "Profile", icon: "tab-profile.svg", at: [11.52, 11.52, 69.12, 69.12] },
+  { id: "profile", path: "/profile", label: "Profile", icon: "tab-profile.svg", at: [11.52, 11.52, 69.12, 69.12] },
 ];
 
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`;

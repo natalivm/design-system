@@ -7,15 +7,16 @@
    row's gap above it is its margin-top, the cards' paddings and gaps are the components'.
    Every class here starts with `rf-` (or lives under .rfx or .screen.rf) because the Home has its own short ones (.f, .t, .info). */
 
-/* ---------- the invite banner on the Home (Figma "Referral/Home banner", 1047 x 329.8, its row 22 below the streak row, 16 from the left) ----------
+/* ---------- the invite banner on the Home (Figma "Referral/Home banner", 1047 x 329.8, its row 22 below the streak row, 16 from the left), and on the
+   Profile (help.css places it there) ----------
    Four faces: Kind=Invite (the invitation), Friends (friends who are playing), Claim (a reward to claim, the red count in the corner) and
    Welcome (the welcome bonus of a friend's code). The foxes poke out above it and are cut at its edge, as in Figma. */
-.screen.home .hm-invite { width: calc(1047 * var(--u)); height: calc(329.8 * var(--u)); margin: calc(22 * var(--u)) 0 0 calc(16 * var(--u)); border-radius: calc(49.5 * var(--u)); overflow: hidden;
+:is(.screen.home, .screen.hp) .hm-invite { width: calc(1047 * var(--u)); height: calc(329.8 * var(--u)); margin: calc(22 * var(--u)) 0 0 calc(16 * var(--u)); border-radius: calc(49.5 * var(--u)); overflow: hidden;
   color: var(--p-navy-350); background: linear-gradient(100deg, var(--p-blue-350) 0%, var(--p-cyan-450) 55%, var(--p-cyan-150) 100%); box-shadow: inset 0 0 0 calc(5.5 * var(--u)) var(--p-alpha-white-40); }
-.screen.home .hm-invite.ready { color: var(--p-white); background: linear-gradient(196deg, var(--p-teal-600) 0%, var(--p-teal-700) 55%); box-shadow: none; }
-.screen.home .hm-invite.gift { color: var(--p-white); background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-navy-200) 100%); box-shadow: none; }
+:is(.screen.home, .screen.hp) .hm-invite.ready { color: var(--p-white); background: linear-gradient(196deg, var(--p-teal-600) 0%, var(--p-teal-700) 55%); box-shadow: none; }
+:is(.screen.home, .screen.hp) .hm-invite.gift { color: var(--p-white); background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-navy-200) 100%); box-shadow: none; }
 .screen.home .hm-invite + .ob-sec { margin-top: calc(22 * var(--u)); }
-.screen.home .hm-invite.swap { animation: rf-bnin .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+:is(.screen.home, .screen.hp) .hm-invite.swap { animation: rf-bnin .45s cubic-bezier(.34, 1.56, .64, 1) both; }
 @keyframes rf-bnin { from { transform: scale(.94); opacity: .2; } to { transform: none; opacity: 1; } }
 .hm-invite .t { font-weight: 700; }
 .hm-invite .rf-bt { position: absolute; left: calc(55 * var(--u)); top: calc(71.5 * var(--u)); width: calc(522 * var(--u)); display: flex; flex-direction: column; gap: calc(5.5 * var(--u)); }

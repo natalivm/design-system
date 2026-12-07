@@ -17,10 +17,13 @@ import { onboardingFeature } from "./screens/onboarding-ui.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
 import { rouletteFeature } from "./screens/roulette-ui.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeature } from "./screens/referral-ui.js";
+import { Profile, HelpHome, AllQuestions, Answer, Chat, helpFeature, HELP_ROUTES, ANSWER_ROUTES, CHAT_ROUTES } from "./screens/help-ui.js";
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
 // August card) and over the Home (its event banner), and its Previous rewards over it. Tasks and the Money Safe open over the Home, from its tiles.
 // The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
+// The Profile opens over the Home (its tab), Help over the Profile: the Help home, All questions over it, an answer over any of the three
+// (the Profile's Learn card opens one straight away), and the chat with Besty over any of those (screens/help-ui.js).
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
@@ -34,6 +37,10 @@ const routes = [
   { pattern: "/referral", screen: ReferralHub },
   { pattern: "/referral/friend/:n", screen: ReferralPass },
   { pattern: "/referral/welcome", screen: ReferralWelcome },
+  { pattern: "/profile", screen: Profile },
+  ...HELP_ROUTES.slice(1).map((pattern) => ({ pattern, screen: pattern.endsWith("/all") ? AllQuestions : HelpHome })),
+  ...ANSWER_ROUTES.map((pattern) => ({ pattern, screen: Answer })),
+  ...CHAT_ROUTES.map((pattern) => ({ pattern, screen: Chat })),
 ];
 
 const nav = createNav(document.getElementById("layers"), routes);
@@ -53,7 +60,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
 
 holdFullScreen(document.getElementById("app"));
 if (!embed) startUpdates();   // framed by the website, an update must not reload the frame
