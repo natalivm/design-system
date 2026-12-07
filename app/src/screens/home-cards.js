@@ -6,6 +6,7 @@ import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
 import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { Qualification } from "../ui/qualification.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words, hms } from "../core/clock.js";
 import { HOUR } from "../core/home.js";
@@ -92,21 +93,29 @@ export function ConvertSooner({ boosts, busy, onBoost, fold = false }) {
 /* ---------- the event banner (Figma "Home/Event banner") ----------
    The forest, the event's title with its timer (Trove/Title: TroveTitle, ui/trove-title.js, shared with the Events August card and the
    Trove's header), the mystery box on its shadow and the event's emerald bar (ui/emerald-bar.js, shared with the August card, which shows
-   the same forest and box). Once the
-   Home is in place (.go) the box hops now and then (.box-hop, trove.css). */
-export function Banner({ onOpen }) {
+   the same forest and box) with Get more emeralds (Bar); it opens the Treasure Trove. Once the event has ended and the next one is not
+   ready (core/trove.js, phase "ended": Figma Trove 15) the title has no timer, Event Ended is under it (Ended: Trove/Qualification,
+   ui/qualification.js) and there is no bar: it opens Previous rewards (onRewards). Once the Home is in place (.go) the box hops now and
+   then (.box-hop, trove.css). ended, bar and timer are the event's unless given (the Storybook's controls: Figma's Ended, Bar and the
+   title's Timer). */
+export function Banner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer }) {
   const root = useRef(null);
   const ready = useEntered(root);
   const left = useRemaining("banner", 60);   // the label is kept to the minute; the timer counts the seconds
   useStore(trove);
   const bar = barOf();   // the player's emeralds while the event is live for them (core/trove.js)
-  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. ${words(left)} left.`} onClick=${press(onOpen)}>
+  const over = ended ?? trove.state.phase === "ended";
+  const said = over ? "The $4,000 Treasure Trove: the event has ended. See previous rewards."
+    : `The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. ${words(left)} left.`;
+  return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${said} onClick=${press(over ? onRewards : onOpen)}>
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
-    <${TroveTitle} x=${93} y=${69} time=${html`<${Countdown} id="banner" />`} />
+    <${TroveTitle} x=${93} y=${69} timer=${timer ?? !over} time=${html`<${Countdown} id="banner" />`} />
+    ${over && html`<${Qualification} status="ended" x=${78} y=${343} />`}
     <span class="f hm-box-shadow" style="--x:621;--y:330;--w:313;--h:32"></span>
     <span class="f box-hop" style="--x:640;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
-    <${EmeraldBar} x=${487} y=${355} count=${bar.count} done=${bar.done} />
-    <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>
+    ${(withBar ?? !over) && html`
+      <${EmeraldBar} x=${487} y=${355} count=${bar.count} done=${bar.done} />
+      <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>`}
   </button>`;
 }
 
