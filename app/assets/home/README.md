@@ -7,7 +7,7 @@ transparent: Figma exports a node on an opaque light background, so the backgrou
 
 | File | Figma node |
 |---|---|
-| `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`): the emerald forest, the whole 1033 x 529 picture, placed with Figma's numbers (the banner and the Events August card crop it differently) |
+| `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`), and `32093:7699` in `Trove/Header`: the emerald forest, the whole picture at 1200 x 614, placed with Figma's numbers (the banner, the Events August card and the Trove header crop it differently) |
 | `banner-box.webp` | `31775:11090`, the mystery box, at twice its size (it hops) |
 | `top-coin.png` | `31486:6001`, the coin of the top strip (the Cash out button is drawn in CSS: the green gradient of `Home/Top strip`) |
 | `streak-fire.webp` | `31991:8684` in `Home/Streak` (`31991:8683`), the fire (cut out) |

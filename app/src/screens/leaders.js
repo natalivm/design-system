@@ -36,13 +36,14 @@ function Rank({ kind, rank }) {
 }
 
 /** one row of the list (Figma "Leaderboard/Row"): kind is gold, silver, bronze, plain or you (Figma Kind), with its rank, name and
-    score (Figma Rank, Name, Score); a list item, so it goes in an <ol> */
-export function Row({ kind = "plain", rank = 4, name = "Isabelle M", score = "9,999", style, cls = "", at }) {
-  return html`<li class=${"ld-row " + kind + " " + cls} style=${style} ref=${at} aria-label=${`${kind === "you" ? "You" : name}, rank ${rank}, ${score} medals`}>
+    score (Figma Rank, Name, Score), and the medal before the score (Figma Medal: off on the Treasure Trove's winners, where the score is
+    what they won); a list item, so it goes in an <ol> */
+export function Row({ kind = "plain", rank = 4, name = "Isabelle M", score = "9,999", medal = true, style, cls = "", at }) {
+  return html`<li class=${"ld-row " + kind + (medal ? "" : " nomedal") + " " + cls} style=${style} ref=${at} aria-label=${`${kind === "you" ? "You" : name}, rank ${rank}, ${medal ? score + " medals" : score}`}>
     <span class="els" aria-hidden="true">
       <${Rank} kind=${kind} rank=${rank} />
       <span class="who"><span class="ava"><img src=${A("avatar.webp")} alt="" /></span><span class="name">${name}</span></span>
-      <span class="score"><span class="medal"><img src=${A("medal.webp")} alt="" /></span><b>${score}</b></span>
+      <span class="score">${medal && html`<span class="medal"><img src=${A("medal.webp")} alt="" /></span>`}<b>${score}</b></span>
     </span>
   </li>`;
 }

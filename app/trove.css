@@ -1,7 +1,16 @@
 /* The Treasure Trove's first page (screens/trove.js). Sizes are Figma pixels times --u, one Figma pixel at the width the screen has (the
-   frame is 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The top (the banner, the timer, the emeralds) stays
-   where it is; the page under it scrolls: the Emerald Box, the band of the $4000 and the games. */
-.screen.tt { --u: calc(100cqw / 1080); background: var(--p-cyan-50); color: var(--p-white); }
+   frame is 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The top (the forest and the pot of gold, the title
+   with its timer, the emeralds earned) stays where it is; the page under it scrolls: the Boost, the Emerald Box and the games, on the
+   dark green of the page (teal/600). */
+.screen.tt { --u: calc(100cqw / 1080); background: var(--p-teal-600); color: var(--p-white); }
+
+/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home event banner, the Events August card and the Trove header:
+   Win the $4,000 Prize in Baloo, yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the
+   fill), and the timer beside Prize: the clock and the time, white, on Prize's baseline */
+.trt { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(395 * var(--u)); height: calc(272.8 * var(--u)); color: var(--p-white); }
+.trt .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+.trt .tick { font-weight: 700; }
+.trt .clock { color: var(--p-grey-50); }
 
 /* the event on the Home event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
@@ -20,21 +29,37 @@
   16.7% { translate: 0 0; scale: 1.01 .99; }
 }
 @media (prefers-reduced-motion: reduce) { .go .box-hop > img { animation: none; } }
-.tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(768 * var(--u)); pointer-events: none; }
+.tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(646 * var(--u)); pointer-events: none; }
 .tt-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
 .tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
 .tt .t { font-weight: 700; }
-.tt .tt-p { white-space: normal; color: var(--p-navy-350); }
-.tt .tt-title { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-green-600); }
-.tt-n { color: var(--p-navy-350); }
-.tt-shadow { border-radius: 50%; background: var(--p-cyan-400); }
-.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
-.tt-more { color: var(--p-navy-350); }
-.tt-boost { background: var(--p-green-600); }
-.tt-boost .t { white-space: normal; }
-.tt .tt-browse { color: var(--p-navy-350); }
 
-/* a game, the Home's picture in its emerald version (Figma "game card 1"): the dark bar at the foot with the emeralds and the speed */
+/* the header (Figma "Trove/Header"): the forest and the pot of gold inside the banner's 1080 x 550 (its mask), the green hills over its
+   foot with the leaves (vectors in palette colours: the hills teal/600 at the foot to green/400 at the top, the leaves cyan/700 behind them
+   and teal/600 in front), Emeralds Earned and the emerald bar */
+.tt-art { overflow: hidden; }
+.tt-hills .s0 { stop-color: var(--p-teal-600); }
+.tt-hills .s1 { stop-color: var(--p-green-400); }
+.tt-hills .back path { fill: var(--p-cyan-700); }
+.tt-hills .front path { fill: var(--p-teal-600); }
+
+/* the Boost (Figma "Trove/Boost"): a card in alpha/black 25% with the emeralds (their shadow alpha/black 25%) and the line, Medium 42
+   with the $4000 in Bold */
+.tt-boost { border-radius: calc(45 * var(--u)); background: var(--p-alpha-black-25); }
+.tt-gems { filter: drop-shadow(calc(-11 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
+.tt .tt-line { font-weight: 500; white-space: normal; }
+.tt-line b { font-weight: 700; }
+
+/* the Emerald Box (Figma "Trove/Emerald Box"): white words on the dark green, the title in yellow, Open in green */
+.tt .tt-p { font-weight: 500; white-space: normal; }
+.tt .tt-title { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-yellow-100); }
+.tt-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
+.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-200); color: var(--p-white); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
+
+/* the title over the games (Figma "Trove/Section title") */
+.tt .tt-more { font-weight: 500; }
+
+/* a game, the Home's picture in its emerald version (Figma "Trove/Game card"): the dark bar at the foot with the emeralds and the speed */
 .tt-game { position: absolute; border-radius: calc(46 * var(--u)); overflow: hidden; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) var(--p-alpha-black-40); color: var(--p-white); }
 .tt-game > .fill { object-fit: cover; }
 .tt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(112 * var(--u)); background: linear-gradient(90deg, color-mix(in srgb, var(--p-navy-600) 90%, transparent) 50%, color-mix(in srgb, var(--p-navy-600) 31%, transparent)); }
@@ -44,14 +69,10 @@
 .tt-prev .t { font-style: italic; }
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
-.tt-timer { border-radius: calc(82.2 * var(--u)); background: var(--p-cyan-50); color: var(--p-navy-350); }
-.tt-timer .t { font-weight: 500; }
-/* the Trove's bar (Figma "Trove/Progress bar", TroveBar in ui/emerald-bar.js): each colour once, on its part; on this header and on the
-   emerald bar (.emb) of the Home event banner and the Events August card */
+/* the Trove's bar (Figma "Trove/Progress bar", TroveBar in ui/emerald-bar.js): each colour once, on its part; in the emerald bar (.emb)
+   of the Home event banner, the Events August card and the Trove header */
 .tt-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
 .tt-fill { border-radius: calc(36 * var(--u)); background: var(--p-cyan-150); }
-/* white with a 3 px trove/ink outline outside the letters and a small shadow under them */
-.tt-count { white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; filter: drop-shadow(0 calc(2 * var(--u)) calc(1 * var(--u)) var(--p-alpha-black-25)); }
 
 /* ---------- the entrance, once, when the page is in place (.go); none with reduced motion ----------
    The box drops in from above and bounces to rest, squashing a little each time it lands, and its shadow grows as it comes down. Then,
@@ -102,12 +123,12 @@
   background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
   animation: tt-open-shine 6.8s linear 3.6s infinite; }
 @keyframes tt-open-pop {
-  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-blue-550) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-green-200) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   48% { scale: 1.08; animation-timing-function: ease-in-out; }
   52% { scale: .98; animation-timing-function: ease-in-out; }
   56% { scale: 1.03; animation-timing-function: ease-in-out; }
   60% { scale: 1; }
-  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-blue-550) 0%, transparent); }
+  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--p-green-200) 0%, transparent); }
   64.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes tt-open-shine {
@@ -117,3 +138,98 @@
   62%, 100% { opacity: 0; background-position: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow, .tt-open, .tt-open::after { animation: none; } }
+
+/* ---------- the flow (Figma "Treasure Trove flow components" and "Treasure Trove flow"; core/trove.js, screens/trove-popups.js) ---------- */
+
+/* the big Baloo numbers (Figma Baloo/Regular/100 and /60): yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice
+   as wide, under the fill), as Trove/Title's; .down in red/500 (Trove/Share, Trend = Down). The digits keep their width as they count. */
+.trv-num, .tt .trv-num, .tp .trv-num { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100);
+  -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; font-variant-numeric: tabular-nums; }
+.trv-num.down, .tt .trv-num.down { color: var(--p-red-500); }
+
+/* the player's share (Figma "Trove/Share"): the title Bold 48, the cents (Baloo 100) and the six decimals after them (Baloo 60) on one
+   baseline, the nudge Medium 42 */
+.tt .tt-amt { display: flex; justify-content: center; align-items: baseline; }
+.tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
+.tt .tt-nudge { font-weight: 500; }
+
+/* the emeralds back from a game land on the bar's emerald (it bumps: .bump, onboarding.css) and the bar fills to the new count */
+.emb .tt-fill { transition: width .6s cubic-bezier(.3, 0, .3, 1); }
+
+/* Previous rewards (screens/trove.js TroveRewards): the winners, Leaderboard/Row (leaders.css) from 834 down, 24 apart; the player's row
+   pinned 60 from the foot */
+.tt-winners { position: absolute; left: calc(31 * var(--u)); top: calc(var(--y) * var(--u)); display: flex; flex-direction: column; gap: calc(24 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.tt .tt-you { bottom: calc(60 * var(--u) + var(--safe-b, 0px)); z-index: 3; }
+
+/* the popups and the claim, over every screen (#overlay > .tpx, main.js): Figma pixels of the 1074-wide popup. .tp is the parts' look
+   (the layer has it, and so has the Storybook's frame for them) */
+#overlay > .tpx { pointer-events: none; }
+.tpx { --u: calc(min(100cqw, 560px) / 1074); position: absolute; inset: 0; z-index: 610; overflow: hidden; container-type: inline-size; font-family: var(--font-sans); color: var(--p-white); -webkit-font-smoothing: antialiased; }
+.tp img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
+.tp h2, .tp p, .tp dl, .tp dd { margin: 0; }
+.tp .t { font-weight: 700; color: var(--p-white); }
+
+/* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
+   short screen (--k); it comes in with a small spring */
+.tp-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.4, 0, .2, 1); }
+.tp-pop.on { opacity: 1; pointer-events: auto; }
+.tp-pop:focus { outline: none; }
+.tp-body { position: absolute; left: 50%; top: 50%; width: calc(1074 * var(--u)); height: calc(1406 * var(--u)); margin: calc(-703 * var(--u)) 0 0 calc(-537 * var(--u));
+  translate: 0 calc(193 * var(--u) * var(--k, 1)); scale: calc(var(--k, 1) * .88); transition: scale .45s cubic-bezier(.34, 1.4, .64, 1); }
+.tp-pop.on .tp-body { scale: var(--k, 1); }
+.tp-card-area { position: absolute; inset: 0; }
+/* Trove/Popup card: teal/600, rounded 70, its shadow alpha/navy-350 75%; the forest picture is square and the card rounds it */
+.tp-card { overflow: hidden; border-radius: calc(70 * var(--u)); background: var(--p-teal-600); box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-75); }
+.tp .tp-title { line-height: 1.26; }
+.tp .notify .tp-title { color: var(--p-teal-600); }
+.tp-bubble { fill: var(--p-white); }
+.tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
+.tp-pop.on .tp-art { animation: tp-pop .5s .08s cubic-bezier(.34, 1.56, .64, 1) both; }
+/* Trove/Qualification: Passed cyan/450, Missed red/700, rounded 70 */
+.tp-qual { border-radius: calc(70 * var(--u)); }
+.tp-qual.passed { background: var(--p-cyan-450); }
+.tp-qual.missed { background: var(--p-red-700); }
+.tp .tp-qual .t { line-height: 1.25; }
+/* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60 */
+.tp .tp-btn { border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
+/* You won, all solid (no see-through boxes): the ribbon over the card's top (yellow/200, its shine yellow/100, shade and tails amber/200,
+   folds amber/600), its title Baloo 100 in white with the big numbers' navy/600 outline */
+.tp-ribbon .rb-band { fill: var(--p-yellow-200); }
+.tp-ribbon .rb-shine { fill: var(--p-yellow-100); }
+.tp-ribbon .rb-tail { fill: var(--p-amber-200); }
+.tp-ribbon .rb-fold { fill: var(--p-amber-600); }
+.tp .tp-ribbon-title { color: var(--p-white); line-height: 1.57; font-variant-numeric: normal; }
+/* Trove/Prize: the sparks twinkle over what is under them (as the onboarding's reward: ob-twinkle, onboarding.css); the plaque teal/700,
+   rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
+.tp-sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.tp-plaque { position: absolute; left: 0; right: 0; top: calc(var(--y) * var(--u)); height: calc(var(--h) * var(--u)); display: flex; justify-content: center; }
+.tp-plaque > span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: calc(560 * var(--u)); height: 100%;
+  padding: 0 calc(70 * var(--u)); border-radius: calc(95 * var(--u)); background: var(--p-teal-700); box-shadow: inset 0 0 0 calc(8 * var(--u)) var(--p-yellow-200);
+  font-size: calc(100 * var(--u)); line-height: 1.57; white-space: nowrap; }
+/* the three tiles: teal/700 rounded 36, 268 wide and 16 apart; the picture 60 tall, the number Bold 42 white, the label under it Medium 28
+   cyan/200 */
+.tp-tiles { display: flex; gap: calc(16 * var(--u)); margin: 0; }
+.tp-tiles div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); width: calc(268 * var(--u)); height: 100%;
+  border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
+.tp-tiles dt { order: 2; font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.25; color: var(--p-cyan-200); }
+.tp-tiles dd { order: 1; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); margin: 0; font-size: calc(42 * var(--u)); font-weight: 700; color: var(--p-white);
+  line-height: 1.26; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tp-tiles dd img { width: calc(var(--w) * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+.tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title { animation: tp-drop .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-pot { animation: tp-pop .5s .12s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-plaque { animation: tp-pop .45s .3s cubic-bezier(.34, 1.56, .64, 1) both; }
+
+/* Trove/Claim: alpha/black 75% over the Home with the top strip lit (the hole), and Trove/Prize where You won! had it (.tp-body, as the
+   popup's card): it stays put as the popup goes, then the money flies from the pot to Cash out (ui/fly.js) */
+.tp-claim { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.tp-claim.on { opacity: 1; pointer-events: auto; }
+.tp-hole { position: absolute; inset: 0; background: var(--p-alpha-black-75); }
+.tp-claim.holed .tp-hole { inset: auto; left: var(--hx); top: var(--hy); width: var(--hw); height: var(--hh); background: none; box-shadow: 0 0 0 200vmax var(--p-alpha-black-75); }
+.tp-body.tp-claim-art { scale: var(--k, 1); transition: none; }
+@keyframes tp-pop { from { scale: .4; opacity: 0; } }
+@keyframes tp-drop { from { translate: 0 calc(-60 * var(--u)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
+  .tp-pop.on .tp-art, .tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks { animation: none; }
+}

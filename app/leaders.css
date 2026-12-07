@@ -41,3 +41,5 @@
 .ld-row .medal img { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(94 * var(--u)); height: calc(94 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4.7 * var(--u)) var(--p-black)); }
 .ld-row .score b { width: calc(149.134 * var(--u)); text-align: right; font-size: calc(52 * var(--u)); font-weight: 700; color: var(--p-navy-350); }
 .ld-row.you .score b { color: var(--p-white); }
+/* Medal off (the Treasure Trove's winners, screens/trove.js): the score, as wide as it is, where the medal was */
+.ld-row.nomedal .score b { width: auto; text-align: left; }

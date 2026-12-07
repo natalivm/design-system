@@ -10,7 +10,8 @@ import { reducedMotion } from "./core/platform.js";
 import { Home, homeFeature } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
-import { Trove } from "./screens/trove.js";
+import { Trove, TroveRewards, troveFeature } from "./screens/trove.js";
+import { TroveLayer } from "./screens/trove-popups.js";
 import { Tasks, Safe, tasksFeature } from "./screens/tasks.js";
 import { onboardingFeature } from "./screens/onboarding-ui.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
@@ -18,13 +19,15 @@ import { rouletteFeature } from "./screens/roulette-ui.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeature } from "./screens/referral-ui.js";
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
-// August card) and over the Home (its event banner). Tasks and the Money Safe open over the Home, from its tiles.
+// August card) and over the Home (its event banner), and its Previous rewards over it. Tasks and the Money Safe open over the Home, from its tiles.
 // The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
   { pattern: "/events/trove", screen: Trove },
   { pattern: "/trove", screen: Trove },   // the same page from the Home's event banner: back is the Home
+  { pattern: "/events/trove/rewards", screen: TroveRewards },   // the winners of the event before, from the page's See previous rewards
+  { pattern: "/trove/rewards", screen: TroveRewards },
   { pattern: "/leaders", screen: Leaders },
   { pattern: "/tasks", screen: Tasks },
   { pattern: "/safe", screen: Safe },
@@ -37,6 +40,11 @@ const nav = createNav(document.getElementById("layers"), routes);
 const overlay = document.getElementById("overlay");
 render(html`<${DebugLayer} nav=${nav} />`, overlay);
 
+// The Treasure Trove's popups and its claim (screens/trove-popups.js) go over every screen too, the same way.
+const tpHost = Object.assign(document.createElement("div"), { className: "tpx tp" });
+overlay.appendChild(tpHost);
+render(html`<${TroveLayer} nav=${nav} />`, tpHost);
+
 // The referral program's layer (the share sheet, the popups, the notification) goes over every screen. It is added after the debug
 // dashboard is drawn, because drawing into #overlay clears whatever else is in it.
 const rfHost = Object.assign(document.createElement("div"), { className: "rfx" });
@@ -45,7 +53,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature].map((feature) => feature(nav)).filter(Boolean);
 
 if (!embed) startUpdates();   // framed by the website, an update must not reload the frame
 

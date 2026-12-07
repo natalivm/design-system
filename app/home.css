@@ -56,9 +56,7 @@
 
 /* the event banner */
 .hm-banner { width: calc(1028 * var(--u)); height: calc(505 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-grey-100); color: var(--p-white); }
-/* Win the $4,000 Prize, on the Home banner and the Events August card: Baloo in yellow/100 with Figma's 8 px navy/600 stroke outside the
-   letters (a stroke twice as wide, under the fill) */
-.hm-banner .prize, .ev-art .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+/* Win the $4,000 Prize and the timer: Trove/Title, .trt in trove.css */
 .hm-banner .hm-more { -webkit-text-stroke: calc(4 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
 /* the box's shadow on the grass: Figma's ellipse, alpha/black 50% at half opacity, blurred */
 .hm-box-shadow { border-radius: 50%; background: var(--p-alpha-black-50); opacity: .5; filter: blur(calc(2 * var(--u))); }

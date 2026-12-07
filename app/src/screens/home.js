@@ -1,4 +1,5 @@
-/* The Home, from the Figma design (the frames "Home screen" and "Home screen - Convert sooner"): coins, the time to the next conversion
+/* The Home, from the Figma design (Home/Screen, which the frames "Home screen" and "Home screen - Convert sooner" are instances of, and
+   Home/Page, the part that scrolls, which "Home screen - full length" is an instance of: Home and HomePage below): coins, the time to the next conversion
    and Cash out on top; Convert sooner (while boosts are left), the event, the Streak and Double your coins, the 2x coins, Watch & Earn, the
    three tiles, the ad and the games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the
    parts that scroll, core/home.js what the Home keeps (the boosts, the videos watched, when the Trove was last opened).
@@ -83,13 +84,39 @@ function StartSheet({ nav, state, close, dismiss }) {
   </div>`;
 }
 
-export function Home({ nav }) {
+/** the Home's page (Figma "Home/Page"), the part that scrolls under the top strip, top to bottom: Convert sooner, the event banner, the
+    Streak and Double your coins, the Referral's banner, the onboarding's card, Watch & Earn, the three tiles, the ad, Keep Playing, the
+    games and the offer wall. Each part's gap above it and its left offset are home.css's, Figma's rows' top and left padding (the banner
+    22 under the top strip, 10 under Convert sooner). sooner: the boosts left, none for no Convert sooner (Figma "Convert sooner"); invite:
+    the Referral's banner or nothing (Figma "Invite banner": the Home passes InviteBanner, there while a friend flow is on); boost: the
+    onboarding's 2x coins is on, and the tiles and the ad wear its badge */
+export function HomePage({ nav, sooner = 0, invite = null, boost = false }) {
+  useStore(home);
+  useStore(progress);   // the tiles say how far Tasks and the Money Safe are
+  const hs = home.state, rl = useRoulette();
+  const go = (path) => () => nav.go(path);
+  return html`
+    ${sooner > 0 && html`<${ConvertSooner} boosts=${sooner} busy=${!!hs.ad} onBoost=${() => home.boost()} />`}
+    <${Banner} onOpen=${() => nav.go("/trove")} />
+    <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
+    ${invite}
+    <${MissionCard} />
+    <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
+    <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
+    <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
+    <${Recent} onOpen=${(name) => soon(name)()} />
+    <${Games} onOpen=${(name) => soon(name)()} />
+    <${Offer} onOpen=${soon("Unique Deals")} />`;
+}
+
+/** the Home screen (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs; ask: put up the "who is playing" sheet
+    when the app opened on Home (off in the Storybook) */
+export function Home({ nav, ask = true }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
-  const [sheet, setSheet] = useState(() => { if (embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
+  const [sheet, setSheet] = useState(() => { if (!ask || embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
   const scroller = useRef(null);
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
-  const go = (path) => () => nav.go(path);
   // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
   // number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js). Cash: one wallet, the cash-out's
   // (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
@@ -98,7 +125,6 @@ export function Home({ nav }) {
   useStore(home);
   const hs = home.state, week = !ob;   // a player of a week: Convert sooner; a first-time player has the onboarding's card
   const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs (Figma D7, D8)
-  useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
   const shown = useCount(total, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
@@ -109,17 +135,7 @@ export function Home({ nav }) {
     <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
 
     <div class="hm-scroll" ref=${scroller}>
-      ${week && hs.boosts > 0 && html`<${ConvertSooner} boosts=${hs.boosts} busy=${!!hs.ad} onBoost=${() => home.boost()} />`}
-      <${Banner} onOpen=${() => nav.go("/trove")} />
-      <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
-      <${InviteBanner} nav=${nav} />
-      <${MissionCard} />
-      <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
-      <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
-      <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
-      <${Recent} onOpen=${(name) => soon(name)()} />
-      <${Games} onOpen=${(name) => soon(name)()} />
-      <${Offer} onOpen=${soon("Unique Deals")} />
+      <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} boost=${boost} />
     </div>
 
     <${TabBar} nav=${nav} on="home" onTop=${() => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" })} />
