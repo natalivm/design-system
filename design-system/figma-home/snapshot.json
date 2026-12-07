@@ -126,7 +126,7 @@
       "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false},
       "layers": [
         {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 505]},
-        {"k": "instance", "name": "Trove/Title", "main": "Trove/Title", "props": {"Time": "04:15:25", "Timer": true, "Amount": "$4,000"}, "box": [93, 69, 395, 272.8]},
+        {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [93, 69, 395, 272.8]},
         {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 69, 208, 97.9]},
         {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 124.2, 323, 163.5]},
         {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [93, 243.9, 137, 97.9]},
@@ -136,8 +136,7 @@
         {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [621, 330, 313, 32]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Fill": false, "Count": "0 /  2000"}, "box": [487, 355, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [553, 379.8, 420, 59.5]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [553, 380, 220, 59]},
-        {"k": "text", "name": "Count", "chars": "1000 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [640.4, 381, 271, 53]},
+        {"k": "text", "name": "Count", "chars": "0 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [640.4, 381, 271, 53]},
         {"k": "text", "name": "Get more emeralds", "chars": "Get more emeralds", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [103, 381, 335, 45]}
       ]
     },
