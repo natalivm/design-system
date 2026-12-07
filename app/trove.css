@@ -187,7 +187,9 @@
 .tpx { --u: calc(min(100cqw, 560px) / 1074); position: absolute; inset: 0; z-index: 610; overflow: hidden; container-type: inline-size; font-family: var(--font-sans); color: var(--p-white); -webkit-font-smoothing: antialiased; }
 .tp img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
 .tp h2, .tp p, .tp dl, .tp dd { margin: 0; }
-.tp .t { font-weight: 700; color: var(--p-white); }
+/* a text's default in a popup, Bold and white: a part's own colour wins over it (the event's title in yellow/100, Trove/Title's .prize;
+   the share in the big yellow numbers, .trv-num), so :where() keeps it at one class */
+.tp :where(.t) { font-weight: 700; color: var(--p-white); }
 
 /* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
    short screen (--k); it comes in with a small spring */
