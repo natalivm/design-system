@@ -6,8 +6,8 @@ export default {
   title: "Home/Top strip",
   parameters: docs(
     "The top of the Home: the game coins, Converts to cash in with the time to the next conversion (a live countdown; each boost of " +
-      "Home/Convert sooner takes an hour off it) and Cash out with the cash you have, on the green gradient. With nothing to cash out " +
-      "the button is blue/300.",
+      "Home/Convert sooner takes an hour off it: its -1h flies to the time, which lights up in Convert sooner's blues, flashes and runs " +
+      "the hour down) and Cash out with the cash you have, on the green gradient. With nothing to cash out the button is blue/300.",
     "Home/Top strip",
   ),
   argTypes: {

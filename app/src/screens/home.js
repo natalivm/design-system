@@ -16,7 +16,7 @@
    a player of a week gets none of it (no 2x coins either: it is the onboarding's), and gets Convert sooner instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
-import { html, useState, useRef } from "../../vendor/htm-preact.js";
+import { html, useState, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { embed } from "../core/embed.js";
 import { fmt } from "../core/format.js";
@@ -60,6 +60,7 @@ export function homeFeature(nav) {
 
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
 let asked = false;
+const FOLD_MS = 1500;   // Convert sooner folding away after its last boost (.fold in home.css: .9 s, then .45 s)
 
 const ICON = {
   first: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" /></svg>`,
@@ -95,8 +96,19 @@ export function HomePage({ nav, sooner = 0, invite = null, boost = false }) {
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const hs = home.state, rl = useRoulette();
   const go = (path) => () => nav.go(path);
+  // none left: Convert sooner stays a moment, folding away once the last hour has landed on the time (.fold, home.css), and what is under
+  // it moves up, rather than going at once
+  const had = useRef(sooner), [folding, setFolding] = useState(false);
+  const leaving = sooner === 0 && (folding || had.current > 0);
+  useEffect(() => {
+    const was = had.current; had.current = sooner;
+    if (!(was > 0 && sooner === 0)) { setFolding(false); return; }
+    setFolding(true);
+    const t = setTimeout(() => setFolding(false), FOLD_MS);
+    return () => clearTimeout(t);
+  }, [sooner]);
   return html`
-    ${sooner > 0 && html`<${ConvertSooner} boosts=${sooner} busy=${!!hs.ad} onBoost=${() => home.boost()} />`}
+    ${(sooner > 0 || leaving) && html`<${ConvertSooner} boosts=${sooner} busy=${!!hs.ad} fold=${leaving} onBoost=${() => home.boost()} />`}
     <${Banner} onOpen=${() => nav.go("/trove")} />
     <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
     ${invite}
@@ -132,7 +144,7 @@ export function Home({ nav, ask = true }) {
   const coins = fmt.coins(shown == null ? total : shown), amount = fmt.cash(balance);
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} onCash=${() => cashout.open()} />
+    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} boosted=${hs.boosted} onCash=${() => cashout.open()} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} boost=${boost} />

@@ -6,7 +6,7 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer } from "./core/debug.js";
 import { embed, startEmbed } from "./core/embed.js";
 import { startUpdates } from "./core/update.js";
-import { reducedMotion } from "./core/platform.js";
+import { reducedMotion, holdFullScreen } from "./core/platform.js";
 import { Home, homeFeature } from "./screens/home.js";
 import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
@@ -62,6 +62,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
 const flows = [homeFeature, onboardingFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
 
+holdFullScreen(document.getElementById("app"));
 if (!embed) startUpdates();   // framed by the website, an update must not reload the frame
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the
