@@ -165,13 +165,13 @@ export const boxTime = (secs) => {
 
 /** the Emerald Box (Figma "Trove/Emerald Box", 1080 x 500, State = Open or Waiting): the mystery box and its shadow, what it is, and its
     button (BoxButton). Open: how many are open (Opened) and "Open the box to collect your emeralds"; Waiting: Out of stock, and "Next Box
-    available in" with the clock and the time (Time) over -1h. On the page (.go) it drops in and bounces, then rattles and hops every few
-    seconds (trove.css); its emeralds fly from the box (.tt-box) */
+    available in" with the clock and the time (Time) over -1h, the box grey (Figma's picture at saturation -1) and still. On the page
+    (.go) a box to open drops in and bounces, then rattles and hops every few seconds (trove.css); its emeralds fly from the box (.tt-box) */
 export function EmeraldBox({ opened = "0/2", state = "Open", time = "2h 45 m", x = 0, y = 0, onOpen = noop, onMinus = noop }) {
   const wait = state === "Waiting";
   return html`<div class="f" style=${frame(x, y, 1080, 500)}>
-    <span class="f tt-shadow" style="--x:36;--y:323;--w:376;--h:35"></span>
-    <img class="f tt-box" style="--x:20;--y:22;--w:415;--h:336" src=${A("box.webp")} alt="A mystery box" />
+    <span class=${"f tt-shadow" + (wait ? " out" : "")} style="--x:36;--y:323;--w:376;--h:35"></span>
+    <img class=${"f tt-box" + (wait ? " out" : "")} style="--x:20;--y:22;--w:415;--h:336" src=${A("box.webp")} alt=${wait ? "A mystery box, out of stock" : "A mystery box"} />
     ${wait ? html`<p class="t c" style="--x:107;--y:394;--w:232;--fs:36">Out of stock</p>`
       : html`<p class="t r" style="--x:169;--y:394;--w:109;--fs:60" aria-label=${opened.replace("/", " of ") + " boxes open"}>${opened}</p>`}
     <h2 class="t c tt-title" style="--x:525;--y:17;--w:408;--fs:72">Emerald Box</h2>

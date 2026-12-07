@@ -6,7 +6,7 @@ import { HP, ICONS } from "./hp.js";
 export default {
   title: "Help/Question card",
   parameters: {
-    ...docs("A question in a list (the Help home's Popular questions, All questions): a white card 1000 wide, at least 170 tall, the " +
+    ...docs("A question in a list (the Help home's Popular questions, All questions): a light blue (blue/50) card 1000 wide with the design's soft shadow, at least 170 tall, the " +
       "question's picture on its blue/100 tile, the words (Jakarta Medium 42, two lines at most on All questions) and the chevron. The " +
       "lists put them 30 apart; the card opens the question's answer.", "Help/Question card"),
     ...HP,
