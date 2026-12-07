@@ -15,6 +15,7 @@ import "../../app/leaders.css";
 import "../../app/trove.css";
 import "../../app/tasks.css";
 import "../../app/onboarding.css";
+import "../../app/first-cash.css";
 import "../../app/cashout.css";
 import "../../app/referral.css";
 import "../../app/roulette.css";

@@ -9,15 +9,21 @@
    t, m[i]: the task on the card, and where each is: "next" (it has just come in: its button names it, Task 2), "go" (GO!), "claim" (played:
             Claim!, with a video), "claimed" (the green Claimed! before the next comes in)
    step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots) | "coach" (the dim, a line, the hand on the button)
+            | "bar" (the cash version's: the dim with the first cash out's bar lit, a line and the hand)
    popup:   null | "reward" | "double" | "time"             the welcome reward; after a claim's video, when another is ready, the offer to
                                                             double it: Double Coins (offer: the coins on offer) or Double Time (the 2x
                                                             boost; count: the seconds its countdown has left)
    wait:    null | "store" | "ad"                           over the dim: the game opening in the App Store, a rewarded video playing
+   cash:    the cash version (the player "First-time player, cash", core/first-cash.js): the welcome reward, the three tasks and Mission
+            complete pay cash (FLOW.cash), which flies to the first cash out's bar and lands in the wallet (core/cashout.js), and no double
+            offer comes; after the welcome reward the coach points at the bar (step "bar": a tap anywhere goes on), then the notifications
+            are asked for (hooks.alerts), then Task 2. The 2x coins is as it is: coins still turn into cash
    compact: the boost card folded into one line (the Home scrolled down; back at the top it opens): the boost on, or the offer with no video
    no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; no double offer; the 2x
             offer cannot be taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
    coins:   the balance; the Home counts up to it as the flying coins land (what the UI does is set with onboarding.hooks) */
 import { FLOW } from "./onboarding-flow.js";
+import { cashout } from "./cashout.js";
 import { createStore } from "./store.js";
 
 /* The words, amounts and scenarios are not written here: they are in design-system/onboarding-flow.json, which
@@ -47,14 +53,17 @@ const videoReady = () => !noAd && navigator.onLine !== false;
 addEventListener("online", emit);
 addEventListener("offline", emit);
 
-// what only the screen can do: where something is (a rect in the page, or null) and flying coins from there to the balance
-export const hooks = { rect: () => null, fly: () => Promise.resolve() };
+// what only the screen can do: where something is (a rect in the page, or null) and flying coins from there to the balance; in the cash
+// version, flying bills to the first cash out's bar (flyCash), and the ask for notifications (alerts: core/first-cash.js answers it, once
+// the player has answered)
+export const hooks = { rect: () => null, fly: () => Promise.resolve(), flyCash: () => Promise.resolve(), alerts: () => Promise.resolve(false) };
+const CASH = FLOW.cash;
 
-function fresh(scenario) {
+function fresh(scenario, cash = false) {
   return {
-    id: ++runs, scenario, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0,
+    id: ++runs, scenario, cash, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0,
     popup: null, wait: null, busy: false, flying: false, compact: false, left: BOOST_SECONDS, timer: 0,
-    offer: 0, count: 0, tick: 0, answer: null,
+    offer: 0, count: 0, tick: 0, answer: null, next: null,
   };
 }
 
@@ -65,6 +74,15 @@ async function flyCoins(s, from, n, add) {
   await hooks.fly(from, n);
   if (alive(s)) { s.flying = false; emit(); }
 }
+// the cash version's: the bills fly to the bar, and the wallet has the cash once they have landed
+async function flyCash(s, from, amount) {
+  s.flying = true; emit();
+  await hooks.flyCash(from, CASH.fly);
+  if (!alive(s)) return;
+  cashout.credit(amount); s.flying = false; emit();
+}
+/** what a task pays: its coins, or in the cash version its dollars */
+export const payOf = (s, i) => (s && s.cash ? (i == null ? CASH.complete : CASH.missions[i]) : i == null ? FLOW.complete.coins : MISSIONS[i].coins);
 
 // a rewarded video stands in for the ad; the reward unlocks when it ends. No video ready: nothing to watch, the reward comes at once
 async function video(s) {
@@ -85,7 +103,18 @@ async function claimed(s, i) {
   s.busy = true; s.m[i] = "claimed"; emit();
   await sleep(T.claimed); if (!alive(s)) return;
   if (i + 1 >= MISSIONS.length) { s.card = "complete"; s.busy = false; emit(); return; }
+  if (s.cash && i === 0 && !(await barCoach(s))) return;
   arrive(s, i + 1);
+}
+// the cash version, after the welcome reward: the coach on the bar (a tap anywhere goes on), then the ask for notifications, answered or not
+async function barCoach(s) {
+  s.step = "bar"; s.busy = false; emit();
+  await new Promise((r) => (s.next = r));
+  if (!alive(s)) return false;
+  s.step = null; s.busy = true; emit();
+  await sleep(250); if (!alive(s)) return false;
+  await hooks.alerts();
+  return alive(s);
 }
 async function arrive(s, i) {
   s.busy = true; s.t = i; s.m[i] = "next"; emit();
@@ -133,9 +162,10 @@ const another = (ad) => ad && videoReady();
 async function claimTask(s, i, asked) {
   s.busy = true; emit();
   const m = MISSIONS[i];
-  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = m.double && another(ad); }
+  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = m.double && !s.cash && another(ad); }
   const x = asked && (await ask(s, "double", m.coins)) ? 2 : 1; if (!alive(s)) return;
-  await flyCoins(s, hooks.rect(`[data-fly="task${i}"]`), Math.round(m.fly * (x > 1 ? 1.5 : 1)), m.coins * x);
+  if (s.cash) await flyCash(s, hooks.rect(`[data-fly="task${i}"]`), CASH.missions[i]);
+  else await flyCoins(s, hooks.rect(`[data-fly="task${i}"]`), Math.round(m.fly * (x > 1 ? 1.5 : 1)), m.coins * x);
   if (alive(s)) claimed(s, i);
 }
 
@@ -143,9 +173,10 @@ async function claimTask(s, i, asked) {
 async function bonus(s, asked) {
   s.busy = true; emit();
   const C = FLOW.complete;
-  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = another(ad); }
+  if (!asked) { const ad = videoReady(); await video(s); if (!alive(s)) return; asked = !s.cash && another(ad); }
   const x = asked && (await ask(s, "double", C.coins)) ? 2 : 1; if (!alive(s)) return;
-  await flyCoins(s, hooks.rect('[data-fly="complete"]'), Math.round(C.fly * (x > 1 ? 1.5 : 1)), C.coins * x);
+  if (s.cash) await flyCash(s, hooks.rect('[data-fly="complete"]'), CASH.complete);
+  else await flyCoins(s, hooks.rect('[data-fly="complete"]'), Math.round(C.fly * (x > 1 ? 1.5 : 1)), C.coins * x);
   if (!alive(s)) return;
   s.busy = false; s.card = "offer"; emit();
 }
@@ -163,7 +194,8 @@ async function claimReward(s) {
   await video(s); if (!alive(s)) return;
   const from = hooks.rect('[data-fly="reward"]');
   s.popup = null; emit();
-  await flyCoins(s, from, MISSIONS[0].fly, MISSIONS[0].coins);
+  if (s.cash) await flyCash(s, from, CASH.missions[0]);
+  else await flyCoins(s, from, MISSIONS[0].fly, MISSIONS[0].coins);
   if (alive(s)) claimed(s, 0);
 }
 
@@ -179,14 +211,14 @@ function startBoost(s, seconds = BOOST_SECONDS) {
   emit();
 }
 
-// a run that starts at one of the flow's states
-function open(x, scenario) {
-  const at = x.at, s = fresh(scenario);
+// a run that starts at one of the flow's states; cash: the cash version, its coins the balance it starts with (none: the flow's)
+function open(x, scenario, { cash = false, coins } = {}) {
+  const at = x.at, s = fresh(scenario, cash);
   onboarding.stop();
   s.card = at.card || "tasks";
   s.t = at.card ? MISSIONS.length : at.task || 0;
   s.m = MISSIONS.map((_, i) => (i < s.t ? "claimed" : i === s.t ? at.status || "go" : "go"));
-  s.coins = BASE + MISSIONS.reduce((n, m, i) => n + (s.m[i] === "claimed" ? m.coins : 0), 0) + (at.card === "offer" || at.card === "on" ? FLOW.complete.coins : 0);
+  s.coins = cash ? coins ?? CASH.coins : BASE + MISSIONS.reduce((n, m, i) => n + (s.m[i] === "claimed" ? m.coins : 0), 0) + (at.card === "offer" || at.card === "on" ? FLOW.complete.coins : 0);
   s.step = at.step || null; s.popup = at.popup || null; s.compact = !!at.compact;
   if (s.step === "intro") s.dots = 0;
   S = s;
@@ -215,6 +247,7 @@ const folded = (s) => s.compact && (s.card === "on" || (s.card === "offer" && !v
 // anywhere but the tasks card
 function key(s) {
   if (s.step === "intro") return "intro";
+  if (s.step === "bar") return "bar";   // the cash version's: no state of the flow file
   if (s.wait) return "wait:" + s.wait + (s.card !== "tasks" ? ":" + s.card : "");   // a wait over another card (the video of the bonus or the 2x offer) names it
   if (s.popup) return "popup:" + s.popup + (s.card !== "tasks" ? ":" + s.card : "");   // the double offer of the bonus or the boost names the card
   if (s.flying) return s.card === "tasks" ? "play:" + (MISSIONS[s.t].game ? "claim" : "reward") : null;   // the welcome bonus, or a game's coins
@@ -246,10 +279,11 @@ export const onboarding = {
     return (k && ((!videoReady() && BY_KEY[k + ":noad"]) || BY_KEY[k])) || null;
   },
 
-  start(scenario = "first") {
+  /** opts: { cash, coins }, the cash version (core/first-cash.js starts it) and the coins it starts with */
+  start(scenario = "first", opts) {
     const sc = FLOW.scenarios[scenario];
     if (!sc) throw new Error(`onboarding: no scenario "${scenario}" in onboarding-flow.json`);
-    open(STATE[sc.at], scenario);
+    open(STATE[sc.at], scenario, opts);
   },
   stop() {
     if (S) { clearInterval(S.timer); clearInterval(S.tick); }
@@ -268,6 +302,12 @@ export const onboarding = {
     } else if (st === "claim") { s.step = null; claimTask(s, i); }
   },
   rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
+  // the cash version's coach on the bar: a tap anywhere goes on
+  barNext() { const s = S; if (s && s.step === "bar" && s.next) { const go = s.next; s.next = null; go(); } },
+  // the Home's coins turn into cash (core/first-cash.js): they go to 0, and how many there were is said; topUp: at least n coins (the
+  // debug menu's coins to convert)
+  convertCoins() { const s = S; if (!s || !s.coins) return 0; const n = s.coins; s.coins = 0; emit(); return n; },
+  topUpCoins(n) { const s = S; if (s && s.coins < n) { s.coins = n; emit(); } },
 
   // Mission complete: the bonus (a video first, maybe the double offer), then the 2x coins offer
   claimComplete() { const s = S; if (s && !s.busy && s.card === "complete") bonus(s); },

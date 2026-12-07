@@ -23,7 +23,7 @@ const t0 = Date.now();
 const ahead = {};   // seconds taken off a countdown (shift)
 
 /** seconds left on a countdown, now (it goes 2, 1, 0, then back to the full time) */
-function remaining(which, now = Date.now()) {
+export function remaining(which, now = Date.now()) {
   const total = START[which], elapsed = Math.floor((now - t0) / 1000) + (ahead[which] || 0);
   return total - (elapsed % (total + 1));
 }

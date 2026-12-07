@@ -13,7 +13,9 @@
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
    its missions card, then its 2x coins, sits under the Streak and Double your coins, and its coach marks and popups come over this Home),
-   a player of a week gets none of it (no 2x coins either: it is the onboarding's), and gets Convert sooner instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
+   a first-time player of the cash version gets it paying cash, with the first cash out's bar under the top strip, the Turn on alerts card
+   under the missions card and their popups (core/first-cash.js, screens/first-cash-ui.js), and a player of a week gets none of it (no 2x
+   coins either: it is the onboarding's), and gets Convert sooner instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
    The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
    button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
 import { html, useState, useRef, useEffect } from "../../vendor/htm-preact.js";
@@ -30,6 +32,7 @@ import { cashout } from "../core/cashout.js";
 import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
+import { FirstCashRow, AlertsRow, FirstCashLayer } from "./first-cash-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
 import { roulette, left } from "../core/roulette.js";
 import { RouletteLayer, useRoulette } from "./roulette-ui.js";
@@ -64,6 +67,7 @@ const FOLD_MS = 1500;   // Convert sooner folding away after its last boost (.fo
 
 const ICON = {
   first: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" /></svg>`,
+  cash: html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><circle cx="12" cy="12" r="2.8" /><path d="M6 9.5v5M18 9.5v5" /></svg>`,
   week: html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" /><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M9.7 14.2h4.6l-2 3.6" /></svg>`,
 };
 
@@ -86,12 +90,13 @@ function StartSheet({ nav, state, close, dismiss }) {
 }
 
 /** the Home's page (Figma "Home/Page"), the part that scrolls under the top strip, top to bottom: Convert sooner, the event banner, the
-    Streak and Double your coins, the Referral's banner, the onboarding's card, Watch & Earn, the three tiles, the ad, Keep Playing, the
+    Streak and Double your coins, the Referral's banner, the onboarding's card, the Turn on alerts card (alerts: the Home passes AlertsRow,
+    there for the cash onboarding's player while notifications are off), Watch & Earn, the three tiles, the ad, Keep Playing, the
     games and the offer wall. Each part's gap above it and its left offset are home.css's, Figma's rows' top and left padding (the banner
     22 under the top strip, 10 under Convert sooner). sooner: the boosts left, none for no Convert sooner (Figma "Convert sooner"); invite:
     the Referral's banner or nothing (Figma "Invite banner": the Home passes InviteBanner, there while a friend flow is on); boost: the
     onboarding's 2x coins is on, and the tiles and the ad wear its badge */
-export function HomePage({ nav, sooner = 0, invite = null, boost = false }) {
+export function HomePage({ nav, sooner = 0, invite = null, alerts = null, boost = false }) {
   useStore(home);
   useStore(progress);   // the tiles say how far Tasks and the Money Safe are
   const hs = home.state, rl = useRoulette();
@@ -113,6 +118,7 @@ export function HomePage({ nav, sooner = 0, invite = null, boost = false }) {
     <${StreakRow} onStreak=${soon("Streak")} onDouble=${soon("Double Your Coins")} />
     ${invite}
     <${MissionCard} />
+    ${alerts}
     <${WatchEarn} watched=${hs.watched} of=${VIDEOS} busy=${!!hs.ad} onGo=${() => home.watch(soon("Giftbox"))} />
     <${Missions} tasks=${progress.dots()} gems=${progress.gems()} onTasks=${go("/tasks")} onSafe=${go("/safe")} onSpin=${() => roulette.open()} boost=${boost} refresh=${left(rl) > 0 ? null : rl.back} />
     <${Ad} onOpen=${soon("Watch a video")} boost=${boost} />
@@ -144,15 +150,16 @@ export function Home({ nav, ask = true }) {
   const coins = fmt.coins(shown == null ? total : shown), amount = fmt.cash(balance);
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} boosted=${hs.boosted} onCash=${() => cashout.open()} />
+    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} boosted=${hs.boosted} onCash=${() => cashout.open()} below=${html`<${FirstCashRow} />`} />
 
     <div class="hm-scroll" ref=${scroller}>
-      <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} boost=${boost} />
+      <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} alerts=${html`<${AlertsRow} />`} boost=${boost} />
     </div>
 
     <${TabBar} nav=${nav} on="home" onTop=${() => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" })} />
 
     <${OnboardingLayer} scroller=${scroller} />
+    <${FirstCashLayer} />
     ${hs.ad && html`<div class="ob-layer"><${WaitLine} line=${FLOW.video.title} /></div>`}
     <${CashoutLayer} />
     <${RouletteLayer} />

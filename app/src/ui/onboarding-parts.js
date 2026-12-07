@@ -1,6 +1,6 @@
 /* The onboarding's parts, drawn once and used wherever they appear (screens/onboarding-ui.js puts them together; the Storybook shows each).
    Each is a Figma component in the section "Onboarding components" (page "Home - Onboarding"), with the same properties:
-   Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount), Pill (Show time, Time), Starburst (Kind,
+   Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount, Cash), CashPile, Pill (Show time, Time), Starburst (Kind,
    Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close), WaitLine (Line), and the coach's: CoachLine (Coach line:
    Accent, Accent text, Line; and Intro line), Hand, Dim and TaskIcon (Task icon/Welcome, Domino, WaterSort). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
    and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
@@ -39,9 +39,17 @@ export const Dots = ({ x, y, done, big }) => html`<span class=${"f ob-dots" + (b
   ${MISSIONS.map((_, i) => html`<i class=${i < done ? "on" : ""} key=${i}>${i < done ? html`<img src=${A("check.webp")} alt="" />` : null}</i>`)}
 </span>`;
 
-/** coins, one format everywhere (Figma Onboarding/Coins): the number, then the Home's coin, 24 apart */
-export const Coins = ({ x, y, n, flyId }) => html`<span class="f ob-coins" style=${at(x, y)}>
-  <span class="ob-num">${n}</span><img src=${H("top-coin.png")} alt="" data-fly=${flyId} />
+/** coins, one format everywhere (Figma Onboarding/Coins): the number, then the Home's coin, 24 apart. Cash (the cash version of the
+    onboarding, core/first-cash.js): n is an amount ($0.30) and the bills are where the coin was */
+export const Coins = ({ x, y, n, flyId, cash = false }) => html`<span class=${"f ob-coins" + (cash ? " cash" : "")} style=${at(x, y)}>
+  <span class="ob-num">${n}</span><img src=${H(cash ? "cash.webp" : "top-coin.png")} alt="" data-fly=${flyId} />
+</span>`;
+
+/** a pile of bills (Figma Onboarding/Cash pile), the cash version's welcome reward where the coin pile was: the Home's bills, stacked in
+    the coin pile's place (881 x 496) */
+const PILE = [[210, 150, -14], [470, 120, 9], [90, 250, -5], [340, 245, 12], [560, 255, -9], [300, 40, -3]];
+export const CashPile = ({ x, y }) => html`<span class="f ob-cash-pile" style=${at(x, y, 881, 496)}>
+  ${PILE.map(([px, py, r], i) => html`<img class="f" key=${i} style=${at(px, py, 320, 294) + `;rotate:${r}deg`} src=${H("cash.webp")} alt="" />`)}
 </span>`;
 
 /** the light pill (Figma Onboarding/Pill): plain under the coins and the no-video line, or with the Home's clock and a time (Show time,

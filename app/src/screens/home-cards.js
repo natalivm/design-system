@@ -24,8 +24,9 @@ const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";"); 
    `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
    the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
 // zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2); boosted: the boosts that have landed (core/home.js), each
-// new one played on the time (ConvertTime)
-export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0 }) {
+// new one played on the time (ConvertTime); below: what sits under the strip in the top bar (the first cash out's bar, for the player of
+// the cash onboarding: screens/first-cash-ui.js), or nothing
+export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0, below = null }) {
   const Cash = still ? "div" : "button";
   return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
     <div class="hm-strip">
@@ -41,6 +42,7 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0 }
         <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
       </${Cash}>
     </div>
+    ${below}
   </header>`;
 }
 

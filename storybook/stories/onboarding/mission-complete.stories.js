@@ -7,16 +7,17 @@ export default {
   title: "Onboarding/Mission complete",
   parameters: docs(
     "After the three tasks: the fox, the title, the three dots done, the bonus coins on a plain pill and the big Claim! (after a video " +
-      "when one is ready). Then the 2x coins offer.",
+      "when one is ready). Then the 2x coins offer. Cash on (the cash onboarding): the bonus is cash, $4.00, which makes the card's $5.",
     "Onboarding/Mission complete",
   ),
-  argTypes: { video: { name: "Video ready", control: "boolean" } },
-  args: { video: true },
-  render: ({ video }) => {
+  argTypes: { video: { name: "Video ready", control: "boolean" }, cash: { name: "Cash", control: "boolean" } },
+  args: { video: true, cash: false },
+  render: ({ video, cash }) => {
     onboarding.setNoAd(!video);
-    return html`<section class="hm-sec ob-sec"><${CompleteCard} s=${{ card: "complete", busy: false }} /></section>`;
+    return html`<section class="hm-sec ob-sec"><${CompleteCard} s=${{ card: "complete", busy: false, cash }} /></section>`;
   },
 };
 
 export const Default = {};
+export const Cash = { args: { cash: true } };
 export const NoVideo = { name: "No video", args: { video: false } };

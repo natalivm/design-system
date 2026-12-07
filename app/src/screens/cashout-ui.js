@@ -16,7 +16,10 @@ import { useStore } from "../core/store.js";
 const A = (f) => "assets/cashout/" + f;
 const STATUS = { paid: "success", pending: "pending", failed: "failed" };   // the list's colour classes
 const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" /><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="10" cy="14" r="1.1" fill="currentColor" /></svg>`;
+const LOCK = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.75" y="8.75" width="12.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" stroke="currentColor" stroke-width="1.5" /><circle cx="10" cy="13" r="1.1" fill="currentColor" /></svg>`;
 const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
+/** $10 for a whole amount, $9.50 otherwise: the first cash out's minimum as people say it */
+export const whole = (n) => (n % 1 ? fmt.cash(n) : "$" + n);
 
 // the state, redrawn on every change
 export function useCashout() {
@@ -180,13 +183,17 @@ export function SheetFrame({ label, layer = false, children }) {
 }
 
 /** CashoutSheet: what the sheet holds. State = Earned (the money: Cash out), Pending (the Countdown card while the last payout converts),
-    Empty (nothing yet: Play games) or Success (the money on its way: Done, its one button); limit: the cap's message (Figma's Limit message), on Earned.
-    The words are the flow's (FLOW.sheets[state]); amount, time and left, and convert (the Home's "Convert in", "3h 45m") are given.
-    cashing: Cash out spins and the rest does not answer. */
-export function CashoutSheet({ state, limit = false, amount, time, left, convert, cashing = false, onHistory = nop, onPrimary = nop, onSecondary = nop }) {
-  const sh = FLOW.sheets[state];
+    Empty (nothing yet: Play games), Locked (under the first cash out's minimum, the cash onboarding's player: Almost there!, the amount
+    out of the minimum, goal, and how much is left, toGo, with the lock; Play games) or Success (the money on its way: Done, its one
+    button); limit: the cap's message (Figma's Limit message), on Earned. The words are the flow's (FLOW.sheets[state], Locked's
+    FLOW.first); amount, time and left, and convert (the Home's "Convert in", "3h 45m") are given. cashing: Cash out spins and the rest
+    does not answer. */
+export function CashoutSheet({ state, limit = false, amount, time, left, convert, goal = "$10", toGo = "", cashing = false, onHistory = nop, onPrimary = nop, onSecondary = nop }) {
+  const locked = state === "locked", sh = locked ? FLOW.first.sheet : FLOW.sheets[state];
+  const sub = sh.sub && sh.sub.replace(/\{amount\}/g, amount).replace("{goal}", goal);
   return html`<div class="cox-body co-anim-fade">
-    ${state === "pending" ? html`<${Countdown} caption=${sh.eyebrow} time=${time} left=${left} />` : html`<${AmountHero} state=${state} eyebrow=${sh.eyebrow} amount=${amount} sub=${sh.sub} history=${sh.history && FLOW.historyPill} off=${cashing} onHistory=${onHistory} />`}
+    ${state === "pending" ? html`<${Countdown} caption=${sh.eyebrow} time=${time} left=${left} />` : html`<${AmountHero} state=${locked ? "empty" : state} eyebrow=${sh.eyebrow} amount=${amount} sub=${sub} history=${sh.history && FLOW.historyPill} off=${cashing} onHistory=${onHistory} />`}
+    ${locked && html`<div class="co-msg co-msg-info" role="status">${LOCK}<span>${bold(FLOW.first.left.replace("{left}", toGo))}</span></div>`}
     ${sh.info && html`<${InfoRow} text=${FLOW.info.replace("{convert}", convert)} />`}
     ${limit && html`<div class="co-msg co-msg-danger" role="alert">${ALERT}<span>${FLOW.limit}</span></div>`}
     <div class="co-sheet-actions">
@@ -212,7 +219,7 @@ function Sheet({ s }) {
   const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
   const now = useNow(m === "pending"), left = waitLeft(s, now);   // the converting clock, every second
   return html`<${CashoutSheet} state=${m === "limit" ? "earned" : m} limit=${m === "limit"} amount=${fmt.cash(success ? s.paid || 0 : s.balance)}
-    time=${clock(left)} left=${left} convert=${hm(convert)} cashing=${s.cashing}
+    time=${clock(left)} left=${left} convert=${hm(convert)} goal=${whole(s.min)} toGo=${fmt.cash(Math.max(0, s.min - s.balance))} cashing=${s.cashing}
     onHistory=${() => cashout.history()} onPrimary=${success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames()}
     onSecondary=${() => cashout.close()} />`;
 }
