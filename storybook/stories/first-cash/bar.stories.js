@@ -17,14 +17,15 @@ export default {
   },
   argTypes: {
     state: { name: "State", control: "inline-radio", options: ["Progress", "Ready"] },
-    done: { name: "Progress", control: { type: "range", min: 0, max: 1, step: 0.01 }, if: { arg: "state", eq: "Progress" } },
-    amount: { name: "Amount", control: "text", if: { arg: "state", eq: "Ready" } },
+    pct: { name: "Percent", control: { type: "range", min: 0, max: 100 }, if: { arg: "state", eq: "Progress" } },
+    amount: { name: "Cash out", control: "text", if: { arg: "state", eq: "Ready" } },
+    goal: { name: "Goal", control: "text" },
   },
-  args: { state: "Progress", done: 0.42, amount: "$10.15" },
-  render: ({ state, done, amount }) => html`<div class="fc-row" style="margin-top:calc(6 * var(--u))"><${FirstCashBar} ready=${state === "Ready"}
-    pct=${Math.floor(done * 100) + "%"} done=${done} amount=${amount} goal="$10" onOpen=${() => {}} /></div>`,
+  args: { state: "Progress", pct: 42, amount: "$10.15", goal: "$10" },
+  render: ({ state, pct, amount, goal }) => html`<div class="fc-row" style="margin-top:calc(6 * var(--u))"><${FirstCashBar} ready=${state === "Ready"}
+    pct=${pct + "%"} done=${pct / 100} amount=${amount} goal=${goal} onOpen=${() => {}} /></div>`,
 };
 
-export const Start = { name: "None done", args: { done: 0 } };
-export const Few = { name: "A few done", args: { done: 0.42 } };
+export const Start = { name: "None done", args: { pct: 0 } };
+export const Few = { name: "A few done", args: { pct: 42 } };
 export const Ready = { args: { state: "Ready" } };

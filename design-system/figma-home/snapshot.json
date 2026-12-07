@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Treasure Trove flow components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', and page 'Home - Help', section 'Help components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Treasure Trove flow components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', and page 'Home - First cash out', section 'First cash out components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Treasure Trove flow components": "32188:10306", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Treasure Trove flow components": "32188:10306", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 14 Previous rewards; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463"], "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"]},
+  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events, Treasure Trove, Tasks and Money Safe section": "31712:2566", "Events screen": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 14 Previous rewards; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463"], "Tasks screens (none, 2 of 5, all done)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out screens (page 'Home - First cash out' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the Cash out sheet over them, CashoutSheet Locked and Earned)": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -1713,8 +1713,8 @@
     },
     "Onboarding/Coins": {
       "id": "31831:5484", "size": [239.5, 94.6],
-      "code": "Coins() in app/src/ui/onboarding-parts.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin)",
-      "props": {"Amount": "1000"},
+      "code": "Coins() in app/src/ui/onboarding-parts.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin; Icon = Onboarding/Cash, the cash onboarding's: the bills in the coin's place, Coins() with cash, .ob-coins.cash)",
+      "props": {"Amount": "1000", "Icon": "31830:5470"},
       "layers": [
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [0, 9.3, 152, 76]},
         {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [176, 0, 63.5, 94.6]},
@@ -1906,8 +1906,8 @@
     },
     "Onboarding/Welcome reward": {
       "id": "31834:5604", "size": [1074, 2394],
-      "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; the Coin pile (app/assets/onboarding/coin-pile.webp) and app/assets/onboarding/reward-sparks.webp",
-      "props": {"Amount": "+1000 Coins"},
+      "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; the Coin pile (app/assets/onboarding/coin-pile.webp) and app/assets/onboarding/reward-sparks.webp; Pile = Onboarding/Cash pile and its Text, the cash onboarding's (Reward() with s.cash)",
+      "props": {"Amount": "+1000 Coins", "Pile": "31928:7988", "Text": "Start playing to earn even more!"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "text", "name": "Title", "chars": "Welcome Reward!", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [0, 374, 1074, 157]},
@@ -3589,6 +3589,199 @@
         {"k": "instance", "name": "Help/Question card", "main": "Help/Question card", "props": {"Question": "I used a wrong account name", "Icon": "32246:56"}, "box": [40, 2273, 1000, 170]},
         {"k": "instance", "name": "Help/Question card", "main": "Help/Question card", "props": {"Question": "Problem with a Hot Deals offer", "Icon": "32246:58"}, "box": [40, 2473, 1000, 170]},
         {"k": "instance", "name": "Help/Question card", "main": "Help/Question card", "props": {"Question": "Missing my referral's earnings", "Icon": "32246:60"}, "box": [40, 2673, 1000, 170]}
+      ]
+    },
+    "Onboarding/Cash": {
+      "id": "32319:5797", "size": [63.5, 94.6],
+      "code": "a picture: app/assets/home/cash.webp in the coin's footprint, in Coins() with cash on (app/src/ui/onboarding-parts.js); .ob-coins.cash img in app/onboarding.css",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Onboarding/Cash pile": {
+      "id": "32319:5799", "size": [881, 496],
+      "code": "CashPile() in app/src/ui/onboarding-parts.js (six of app/assets/home/cash.webp, turned), in Reward() with s.cash; .ob-cash-pile in app/onboarding.css",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "First cash out/Progress bar / Part=Track": {
+      "id": "32315:4", "size": [540, 48],
+      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
+      ]
+    },
+    "First cash out/Progress bar / Part=Fill": {
+      "id": "32315:5", "size": [540, 48],
+      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
+      ]
+    },
+    "First cash out/Bell / Look=Gold": {
+      "id": "32315:7", "size": [84, 84],
+      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone) in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Body", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
+        {"k": "shape", "name": "Clap", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [32.9, 67.9, 18.2, 9.1]}
+      ]
+    },
+    "First cash out/Bell / Look=Phone": {
+      "id": "32315:11", "size": [84, 84],
+      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone) in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
+        {"k": "shape", "name": "Clap", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [32.9, 67.9, 18.2, 9.1]}
+      ]
+    },
+    "First cash out/Reward chip / Size=Card": {
+      "id": "32315:16", "size": [214, 80],
+      "code": "RewardChip() in app/src/screens/first-cash-ui.js (Size=Big: big), in AlertsCard() (Card), NotifyPopup() and Attention() (Big); .fc-chip, .fc-chip.big in app/first-cash.css",
+      "props": {"Amount": "+$0.50"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 40, "box": [0, 0, 214, 80]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [0, 14, 214, 53]}
+      ]
+    },
+    "First cash out/Reward chip / Size=Big": {
+      "id": "32315:18", "size": [300, 110],
+      "code": "RewardChip() in app/src/screens/first-cash-ui.js (Size=Big: big), in AlertsCard() (Card), NotifyPopup() and Attention() (Big); .fc-chip, .fc-chip.big in app/first-cash.css",
+      "props": {"Amount": "+$0.50"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 300, 110]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [0, 22, 300, 66]}
+      ]
+    },
+    "First cash out/Bar / State=Progress": {
+      "id": "32315:21", "size": [1032, 96],
+      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip (TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css",
+      "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
+        {"k": "text", "name": "Title", "chars": "First cash out", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [34, 26, 233, 45]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [336, 24, 540, 48]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [336, 24, 270, 48]},
+        {"k": "text", "name": "Label", "chars": "50%", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [336, 26, 540, 45]},
+        {"k": "text", "name": "Goal", "chars": "$10", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [890, 1, 130, 94]},
+        {"k": "shape", "name": "Sparkle", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [998, 4, 30, 30]},
+        {"k": "shape", "name": "Sparkle", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [880, 62, 22, 22]}
+      ]
+    },
+    "First cash out/Bar / State=Ready": {
+      "id": "32315:32", "size": [1032, 96],
+      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip (TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css",
+      "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
+        {"k": "text", "name": "Title", "chars": "Ready!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:green/150 #78f293", "box": [34, 26, 125, 45]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [336, 24, 540, 48]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [336, 24, 540, 48]},
+        {"k": "text", "name": "Label", "chars": "Cash out $10.15", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [336, 26, 540, 45]},
+        {"k": "text", "name": "Goal", "chars": "$10", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [890, 1, 130, 94]},
+        {"k": "shape", "name": "Sparkle", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [998, 4, 30, 30]},
+        {"k": "shape", "name": "Sparkle", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [880, 62, 22, 22]}
+      ]
+    },
+    "First cash out/Alerts card": {
+      "id": "32315:44", "size": [1032, 128],
+      "code": "AlertsCard() in app/src/screens/first-cash-ui.js, in AlertsRow() (HomePage's alerts, app/src/screens/home.js); .fc-alerts, .fc-dot in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:blue/650 #1154d0 100]", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1032, 128]},
+        {"k": "instance", "name": "Bell", "main": "Look=Gold", "props": {"Look": "Gold"}, "box": [34, 22, 84, 84]},
+        {"k": "shape", "name": "Body", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [46.4, 29.7, 59.2, 56.4]},
+        {"k": "shape", "name": "Clap", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [66.9, 89.9, 18.2, 9.1]},
+        {"k": "text", "name": "Line", "chars": "Turn on alerts", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [142, 34, 309, 60]},
+        {"k": "instance", "name": "Reward chip", "main": "Size=Card", "props": {"Amount": "+$0.50", "Size": "Card"}, "box": [782, 24, 214, 80]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [782, 38, 214, 53]},
+        {"k": "shape", "name": "Dot", "fill": "var:red/500 #df165c", "stroke": "var:white #ffffff", "weight": 6, "radius": 0, "box": [1004, -12, 40, 40]}
+      ]
+    },
+    "First cash out/Next line": {
+      "id": "32315:52", "size": [1074, 53],
+      "code": "NextLine() in app/src/ui/onboarding-parts.js, at the foot of BarCoach() in app/src/screens/onboarding-ui.js (FLOW.cash.next); .ob-layer .ob-next in app/onboarding.css",
+      "props": {"Line": "Tap to go NEXT >"},
+      "layers": [
+        {"k": "text", "name": "Line", "chars": "Tap to go NEXT >", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [0, 0, 1074, 53]}
+      ]
+    },
+    "First cash out/Notifications popup": {
+      "id": "32316:5", "size": [1074, 1450],
+      "code": "NotifyPopup() in app/src/screens/first-cash-ui.js, on the onboarding's .ob-pop (app/onboarding.css); .fc-card, .fc-pop-title, .fc-note, .fc-turn in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 400, 956, 1030]},
+        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [925, 435, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5966", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 27, "box": [925, 435, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5967", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 27, "box": [925, 435, 62, 62]},
+        {"k": "text", "name": "Title", "chars": "Earn More With Notifications", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [157, 560, 760, 182]},
+        {"k": "instance", "name": "Bell", "main": "Look=Gold", "props": {"Look": "Gold"}, "box": [477, 775, 120, 120]},
+        {"k": "shape", "name": "Body", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [494.7, 786, 84.5, 80.5]},
+        {"k": "shape", "name": "Clap", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [524, 872, 26, 13]},
+        {"k": "instance", "name": "Reward chip", "main": "Size=Big", "props": {"Amount": "+$0.50", "Size": "Big"}, "box": [387, 915, 300, 110]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [387, 937, 300, 66]},
+        {"k": "text", "name": "Note", "chars": "Users who enable notifications earn 20% more on average.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [139, 1060, 796, 90]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": false, "Label": "Turn on & Get $0.50", "Tone": "Go", "Size": "Popup"}, "box": [129, 1210, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Turn on & Get $0.50", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [246, 1264, 583, 76]}
+      ]
+    },
+    "First cash out/Phone ask": {
+      "id": "32316:30", "size": [1074, 760],
+      "code": "SystemAsk() in app/src/screens/first-cash-ui.js; .fc-sys, .fc-sys-title, .fc-sys-btn in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 56, "box": [119, 0, 836, 760]},
+        {"k": "instance", "name": "Bell", "main": "Look=Phone", "props": {"Look": "Phone"}, "box": [497, 56, 80, 80]},
+        {"k": "shape", "name": "Body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [508.8, 63.3, 56.3, 53.7]},
+        {"k": "shape", "name": "Clap", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [528.3, 120.7, 17.3, 8.7]},
+        {"k": "text", "name": "Title", "chars": "Allow BestPlay to send you notifications?", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [179, 170, 716, 120]},
+        {"k": "text", "name": "Label", "chars": "Allow", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [179, 459, 716, 53]},
+        {"k": "text", "name": "Label", "chars": "Don’t allow", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [179, 614, 716, 53]}
+      ]
+    },
+    "First cash out/Attention": {
+      "id": "32316:40", "size": [1074, 1000],
+      "code": "Attention() in app/src/screens/first-cash-ui.js; .fc-card, .fc-warn, .fc-text, .fc-settings in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 0, 956, 1000]},
+        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [925, 35, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5966", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 27, "box": [925, 35, 62, 62]},
+        {"k": "shape", "name": "Rectangle 5967", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 27, "box": [925, 35, 62, 62]},
+        {"k": "text", "name": "Title", "chars": "Attention!", "font": "Baloo Regular", "size": 100, "fill": "var:red/500 #df165c", "box": [59, 70, 956, 157]},
+        {"k": "text", "name": "Text", "chars": "Notifications are off for BestPlay. Turn them on in your phone’s settings to get your reward:", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [139, 260, 796, 159]},
+        {"k": "instance", "name": "Reward chip", "main": "Size=Big", "props": {"Amount": "+$0.50", "Size": "Big"}, "box": [387, 520, 300, 110]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [387, 542, 300, 66]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": false, "Label": "Open Settings", "Tone": "Go", "Size": "Popup"}, "box": [129, 740, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Open Settings", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [326.5, 794, 422, 76]}
+      ]
+    },
+    "First cash out/Unlocked popup": {
+      "id": "32316:57", "size": [1074, 1400],
+      "code": "UnlockedPopup() in app/src/screens/first-cash-ui.js; .fc-blue, .fc-ready, .fc-cashnow, .fc-continue in app/first-cash.css; the gold .ob-pop-amount in app/onboarding.css",
+      "props": {"Amount": "$10.15"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:navy/200 #0c23cf 100]", "stroke": "var:cyan/150 #6bfaff", "weight": 8, "radius": 70, "box": [119, 430, 836, 820]},
+        {"k": "text", "name": "Title", "chars": "CONGRATS!", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [119, 520, 836, 157]},
+        {"k": "text", "name": "Text", "chars": "Your first cash out is ready!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [119, 690, 836, 60]},
+        {"k": "text", "name": "Amount", "chars": "$10.15", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [119, 790, 836, 157]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Cash Out Now!", "Tone": "Claim", "Size": "Popup"}, "box": [189, 1010, 696, 184]},
+        {"k": "text", "name": "Label", "chars": "Cash Out Now!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [317, 1064, 440, 76]},
+        {"k": "text", "name": "Continue", "chars": "Tap to continue", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [119, 1300, 836, 53]}
+      ]
+    },
+    "Toast": {
+      "id": "32329:2459", "size": [965, 160],
+      "code": "toastLine() in app/src/ui/toast.js, the one toast() keeps in #overlay (the first cash out's coins that became cash: convert() in app/src/core/first-cash.js); .toast in app/home.css",
+      "props": {"Line": "17,500 coins became +$0.65! Only $4.35 to your first cash out"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:navy/700 #171b20", "stroke": "", "weight": 0, "radius": 999, "box": [0, 0, 965, 160]},
+        {"k": "text", "name": "Line", "chars": "17,500 coins became +$0.65! Only $4.35 to your first cash out", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [44, 27, 877, 106]}
       ]
     }
   }

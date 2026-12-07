@@ -17,7 +17,8 @@ const A = (f) => "assets/cashout/" + f;
 const STATUS = { paid: "success", pending: "pending", failed: "failed" };   // the list's colour classes
 const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" /><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="10" cy="14" r="1.1" fill="currentColor" /></svg>`;
 const LOCK = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.75" y="8.75" width="12.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" stroke="currentColor" stroke-width="1.5" /><circle cx="10" cy="13" r="1.1" fill="currentColor" /></svg>`;
-const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
+/** the words with their **bold** runs bold (the flow writes them so) */
+export const bold = (str) => rich(str).map(([t, k]) => (k ? html`<b>${t}</b>` : t));
 /** $10 for a whole amount, $9.50 otherwise: the first cash out's minimum as people say it */
 export const whole = (n) => (n % 1 ? fmt.cash(n) : "$" + n);
 
@@ -182,6 +183,12 @@ export function SheetFrame({ label, layer = false, children }) {
   </section>`;
 }
 
+/** InlineMessage (Figma "InlineMessage": Tone = Danger or Info; Icon, a swap: Icon/Alert, Icon/Info or Icon/Lock): a line on the sheet with
+    its mark, in the tone's colours. Tone Danger is the Limit message (the alert), Tone Info the Locked sheet's (the lock). Icon/Info is
+    the alert's mark in the ink. */
+export const InlineMessage = ({ tone = "info", icon = tone === "danger" ? "alert" : "info", children }) =>
+  html`<div class=${"co-msg co-msg-" + tone} role=${tone === "danger" ? "alert" : "status"}>${icon === "lock" ? LOCK : ALERT}<span>${children}</span></div>`;
+
 /** CashoutSheet: what the sheet holds. State = Earned (the money: Cash out), Pending (the Countdown card while the last payout converts),
     Empty (nothing yet: Play games), Locked (under the first cash out's minimum, the cash onboarding's player: Almost there!, the amount
     out of the minimum, goal, and how much is left, toGo, with the lock; Play games) or Success (the money on its way: Done, its one
@@ -193,9 +200,9 @@ export function CashoutSheet({ state, limit = false, amount, time, left, convert
   const sub = sh.sub && sh.sub.replace(/\{amount\}/g, amount).replace("{goal}", goal);
   return html`<div class="cox-body co-anim-fade">
     ${state === "pending" ? html`<${Countdown} caption=${sh.eyebrow} time=${time} left=${left} />` : html`<${AmountHero} state=${locked ? "empty" : state} eyebrow=${sh.eyebrow} amount=${amount} sub=${sub} history=${sh.history && FLOW.historyPill} off=${cashing} onHistory=${onHistory} />`}
-    ${locked && html`<div class="co-msg co-msg-info" role="status">${LOCK}<span>${bold(FLOW.first.left.replace("{left}", toGo))}</span></div>`}
+    ${locked && html`<${InlineMessage} tone="info" icon="lock">${bold(FLOW.first.left.replace("{left}", toGo))}</${InlineMessage}>`}
     ${sh.info && html`<${InfoRow} text=${FLOW.info.replace("{convert}", convert)} />`}
-    ${limit && html`<div class="co-msg co-msg-danger" role="alert">${ALERT}<span>${FLOW.limit}</span></div>`}
+    ${limit && html`<${InlineMessage} tone="danger">${FLOW.limit}</${InlineMessage}>`}
     <div class="co-sheet-actions">
       <button type="button" class="co-btn co-btn-filled co-btn-full" disabled=${cashing} aria-busy=${cashing ? "true" : null} onClick=${press(onPrimary)}>
         ${cashing ? html`<span class="co-spinner" aria-hidden="true"></span>${FLOW.cashing}` : sh.primary}

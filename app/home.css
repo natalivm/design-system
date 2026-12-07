@@ -227,6 +227,6 @@
 .inst-done { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #e9f9ee; color: #0a5c25; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
 
 /* a short message for what is not built yet */
-.toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: rgba(20, 24, 40, .92); color: #fff; font: 700 var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }
+.toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: var(--p-navy-700); color: var(--p-white); font: 700 var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #overlay > .toast { pointer-events: none; }   /* "#overlay > *" turns taps on for the layer; a message, shown or not, must never catch one */
