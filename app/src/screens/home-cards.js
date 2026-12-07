@@ -96,8 +96,8 @@ export function ConvertSooner({ boosts, busy, onBoost, fold = false }) {
    the same forest and box) with Get more emeralds (Bar); it opens the Treasure Trove. Once the event has ended and the next one is not
    ready (core/trove.js, phase "ended": Figma Trove 15) the title has no timer, Event Ended is under it (Ended: Trove/Qualification,
    ui/qualification.js) and there is no bar: it opens Previous rewards (onRewards). Once the Home is in place (.go) the box hops now and
-   then (.box-hop, trove.css). ended, bar and timer are the event's unless given (the Storybook's controls: Figma's Ended, Bar and the
-   title's Timer). */
+   then (.box-hop, trove.css), while the event runs: once it has ended (its result up, phase "over", or "ended") the box is still
+   (.still). ended, bar and timer are the event's unless given (the Storybook's controls: Figma's Ended, Bar and the title's Timer). */
 export function Banner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer }) {
   const root = useRef(null);
   const ready = useEntered(root);
@@ -105,6 +105,7 @@ export function Banner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer 
   useStore(trove);
   const bar = barOf();   // the player's emeralds while the event is live for them (core/trove.js)
   const over = ended ?? trove.state.phase === "ended";
+  const still = ended ?? trove.state.phase !== "on";   // the event has ended: its result is up, or dealt with
   const said = over ? "The $4,000 Treasure Trove: the event has ended. See previous rewards."
     : `The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. ${words(left)} left.`;
   return html`<button ref=${root} class=${"hm-btn hm-sec hm-banner" + (ready ? " go" : "")} aria-label=${said} onClick=${press(over ? onRewards : onOpen)}>
@@ -112,7 +113,7 @@ export function Banner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer 
     <${TroveTitle} x=${93} y=${69} timer=${timer ?? !over} time=${html`<${Countdown} id="banner" />`} />
     ${over && html`<${Qualification} status="ended" x=${78} y=${343} />`}
     <span class="f hm-box-shadow" style="--x:594;--y:330;--w:313;--h:32"></span>
-    <span class="f box-hop" style="--x:613;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
+    <span class=${"f box-hop" + (still ? " still" : "")} style="--x:613;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
     ${(withBar ?? !over) && html`
       <${EmeraldBar} x=${487} y=${355} count=${bar.count} done=${bar.done} />
       <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>`}

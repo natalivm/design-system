@@ -17,7 +17,8 @@
 
 /* the event on the Home event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
-   little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None with reduced motion. */
+   little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None once the event has ended (.still: its
+   result up, or dealt with, Figma Trove 15), none with reduced motion. */
 .emb { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(486 * var(--u)); height: calc(109 * var(--u)); color: var(--p-white); }
 /* white with a 3 px trove/ink outline outside the letters (a stroke twice as wide, drawn under the fill) */
 .emb .t.emb-count { font-weight: 700; white-space: pre; -webkit-text-stroke: calc(6 * var(--u)) var(--p-teal-700); paint-order: stroke fill; }
@@ -31,6 +32,7 @@
   14% { translate: 0 calc(-9 * var(--u)); scale: .99 1.01; }
   16.7% { translate: 0 0; scale: 1.01 .99; }
 }
+.go .box-hop.still > img { animation: none; }
 @media (prefers-reduced-motion: reduce) { .go .box-hop > img { animation: none; } }
 .tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(646 * var(--u)); pointer-events: none; }
 .tt-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
