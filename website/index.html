@@ -1328,9 +1328,10 @@ main { padding-top: 28px; }
     <a href="#cashout" data-sub="cashout">Cash out</a>
     <a href="#referral" data-sub="referral">Referral</a>
     <a href="#trove" data-sub="trove">Treasure Trove</a>
+    <a href="#help" data-sub="help">Help</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding, the cash out, the referral program and the Treasure Trove are the web app itself (app/), framed in a phone with the app's own debug
+<!-- The onboarding, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
      (data-page="referral": ?flow=referral); tools/build.py checks it. -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
@@ -1367,6 +1368,15 @@ main { padding-top: 28px; }
       <p class="desc">The web app itself. The $4,000 event from its start: the intro on the Home and Go to Event, the page at 0 / 2000 with Qualifying Emeralds, the two Emerald Boxes (a rewarded video each, then their emeralds fly to the bar), Out of stock and -1h off the wait, the first game and its emeralds, Get More on the Home, games until You’re in at 2000, then Grow your share and the share block (everyone’s emeralds, yours and your share), one more game to grow it, Keep Going, then You won and the prize flying to Cash out, or Oh no. Last, the previous winners, the event ended. The emeralds sparkle.</p>
     </div>
     <iframe class="proto-frame" title="The Treasure Trove in the web app" src="prototype/webapp.html?flow=trove" loading="lazy"></iframe>
+  </article>
+</section>
+<section class="page proto-sec" data-page="help" data-label="Help flow" hidden>
+  <article class="panel proto-panel">
+    <div class="proto-head">
+      <h2>Help</h2>
+      <p class="desc">The web app itself. The Profile tab and Ask Besty: the Help home, a question’s answer and Did this fix it? (YES! and the happy fox, NO and the chat), the chat with Besty (it knows which answer did not help, asks which game, then hands it to the support team), All questions and its search, nothing found and Ask Besty with the words in the box. The chat button over the lists, fixed or dragged, and offline.</p>
+    </div>
+    <iframe class="proto-frame" title="The Help in the web app" src="prototype/webapp.html?flow=help" loading="lazy"></iframe>
   </article>
 </section>
   </div>

@@ -13,6 +13,7 @@
      typing    Besty is writing (the three dots)
      feedback  { id: "yes" | "no" }, the answer to "Did this fix it?" on each answer page
      draft     what is typed in the box, kept when the chat is left
+     query     what is typed in All questions' search (emptied when All questions is left)
      widget    the chat button over the lists: "fixed" (Option 1, bottom right) or "drag" (Option 2, the player moves it, it keeps to a side)
      spot      where Option 2 was left: { side: "left" | "right", y: 0..1 of the room it has }
      offline   forced from the debug menu (the browser's own navigator.onLine counts as well) */
@@ -185,7 +186,7 @@ const YES = /\b(yes|yeah|yep|yup|did|done|tried|already|still)\b/, NO = /\b(no|n
 const COINS = /\bcoins?\b/, MISSING = /\b(missing|lost|gone|didnt|havent|not|never|no|where)\b/;
 
 const store = createStore(), emit = store.emit;
-const fresh = () => ({ log: BESTY.hello.map((text) => ({ from: "besty", text })), typing: false, feedback: {}, draft: "", widget: "fixed", spot: { side: "right", y: 1 }, offline: false, step: null, seen: null });
+const fresh = () => ({ log: BESTY.hello.map((text) => ({ from: "besty", text })), typing: false, feedback: {}, draft: "", query: "", widget: "fixed", spot: { side: "right", y: 1 }, offline: false, step: null, seen: null });
 let S = fresh();
 let run = 0;   // a new conversation (the debug menu's) makes an old one's pending replies stop
 let queue = Promise.resolve(), waiting = 0;   // the replies still to come in this conversation
@@ -246,6 +247,8 @@ export const help = {
     emit();
   },
   type(text) { S.draft = String(text).slice(0, MAX); emit(); },
+  /** what is typed in All questions' search box */
+  find(text) { const q = String(text).slice(0, 80); if (q !== S.query) { S.query = q; emit(); } },
 
   /** send what is in the box; an empty box (spaces only) sends nothing. Besty answers after a moment of typing, one message after
       another (a message sent while it is still typing gets its answer after the one before). Offline, the message stays in the chat
@@ -283,7 +286,11 @@ export const help = {
       { from: "besty", text: BESTY.coins }, { from: "you", text: "Solitaire" }, { from: "besty", text: BESTY.restart }];
     S.step = "restart"; S.typing = false; S.draft = "Yes, but my coins are still missing"; emit();
   },
-  reset() { run++; waiting = 0; const keep = { widget: S.widget, spot: S.spot, offline: S.offline }; S = { ...fresh(), ...keep }; emit(); },
+  /** a new conversation, keeping the chat button's option and the Offline switch; all: everything as it starts (the website's Help flow) */
+  reset(all = false) { run++; waiting = 0; const keep = all ? {} : { widget: S.widget, spot: S.spot, offline: S.offline }; S = { ...fresh(), ...keep }; emit(); },
+  /** a conversation as one of Figma's chat frames draws it (the website's Help flow): log (by default the hello), and typing, draft, step,
+      seen; no reply is on its way */
+  pose(more = {}) { run++; waiting = 0; S = { ...S, log: BESTY.hello.map((text) => ({ from: "besty", text })), typing: false, draft: "", step: null, seen: null, ...more }; emit(); },
   /** Besty writing, for a screenshot of the dots: stays until the next message */
   showTyping() { S.typing = true; emit(); },
 };
