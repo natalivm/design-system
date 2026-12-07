@@ -6,14 +6,17 @@ export default {
   title: "Trove/Popup card",
   parameters: {
     ...docs(
-      "The card every Treasure Trove popup sits on: dark green, rounded, the emerald forest and its green hill over the top (a picture, " +
-        "square: the card rounds it).",
+      "The card every Treasure Trove popup sits on: dark green, rounded. With Forest (Get More! and You won!) the emerald forest over its " +
+        "top and its hill, turned over, fading from green into the card; the others have the event's header on their top instead.",
       "Trove/Popup card",
     ),
     screen: "tp",
     stage: { w: 956, h: 1406 },
   },
-  render: () => html`<${PopupCard} x=${0} y=${0} />`,
+  argTypes: { forest: { name: "Forest", control: "boolean" } },
+  args: { forest: true },
+  render: ({ forest }) => html`<${PopupCard} forest=${forest} x=${0} y=${0} />`,
 };
 
-export const Default = {};
+export const Forest = {};
+export const Plain = { name: "No forest", args: { forest: false } };

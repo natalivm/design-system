@@ -4,7 +4,8 @@
    events.css says how it is sized (Figma pixels, like the Home).
 
    August is the $4,000 Treasure Trove, drawn with the Home event banner's pictures and emerald bar: its card opens the event's page
-   (screens/trove.js); it counts to the same start as the banner ("event" in core/clock.js). July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
+   (screens/trove.js); its title's timer counts to the same end as the banner's ("event" in core/clock.js), and once the player has
+   qualified it says "Hurry up! Event is on!" with their share and the sack of money. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
    August card hops now and then; the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
 import { html, useRef } from "../../vendor/htm-preact.js";
@@ -15,7 +16,7 @@ import { HeadTitle, ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
-import { trove, barOf } from "../core/trove.js";
+import { trove, barOf, GOAL, shareOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
 
 const A = (f) => "assets/events/" + f;
@@ -34,19 +35,27 @@ export function MonthRow({ month = "August", when = "Starts in 22:30:00", clock 
   </div>`;
 }
 
-function August({ i, onOpen }) {
+/* August (Figma "Events/Card", Month = August, State = Qualifying or Qualified): before 2000 emeralds "Qualification ongoing", the
+   event's title with its timer, the mystery box (it hops as on the banner: .box-hop, trove.css), the emerald bar and "Get more emeralds";
+   once qualified "Hurry up! Event is on!", "Grow your share" with the share and its timer, the sack of money and the bar full with the
+   emeralds alone. state: "Qualifying" or "Qualified", from the event (core/trove.js) unless given (the Storybook) */
+function August({ i, onOpen, state }) {
   const left = useRemaining("event", 60);
   useStore(trove);
-  const bar = barOf();   // the player's emeralds while the event is live for them (core/trove.js), as on the Home's banner
-  // the Home event banner's forest, box, title (TroveTitle, ui/trove-title.js, with no timer: the row above says when) and emerald bar
-  // (ui/emerald-bar.js), laid out in the card's 1038 x 415; the box hops as on the banner (.box-hop, trove.css)
+  const s = trove.state, bar = barOf();   // the player's emeralds while the event is live for them, as on the Home's banner
+  const qualified = (state || (s.mine >= GOAL ? "Qualified" : "Qualifying")) === "Qualified";
+  const [cents, more] = state ? ["$0.02", "678"] : centsOf(shareOf(s));   // the Storybook: Figma's
+  const count = state ? (qualified ? "2750" : "0 /  2000") : bar.count, done = state ? (qualified ? 1 : 0) : bar.done;
+  // the Home event banner's forest, the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
+  // laid out in the card's 1038 x 415
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
-    <${MonthRow} month="August" when=${html`Starts in <${Countdown} id="event" />`} tick />
-    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
+    <${MonthRow} month="August" when=${qualified ? "Hurry up! Event is on!" : "Qualification ongoing"} />
+    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: ${qualified ? `grow your share, now ${cents}${more.slice(0, 3)}` : "win the $4,000 prize"}, get more emeralds, ${state ? count : bar.said}. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
-      <${TroveTitle} x=${98} y=${36.5} timer=${false} />
-      <span class="f box-hop" style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>
-      <${EmeraldBar} x=${485} y=${293.5} count=${bar.count} done=${bar.done} />
+      <${TroveTitle} x=${98} y=${36.5} show=${qualified ? "Share" : "Prize"} cents=${cents} more=${more.slice(0, 3)} time=${html`<${Countdown} id="event" />`} />
+      ${qualified ? html`<img class="f" style="--x:608;--y:-0.5;--w:288;--h:358" src="assets/trove/sack.webp" alt="" />`
+        : html`<span class="f box-hop" style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>`}
+      <${EmeraldBar} x=${485} y=${293.5} count=${count} done=${done} />
       <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>
     </button>
   </section>`;
@@ -78,10 +87,11 @@ function June({ i }) {
   </section>`;
 }
 
-/** a month's card (Figma "Events/Card", Month = August, July or June): its row and its picture. i is its place in the entrance (60 ms
-    apart); onOpen is what August's card does (the Treasure Trove) */
+/** a month's card (Figma "Events/Card", Month = August, July or June; State = Qualifying or Qualified, August's): its row and its
+    picture. i is its place in the entrance (60 ms apart); onOpen is what August's card does (the Treasure Trove); state: August's, when
+    not the event's own */
 const MONTH = { August, July, June };
-export const EventCard = ({ month = "August", i = 0, onOpen = noop }) => html`<${MONTH[month]} i=${i} onOpen=${onOpen} />`;
+export const EventCard = ({ month = "August", state, i = 0, onOpen = noop }) => html`<${MONTH[month]} i=${i} onOpen=${onOpen} state=${state} />`;
 
 export function Events({ nav }) {
   const root = useRef(null), list = useRef(null);

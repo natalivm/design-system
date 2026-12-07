@@ -2,21 +2,22 @@ import { html } from "../../../app/vendor/htm-preact.js";
 import { TrovePopup } from "../../../app/src/screens/trove-popups.js";
 import { docs } from "../figma.js";
 
-const LAYOUT = { Progress: "progress", Missed: "missed", Notify: "notify", Won: "won" };
-const ART = { Barrel: "barrel", "Full barrel": "full", Fox: "fox", None: "none" };
-const LEAVE = "Join early in the next event so you have more chances to get your prize";
+const LAYOUT = { Intro: "intro", More: "more", In: "in", Going: "going", Missed: "missed", Won: "won" };
 
 export default {
   title: "Trove/Popup",
   parameters: {
     ...docs(
-      "The Treasure Trove's popups, over the dim. Progress: Get More! on the Home before 2000 emeralds (the bar and the barrel), You’re " +
-        "in! on the page at 2000 (Passed and the full barrel, no bar), Keep Going! on the Home after it (the bar, the X, the forest alone); " +
-        "Keep Playing opens the page. Won: You won! when the event ends, all solid: the title on the card's top in green, down to its hill, " +
-        "Trove/Prize (the pot in its sparks, the prize on its plaque), then what the player collected, their share and what all players " +
-        "collected on three tiles (Trove/Stat, exposed on the popup: Collected, Share, Total, each its Value); Claim! flies the prize to Cash out. Missed: Oh no! when it ends short of 2000, with Okay!; " +
-        "Notify: the same with notifications off and Notify me!; both have the title in a speech bubble. Count is its emerald bar's, Art and the " +
-        "Button's Label and Tone are its nested instances', and so is Prize (Trove/Prize's). Drawn from its card's top (Figma y 687).",
+      "The Treasure Trove's popups, over the dim, each with the event's top on its card (Trove/Header, with what it needs of it) and " +
+        "its button. Intro: coming into the game, on the Home: the fox with his sack, the title and its timer, the emerald bar at 0, the " +
+        "box (it hops) and Start collecting Emeralds; Go to Event (a video) opens the page, a tap beside it leaves the player on the " +
+        "Home. More (Get More!): on the Home before 2000, the forest with the pile of emeralds (they sparkle), the bar, how many are left " +
+        "(Text); Keep Playing opens the page. In (You’re in!): on the page at 2000, Qualification Passed; Keep Playing is a video. Going " +
+        "(Keep Going!): on the Home after 2000, Grow your share with the share at the header's foot, and the share block. Missed (Oh, " +
+        "no!): the event ended short of 2000, the sad fox, Qualification Missed, Okay!; with notifications off (Bell) Notify me! with " +
+        "the bell on it, ringing. Won (You won!): the title on the card's top in green, Trove/Prize, the share block, Claim! (the prize " +
+        "flies to Cash out). Count is its emerald bar's, All, Mine and Share its share block's, Prize Trove/Prize's. Drawn from its " +
+        "card's top (Figma y 687).",
       "Trove/Popup",
     ),
     screen: "tp",
@@ -24,33 +25,30 @@ export default {
   },
   argTypes: {
     layout: { name: "Layout", control: "inline-radio", options: Object.keys(LAYOUT) },
-    title: { name: "Title", control: "text" },
-    text: { name: "Text", control: "text" },
-    bar: { name: "Bar", control: "boolean" },
+    text: { name: "Text", control: "text", if: { arg: "layout", eq: "More" } },
+    bell: { name: "Bell", control: "boolean", if: { arg: "layout", eq: "Missed" } },
     count: { name: "Count (Emerald bar)", control: "text" },
-    passed: { name: "Passed", control: "boolean" },
-    close: { name: "Close", control: "boolean" },
-    art: { name: "Art", control: "inline-radio", options: Object.keys(ART) },
-    button: { name: "Label (Button)", control: "text" },
-    tone: { name: "Tone (Button)", control: "inline-radio", options: ["Claim", "Go"] },
-    prize: { name: "Prize (Trove/Prize)", control: "text" },
-    collected: { name: "Value (Collected)", control: "text" },
-    share: { name: "Value (Share)", control: "text" },
-    total: { name: "Value (Total)", control: "text" },
+    cents: { name: "Cents (Trove/Info)", control: "text", if: { arg: "layout", eq: "Going" } },
+    more: { name: "More (Trove/Info)", control: "text", if: { arg: "layout", eq: "Going" } },
+    all: { name: "All (Trove/Share block)", control: "text" },
+    mine: { name: "Mine (Trove/Share block)", control: "text" },
+    share: { name: "Share (Trove/Share block)", control: "text" },
+    prize: { name: "Prize (Trove/Prize)", control: "text", if: { arg: "layout", eq: "Won" } },
   },
-  args: { layout: "Progress", title: "Get More!", text: "Only 750 left to collect", bar: true, count: "1250 /  2000", passed: false, close: false, art: "Barrel",
-    button: "Keep Playing", tone: "Claim", prize: "$0.56", collected: "3,080", share: "0.0140%", total: "22,000,000" },
-  render: ({ layout, art, tone, count, ...a }) => {
-    const m = /^(\d+)\s*\/\s*(\d+)$/.exec(count.trim());
+  args: { layout: "More", text: "You only 750 emeralds to qualify", bell: false, count: "1250 /  2000", cents: "$0.02", more: "76338",
+    all: "22,000,000", mine: "3,080", share: "0.014%", prize: "$0.56" },
+  render: ({ layout, count, ...a }) => {
+    const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(count ?? "").trim());
     return html`<div class="f" style="--x:0;--y:0;--w:1074;--h:1406">
-      <${TrovePopup} layout=${LAYOUT[layout]} art=${ART[art]} tone=${tone.toLowerCase()} count=${count} done=${m ? m[1] / m[2] : 1} ...${a} />
+      <${TrovePopup} layout=${LAYOUT[layout]} count=${count} done=${m ? m[1] / m[2] : 1} left=${m ? m[2] - m[1] : 0} ...${a} />
     </div>`;
   },
 };
 
+export const Intro = { args: { layout: "Intro", count: "0 /  2000" } };
 export const GetMore = { name: "Get More!" };
-export const YoureIn = { name: "You’re in!", args: { title: "You’re in!", text: "Hurray! You collected enough emeralds to qualify for the event", bar: false, passed: true, art: "Full barrel" } };
-export const KeepGoing = { name: "Keep Going!", args: { title: "Keep Going!", text: "The more emeralds you get, the bigger your share!", count: "2750", close: true, art: "None" } };
-export const YouWon = { name: "You won!", args: { layout: "Won", button: "Claim!" } };
-export const OhNo = { name: "Oh no!", args: { layout: "Missed", text: LEAVE, button: "Okay!", tone: "Go" } };
-export const OhNoNotify = { name: "Oh no! (notifications off)", args: { layout: "Notify", text: LEAVE, button: "Notify me!" } };
+export const YoureIn = { name: "You’re in!", args: { layout: "In" } };
+export const KeepGoing = { name: "Keep Going!", args: { layout: "Going" } };
+export const OhNo = { name: "Oh, no!", args: { layout: "Missed" } };
+export const NotifyMe = { name: "Oh, no! (Notify me!)", args: { layout: "Missed", bell: true } };
+export const YouWon = { name: "You won!", args: { layout: "Won" } };
