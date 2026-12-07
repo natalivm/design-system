@@ -3031,73 +3031,85 @@
       "id": "32246:38", "size": [302, 292],
       "code": "QuestionIcon icon=\"review\" in app/src/screens/help-ui.js; art app/assets/help/q-review.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Accounts": {
       "id": "32246:40", "size": [302, 292],
       "code": "QuestionIcon icon=\"accounts\" in app/src/screens/help-ui.js; art app/assets/help/q-accounts.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Phone": {
       "id": "32246:42", "size": [302, 292],
       "code": "QuestionIcon icon=\"phone\" in app/src/screens/help-ui.js; art app/assets/help/q-phone.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Face": {
       "id": "32246:44", "size": [302, 292],
       "code": "QuestionIcon icon=\"face\" in app/src/screens/help-ui.js; art app/assets/help/q-face.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Coins": {
       "id": "32246:46", "size": [302, 292],
       "code": "QuestionIcon icon=\"coins\" in app/src/screens/help-ui.js; art app/assets/help/q-coins.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Provider": {
       "id": "32246:48", "size": [302, 292],
       "code": "QuestionIcon icon=\"provider\" in app/src/screens/help-ui.js; art app/assets/help/q-provider.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Games": {
       "id": "32246:50", "size": [302, 292],
       "code": "QuestionIcon icon=\"games\" in app/src/screens/help-ui.js; art app/assets/help/q-games.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Amazon": {
       "id": "32246:52", "size": [302, 292],
       "code": "QuestionIcon icon=\"amazon\" in app/src/screens/help-ui.js; art app/assets/help/q-amazon.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Legit": {
       "id": "32246:54", "size": [302, 292],
       "code": "QuestionIcon icon=\"legit\" in app/src/screens/help-ui.js; art app/assets/help/q-legit.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Details": {
       "id": "32246:56", "size": [302, 292],
       "code": "QuestionIcon icon=\"details\" in app/src/screens/help-ui.js; art app/assets/help/q-details.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Hot Deals": {
       "id": "32246:58", "size": [302, 292],
       "code": "QuestionIcon icon=\"hotdeals\" in app/src/screens/help-ui.js; art app/assets/help/q-hotdeals.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Question icon/Referral": {
       "id": "32246:60", "size": [302, 292],
       "code": "QuestionIcon icon=\"referral\" in app/src/screens/help-ui.js; art app/assets/help/q-referral.webp",
       "props": {},
-      "layers": []
+      "layers": [
+      ]
     },
     "Help/Back / Background=Page": {
       "id": "32246:62", "size": [120, 120],
