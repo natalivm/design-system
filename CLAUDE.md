@@ -69,3 +69,6 @@ rendered by the exported function the screen itself draws it with, never a copy 
 
 - No rounded corners baked into screens or pictures: the web shows exactly what the phone shows.
 - Don't add elements that are not in the design.
+- Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose frame beside the
+  components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or file the fix
+  replaced. Nothing is kept for later.
