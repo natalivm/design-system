@@ -2,7 +2,7 @@
 
 From the Figma file `xx3Wl01iiG5MWSoqtC0vz8` ("test"), page "Home · Components and screen", the designer's frame `treasure trove`
 (`31705:120387`, now the components Trove/Header, Trove/Emerald Box, Trove/Boost, Trove/See previous rewards and Trove/Game card, section
-`31712:2405`; the frame itself is deleted), and the designer's popup frames (now Trove/Popup card, Trove/Popup art and Trove/Claim,
+`31712:2405`; the frame itself is deleted), and the designer's popup frames (now Trove/Popup card, Trove/Popup art and Trove/Prize,
 section `32128:5367`). The node ids below are the frame's, as exported, or the components' where the designer
 redrew them (the header and the Boost). The header's forest is the Home event banner's, `assets/home/banner-bg.webp`; its title is
 text (Trove/Title) and its hills and leaves are drawn in the app with Figma's paths (`app/src/screens/trove.js`).
@@ -21,4 +21,4 @@ text (Trove/Title) and its hills and leaves are drawn in the app with Figma's pa
 | `popup-barrel.webp` | Trove/Popup art, Art = Barrel (`32130:5389`), 480 x 561 with its shadow: Get More! and Keep Going! |
 | `popup-barrel-full.webp` | Trove/Popup art, Art = Full barrel (`32130:5393`), 480 x 561 with its shadow: You’re in! |
 | `popup-fox.webp` | Trove/Popup art, Art = Fox (`32130:5397`), 480 x 561: Oh no! |
-| `pot.webp` | the pot of gold on Trove/Popup, Layout = Won, and on Trove/Claim (`32132:5468`), 434 x 385 |
+| `pot.webp` | the pot of gold in Trove/Prize ("Pot", `32150:9199`, on You won! and the Claim; also the picture of Your share's tile), 376 x 467 at twice that; the designer's pot turned and cut to what shows |

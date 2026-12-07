@@ -193,28 +193,43 @@
 .tp .tp-qual .t { line-height: 1.25; }
 /* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60 */
 .tp .tp-btn { border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
-/* You won: the prize box and the stats box, alpha/black 25% rounded 36; the lines Medium 42 and Bold 48, the emerald before a count */
-.tp-box { border-radius: calc(36 * var(--u)); background: var(--p-alpha-black-25); }
-.tp .tp-prize { line-height: 1.57; }
-.tp-stats { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: calc(26 * var(--u)); padding: 0 calc(40 * var(--u)); }
-.tp-stats div { display: flex; align-items: center; justify-content: space-between; height: calc(60 * var(--u)); }
-.tp-stats dt { font-size: calc(42 * var(--u)); font-weight: 500; }
-.tp-stats dd { display: flex; align-items: center; gap: calc(14 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 700; }
-.tp-stats dd img { width: calc(71 * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+/* You won, all solid (no see-through boxes): the ribbon over the card's top (yellow/200, its shine yellow/100, shade and tails amber/200,
+   folds amber/600), its title Baloo 100 in white with the big numbers' navy/600 outline */
+.tp-ribbon .rb-band { fill: var(--p-yellow-200); }
+.tp-ribbon .rb-shine { fill: var(--p-yellow-100); }
+.tp-ribbon .rb-tail { fill: var(--p-amber-200); }
+.tp-ribbon .rb-fold { fill: var(--p-amber-600); }
+.tp .tp-ribbon-title { color: var(--p-white); line-height: 1.57; font-variant-numeric: normal; }
+/* Trove/Prize: the sparks twinkle over what is under them (as the onboarding's reward: ob-twinkle, onboarding.css); the plaque teal/700,
+   rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
+.tp-sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.tp-plaque { position: absolute; left: 0; right: 0; top: calc(var(--y) * var(--u)); height: calc(var(--h) * var(--u)); display: flex; justify-content: center; }
+.tp-plaque > span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: calc(560 * var(--u)); height: 100%;
+  padding: 0 calc(70 * var(--u)); border-radius: calc(95 * var(--u)); background: var(--p-teal-700); box-shadow: inset 0 0 0 calc(8 * var(--u)) var(--p-yellow-200);
+  font-size: calc(100 * var(--u)); line-height: 1.57; white-space: nowrap; }
+/* the three tiles: teal/700 rounded 36, 268 wide and 16 apart; the picture 60 tall, the number Bold 42 white, the label under it Medium 28
+   cyan/200 */
+.tp-tiles { display: flex; gap: calc(16 * var(--u)); margin: 0; }
+.tp-tiles div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); width: calc(268 * var(--u)); height: 100%;
+  border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
+.tp-tiles dt { order: 2; font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.25; color: var(--p-cyan-200); }
+.tp-tiles dd { order: 1; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); margin: 0; font-size: calc(42 * var(--u)); font-weight: 700; color: var(--p-white);
+  line-height: 1.26; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tp-tiles dd img { width: calc(var(--w) * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+.tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title { animation: tp-drop .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-pot { animation: tp-pop .5s .12s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-plaque { animation: tp-pop .45s .3s cubic-bezier(.34, 1.56, .64, 1) both; }
 
-/* Trove/Claim: alpha/black 75% over the Home with the top strip lit (the hole), the pot and the prize, green/150 with a green/150 glow of
-   20; the pot pops in, the prize rises, then the money flies to Cash out (ui/fly.js) */
+/* Trove/Claim: alpha/black 75% over the Home with the top strip lit (the hole), and Trove/Prize where You won! had it (.tp-body, as the
+   popup's card): it stays put as the popup goes, then the money flies from the pot to Cash out (ui/fly.js) */
 .tp-claim { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .tp-claim.on { opacity: 1; pointer-events: auto; }
 .tp-hole { position: absolute; inset: 0; background: var(--p-alpha-black-75); }
 .tp-claim.holed .tp-hole { inset: auto; left: var(--hx); top: var(--hy); width: var(--hw); height: var(--hh); background: none; box-shadow: 0 0 0 200vmax var(--p-alpha-black-75); }
-.tp-claim-art { position: absolute; left: 50%; top: 0; bottom: 0; width: calc(1074 * var(--u)); margin-left: calc(-537 * var(--u)); }
-.tp .tp-won { line-height: 1.26; color: var(--p-green-150); text-shadow: 0 0 calc(20 * var(--u)) var(--p-green-150); }
-.tp-claim.on .tp-pot { animation: tp-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-.tp-claim.on .tp-won { animation: tp-rise .5s .15s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-body.tp-claim-art { scale: var(--k, 1); transition: none; }
 @keyframes tp-pop { from { scale: .4; opacity: 0; } }
-@keyframes tp-rise { from { translate: 0 calc(40 * var(--u)); opacity: 0; } }
+@keyframes tp-drop { from { translate: 0 calc(-60 * var(--u)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
-  .tp-pop.on .tp-art, .tp-claim.on .tp-pot, .tp-claim.on .tp-won { animation: none; }
+  .tp-pop.on .tp-art, .tp-pop.on .tp-ribbon, .tp-pop.on .tp-ribbon-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks { animation: none; }
 }

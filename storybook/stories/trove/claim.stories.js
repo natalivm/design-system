@@ -6,14 +6,14 @@ export default {
   title: "Trove/Claim",
   parameters: {
     ...docs(
-      "Claim! on You won!: the prize over the dimmed Home, the pot and the amount glowing green. In the app the money then flies from " +
-        "the pot to Cash out, which counts up, with the top strip lit over the dim (in Figma the two streams of money are that flight).",
+      "Claim! on You won!: the popup goes and Trove/Prize stays where it was, over the dimmed Home. In the app the money then flies " +
+        "from the pot to Cash out, which counts up, with the top strip lit over the dim (in Figma the two streams of money are that flight).",
       "Trove/Claim",
     ),
     screen: "tp",
     stage: { w: 1074, h: 2394, dim: true },
   },
-  argTypes: { prize: { name: "Prize", control: "text" } },
+  argTypes: { prize: { name: "Prize (Trove/Prize)", control: "text" } },
   args: { prize: "$0.56" },
   render: ({ prize }) => html`<${TroveClaim} prize=${prize} />`,
 };

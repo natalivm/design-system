@@ -2,7 +2,8 @@
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components", "Events, Treasure Trove, Tasks and Money Safe components" and
-   "Treasure Trove flow components" (Trove/Share, Trove/Qualification, Trove/Popup card, Trove/Popup art, Trove/Popup, Trove/Claim)
+   "Treasure Trove flow components" (Trove/Share, Trove/Qualification, Trove/Popup card, Trove/Popup art, Trove/Popup, Trove/Claim,
+   Trove/Prize)
    on the page PAGE, "Onboarding components" on the page "Home - Onboarding", "Roulette components" on the page "Home - Roulette" and
    "Referral components" on the page "Engage · Referral flow" (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,

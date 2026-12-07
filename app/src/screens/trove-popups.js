@@ -3,15 +3,18 @@
 
      Trove/Popup (Layout = Progress, Missed, Notify, Won), 1074 x 2394 over the dim, its card at 687: Get More! on the Home before 2000
        (the emerald bar and the barrel), You're in! on the page at 2000 (Qualification Passed and the full barrel), Keep Going! on the Home
-       after it (the bar and its X), You won! when the event ends (the pot and the prize, what the player collected, their share and all
-       players'), Oh no! when it ends short of 2000 (the fox, Qualification Missed: Okay!, or Notify me! with notifications off, the title
-       in a speech bubble). Its parts: Trove/Popup card (the card with the forest), Trove/Popup art, Trove/Qualification, Trove/Emerald bar
-       (ui/emerald-bar.js) and Onboarding/Button (the onboarding's .ob-btn, Size = Popup).
-     Trove/Claim: Claim! puts the prize over the Home, the pot and the amount glowing, and the money flies from the pot to Cash out (the
-       cash-out's wallet gets it: core/cashout.js), the top strip lit over the dim.
+       after it (the bar and its X), You won! when the event ends (the title on a gold ribbon over the card's top, Trove/Prize, and what the
+       player collected, their share and all players' on three solid tiles), Oh no! when it ends short of 2000 (the fox, Qualification
+       Missed: Okay!, or Notify me! with notifications off, the title in a speech bubble). Its parts: Trove/Popup card (the card with the
+       forest), Trove/Popup art, Trove/Qualification, Trove/Prize, Trove/Emerald bar (ui/emerald-bar.js) and Onboarding/Button (the
+       onboarding's .ob-btn, Size = Popup).
+     Trove/Prize: the pot of gold in the onboarding's reward sparks, the prize on a plaque under it; on You won! and on Trove/Claim, in the
+       same place, so it stays put when Claim! is pressed.
+     Trove/Claim: Claim! leaves the prize over the Home and the money flies from the pot to Cash out (the cash-out's wallet gets it:
+       core/cashout.js), the top strip lit over the dim.
 
    Each part is drawn in Figma pixels of the popup (1074 wide; --u in trove.css's .tpx), the card's top as 0 (Figma y 687). The Storybook
-   shows them with the same functions: Qualification, PopupCard, PopupArt, TrovePopup and TroveClaim. */
+   shows them with the same functions: Qualification, PopupCard, PopupArt, TrovePrize, TrovePopup and TroveClaim. */
 import { html, useState, useEffect, useRef, useLayoutEffect } from "../../vendor/htm-preact.js";
 import { trove, GOAL, countOf, partOf, totalOf, prizeOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
@@ -41,6 +44,22 @@ export const PopupCard = ({ x = 59, y = 0 }) => html`<span class="f tp-card" sty
 const ART = { barrel: "popup-barrel.webp", full: "popup-barrel-full.webp", fox: "popup-fox.webp" };
 export const PopupArt = ({ art = "barrel", x = 0, y = 0 }) => (ART[art] ? html`<img class="f tp-art" style=${at(x, y, 480, 561)} src=${A(ART[art])} alt="" />` : null);
 
+/** the prize (Figma "Trove/Prize", 826 x 751; Prize): the onboarding's reward sparks, the pot of gold and the plaque with the prize (teal/700
+    rimmed in yellow/200, the amount Baloo 100 in the big yellow numbers, at least 560 wide); x, y where it sits; potRef: the pot, where
+    the claimed money flies from */
+export const TrovePrize = ({ prize = "$0.56", x = 124, y = 40, potRef }) => html`<span class="f tp-prize-art" style=${at(x, y, 826, 751)}>
+  <img class="f tp-sparks" style=${at(0, 0, 826, 732)} src="assets/onboarding/reward-sparks.webp" alt="" />
+  <img class="f tp-pot" style=${at(225, 134, 376, 467)} src=${A("pot.webp")} alt="" ref=${potRef} />
+  <span class="tp-plaque" style=${at(0, 561, null, 190)}><span class="trv-num">${prize}</span></span>
+</span>`;
+
+// You won's ribbon (Figma "Ribbon", 1024 x 210, over the card's top edge): the band yellow/200 with its shine yellow/100 and shade
+// amber/200, the tails amber/200 notched at the ends, folded under the band (amber/600)
+const Ribbon = () => html`<svg class="f tp-ribbon" style=${at(25, -30, 1024, 210)} viewBox="0 0 1024 210" aria-hidden="true">
+  <path class="rb-tail" d="M0 50H164V210H0L48 130ZM1024 50H860V210H1024L976 130Z" /><path class="rb-fold" d="M104 170H164V210ZM920 170H860V210Z" />
+  <rect class="rb-band" x="104" width="816" height="170" /><rect class="rb-shine" x="104" width="816" height="12" /><rect class="rb-tail" x="104" y="156" width="816" height="14" />
+</svg>`;
+
 // the speech bubble of Oh no! with notifications off (Figma "Bubble": a white rounded box and its tail, one shape)
 const Bubble = () => html`<svg class="f tp-bubble" style=${at(280, 55, 504, 207)} viewBox="280 55 504 207" aria-hidden="true">
   <rect x="280" y="55" width="504" height="169" rx="82" /><path d="M625 187h114l-57 72z" />
@@ -51,7 +70,7 @@ const Bubble = () => html`<svg class="f tp-bubble" style=${at(280, 55, 504, 207)
       bar, count, done          the emerald bar (Bar) and its count, how full it is      passed: Qualification Passed (Passed)
       close                     the X (Close)          art: barrel, full, fox or none (the Art instance)
       button, tone              the button's words and colour: claim (green) or go (blue) (the Button instance)
-      prize, collected, share, total   You won's prize and its three lines
+      prize, collected, share, total   You won's prize (Trove/Prize's Prize) and its three tiles
     off: the buttons do nothing (it is on its way in or out); onButton, onClose: what they do. Drawn from its card's top. */
 export function TrovePopup({ layout = "progress", title = "Get More!", text = "Only 750 left to collect", bar = true, count = "1250 /  2000", done = 1250 / GOAL,
   passed = false, close = false, art = "barrel", button = "Keep Playing", tone = "claim",
@@ -61,7 +80,11 @@ export function TrovePopup({ layout = "progress", title = "Get More!", text = "O
   return html`<div class=${"tp-card-area " + layout}>
     <${PopupCard} />
     ${layout === "notify" && html`<${Bubble} />`}
-    <h2 class="t c tp-title" style=${at(59, 71, 956, null, 100)}>${heading}</h2>
+    ${layout === "won" ? html`<${Fragment}>
+      <${TrovePrize} prize=${prize} />
+      <${Ribbon} />
+      <h2 class="t c trv-num tp-ribbon-title" style=${at(129, -23, 816, null, 100)}>${heading}</h2>
+    </${Fragment}>` : html`<h2 class="t c tp-title" style=${at(59, 71, 956, null, 100)}>${heading}</h2>`}
     ${close && html`<button class="f ob-x tp-x" style=${at(920, 35, 62, 62)} aria-label="Close" disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>`}
     ${layout === "progress" && html`<${Fragment}>
       ${bar && html`<${EmeraldBar} x=${281} y=${223} count=${count} done=${done} />`}
@@ -74,25 +97,19 @@ export function TrovePopup({ layout = "progress", title = "Get More!", text = "O
       <${Qualification} status="missed" x=${263} y=${742} />
       <p class="t c tp-text" style=${at(178, 873, 719, 250, 48)}>${text}</p>
     </${Fragment}>`}
-    ${layout === "won" && html`<${Fragment}>
-      <span class="f tp-box" style=${at(144, 270, 786, 392)}></span>
-      <img class="f" style=${at(96, 235, 433.6, 384.8)} src=${A("pot.webp")} alt="" />
-      <p class="t c trv-num tp-prize" style=${at(470, 387.5, 420, null, 100)}>${prize}</p>
-      <dl class="f tp-box tp-stats" style=${at(144, 706, 786, 300)}>
-        <div><dt>You collected</dt><dd><img src=${A("emerald.webp")} alt="" />${collected}</dd></div>
-        <div><dt>Your share</dt><dd>${share}</dd></div>
-        <div><dt>All players</dt><dd><img src=${A("emerald.webp")} alt="" />${total}</dd></div>
-      </dl>
-    </${Fragment}>`}
+    ${layout === "won" && html`<dl class="f tp-tiles" style=${at(119, 834, 836, 220)}>
+      <div><dt>You collected</dt><dd><img src=${A("emerald.webp")} style="--w:71" alt="" />${collected}</dd></div>
+      <div><dt>Your share</dt><dd><img src=${A("pot.webp")} style="--w:48" alt="" />${share}</dd></div>
+      <div><dt>All players</dt><dd><img src=${A("emeralds.webp")} style="--w:60" alt="" />${total}</dd></div>
+    </dl>`}
     <button class=${"f ob-btn tp-btn " + tone} style=${at(129, 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>${button}</button>
   </div>`;
 }
 
-/** the claim moment (Figma "Trove/Claim", 1074 x 2394 over the Home): the pot and the prize glowing green (Prize); the money flies
-    from the pot to Cash out. Drawn from the top of the screen. */
-export const TroveClaim = ({ prize = "$0.56", potRef }) => html`<div class="tp-claim-art">
-  <img class="f tp-pot" style=${at(361.6, 967, 433.6, 384.8)} src=${A("pot.webp")} alt="" ref=${potRef} />
-  <p class="t c tp-won" style=${at(147, 1290, 780, null, 100)}>${prize}</p>
+/** the claim moment (Figma "Trove/Claim", 1074 x 2394 over the Home): Trove/Prize where You won! had it (Prize); the money flies from
+    the pot to Cash out. Drawn, as the popup, from the card's top, placed as the popup's card is (k: smaller on a short screen). */
+export const TroveClaim = ({ prize = "$0.56", potRef, k = 1 }) => html`<div class="tp-body tp-claim-art" style=${`--k:${k}`}>
+  <${TrovePrize} prize=${prize} potRef=${potRef} />
 </div>`;
 
 /* ---------- the layer: what the event's state puts up ---------- */
@@ -111,14 +128,15 @@ function useShown(value, ms = 320) {
   return { v: last.current, show: open || mounted, on: on && open };
 }
 
-// the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's)
-function useFit(host) {
+// the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's, the
+// ribbon of You won! 30 over its top); measured each time it is drawn (shown), and again when the window changes
+function useFit(host, shown) {
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
     const f = () => { const r = host.current && host.current.getBoundingClientRect(); if (r && r.width) setK(Math.min(1, (r.height / (r.width / 1074) - 2 * 193 - 80) / 1406)); };
     f(); addEventListener("resize", f);
     return () => removeEventListener("resize", f);
-  }, []);
+  }, [shown]);
   return k;
 }
 
@@ -151,7 +169,7 @@ export function TroveLayer({ nav }) {
 function Popup({ s, nav }) {
   const kind = s.on && s.popup;
   const { v, show, on } = useShown(kind && { kind, props: propsOf(s, kind) });
-  const host = useRef(null), k = useFit(host);
+  const host = useRef(null), k = useFit(host, show);
   // the dialog takes the focus when it opens (so Tab reaches its buttons and Escape works), without a ring on a button nobody chose
   useEffect(() => { if (on && host.current && document.hasFocus()) host.current.focus({ preventScroll: true }); }, [on]);
   useEffect(() => {
@@ -179,12 +197,13 @@ function Popup({ s, nav }) {
 // Claim!: the prize over the Home, then the money flies from the pot to Cash out; the event is told when it has landed
 function Claim({ s }) {
   const { v, show, on } = useShown(s.on && s.claim != null ? { prize: s.claim, run: s.run } : null);
-  const pot = useRef(null), [hole, setHole] = useState(null);
+  const pot = useRef(null), host = useRef(null), [hole, setHole] = useState(null);
+  const k = useFit(host, show);
   useEffect(() => {
     if (!on) return;
     // the top strip stays lit over the dim, so the money is seen landing in Cash out
-    const head = rectOf(".layer.on .hm-head"), host = pot.current && pot.current.closest(".tpx");
-    if (head && host) { const b = host.getBoundingClientRect(); setHole({ x: head.x - b.left, y: head.y - b.top, w: head.w, h: head.h }); }
+    const head = rectOf(".layer.on .hm-head"), layer = pot.current && pot.current.closest(".tpx");
+    if (head && layer) { const b = layer.getBoundingClientRect(); setHole({ x: head.x - b.left, y: head.y - b.top, w: head.w, h: head.h }); }
     let gone = false;
     const t = setTimeout(() => {
       const from = rectOf(pot.current), prize = v.prize;
@@ -198,8 +217,8 @@ function Claim({ s }) {
   }, [on]);
   if (!show) return null;
   const dim = hole ? `--hx:${hole.x}px;--hy:${hole.y}px;--hw:${hole.w}px;--hh:${hole.h}px` : "";
-  return html`<div class=${"tp-claim" + (on ? " on" : "") + (hole ? " holed" : "")} style=${dim} role="status" aria-label=${`${fmt.cash(v.prize)} added to your cash`}>
+  return html`<div class=${"tp-claim" + (on ? " on" : "") + (hole ? " holed" : "")} style=${dim} ref=${host} role="status" aria-label=${`${fmt.cash(v.prize)} added to your cash`}>
     <span class="tp-hole"></span>
-    <${TroveClaim} prize=${fmt.cash(v.prize)} potRef=${pot} />
+    <${TroveClaim} prize=${fmt.cash(v.prize)} potRef=${pot} k=${k} />
   </div>`;
 }
