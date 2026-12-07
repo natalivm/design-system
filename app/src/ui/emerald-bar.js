@@ -6,10 +6,11 @@ import { html } from "../../vendor/htm-preact.js";
 /** a part of the Trove's bar (Figma "Trove/Progress bar", Part = Track or Fill): the Track at full length, the Fill as long as the count */
 export const TroveBar = ({ part = "Track", x = 0, y = 0, w, h }) => html`<span class=${"f tt-" + part.toLowerCase()} style=${`--x:${x};--y:${y};--w:${w};--h:${h}`}></span>`;
 
-export function EmeraldBar({ x, y, count = "1000 /  2000" }) {
+/** count: the words on the bar (Figma "Count"); done: how much of the bar is full, 0 to 1 (Figma's Fill is 220 of the 420) */
+export function EmeraldBar({ x, y, count = "1000 /  2000", done = 220 / 420 }) {
   return html`<span class="emb" style=${`--x:${x};--y:${y}`} aria-hidden="true">
     <${TroveBar} part="Track" x=${66} y=${24.8} w=${420} h=${59.5} />
-    <${TroveBar} part="Fill" x=${66} y=${25} w=${220} h=${59} />
+    <${TroveBar} part="Fill" x=${66} y=${25} w=${Math.round(420 * Math.max(0, Math.min(1, done)) * 10) / 10} h=${59} />
     <span class="t c emb-count" style="--x:153.4;--y:26;--w:271;--fs:42">${count}</span>
     <img class="f" style="--x:0;--y:0;--w:129.5;--h:109" src="assets/trove/emerald.webp" alt="" />
   </span>`;

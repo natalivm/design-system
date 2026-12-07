@@ -455,57 +455,57 @@
     },
     "Leaderboard/Row / Kind=Gold": {
       "id": "31670:2718", "size": [1018, 219],
-      "code": "Row({kind: \"gold\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.gold in app/leaders.css (var(--p-yellow-200), var(--p-yellow-100)); crown app/assets/leaders/crown-*.webp",
-      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "code": "Row({kind: \"gold\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.gold in app/leaders.css (var(--p-yellow-200), var(--p-yellow-100)); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:yellow/200 #ffcb10", "stroke": "GLINEAR[var:yellow/100 #ffed26 0, var:yellow/200 #ffcb10 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
         {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 76.5, 142, 66]}
       ]
     },
     "Leaderboard/Row / Kind=Silver": {
       "id": "31670:2832", "size": [1018, 219],
-      "code": "Row({kind: \"silver\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.silver in app/leaders.css (var(--p-cyan-200), var(--p-cyan-200)); crown app/assets/leaders/crown-*.webp",
-      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "code": "Row({kind: \"silver\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.silver in app/leaders.css (var(--p-cyan-200), var(--p-cyan-200)); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:cyan/200 #bce8e7", "stroke": "GLINEAR[var:cyan/200 #bce8e7 0, var:cyan/350 #08d8fd 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
         {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 76.5, 142, 66]}
       ]
     },
     "Leaderboard/Row / Kind=Bronze": {
       "id": "31670:2946", "size": [1018, 219],
-      "code": "Row({kind: \"bronze\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.bronze in app/leaders.css (var(--p-amber-200), var(--p-yellow-200)); crown app/assets/leaders/crown-*.webp",
-      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "code": "Row({kind: \"bronze\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.bronze in app/leaders.css (var(--p-amber-200), var(--p-yellow-200)); crown app/assets/leaders/crown-*.webp",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7471", "fill": "var:amber/200 #faa83e", "stroke": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "weight": 3, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
         {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 76.5, 142, 66]}
       ]
     },
     "Leaderboard/Row / Kind=Plain": {
       "id": "31670:3060", "size": [1018, 219],
-      "code": "Row({kind: \"plain\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.plain in app/leaders.css (var(--p-grey-50), var(--p-blue-100)); star app/assets/leaders/rank-star.svg",
-      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "code": "Row({kind: \"plain\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.plain in app/leaders.css (var(--p-grey-50), var(--p-blue-100)); star app/assets/leaders/rank-star.svg",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 46, "box": [0, 0, 1018, 219]},
         {"k": "text", "name": "rank", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [79, 66, 40, 76]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 44, 131, 131]},
         {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [366, 79.5, 395, 60]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 63, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 80.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [806, 76.5, 142, 66]}
       ]
     },
     "Leaderboard/Row / Kind=You": {
       "id": "31670:3166", "size": [1052, 226],
-      "code": "Row({kind: \"you\", rank, name, score}) in app/src/screens/leaders.js; .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
-      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999"},
+      "code": "Row({kind: \"you\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, pinned over the tabs (.ld-you)",
+      "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7473", "fill": "var:green/300 #77c826", "stroke": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
         {"k": "shape", "name": "BADGE", "fill": "var:blue/550 #1364ff", "stroke": "GLINEAR[var:cyan/350 #08d8fd 0, var:blue/450 #5487de 100]", "weight": 2, "radius": 11, "box": [52, 61, 93, 103]},
@@ -513,7 +513,7 @@
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 47, 131, 131]},
         {"k": "text", "name": "name", "chars": "Isabelle M", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [366, 90, 395, 45]},
         {"k": "instance", "name": "icon_xp", "main": "icon_xp", "props": {}, "box": [698, 66, 93, 93]},
-        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [806, 83.7, 149.1, 57.6]}
+        {"k": "text", "name": "score", "chars": "9,999", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [806, 79.5, 142, 66]}
       ]
     },
     "Events/Card / Month=August": {
@@ -572,7 +572,7 @@
     },
     "Trove/Header": {
       "id": "31712:2406", "size": [1080, 646],
-      "code": "Header({time, ends, count}) in app/src/screens/trove.js: .tt-head, .tt-art, .tt-hills in app/trove.css; the forest app/assets/home/banner-bg.webp (the Home event banner's) and the pot of gold app/assets/trove/trove.webp; the title and timer are Trove/Title (TroveTitle in app/src/ui/trove-title.js); the hills and their leaves are Figma's paths (Hills, colours var(--p-teal-600), var(--p-green-400), var(--p-cyan-700)); the bar is Trove/Emerald bar (EmeraldBar in app/src/ui/emerald-bar.js); counts down from START.event",
+      "code": "Header({time, ends, timer, count, done}) in app/src/screens/trove.js (timer false on Previous rewards, where its Trove/Title has Timer off; count and done from barOf() in app/src/core/trove.js): .tt-head, .tt-art, .tt-hills in app/trove.css; the forest app/assets/home/banner-bg.webp (the Home event banner's) and the pot of gold app/assets/trove/trove.webp; the title and timer are Trove/Title (TroveTitle in app/src/ui/trove-title.js); the hills and their leaves are Figma's paths (Hills, colours var(--p-teal-600), var(--p-green-400), var(--p-cyan-700)); the bar is Trove/Emerald bar (EmeraldBar in app/src/ui/emerald-bar.js); counts down from START.event",
       "props": {},
       "layers": [
         {"k": "shape", "name": "banner mask", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 550]},
@@ -588,6 +588,7 @@
         {"k": "shape", "name": "Vector 1989", "fill": "var:cyan/700 #0d4e57", "stroke": "", "weight": 0, "radius": 0, "box": [50, 493, 80.2, 46.9]},
         {"k": "shape", "name": "Vector 1987", "fill": "var:cyan/700 #0d4e57", "stroke": "", "weight": 0, "radius": 0, "box": [977, 466.7, 71.3, 72.9]},
         {"k": "shape", "name": "Vector 1990", "fill": "var:cyan/700 #0d4e57", "stroke": "", "weight": 0, "radius": 0, "box": [1032, 455, 59.1, 64]},
+        {"k": "shape", "name": "Ellipse 1423", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [640, 72, 310, 423]},
         {"k": "shape", "name": "bg", "fill": "GLINEAR[var:navy/200 #0c23cf 0, var:cyan/350 #08d8fd 100] + GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 3, "radius": 0, "box": [0, 437, 1080, 255.8]},
         {"k": "shape", "name": "Vector 1986", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [-9, 600, 58, 49]},
         {"k": "shape", "name": "Vector 1989", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [49, 625, 58, 27]},
@@ -1122,7 +1123,7 @@
     },
     "Trove/Emerald bar": {
       "id": "31783:3197", "size": [486, 109],
-      "code": "EmeraldBar({x, y, count}) in app/src/ui/emerald-bar.js (the Home event banner and the Events August card), its bar TroveBar; .emb, .emb-count in app/trove.css",
+      "code": "EmeraldBar({x, y, count, done}) in app/src/ui/emerald-bar.js (the Home event banner, the Events August card and Trove/Header), its bar TroveBar, the fill done x 420; count and done from barOf() in app/src/core/trove.js (\"1250 /  2000\" until 2000, then the count alone); .emb, .emb-count in app/trove.css",
       "props": {"Count": "1000 /  2000"},
       "layers": [
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [66, 24.8, 420, 59.5]},
@@ -1153,22 +1154,204 @@
     },
     "Trove/Page": {
       "id": "32107:3300", "size": [1080, 2400],
-      "code": "Trove() in app/src/screens/trove.js: the page, its parts placed where Trove/Page has them (BOOST, BOX, TITLE, CARD_TOP, CARD_STEP); .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). The screens Treasure Trove screen and Treasure Trove - full length are instances of it",
+      "code": "Trove() in app/src/screens/trove.js: the page, its parts placed where Trove/Page has them (SHARE, BOOST, TITLE, CARD_TOP, CARD_STEP; Trove/Share at SHARE, its trend from app/src/core/trove.js); .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). The screens Treasure Trove screen and Treasure Trove - full length are instances of it, and so is every page of the flow (T1 to T11, \"Treasure Trove flow\")",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
         {"k": "instance", "name": "Trove/Header", "main": "Trove/Header", "props": {}, "box": [0, 0, 1080, 646]},
-        {"k": "instance", "name": "Trove/Boost", "main": "Trove/Boost", "props": {}, "box": [0, 716, 1080, 190]},
-        {"k": "instance", "name": "Trove/Emerald Box", "main": "Trove/Emerald Box", "props": {}, "box": [0, 976, 1080, 500]},
-        {"k": "instance", "name": "Trove/Section title", "main": "Trove/Section title", "props": {"Title": "Play games to get more emeralds"}, "box": [89, 1593, 902, 88]},
-        {"k": "instance", "name": "Game card - Domino Legends", "main": "Speed=Hyper", "props": {"Logo": false, "Speed": "Hyper"}, "box": [33, 1714, 1006, 506]},
-        {"k": "instance", "name": "Game card - Yatzy", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 2294, 1006, 506]},
-        {"k": "instance", "name": "Game card - Water Sort Puzzle", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 2874, 1006, 506]},
-        {"k": "instance", "name": "Game card - Spades Stars", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 3454, 1006, 506]},
-        {"k": "instance", "name": "Game card - Domino Legends 2", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 4034, 1006, 506]},
-        {"k": "instance", "name": "Game card - Ball Sort Puzzle", "main": "Speed=Fast", "props": {"Logo": true, "Speed": "Fast"}, "box": [33, 4614, 1006, 506]},
-        {"k": "instance", "name": "Game card - Yatzy 2", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 5194, 1006, 506]},
-        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 5802, 784, 194]}
+        {"k": "instance", "name": "Trove/Share", "main": "Trend=Up", "props": {"Nudge": "Others are collecting. Play to win it back!", "More": "719208", "Cents": "$0.34", "Trend": "Up"}, "box": [0, 804, 1080, 301]},
+        {"k": "instance", "name": "Trove/Boost", "main": "Trove/Boost", "props": {}, "box": [0, 1175, 1080, 190]},
+        {"k": "instance", "name": "Trove/Section title", "main": "Trove/Section title", "props": {"Title": "Play games to get more emeralds"}, "box": [89, 1482, 902, 88]},
+        {"k": "instance", "name": "Game card - Domino Legends", "main": "Speed=Hyper", "props": {"Logo": false, "Speed": "Hyper"}, "box": [33, 1603, 1006, 506]},
+        {"k": "instance", "name": "Game card - Yatzy", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 2183, 1006, 506]},
+        {"k": "instance", "name": "Game card - Water Sort Puzzle", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 2763, 1006, 506]},
+        {"k": "instance", "name": "Game card - Spades Stars", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 3343, 1006, 506]},
+        {"k": "instance", "name": "Game card - Domino Legends 2", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 3923, 1006, 506]},
+        {"k": "instance", "name": "Game card - Ball Sort Puzzle", "main": "Speed=Fast", "props": {"Logo": true, "Speed": "Fast"}, "box": [33, 4503, 1006, 506]},
+        {"k": "instance", "name": "Game card - Yatzy 2", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 5083, 1006, 506]},
+        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 5691, 784, 194]}
+      ]
+    },
+    "Trove/Share / Trend=Up": {
+      "id": "32128:5368", "size": [1080, 301],
+      "code": "Share({trend: \"up\", cents, more, nudge}) in app/src/screens/trove.js, the page's row at SHARE: the title per trend (SHARE_TITLE), the cents and six decimals from cents() in app/src/core/trove.js; .tt-amt, .trv-num (var(--p-yellow-100), its stroke var(--p-navy-600)), .tt-nudge in app/trove.css",
+      "props": {"Cents": "$0.34", "More": "719208", "Nudge": "Others are collecting. Play to win it back!"},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "Your share is growing!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
+        {"k": "text", "name": "Cents", "chars": "$0.34", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [320, 83, 253, 157]},
+        {"k": "text", "name": "More", "chars": "719208", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [573, 125, 188, 94]}
+      ]
+    },
+    "Trove/Share / Trend=Down": {
+      "id": "32128:5373", "size": [1080, 301],
+      "code": "Share({trend: \"down\", cents, more, nudge}) in app/src/screens/trove.js, the page's row at SHARE: the title per trend (SHARE_TITLE), the cents and six decimals from cents() in app/src/core/trove.js and the nudge under them; .tt-amt, .trv-num (var(--p-yellow-100), its stroke var(--p-navy-600), var(--p-red-500) when it drops), .tt-nudge in app/trove.css",
+      "props": {"Cents": "$0.34", "More": "719208", "Nudge": "Others are collecting. Play to win it back!"},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "Your share is dropping!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
+        {"k": "text", "name": "Cents", "chars": "$0.34", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:red/500 #df165c", "box": [320, 83, 253, 157]},
+        {"k": "text", "name": "More", "chars": "719208", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:red/500 #df165c", "box": [573, 125, 188, 94]},
+        {"k": "text", "name": "Nudge", "chars": "Others are collecting. Play to win it back!", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [0, 248, 1080, 53]}
+      ]
+    },
+    "Trove/Share / Trend=None": {
+      "id": "32129:5367", "size": [1080, 301],
+      "code": "Share({trend: \"none\", cents, more, nudge}) in app/src/screens/trove.js, the page's row at SHARE: the title per trend (SHARE_TITLE), the cents and six decimals from cents() in app/src/core/trove.js; .tt-amt, .trv-num (var(--p-yellow-100), its stroke var(--p-navy-600)), .tt-nudge in app/trove.css",
+      "props": {"Cents": "$0.34", "More": "719208", "Nudge": "Others are collecting. Play to win it back!"},
+      "layers": [
+        {"k": "text", "name": "Title", "chars": "Collect emeralds to get your share", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 0, 1080, 60]},
+        {"k": "text", "name": "Cents", "chars": "$0.34", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [320, 83, 253, 157]},
+        {"k": "text", "name": "More", "chars": "719208", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [573, 125, 188, 94]}
+      ]
+    },
+    "Trove/Qualification / Status=Passed": {
+      "id": "32128:5380", "size": [549, 99],
+      "code": "Qualification({status: \"passed\"}) in app/src/screens/trove-popups.js, the pill under the bar of Get More!, You're in! and Keep Going! and over the words of Oh no!; .tp-qual.passed in app/trove.css (var(--p-cyan-450))",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:cyan/450 #05b8fa", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 549, 99]},
+        {"k": "text", "name": "Label", "chars": "Qualification Passed", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 20, 549, 60]}
+      ]
+    },
+    "Trove/Qualification / Status=Missed": {
+      "id": "32128:5382", "size": [549, 99],
+      "code": "Qualification({status: \"missed\"}) in app/src/screens/trove-popups.js, the pill under the bar of Get More!, You're in! and Keep Going! and over the words of Oh no!; .tp-qual.missed in app/trove.css (var(--p-red-700))",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:red/700 #b42318", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 549, 99]},
+        {"k": "text", "name": "Label", "chars": "Qualification Missed", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 20, 549, 60]}
+      ]
+    },
+    "Trove/Popup card": {
+      "id": "32130:5383", "size": [956, 1406],
+      "code": "PopupCard({x, y}) in app/src/screens/trove-popups.js, under every Trove/Popup; .tp-card in app/trove.css (var(--p-teal-600), rounded 70, its shadow var(--p-alpha-navy-350-75)); the forest app/assets/trove/popup-forest.webp",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 956, 1406]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-85, 744, 1080, 255.8]}
+      ]
+    },
+    "Trove/Popup art / Art=Barrel": {
+      "id": "32130:5389", "size": [480, 561],
+      "code": "PopupArt({art: \"barrel\"}) in app/src/screens/trove-popups.js (ART); .tp-art in app/trove.css; app/assets/trove/popup-barrel.webp (Get More!, Keep Going!)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Ellipse 1422", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [13, 467, 373, 82]}
+      ]
+    },
+    "Trove/Popup art / Art=Full barrel": {
+      "id": "32130:5393", "size": [480, 561],
+      "code": "PopupArt({art: \"full\"}) in app/src/screens/trove-popups.js (ART); .tp-art in app/trove.css; app/assets/trove/popup-barrel-full.webp (You're in!)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Ellipse 1422", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [53, 479, 373, 82]}
+      ]
+    },
+    "Trove/Popup art / Art=Fox": {
+      "id": "32130:5397", "size": [480, 561],
+      "code": "PopupArt({art: \"fox\"}) in app/src/screens/trove-popups.js (ART); .tp-art in app/trove.css; app/assets/trove/popup-fox.webp (Oh no!)",
+      "props": {},
+      "layers": []
+    },
+    "Trove/Popup art / Art=None": {
+      "id": "32130:5399", "size": [480, 561],
+      "code": "PopupArt({art: \"none\"}) in app/src/screens/trove-popups.js (ART); .tp-art in app/trove.css; no picture: the place stays empty (You won!, which has the prize box there)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 480, 561]}
+      ]
+    },
+    "Trove/Popup / Layout=Progress": {
+      "id": "32131:5367", "size": [1074, 2394],
+      "code": "TrovePopup({layout: \"progress\", title, text, bar, passed, close, prize, collected, share, total, onButton, onClose}) in app/src/screens/trove-popups.js; the words of each moment from propsOf(), shown over every screen by TroveLayer (#overlay > .tpx, app/src/main.js) when core/trove.js sets popup; .tp-pop, .tp-body, .tp-title, .tp-text, .tp-qual in app/trove.css (the dim var(--p-alpha-black-90)); the button Onboarding/Button, Size = Popup (.ob-btn.tp-btn)",
+      "props": {"Title": "Get More!", "Text": "Only 750 left to collect", "Bar": true, "Passed": false, "Close": false, "Prize": "$0.56", "Collected": "3,080", "Share": "0.014%", "Total": "22,000,000"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {}, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-26, 1431, 1080, 255.8]},
+        {"k": "text", "name": "Title", "chars": "Get More!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
+        {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Count": "1250 /  2000"}, "box": [281, 910, 486, 109]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [347, 934.8, 420, 59.5]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [347, 935, 220, 59]},
+        {"k": "text", "name": "Count", "chars": "1250 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [434.4, 936, 271, 53]},
+        {"k": "instance", "name": "Art", "main": "Art=Barrel", "props": {"Art": "Barrel"}, "box": [297, 1039, 480, 561]},
+        {"k": "shape", "name": "Ellipse 1422", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [310, 1506, 373, 82]},
+        {"k": "text", "name": "Text", "chars": "Only 750 left to collect", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [178, 1686, 719, 60]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Keep Playing", "Tone": "Claim", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Keep Playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [348.5, 1886, 378, 76]}
+      ]
+    },
+    "Trove/Popup / Layout=Missed": {
+      "id": "32131:5403", "size": [1074, 2394],
+      "code": "TrovePopup({layout: \"missed\", title, text, bar, passed, close, prize, collected, share, total, onButton, onClose}) in app/src/screens/trove-popups.js; the words of each moment from propsOf(), shown over every screen by TroveLayer (#overlay > .tpx, app/src/main.js) when core/trove.js sets popup; .tp-pop, .tp-body, .tp-title, .tp-text, .tp-bubble in app/trove.css (the dim var(--p-alpha-black-90)); the button Onboarding/Button, Size = Popup (.ob-btn.tp-btn)",
+      "props": {"Title": "Get More!", "Text": "Only 750 left to collect", "Bar": true, "Passed": false, "Close": false, "Prize": "$0.56", "Collected": "3,080", "Share": "0.014%", "Total": "22,000,000"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {}, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-26, 1431, 1080, 255.8]},
+        {"k": "text", "name": "Title", "chars": "Oh no!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
+        {"k": "instance", "name": "Art", "main": "Art=Fox", "props": {"Art": "Fox"}, "box": [297, 911, 480, 561]},
+        {"k": "instance", "name": "Qualification", "main": "Status=Missed", "props": {"Status": "Missed"}, "box": [263, 1429, 549, 99]},
+        {"k": "text", "name": "Label", "chars": "Qualification Missed", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [263, 1449, 549, 60]},
+        {"k": "text", "name": "Text", "chars": "Join early in the next event so you have more chances to get your prize", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [178, 1595, 719, 180]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": false, "Label": "Okay!", "Tone": "Go", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Okay!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [447.5, 1886, 180, 76]}
+      ]
+    },
+    "Trove/Popup / Layout=Notify": {
+      "id": "32131:5428", "size": [1074, 2394],
+      "code": "TrovePopup({layout: \"notify\", title, text, bar, passed, close, prize, collected, share, total, onButton, onClose}) in app/src/screens/trove-popups.js; the words of each moment from propsOf(), shown over every screen by TroveLayer (#overlay > .tpx, app/src/main.js) when core/trove.js sets popup; .tp-pop, .tp-body, .notify .tp-title, .tp-text, .tp-bubble in app/trove.css (the dim var(--p-alpha-black-90)); the button Onboarding/Button, Size = Popup (.ob-btn.tp-btn)",
+      "props": {"Title": "Get More!", "Text": "Only 750 left to collect", "Bar": true, "Passed": false, "Close": false, "Prize": "$0.56", "Collected": "3,080", "Share": "0.014%", "Total": "22,000,000"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {}, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-26, 1431, 1080, 255.8]},
+        {"k": "shape", "name": "Rectangle 7652", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 82, "box": [280, 742, 504, 169]},
+        {"k": "text", "name": "Title", "chars": "Oh no!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:teal/600 #0a705c", "box": [59, 758, 956, 126]},
+        {"k": "instance", "name": "Art", "main": "Art=Fox", "props": {"Art": "Fox"}, "box": [297, 911, 480, 561]},
+        {"k": "instance", "name": "Qualification", "main": "Status=Missed", "props": {"Status": "Missed"}, "box": [263, 1429, 549, 99]},
+        {"k": "text", "name": "Label", "chars": "Qualification Missed", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [263, 1449, 549, 60]},
+        {"k": "text", "name": "Text", "chars": "Join early in the next event so you have more chances to get your prize", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [178, 1595, 719, 180]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Notify me!", "Tone": "Claim", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Notify me!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [383.5, 1886, 308, 76]}
+      ]
+    },
+    "Trove/Popup / Layout=Won": {
+      "id": "32131:5452", "size": [1074, 2394],
+      "code": "TrovePopup({layout: \"won\", title, text, bar, passed, close, prize, collected, share, total, onButton, onClose}) in app/src/screens/trove-popups.js; the words of each moment from propsOf(), shown over every screen by TroveLayer (#overlay > .tpx, app/src/main.js) when core/trove.js sets popup; .tp-pop, .tp-body, .tp-box, .tp-prize, .tp-stats in app/trove.css (the dim var(--p-alpha-black-90)); the button Onboarding/Button, Size = Popup (.ob-btn.tp-btn)",
+      "props": {"Title": "Get More!", "Text": "Only 750 left to collect", "Bar": true, "Passed": false, "Close": false, "Prize": "$0.56", "Collected": "3,080", "Share": "0.014%", "Total": "22,000,000"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "instance", "name": "Card", "main": "Trove/Popup card", "props": {}, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "Card", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
+        {"k": "shape", "name": "bg", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:green/400 #35af64 100]", "stroke": "", "weight": 0, "radius": 0, "box": [-26, 1431, 1080, 255.8]},
+        {"k": "text", "name": "Title", "chars": "You won!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
+        {"k": "shape", "name": "Prize box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 36, "box": [144, 957, 786, 392]},
+        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [470, 1074.5, 420, 157]},
+        {"k": "text", "name": "Label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [184, 1430.5, 276, 53]},
+        {"k": "text", "name": "Collected", "chars": "3,080", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [745, 1427, 145, 60]},
+        {"k": "text", "name": "Label", "chars": "Your share", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [184, 1516.5, 207, 53]},
+        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [702, 1513, 188, 60]},
+        {"k": "text", "name": "Label", "chars": "All players", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [184, 1602.5, 203, 53]},
+        {"k": "text", "name": "Total", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [594, 1599, 296, 60]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Claim!", "Tone": "Claim", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [442.5, 1886, 190, 76]}
+      ]
+    },
+    "Trove/Claim": {
+      "id": "32132:5468", "size": [1074, 2394],
+      "code": "TroveClaim({prize, potRef}) in app/src/screens/trove-popups.js, drawn by Claim() after You won! Claim: the Home under var(--p-alpha-black-75) with its top strip lit (.tp-hole), the pot app/assets/trove/pot.webp and the prize (.tp-won, var(--p-green-150) with its glow); the cash flies from the pot to the top strip (flyTo) and cashout.credit adds it; .tp-claim, .tp-claim-art in app/trove.css",
+      "props": {"Prize": "$0.56"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:green/150 #78f293", "box": [147, 1290, 780, 126]}
       ]
     },
     "Onboarding/Card": {

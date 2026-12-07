@@ -12,7 +12,14 @@ export default {
     ),
     stage: { w: 486, h: 109 },
   },
-  render: () => html`<${EmeraldBar} x=${0} y=${0} />`,
+  argTypes: { count: { name: "Count", control: "text" } },
+  args: { count: "1000 /  2000" },
+  // the Fill is as long as the count says (the emeralds alone, once 2000 qualify: full)
+  render: ({ count }) => {
+    const m = /^(\d+)\s*\/\s*(\d+)$/.exec(count.trim());
+    return html`<${EmeraldBar} x=${0} y=${0} count=${count} done=${m ? m[1] / m[2] : 1} />`;
+  },
 };
 
 export const Default = {};
+export const Qualified = { args: { count: "2750" } };

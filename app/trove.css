@@ -138,3 +138,83 @@
   62%, 100% { opacity: 0; background-position: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow, .tt-open, .tt-open::after { animation: none; } }
+
+/* ---------- the flow (Figma "Treasure Trove flow components" and "Treasure Trove flow"; core/trove.js, screens/trove-popups.js) ---------- */
+
+/* the big Baloo numbers (Figma Baloo/Regular/100 and /60): yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice
+   as wide, under the fill), as Trove/Title's; .down in red/500 (Trove/Share, Trend = Down). The digits keep their width as they count. */
+.trv-num, .tt .trv-num, .tp .trv-num { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100);
+  -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; font-variant-numeric: tabular-nums; }
+.trv-num.down, .tt .trv-num.down { color: var(--p-red-500); }
+
+/* the player's share (Figma "Trove/Share"): the title Bold 48, the cents (Baloo 100) and the six decimals after them (Baloo 60) on one
+   baseline, the nudge Medium 42 */
+.tt .tt-amt { display: flex; justify-content: center; align-items: baseline; }
+.tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
+.tt .tt-nudge { font-weight: 500; }
+
+/* the emeralds back from a game land on the bar's emerald (it bumps: .bump, onboarding.css) and the bar fills to the new count */
+.emb .tt-fill { transition: width .6s cubic-bezier(.3, 0, .3, 1); }
+
+/* Previous rewards (screens/trove.js TroveRewards): the winners, Leaderboard/Row (leaders.css) from 834 down, 24 apart; the player's row
+   pinned 60 from the foot */
+.tt-winners { position: absolute; left: calc(31 * var(--u)); top: calc(var(--y) * var(--u)); display: flex; flex-direction: column; gap: calc(24 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.tt .tt-you { bottom: calc(60 * var(--u) + var(--safe-b, 0px)); z-index: 3; }
+
+/* the popups and the claim, over every screen (#overlay > .tpx, main.js): Figma pixels of the 1074-wide popup. .tp is the parts' look
+   (the layer has it, and so has the Storybook's frame for them) */
+#overlay > .tpx { pointer-events: none; }
+.tpx { --u: calc(min(100cqw, 560px) / 1074); position: absolute; inset: 0; z-index: 610; overflow: hidden; container-type: inline-size; font-family: var(--font-sans); color: var(--p-white); -webkit-font-smoothing: antialiased; }
+.tp img { display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
+.tp h2, .tp p, .tp dl, .tp dd { margin: 0; }
+.tp .t { font-weight: 700; color: var(--p-white); }
+
+/* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
+   short screen (--k); it comes in with a small spring */
+.tp-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.4, 0, .2, 1); }
+.tp-pop.on { opacity: 1; pointer-events: auto; }
+.tp-pop:focus { outline: none; }
+.tp-body { position: absolute; left: 50%; top: 50%; width: calc(1074 * var(--u)); height: calc(1406 * var(--u)); margin: calc(-703 * var(--u)) 0 0 calc(-537 * var(--u));
+  translate: 0 calc(193 * var(--u) * var(--k, 1)); scale: calc(var(--k, 1) * .88); transition: scale .45s cubic-bezier(.34, 1.4, .64, 1); }
+.tp-pop.on .tp-body { scale: var(--k, 1); }
+.tp-card-area { position: absolute; inset: 0; }
+/* Trove/Popup card: teal/600, rounded 70, its shadow alpha/navy-350 75%; the forest picture is square and the card rounds it */
+.tp-card { overflow: hidden; border-radius: calc(70 * var(--u)); background: var(--p-teal-600); box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-75); }
+.tp .tp-title { line-height: 1.26; }
+.tp .notify .tp-title { color: var(--p-teal-600); }
+.tp-bubble { fill: var(--p-white); }
+.tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
+.tp-pop.on .tp-art { animation: tp-pop .5s .08s cubic-bezier(.34, 1.56, .64, 1) both; }
+/* Trove/Qualification: Passed cyan/450, Missed red/700, rounded 70 */
+.tp-qual { border-radius: calc(70 * var(--u)); }
+.tp-qual.passed { background: var(--p-cyan-450); }
+.tp-qual.missed { background: var(--p-red-700); }
+.tp .tp-qual .t { line-height: 1.25; }
+/* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60 */
+.tp .tp-btn { border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
+/* You won: the prize box and the stats box, alpha/black 25% rounded 36; the lines Medium 42 and Bold 48, the emerald before a count */
+.tp-box { border-radius: calc(36 * var(--u)); background: var(--p-alpha-black-25); }
+.tp .tp-prize { line-height: 1.57; }
+.tp-stats { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: calc(26 * var(--u)); padding: 0 calc(40 * var(--u)); }
+.tp-stats div { display: flex; align-items: center; justify-content: space-between; height: calc(60 * var(--u)); }
+.tp-stats dt { font-size: calc(42 * var(--u)); font-weight: 500; }
+.tp-stats dd { display: flex; align-items: center; gap: calc(14 * var(--u)); font-size: calc(48 * var(--u)); font-weight: 700; }
+.tp-stats dd img { width: calc(71 * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+
+/* Trove/Claim: alpha/black 75% over the Home with the top strip lit (the hole), the pot and the prize, green/150 with a green/150 glow of
+   20; the pot pops in, the prize rises, then the money flies to Cash out (ui/fly.js) */
+.tp-claim { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.tp-claim.on { opacity: 1; pointer-events: auto; }
+.tp-hole { position: absolute; inset: 0; background: var(--p-alpha-black-75); }
+.tp-claim.holed .tp-hole { inset: auto; left: var(--hx); top: var(--hy); width: var(--hw); height: var(--hh); background: none; box-shadow: 0 0 0 200vmax var(--p-alpha-black-75); }
+.tp-claim-art { position: absolute; left: 50%; top: 0; bottom: 0; width: calc(1074 * var(--u)); margin-left: calc(-537 * var(--u)); }
+.tp .tp-won { line-height: 1.26; color: var(--p-green-150); text-shadow: 0 0 calc(20 * var(--u)) var(--p-green-150); }
+.tp-claim.on .tp-pot { animation: tp-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-claim.on .tp-won { animation: tp-rise .5s .15s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes tp-pop { from { scale: .4; opacity: 0; } }
+@keyframes tp-rise { from { translate: 0 calc(40 * var(--u)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
+  .tp-pop.on .tp-art, .tp-claim.on .tp-pot, .tp-claim.on .tp-won { animation: none; }
+}

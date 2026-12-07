@@ -15,6 +15,8 @@ import { HeadTitle, ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { trove, barOf } from "../core/trove.js";
+import { useStore } from "../core/store.js";
 
 const A = (f) => "assets/events/" + f;
 const H = (f) => "assets/home/" + f;
@@ -34,15 +36,17 @@ export function MonthRow({ month = "August", when = "Starts in 22:30:00", clock 
 
 function August({ i, onOpen }) {
   const left = useRemaining("event", 60);
+  useStore(trove);
+  const bar = barOf();   // the player's emeralds while the event is live for them (core/trove.js), as on the Home's banner
   // the Home event banner's forest, box, title (TroveTitle, ui/trove-title.js, with no timer: the row above says when) and emerald bar
   // (ui/emerald-bar.js), laid out in the card's 1038 x 415; the box hops as on the banner (.box-hop, trove.css)
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
     <${MonthRow} month="August" when=${html`Starts in <${Countdown} id="event" />`} tick />
-    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, 1000 of 2000. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
+    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. Starts in ${words(left)}.`} onClick=${press(onOpen)}>
       <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
       <${TroveTitle} x=${98} y=${36.5} timer=${false} />
       <span class="f box-hop" style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>
-      <${EmeraldBar} x=${485} y=${293.5} />
+      <${EmeraldBar} x=${485} y=${293.5} count=${bar.count} done=${bar.done} />
       <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>
     </button>
   </section>`;

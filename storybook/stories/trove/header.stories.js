@@ -15,7 +15,16 @@ export default {
     screen: "tt fig",
     stage: { w: 1080, h: 646 },
   },
-  render: () => html`<${Header} />`,
+  argTypes: {
+    timer: { name: "Timer (Trove/Title)", control: "boolean" },
+    count: { name: "Count (Emerald bar)", control: "text" },
+  },
+  args: { timer: true, count: "1000 /  2000" },
+  render: ({ timer, count }) => {
+    const m = /^(\d+)\s*\/\s*(\d+)$/.exec(count.trim());
+    return html`<${Header} timer=${timer} count=${count} done=${m ? m[1] / m[2] : 1} />`;
+  },
 };
 
 export const Default = {};
+export const PreviousRewards = { name: "Previous rewards (no timer)", args: { timer: false, count: "3080" } };

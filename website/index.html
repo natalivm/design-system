@@ -1327,9 +1327,10 @@ main { padding-top: 28px; }
     <a href="#onboarding" data-sub="onboarding">Onboarding</a>
     <a href="#cashout" data-sub="cashout">Cash out</a>
     <a href="#referral" data-sub="referral">Referral</a>
+    <a href="#trove" data-sub="trove">Treasure Trove</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding, the cash out and the referral program are the web app itself (app/), framed in a phone with the app's own debug
+<!-- The onboarding, the cash out, the referral program and the Treasure Trove are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
      (data-page="referral": ?flow=referral); tools/build.py checks it. -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
@@ -1357,6 +1358,15 @@ main { padding-top: 28px; }
       <p class="desc">The web app itself. $20 per friend through 7 milestones: share a code, redeem a friend's, claim cash as friends play, collect the welcome bonus.</p>
     </div>
     <iframe class="proto-frame" title="Referral in the web app" src="prototype/webapp.html?flow=referral" loading="lazy"></iframe>
+  </article>
+</section>
+<section class="page proto-sec" data-page="trove" data-label="Treasure Trove flow" hidden>
+  <article class="panel proto-panel">
+    <div class="proto-head">
+      <h2>Treasure Trove</h2>
+      <p class="desc">The web app itself. The $4,000 event: Get More on the Home, the share dropping and growing as games are played, You're in at 2000 emeralds, Keep Going, then You won and the prize flying to Cash out, or Oh no. Last, the previous winners.</p>
+    </div>
+    <iframe class="proto-frame" title="The Treasure Trove in the web app" src="prototype/webapp.html?flow=trove" loading="lazy"></iframe>
   </article>
 </section>
   </div>

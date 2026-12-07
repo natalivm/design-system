@@ -1,26 +1,43 @@
-/* The $4,000 Treasure Trove, the event's first page, from the Figma design (file "test", page "Home · Components and screen", section
-   "Events, Treasure Trove, Tasks and Money Safe components": Trove/Page, the whole page, which the screens "Treasure Trove screen"
-   31712:2758 and "- full length" 31712:2567 are each an instance of, made of Trove/Header, Trove/Boost, Trove/Emerald Box, Trove/Section
-   title, Trove/Game card and Trove/See previous rewards). It opens from the Home's event banner and from the August card on Events; Back,
-   in the top-left corner, is where it came from.
+/* The $4,000 Treasure Trove, the event's page, from the Figma design (file "test", page "Home · Components and screen"): Trove/Page, the
+   whole page, which the screens "Treasure Trove screen" and "- full length" are each an instance of, made of Trove/Header, Trove/Share,
+   Trove/Boost, Trove/Section title, Trove/Game card and Trove/See previous rewards (section "Events, Treasure Trove, Tasks and Money Safe
+   components", Trove/Share in "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the
+   Home's event banner and from the August card on Events; Back, in the top-left corner, is where it came from.
 
    At the top, over everything: the forest with the pot of gold, the event's title with its countdown (Trove/Title, the Home event banner's,
    ui/trove-title.js), the green hills and "Emeralds Earned" with the event's emerald bar (ui/emerald-bar.js). Under it the page scrolls, on
-   its dark green: the Boost (the emeralds and "the more you collect, the bigger your share"), the Emerald Box (the mystery box, how many are
-   open, what it is and Open with the video mark), "Play games to get more emeralds" and the Home's games (home-cards.js) in their emerald
-   version, a dark bar at the foot with 3, 2 or 1 emeralds for how fast the game earns. Last, "See previous rewards". trove.css says how it
-   is sized (Figma pixels, 1080 wide). When the page is in place the box drops in and bounces, then rattles and hops with a glow every few
-   seconds (trove.css); the top stays still. Opening the box, the games and the previous rewards are not built yet.
+   its dark green: the player's share of the $4,000 (growing, dropping or none yet), the Boost ("the more you collect, the bigger your
+   share"), "Play games to get more emeralds" and the Home's games (home-cards.js) in their emerald version, a dark bar at the foot with 3,
+   2 or 1 emeralds for how fast the game earns. Last, "See previous rewards", which opens the winners of the event before (TroveRewards).
+   trove.css says how it is sized (Figma pixels, 1080 wide).
+
+   What happens is the event's state machine, core/trove.js: coming in, the share counts from what the player saw last to what it is now
+   (down, when others have collected meanwhile); a game plays ("Playing …" over the page), then its emeralds fly from its card to the bar
+   and the share counts up; 2000 qualify (You're in, a popup: screens/trove-popups.js, with the reminders on the Home, the result when the
+   event ends and the prize flying to Cash out). troveFeature puts the event in the debug menu and is the Trove flow on the website.
 
    Each Figma component is a part here, drawn in its own frame of its Figma size and placed on the page where Trove/Page has it (x, y), so
-   the Storybook shows the same code: Header, Boost, EmeraldBox, SectionTitle, GameCard and PreviousRewards. */
-import { html, useRef } from "../../vendor/htm-preact.js";
-import { press, useEntered, BackButton } from "../ui/kit.js";
-import { soon } from "../ui/toast.js";
+   the Storybook shows the same code: Header, Share, Boost, SectionTitle, GameCard and PreviousRewards; EmeraldBox (Trove/Emerald Box)
+   is in the library but not on the page now. */
+import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
+import { press, useEntered, useCount, BackButton } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { WaitLine } from "../ui/onboarding-parts.js";
+import { flyTo, rectOf } from "../ui/fly.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
+import { trove, SCENARIOS, GOAL, GAIN, WINNERS, countOf, cents as centsOf } from "../core/trove.js";
+import { useStore } from "../core/store.js";
+import { fmt } from "../core/format.js";
+import { debug } from "../core/debug.js";
+import { embed } from "../core/embed.js";
+import { player, become } from "../core/player.js";
+import { cashout } from "../core/cashout.js";
+import { roulette } from "../core/roulette.js";
+import { referral } from "../core/referral.js";
+import { reducedMotion } from "../core/platform.js";
 import { GAMES } from "./home-cards.js";
+import { Row } from "./leaders.js";
 
 const A = (f) => "assets/trove/" + f;
 const noop = () => {};
@@ -50,17 +67,18 @@ const Hills = () => html`<svg class="f tt-hills" style="--x:0;--y:0;--w:1080;--h
 </svg>`;
 
 /** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the Home event banner's) and the pot of gold inside the
-    banner's 1080 x 550, the event's title with its timer (Trove/Title: time, words or a countdown; ends, the time left in words, for a
-    screen reader), the hills and their leaves, and "Emeralds Earned" with the event's emerald bar (count) */
-export function Header({ time = "04:15:25", ends = "", count = "1000 /  2000" }) {
+    banner's 1080 x 550, the event's title (Trove/Title: timer, the clock and the time left, off on Previous rewards; time, words or a
+    countdown; ends, the time left in words, for a screen reader), the hills and their leaves, and "Emeralds Earned" with the event's
+    emerald bar (count, and done, how much of the bar is full) */
+export function Header({ time = "04:15:25", ends = "", timer = true, count = "1000 /  2000", done }) {
   return html`<div class="tt-head">
     <div class="f tt-art" style="--x:0;--y:0;--w:1080;--h:550">
       <img class="f" style="--x:-79;--y:-47;--w:1183;--h:606" src="assets/home/banner-bg.webp" alt="" />
       <img class="f" style="--x:165.3;--y:56.1;--w:914.5;--h:494.1" src=${A("trove.webp")} alt="A pot of gold in a tree stump" />
     </div>
-    <${TroveTitle} x=${93} y=${69} time=${time} ends=${ends} />
+    <${TroveTitle} x=${93} y=${69} timer=${timer} time=${time} ends=${ends} />
     <${Hills} />
-    <${EmeraldBar} x=${487} y=${495} count=${count} />
+    <${EmeraldBar} x=${487} y=${495} count=${count} done=${done} />
     <p class="t" style="--x:106;--y:527;--fs:36" aria-label=${"Emeralds earned: " + count.replace(/\s*\/\s*/, " of ")}>Emeralds Earned</p>
   </div>`;
 }
@@ -100,10 +118,11 @@ const SPEED = {
 };
 
 /** a game (Figma "Trove/Game card", Speed = Hyper, Fast or Slow; Logo puts the game's logo on its picture): the Home's picture (art, the
-    game-N of GAMES in home-cards.js) and the dark bar at the foot with 3, 2 or 1 emeralds and the speed */
-export function GameCard({ name = "Domino Legends", art = 1, speed = "hyper", logo = false, x = 0, y = 0, onOpen = noop }) {
+    game-N of GAMES in home-cards.js) and the dark bar at the foot with 3, 2 or 1 emeralds and the speed. at: which card it is on the
+    page (where its emeralds fly from); onOpen(name, speed, at) plays it */
+export function GameCard({ name = "Domino Legends", art = 1, speed = "hyper", logo = false, x = 0, y = 0, at, onOpen = noop }) {
   const s = SPEED[speed];
-  return html`<button class="hm-btn f tt-game" style=${frame(x, y, 1006, 506)} aria-label=${`${name}. ${s.words}: ${s.gems} emerald${s.gems > 1 ? "s" : ""}.`} onClick=${press(() => onOpen(name))}>
+  return html`<button class="hm-btn f tt-game" style=${frame(x, y, 1006, 506)} data-at=${at} aria-label=${`${name}. ${s.words}: ${s.gems} emerald${s.gems > 1 ? "s" : ""}.`} onClick=${press(() => onOpen(name, speed, at))}>
     <img class="fill" src=${"assets/home/" + `game-${art}.webp`} alt="" />
     ${logo && html`<img class="f" style="--x:18.4;--y:30;--w:402;--h:266.5" src="assets/home/logo-bsp.webp" alt="" />`}
     <span class="tt-bar"></span>
@@ -120,27 +139,260 @@ export const PreviousRewards = ({ x = 0, y = 0, onOpen = noop }) => html`<button
   <img class="f" style="--x:687.6;--y:54.9;--w:44;--h:44.2" src=${A("arrow.svg")} alt="" />
 </button>`;
 
-/* where Trove/Page has each part: the rows' top padding is the gap above them */
-const BOOST = 716, BOX = 976, TITLE = 1593;
-const CARD_TOP = 1714, CARD_STEP = 580;   // the first card, and one card to the next (506 tall, 74 apart)
-const END = CARD_TOP + CARD_STEP * (GAMES.length - 1) + 506;   // the foot of the last card
+/** the player's share of the $4,000 (Figma "Trove/Share", 1080 x 301, Trend = Up, Down or None): "Your share is growing!", "Your share
+    is dropping!" (the amount in red, and the nudge to play under it: Nudge) or "Collect emeralds to get your share", and the share in
+    dollars: its cents big (Cents) and the next six decimals small (More), on one baseline, so a few emeralds more or less can be seen.
+    x, y: where it sits */
+const SHARE_TITLE = { up: "Your share is growing!", down: "Your share is dropping!", none: "Collect emeralds to get your share" };
+export function Share({ trend = "up", cents = "$0.34", more = "719208", nudge = "Others are collecting. Play to win it back!", x = 0, y = 0 }) {
+  return html`<div class="f tt-share" style=${frame(x, y, 1080, 301)}>
+    <h2 class="t c" style="--x:0;--y:0;--w:1080;--fs:48">${SHARE_TITLE[trend]}</h2>
+    <p class=${"t tt-amt trv-num" + (trend === "down" ? " down" : "")} style="--x:0;--y:83;--w:1080" aria-label=${"Your share: " + cents + more}>
+      <span style="--fs:100">${cents}</span><span style="--fs:60">${more}</span>
+    </p>
+    ${trend === "down" && html`<p class="t c tt-nudge" style="--x:0;--y:248;--w:1080;--fs:42">${nudge}</p>`}
+  </div>`;
+}
 
+/* where Trove/Page has each part: each row's top padding is the gap above it (Header 646; Share 459, 158 of them above it; Boost 260, 70
+   above; Section title 205, 117 above; Games, 33 above, 74 between the cards; See previous rewards 296, 102 above) */
+const SHARE = 804, BOOST = 1175, TITLE = 1482;
+const CARD_TOP = 1603, CARD_STEP = 580;   // the first card, and one card to the next (506 tall, 74 apart)
+const END = CARD_TOP + CARD_STEP * (GAMES.length - 1) + 506;   // the foot of the last card
+// how many emeralds fly to the bar when the player is back from a game, by what it gave (core/trove.js GAIN)
+const flying = (gain) => (gain >= 750 ? 9 : gain >= 330 ? 6 : 4);
+
+// the share counting from one value to another, easing out, then done(); go: the page is in place (until then it shows where it starts).
+// At once with reduced motion.
+function useTween(from, to, key, go, ms, done) {
+  const [v, setV] = useState(from), end = useRef(done);
+  end.current = done;
+  useEffect(() => {
+    if (!go) { setV(from); return; }
+    if (from === to || reducedMotion()) { setV(to); end.current(); return; }
+    let raf = 0, t0 = 0;
+    const step = (ts) => {
+      t0 = t0 || ts;
+      const p = Math.min(1, (ts - t0) / ms);
+      setV(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(step); else end.current();
+    };
+    setV(from);
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [key, go]);
+  return v;
+}
+
+/** The Treasure Trove page (Figma "Trove/Page"), drawn from the event's state (core/trove.js): the header with the emeralds counted in,
+    the share counting to what it is now, the games (each plays its game: "Playing …" over the page, then its emeralds fly to the bar),
+    and See previous rewards. The states in Figma's section "Treasure Trove flow" (Trove 2 to Trove 5, and the three of the page: none,
+    a few and all collected) are where this gets to. */
 export function Trove({ nav }) {
   const root = useRef(null);
   const ready = useEntered(root);
   const left = useRemaining("event", 60);
-  const play = (name) => soon(name)();
+  useStore(trove);
+  useState(() => trove.enter());                                                   // the page is open: count from what was seen
+  const s = trove.state;
+  useEffect(() => { if (!trove.state.page) trove.enter(); }, [s.run]);             // a new run while it is open (the debug menu)
+  useEffect(() => () => trove.leave(), []);
+  // the share counts to where it is (2 s up, 2.4 s down), then the page tells the event it is seen
+  const shown = useTween(s.from, s.target, s.run + ":" + s.count, ready, s.trend === "down" ? 2400 : 2000, () => {
+    const t = trove.state;
+    if (t === s && t.busy && !t.gain && !t.playing) trove.settle();
+  });
+  // back from a game: its emeralds fly from its card to the bar's emerald, and are counted in when they land
+  const flown = useRef(null);
+  useEffect(() => {
+    if (!s.gain || !ready) return;
+    const id = s.run + ":" + s.games;
+    if (flown.current === id) return;
+    flown.current = id;
+    const page = root.current, card = page.querySelector(`.tt-game[data-at="${s.last}"]`) || page.querySelector(".tt-game");
+    flyTo(rectOf(card), page.querySelector(".tt-head .emb img"), flying(s.gain), A("gem.webp")).then(() => { if (trove.state === s) trove.collect(); });
+  }, [s.gain, s.games, s.run, ready]);
+  const mine = useCount(s.mine, { ms: 700, run: s.run });
+  const [cents, more] = centsOf(shown);
+  const rewards = () => nav.go((nav.route && nav.route.pattern.startsWith("/events") ? "/events" : "") + "/trove/rewards");
   return html`<section class=${"screen fig tt" + (ready ? " go" : "")} ref=${root} aria-label="The $4,000 Treasure Trove">
     <div class="tt-body">
       <div class="tt-page" style=${`--end:${END + 102 + 194 + 69}`}>
+        <${Share} y=${SHARE} trend=${s.trend} cents=${cents} more=${more} />
         <${Boost} y=${BOOST} />
-        <${EmeraldBox} y=${BOX} onOpen=${soon("Open the Emerald Box")} />
         <${SectionTitle} x=${89} y=${TITLE} />
-        ${GAMES.map((g, i) => html`<${GameCard} key=${i} name=${g.name} art=${g.art} speed=${g.speed} logo=${!!g.logo} x=${33} y=${CARD_TOP + CARD_STEP * i} onOpen=${play} />`)}
-        <${PreviousRewards} x=${148} y=${END + 102 + 20} onOpen=${soon("Previous rewards")} />
+        ${GAMES.map((g, i) => html`<${GameCard} key=${i} at=${i} name=${g.name} art=${g.art} speed=${g.speed} logo=${!!g.logo} x=${33} y=${CARD_TOP + CARD_STEP * i}
+          onOpen=${(name, speed, at) => trove.play(name, speed, at)} />`)}
+        <${PreviousRewards} x=${148} y=${END + 102 + 20} onOpen=${rewards} />
       </div>
     </div>
-    <${Header} time=${html`<${Countdown} id="event" />`} ends=${words(left)} />
+    <${Header} time=${html`<${Countdown} id="event" />`} ends=${words(left)} count=${countOf(Math.round(mine))} done=${Math.min(1, mine / GOAL)} />
+    <${BackButton} nav=${nav} />
+    ${s.playing && html`<div class="ob-layer"><${WaitLine} line=${`Playing ${s.playing}…`} /></div>`}
+  </section>`;
+}
+
+/* the Previous rewards page (Figma "Trove 11 · Previous rewards"): the header with the event that ended (its timer off), "Congratulations,
+   winners!" and the winners (Leaderboard/Row with Medal off, the prize as the Score), from 834 down, 24 apart; the player's own row pinned
+   60 from the foot when they won */
+const WIN_TOP = 834, WIN_STEP = 243;
+const kindOf = (rank) => (rank === 1 ? "gold" : rank === 2 ? "silver" : rank === 3 ? "bronze" : "plain");
+
+export function TroveRewards({ nav }) {
+  const root = useRef(null);
+  const ready = useEntered(root);
+  useStore(trove);
+  const p = trove.previous, won = p.prize > 0;
+  const end = WIN_TOP + WIN_STEP * WINNERS.length - 24 + (won ? 24 + 226 : 0) + 60;
+  return html`<section class=${"screen fig tt tt-rewards" + (ready ? " go" : "")} ref=${root} aria-label="Previous rewards">
+    <div class="tt-body">
+      <div class="tt-page" style=${`--end:${end}`}>
+        <${SectionTitle} title="Congratulations, winners!" x=${89} y=${706} />
+        <ol class="tt-winners" style=${`--y:${WIN_TOP}`} aria-label="The winners">
+          ${WINNERS.map((w) => html`<${Row} key=${w.rank} kind=${kindOf(w.rank)} rank=${w.rank} name=${w.name} score=${fmt.cash(w.prize)} medal=${false} />`)}
+        </ol>
+      </div>
+    </div>
+    <${Header} timer=${false} count=${countOf(p.mine)} done=${Math.min(1, p.mine / GOAL)} />
+    ${won && html`<ol class="ld-you tt-you" start=${p.rank}><${Row} kind="you" rank=${p.rank} name="YOU" score=${fmt.cash(p.prize)} medal=${false} /></ol>`}
     <${BackButton} nav=${nav} />
   </section>`;
+}
+
+/* ---------- the feature: the debug menu, the reminder on the Home, and the flow the website plays ----------
+   Live for a player of a week in the app, and in the Trove flow on the website (core/embed.js). The debug menu ("trove" and "trove-act",
+   which the website's web-app page shows beside the phone) starts the event as one of the Figma states (SCENARIOS), and makes happen what
+   nobody taps: a game played, others collecting, the event ending, notifications off. The reminder (Get More, Keep Going) comes up on the
+   Home a moment after it is on top, when nothing else is over it. */
+const SCOPE = ["/", "/events", "/trove", "/events/trove", "/trove/rewards", "/events/trove/rewards"];
+const PAGE = ["/trove", "/events/trove"];
+
+export function troveFeature(nav) {
+  const live = () => (embed ? embed.flow === "trove" : player.scenario === "week");
+  const pattern = () => (nav.route && nav.route.pattern) || "";
+  // once nav is somewhere (the Home is reached through history, so it comes a moment later), then f
+  const when = (where, f) => {
+    if (where()) { f(); return; }
+    const off = nav.subscribe(() => { if (where()) { off(); f(); } });
+    setTimeout(off, 2000);
+  };
+  const toTrove = () => { if (PAGE.includes(pattern())) return; if (pattern() !== "/") nav.home(); when(() => pattern() === "/", () => nav.go("/trove")); };
+  const start = (id) => {
+    trove.start(id);
+    const sc = SCENARIOS[id];
+    if (sc.remind === false && !sc.over) toTrove(); else nav.home();
+  };
+  const end = () => { nav.home(); when(() => pattern() === "/", () => trove.end()); };
+  const ACT = {
+    play: { label: "Play Domino Legends", run: () => { toTrove(); when(() => PAGE.includes(pattern()), () => setTimeout(() => trove.play("Domino Legends", "hyper", 0), 500)); } },
+    others: { label: "Others collect 400,000", run: () => trove.others() },
+    end: { label: "The event ends", run: end },
+  };
+  const group = () => {
+    if (!live()) { debug.remove("trove"); debug.remove("trove-act"); return; }
+    const s = trove.state;
+    debug.set("trove", { title: "Treasure Trove", scope: SCOPE, items: Object.entries(SCENARIOS).map(([id, sc]) => ({
+      label: sc.name, pick: s.scenario === id && s.on, run: () => start(id) })) });
+    debug.set("trove-act", { title: "Treasure Trove: make it happen", scope: SCOPE, items: [
+      ...Object.values(ACT).map((a) => ({ label: a.label, run: a.run })),
+      { label: "Notifications off", pick: !s.notify, run: () => trove.setNotify(!s.notify) }] });
+  };
+  // the reminder: on the Home, once it is on top and nothing else is over it (the cash out, the Roulette, the Referral's popups)
+  let later = 0;
+  const quiet = () => {
+    const r = referral.state;
+    return !cashout.state.view && !roulette.state.open && !(r && (r.share || r.info || r.won || r.recap || r.cf || r.push));
+  };
+  const remind = () => {
+    clearTimeout(later);
+    const s = trove.state;
+    if (!s.on || !s.remind || s.popup || s.phase !== "on" || pattern() !== "/") return;
+    later = setTimeout(() => { if (pattern() === "/" && quiet()) trove.remind(); }, 900);
+  };
+  // a new player: the event as it is for them (live or not)
+  player.subscribe(() => { if (live() !== trove.state.on) trove.reset(live()); });
+  trove.subscribe(group); trove.subscribe(remind);
+  nav.subscribe(remind);
+  player.subscribe(group);
+  if (live()) trove.reset(true);
+  group();
+
+  // the frames of Figma's "Treasure Trove flow", for the website's state links (embed's show): Trove 1 to Trove 11
+  const go = (path) => () => { if (pattern() !== path) nav.go(path); };
+  const SHOW = {
+    T1: () => trove.pose("almost", { popup: "more", remind: false }),
+    T2: () => { trove.pose("almost", { remind: false }); go("/trove")(); },
+    T3: () => { trove.pose("almost", { remind: false, playing: "Domino Legends", last: 0 }); go("/trove")(); },
+    T4: () => { trove.pose("almost", { remind: false, mine: 2000 }); go("/trove")(); },
+    T5: () => { trove.pose("almost", { remind: false, mine: 2000, seen: null, popup: "in" }); go("/trove")(); },
+    T6: () => trove.pose("qualified", { popup: "going", remind: false }),
+    T7: () => trove.start("won"),
+    T8: () => trove.pose("won", { popup: null, claim: 0.56, busy: true }),
+    T9: () => trove.pose("missed", { notify: true, popup: "missed" }),
+    T10: () => trove.pose("missed", { notify: false, popup: "notify" }),
+    T11: () => { trove.pose("almost", { remind: false }); go("/trove/rewards")(); },
+  };
+  const POPUP = { more: "T1", in: "T5", going: "T6", won: "T7", missed: "T9", notify: "T10" };
+  const stateId = () => {
+    const s = trove.state, p = pattern();
+    if (s.claim != null) return "T8";
+    if (POPUP[s.popup]) return POPUP[s.popup];
+    if (/rewards$/.test(p)) return "T11";
+    if (PAGE.includes(p)) return s.playing ? "T3" : s.trend === "down" ? "T2" : s.mine > 0 ? "T4" : null;
+    return null;
+  };
+  return {
+    id: "trove", name: "Treasure Trove",
+    machine: {
+      start: (id = "almost") => { if (!SCENARIOS[id]) throw new Error(id); start(id); },
+      show: (id) => { if (!SHOW[id]) return false; SHOW[id](); return true; },
+      stateId,
+      subscribe: (f) => { const a = trove.subscribe(f), b = nav.subscribe(f); return () => { a(); b(); }; },
+    },
+    scenario: () => trove.state.scenario,
+    setup: () => become("week"),
+    story: () => troveStory(nav, end),
+  };
+}
+
+/* ---------- Play: the story, tapped through ----------
+   What a player would tap now, for the website's web-app page (core/embed.js; tools/src/kit.js taps it): a control, null to wait, or
+   "done". From the scenario it starts at, with the same buttons as someone playing by hand: Get More on the Home, Keep Playing, the
+   share dropping on the page, a game (Domino Legends, the hyper one) until the player has 2000 and one game more (You're in on the way),
+   back to the Home, Keep Going (its X), then the event ends (nobody taps that: Play makes it happen after a pause), You won and Claim!
+   (the prize flies to Cash out), or Oh no and Okay. Then the next event: the banner, See previous rewards, the winners. */
+function troveStory(nav, end) {
+  const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
+  const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
+  const pattern = () => (nav.route && nav.route.pattern) || "";
+  const run = trove.state.run;
+  const waits = {};
+  // true once ms have passed since this wait (by its name) began
+  const after = (name, ms) => { const now = Date.now(); waits[name] = waits[name] || now; return now - waits[name] >= ms; };
+  return () => {
+    const s = trove.state, p = pattern(), page = PAGE.includes(p);
+    if (s.playing || s.busy || s.gain || s.claim != null) return null;
+    if (s.popup) {
+      const b = top(s.popup === "going" ? ".tpx .tp-pop.on .tp-x" : ".tpx .tp-pop.on .tp-btn");
+      return b && !b.disabled ? b : null;
+    }
+    // the event that ended has made way for the next one: the winners of the one that ended
+    if (s.run !== run || s.phase !== "on") {
+      if (/rewards$/.test(p)) return after("rewards", 3500) ? "done" : null;
+      if (page) return q(".tt-prev");
+      if (p === "/") return after("home", 1200) ? q(".hm-banner") : null;
+      return q(".scr-back");
+    }
+    // collect: until 2000, and one game more
+    if (s.mine < GOAL + GAIN.hyper) {
+      if (page) return q('.tt-game[data-at="0"]');
+      if (p === "/") return s.remind ? null : q(".hm-banner");
+      return q(".scr-back");
+    }
+    // enough: back to the Home, Keep Going comes up, then the event ends
+    if (page || /rewards$/.test(p)) return q(".scr-back");
+    if (p !== "/" || s.remind) return null;
+    if (after("end", 1800)) end();
+    return null;
+  };
 }
