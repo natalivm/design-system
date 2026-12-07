@@ -77,6 +77,9 @@
 /* InlineMessage */
 .co-msg { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); }
 .co-msg-danger { background: var(--danger-surface); color: var(--danger); }
+/* Locked's: what is left to the first cash out, with the lock, on the info row's surface */
+.co-msg-info { background: var(--surface-info); color: var(--ink); }
+.co-msg b { font-weight: var(--text-headline-weight); }
 .co-msg svg { flex: none; width: 20px; height: 20px; margin-top: 0; }
 
 /* CashoutSheet */

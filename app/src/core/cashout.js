@@ -9,6 +9,8 @@
    cashoutFeature in screens/cashout-ui.js) and the website's web-app page (core/embed.js) start another.
 
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
+   min:      the first cash out's minimum, 0 for none: under it the sheet is the "locked" one, which says how far there is to go and has
+             no Cash out (the cash onboarding's player, core/first-cash.js); the first payout clears it
    waitEnds: when the stars have converted again, after a payout (a time, 0 when not waiting)
    paid:     the payout just made, or null            view:   null (the Home) | "sheet" | "history" | "success"
    cashing:  the payout is on its way (the button spins) */
@@ -36,14 +38,17 @@ const alive = (s) => S === s;
 /** seconds until the stars have converted again (0 when not waiting) */
 export const waitLeft = (s, now = Date.now()) => (s.waitEnds ? Math.max(0, Math.ceil((s.waitEnds - now) / 1000)) : 0);
 
-/** which sheet: "earned" | "limit" | "empty" | "pending" | "success". Money wins over the clock: a player who earned again can cash out. */
+/** which sheet: "earned" | "limit" | "locked" | "empty" | "pending" | "success". Money wins over the clock: a player who earned again can
+    cash out. Under the first cash out's minimum it is "locked", money or not. */
 export function mode(s) {
   if (s.view === "success") return "success";
+  if (s.min && s.balance < s.min) return "locked";
   if (s.balance > 0) return s.limit ? "limit" : "earned";
   return waitLeft(s) > 0 ? "pending" : "empty";
 }
-/** the sheet's words: the flow's sheets are earned, empty, pending and success; at the cap it is the earned one */
-export const sheetOf = (s) => FLOW.sheets[mode(s) === "limit" ? "earned" : mode(s)];
+/** the sheet's words: the flow's sheets are earned, empty, pending and success; at the cap it is the earned one, under the first cash
+    out's minimum the flow's "first" one */
+export const sheetOf = (s) => (mode(s) === "locked" ? FLOW.first.sheet : FLOW.sheets[mode(s) === "limit" ? "earned" : mode(s)]);
 
 // where the player is, as the build's key for a state (cashout_key in tools/build.py works it out the same way)
 function key(s) {
@@ -57,7 +62,7 @@ function key(s) {
 function fresh(scenario) {
   const sc = FLOW.scenarios[scenario];
   if (!sc) throw new Error(`cashout: no scenario "${scenario}" in cashout-flow.json`);
-  return { id: ++runs, scenario, balance: sc.balance, limit: sc.limit, waitEnds: sc.wait ? Date.now() + sc.wait * 1000 : 0, paid: sc.paid, view: null, cashing: false };
+  return { id: ++runs, scenario, balance: sc.balance, limit: sc.limit, min: 0, waitEnds: sc.wait ? Date.now() + sc.wait * 1000 : 0, paid: sc.paid, view: null, cashing: false };
 }
 
 // when the clock runs out the converting sheet becomes the empty one: say so then, not every second (the sheet keeps its own clock)
@@ -70,7 +75,7 @@ async function pay(s, ms) {
   s.cashing = true; emit();
   await sleep(ms);
   if (!alive(s) || !s.cashing) return;
-  s.paid = s.balance; s.balance = 0; s.limit = false; s.cashing = false;
+  s.paid = s.balance; s.balance = 0; s.limit = false; s.min = 0; s.cashing = false;
   s.waitEnds = Date.now() + FLOW.timers.wait * 1000; watchWait(s);
   s.view = "success"; emit();
 }
@@ -84,8 +89,8 @@ export const cashout = {
   get version() { return store.version; },
 
   /** a new run as one of the flow's scenarios (earned, limit, empty, waiting), on the Home; balance: another amount to start with (a
-      first-time player's, core/player.js) */
-  start(scenario = "earned", balance) { const s = begin(scenario); if (balance != null) s.balance = balance; emit(); },
+      first-time player's, core/player.js); min: the first cash out's minimum (the cash onboarding's player, core/first-cash.js) */
+  start(scenario = "earned", balance, min = 0) { const s = begin(scenario); if (balance != null) s.balance = balance; s.min = min; emit(); },
 
   /** Start a run at one of the flow's states (C1 ... D1, as in cashout-flow.json), still a live run: the player goes on from there. */
   show(id) {
@@ -106,7 +111,7 @@ export const cashout = {
   close() { const s = S; if (!s.view || s.cashing) return; s.view = null; emit(); },
   history() { const s = S; if (s.view === "sheet" && !s.cashing && sheetOf(s).history) { s.view = "history"; emit(); } },
   back() { const s = S; if (s.view === "history") { s.view = "sheet"; emit(); } },
-  cashOut() { const s = S; if (s.view === "sheet" && !s.cashing && s.balance > 0) pay(s, FLOW.timers.payoutMs); },
+  cashOut() { const s = S; if (s.view === "sheet" && !s.cashing && (mode(s) === "earned" || mode(s) === "limit")) pay(s, FLOW.timers.payoutMs); },
   /** Done on the success sheet: the Home, at $0.00 */
   done() { const s = S; if (s.view !== "success") return; s.view = null; emit(); toast(FLOW.toasts.cashedOut); },
   playGames() { toast(FLOW.toasts.games); },

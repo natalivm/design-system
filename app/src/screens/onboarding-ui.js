@@ -8,15 +8,19 @@
    repeat, so each is drawn once here and used everywhere it appears: the purple Card, the Dots, the action Button with its VideoIcon, the
    Coins amount, the light Pill (plain, or with the clock and a time), the Starburst, the 2X COINS title, the no-wifi sign and the
    Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json);
-   this file is how it looks. */
+   this file is how it looks. The cash version (a run with cash on, the player "First-time player, cash": core/first-cash.js) is the same
+   card titled Get your $5!, each task's coins as cash (Coins with Cash on), the welcome reward in cash (the bills in place of the coin
+   pile), and a coach step on the first cash out's bar after it (BarCoach); the bar itself and its popups are screens/first-cash-ui.js. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
-import { onboarding, hooks, MISSIONS } from "../core/onboarding.js";
+import { onboarding, hooks, MISSIONS, payOf } from "../core/onboarding.js";
+import { firstCash } from "../core/first-cash.js";
+import { fmt } from "../core/format.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hms } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
-import { A, H, at, VideoIcon, Button, Dots, Coins, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, TaskIcon } from "../ui/onboarding-parts.js";
+import { A, H, at, VideoIcon, Button, Dots, Coins, CashPile, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, TaskIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
@@ -36,7 +40,10 @@ export function useOnboarding() {
 /* ---------- the card on the Home ---------- */
 export function MissionCard() {
   const s = useOnboarding();
+  useStore(firstCash);
   if (!s || !s.card) return null;
+  // the cash version: Get your $5! goes once the first cash out is ready, or made (the 2x coins stays: it is about coins)
+  if (s.cash && (s.card === "tasks" || s.card === "complete") && (firstCash.ready || (firstCash.state && firstCash.state.paid))) return null;
   const C = { tasks: TasksCard, complete: CompleteCard, offer: BoostCard, on: BoostCard }[s.card];
   return html`<section class="hm-sec ob-sec" aria-label="Your tasks"><${C} s=${s} key=${s.card === "on" ? "offer" : s.card} /></section>`;
 }
@@ -44,7 +51,7 @@ export function MissionCard() {
 export function TasksCard({ s }) {
   const done = s.m.filter((x) => x === "claimed").length;
   return html`<${Card} h=${342}>
-    <h3 class="t ob-title" style=${at(42, 32, null, null, 36)}>${FLOW.card.title}</h3>
+    <h3 class="t ob-title" style=${at(42, 32, null, null, 36)}>${s.cash ? FLOW.cash.title : FLOW.card.title}</h3>
     <${Dots} x=${762} y=${26} done=${done} />
     <${TaskRow} s=${s} i=${s.t} key=${s.t} />
   </${Card}>`;
@@ -64,7 +71,7 @@ function TaskRow({ s, i }) {
       <${TaskIcon} kind=${m.icon} />
       <span class="t ob-what" style=${at(258, 141, null, null, 48)}>${m.title}</span>
       ${m.game && html`<span class="t ob-game" style=${at(258, 215, null, null, 42)}>in ${m.game}</span>`}
-      <${Coins} x=${717} y=${121} n=${m.coins} flyId=${"task" + i} />
+      <${Coins} x=${717} y=${121} n=${s.cash ? fmt.cash(payOf(s, i)) : m.coins} cash=${s.cash} flyId=${"task" + i} />
       <${Button} x=${678} y=${221} tone=${claim ? "claim" : "go"} label=${label} ad=${ad} hint=${hint} coach="go"
         disabled=${s.busy || st === "next" || st === "claimed"} onClick=${() => onboarding.pressTask()} />
     </span>
@@ -78,7 +85,7 @@ export function CompleteCard({ s }) {
     <img class="f ob-art" style=${at(-4, -14, 298, 269)} src=${A("fox-done.webp")} alt="" />
     <h3 class="t ob-title" style=${at(351, 27, null, null, 36)}>${FLOW.complete.title}</h3>
     <${Dots} x=${761} y=${24} done=${MISSIONS.length} />
-    <${Pill} x=${387} y=${140} w=${617}><${Coins} x=${38} y=${1} n=${FLOW.complete.coins} flyId="complete" /></${Pill}>
+    <${Pill} x=${387} y=${140} w=${617}><${Coins} x=${38} y=${1} n=${s.cash ? fmt.cash(payOf(s)) : FLOW.complete.coins} cash=${s.cash} flyId="complete" /></${Pill}>
     <${Button} x=${698} y=${137} big tone="claim" label=${FLOW.complete.claim} ad=${ad} hint=${!s.busy} disabled=${s.busy} onClick=${() => onboarding.claimComplete()} />
   </${Card}>`;
 }
@@ -134,6 +141,7 @@ export function OnboardingLayer({ scroller }) {
   if (!s) return null;
   return html`<div class="ob-layer">
     ${(s.step === "intro" || s.step === "coach") && html`<${Coach} s=${s} scroller=${scroller} key=${"coach" + s.t} />`}
+    ${s.step === "bar" && html`<${BarCoach} />`}
     <${PopupHost} s=${s} />
     ${s.wait && html`<${Wait} s=${s} />`}
   </div>`;
@@ -175,6 +183,33 @@ function Coach({ s, scroller }) {
   </${Fragment}>`;
 }
 
+/** the cash version's coach step on the first cash out's bar (under the top strip, screens/first-cash-ui.js), after the welcome reward:
+    the dim with the bar lit, the line above it, the hand under it pointing up, and Tap to go NEXT at the foot; a tap anywhere goes on
+    (to the ask for notifications). The bar is in the top bar, so nothing scrolls */
+function BarCoach() {
+  const [g, setG] = useState(null);
+  useLayoutEffect(() => {
+    let dead = false;
+    const place = () => {
+      const root = document.querySelector(".screen.home"), b = document.querySelector('[data-fc="row"]');
+      if (dead || !root || !b) return;
+      const R = root.getBoundingClientRect(), u = R.width / 1074, r = b.getBoundingClientRect();
+      setG({ x: (r.left - R.left) / u, y: (r.top - R.top) / u, w: r.width / u, h: r.height / u, H: R.height / u });
+    };
+    const t = setTimeout(place, 40);
+    addEventListener("resize", place);
+    return () => { dead = true; clearTimeout(t); removeEventListener("resize", place); };
+  }, []);
+  if (!g) return null;
+  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(() => onboarding.barNext())}
+      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") onboarding.barNext(); }}>
+    <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
+    <${CoachLine} line=${FLOW.cash.coach} top=${g.y - 26} />
+    <${Hand} x=${g.x + g.w * 0.42} y=${g.y + g.h - 18} />
+    <p class="t c ob-next" style=${at(0, g.H - 330, 1074, null, 42)}>${FLOW.cash.next}</p>
+  </div>`;
+}
+
 // the card, big, for the 1, 2, 3: the fox and the three dots filling
 export const IntroCard = ({ x, y, dots }) => html`<div class="ob-intro" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u))`}>
   <span class="f ob-intro-bg" style=${at(0, 0, 1038, 354)}></span>
@@ -196,8 +231,8 @@ function PopupHost({ s }) {
   return kind === "reward" ? html`<${Reward} s=${s} live=${!!s.popup} />` : html`<${DoubleOffer} s=${s} kind=${kind} live=${s.popup === kind} key=${kind} />`;
 }
 
-// a popup is h Figma pixels tall: on a screen shorter than that (and a margin) it is drawn smaller, whole
-function useFit(h) {
+// a popup is h Figma pixels tall: on a screen shorter than that (and a margin) it is drawn smaller, whole (the first cash out's popups too)
+export function useFit(h) {
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
     const f = () => { const r = document.querySelector(".screen.home"); if (!r) return; const R = r.getBoundingClientRect(); setK(Math.min(1, (R.height / (R.width / 1074) - 120) / h)); };
@@ -207,25 +242,27 @@ function useFit(h) {
   return k;
 }
 // true from the frame after it is drawn, so it comes in with its transition
-function useShown() {
+export function useShown() {
   const [on, setOn] = useState(false);
   useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => setOn(true))); return () => cancelAnimationFrame(r); }, []);
   return on;
 }
 
 export function Reward({ s, live }) {
-  const R = FLOW.reward, n = Math.round(useCount(MISSIONS[0].coins, { ms: 800, from: 0 })), ad = onboarding.videoReady;
-  const amount = fill(R.amount, {}).replace(String(MISSIONS[0].coins), String(n));   // +1000 Coins, counting up
+  const R = FLOW.reward, cash = !!(s && s.cash), to = payOf(s, 0), ad = onboarding.videoReady;
+  const n = useCount(to, { ms: 800, from: 0 });
+  // +1000 Coins, counting up; the cash version's +$0.50, counting up the same way
+  const amount = cash ? "+" + fmt.cash(n) : fill(R.amount, {}).replace(String(MISSIONS[0].coins), String(Math.round(n)));
   const on = useShown(), k = useFit(1647);
   return html`<div class=${"ob-pop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${R.title}>
     <div class="ob-pop-body" style=${`--k:${k}`}>
       <h2 class="t c ob-pop-title" style=${at(0, 0, 1074, null, 100)}>${R.title}</h2>
       <span class="f ob-pop-art" style=${at(-3, 235, 1080, 748)} data-fly="reward">
-        <img class="f" style=${at(99, 160, 881, 496)} src=${A("coin-pile.webp")} alt="" />
+        ${cash ? html`<${CashPile} x=${99} y=${160} />` : html`<img class="f" style=${at(99, 160, 881, 496)} src=${A("coin-pile.webp")} alt="" />`}
         <img class="f sparks" style=${at(138, 0, 826, 732)} src=${A("reward-sparks.webp")} alt="" />
       </span>
       <p class="t c ob-pop-amount" style=${at(0, 985, 1074, null, 100)} data-t=${amount}>${amount}</p>
-      <p class="t c ob-pop-text" style=${at(80, 1212, 913, null, 60)}>${R.text}</p>
+      <p class="t c ob-pop-text" style=${at(80, 1212, 913, null, 60)}>${cash ? FLOW.cash.reward.text : R.text}</p>
       <button class=${"f ob-btn pop-btn go" + (ad ? " ad" : "") + (live && !s.busy ? " hint" : "")} style=${at(129, 1463, 817, 184)} disabled=${s.busy || !live}
           aria-label=${ad ? R.action + ", watch a video" : R.action} onClick=${press(() => onboarding.rewardOk())}>
         <span class="lbl">${R.action}</span>${ad ? html`<${VideoIcon} x=${0} y=${0} w=${96} h=${63} />` : null}
@@ -277,7 +314,7 @@ function Wait({ s }) {
    marker: GO! and Claim! on the card, Claim Now! on the welcome reward, Mission complete's Claim! and the 2x offer's, GET DOUBLE and GET
    NOW! on the double offers (Claim when no video is ready). null: wait (the 1, 2, 3,
    coins flying, a video, the App Store, a task coming in). "done" when the onboarding has run its course. A fresh one for every run. */
-function onboardingStory() {
+export function onboardingStory() {
   const q = (sel) => document.querySelector(sel);
   return () => {
     const s = onboarding.state;

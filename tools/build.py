@@ -292,8 +292,8 @@ FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
 # where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
 FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
            'popup': ('reward', 'double', 'time'), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
-FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins'),   # {n} {game} {time} are the app's; the build fills the rest
-             'cashout': ('amount', 'convert', 'wait')}     # all three are the app's: the balance, the Home's Convert in time, the clock
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'cash', 'converted', 'left'),   # {n} {game} {time} {cash} {converted} {left} are the app's; the build fills the rest
+             'cashout': ('amount', 'convert', 'wait', 'goal', 'left')}     # all the app's: the balance, the Home's Convert in time, the clock, the first cash out's minimum and what is left to it
 
 
 def flow_load(name='onboarding'):
@@ -353,6 +353,14 @@ def _onboarding_checks(f, bad, byid):
         if i and not m['game']: bad('mission %d: every task after the welcome bonus is a game to play' % i)
     for k, sc in f['scenarios'].items():
         if sc['at'] not in byid: bad('scenario "%s": at "%s" is not a state' % (k, sc['at']))
+    C = f['cash']   # the cash version (the first cash out's bar): a cash amount for each task, a goal the card's $5 stays under
+    if len(C['missions']) != n or min(C['missions']) <= 0: bad('cash.missions: one amount above 0 for each of the %d tasks' % n)
+    if C['complete'] <= 0 or C['alerts']['amount'] <= 0 or C['convert']['coins'] <= 0 or C['convert']['cash'] <= 0: bad('cash: complete, alerts.amount and convert are above 0')
+    if sum(C['missions']) + C['complete'] + C['alerts']['amount'] >= C['goal']: bad('cash: the onboarding alone reaches the goal ($%s)' % C['goal'])
+    for k, sc in C['scenarios'].items():
+        if sc['at'] not in f['scenarios']: bad('cash.scenarios.%s: at "%s" is not one of the scenarios' % (k, sc['at']))
+        if sc['notif'] not in ('ask', 'off', 'on'): bad('cash.scenarios.%s: notif is ask, off or on' % k)
+        if sc['paid'] and sc['balance'] >= C['goal']: bad('cash.scenarios.%s: after the first cash out the balance starts again under the goal' % k)
     keys = {}
     for x in f['states']:
         where, at = 'state %s' % x['id'], x['at']

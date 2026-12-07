@@ -50,6 +50,11 @@
 .ob-coins { display: flex; align-items: center; gap: calc(24 * var(--u)); }
 .ob-num { color: var(--p-navy-350); font-size: calc(60 * var(--u)); font-weight: 700; white-space: nowrap; }
 .ob-coins img { flex: none; width: calc(65 * var(--u)); height: calc(93 * var(--u)); }
+/* the cash version (Coins with Cash on): the Home's bills where the coin was; the pile of them where the welcome's coin pile was */
+.ob-coins.cash { gap: calc(12 * var(--u)); }
+.ob-coins.cash img { width: calc(80 * var(--u)); height: calc(74 * var(--u)); }
+.ob-cash-pile { pointer-events: none; }
+.ob-cash-pile img { filter: drop-shadow(0 calc(10 * var(--u)) calc(8 * var(--u)) var(--p-alpha-black-40)); }
 .ob-pill { border-radius: calc(73 * var(--u)); background: var(--p-grey-50); }
 .ob-pill.timed { display: flex; align-items: center; gap: calc(19 * var(--u)); padding: 0 calc(35 * var(--u)); box-sizing: border-box; }
 .ob-clock { display: block; flex: none; width: calc(62 * var(--u)); height: calc(62 * var(--u)); fill: var(--p-purple-600); }
@@ -131,6 +136,11 @@
   -webkit-text-stroke: calc(10 * var(--u)) var(--p-black); paint-order: stroke fill; }
 .ob-hand { position: absolute; width: calc(257 * var(--u)); height: calc(257 * var(--u)); pointer-events: none; transform-origin: 30% 10%;
   animation: ob-fade .3s .25s both, ob-tap 1.1s .55s ease-in-out infinite; }
+/* the cash version's coach on the first cash out's bar: a tap anywhere goes on; Tap to go NEXT at the foot */
+.ob-tap { position: absolute; inset: 0; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ob-tap:focus-visible { outline: none; }
+.ob-layer .ob-next { font-weight: 700; color: var(--p-white); pointer-events: none; animation: ob-fade .4s .5s both; }
+.ob-tap .ob-line { width: calc(660 * var(--u)); margin-left: calc(-330 * var(--u)); }   /* two even lines over the top strip, as the brief draws it */
 .ob-intro { position: absolute; width: calc(1038 * var(--u)); height: calc(354 * var(--u)); pointer-events: none; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 .ob-intro-bg { border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-purple-600)); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
 

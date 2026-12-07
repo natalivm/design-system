@@ -1325,13 +1325,14 @@ main { padding-top: 28px; }
   <h1 class="vh">Flows</h1>
   <nav class="sublist" aria-label="Flows">
     <a href="#onboarding" data-sub="onboarding">Onboarding</a>
+    <a href="#firstcash" data-sub="firstcash">First cash out</a>
     <a href="#cashout" data-sub="cashout">Cash out</a>
     <a href="#referral" data-sub="referral">Referral</a>
     <a href="#trove" data-sub="trove">Treasure Trove</a>
     <a href="#help" data-sub="help">Help</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
+<!-- The onboarding, the first cash out, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
      (data-page="referral": ?flow=referral); tools/build.py checks it. -->
 <section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
@@ -1341,6 +1342,15 @@ main { padding-top: 28px; }
       <p class="desc">The web app itself. A new player's first session: the terms, the coach marks, the welcome reward, then the three missions and the 2x coins offer.</p>
     </div>
     <iframe class="proto-frame" title="Onboarding in the web app" src="prototype/webapp.html?flow=onboarding" loading="lazy"></iframe>
+  </article>
+</section>
+<section class="page proto-sec" data-page="firstcash" data-label="First cash out flow" hidden>
+  <article class="panel proto-panel">
+    <div class="proto-head">
+      <h2>First cash out</h2>
+      <p class="desc">The web app itself. The onboarding in cash, for a new player: the welcome reward of $0.50 flying to a bar under the top strip, the coach on the bar (Reach $10 to unlock your first cash out), the ask for notifications (+$0.50, then the phone’s own ask), the tasks of Get your $5! paying cash, the Turn on alerts card while notifications are off, the Home’s coins converting into cash, CONGRATS! at $10, and the first cash out, after which the bar is gone. Under $10 the Cash out sheet says how far there is to go.</p>
+    </div>
+    <iframe class="proto-frame" title="The first cash out in the web app" src="prototype/webapp.html?flow=firstcash" loading="lazy"></iframe>
   </article>
 </section>
 <section class="page proto-sec" data-page="cashout" data-label="Cash out flow" hidden>

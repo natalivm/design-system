@@ -100,6 +100,102 @@ export const FLOW = {
   "offline": "You’re offline. Check your connection.",
   "connecting": "Connecting…"
  },
+ "cash": {
+  "about": "The cash version of the onboarding, from the product brief \"Min cashout progress bar\" and its prototype: the player \"First-time player, cash\" (core/player.js) has the same tutorial with its rewards in cash, a bar on the Home to the first cash out (goal, in dollars), a coach step on it, the notifications ask, the Turn on alerts card and the popup when the first cash out is ready (core/first-cash.js, screens/first-cash-ui.js). Amounts are dollars. missions are the three tasks' cash (the prototype's round 1); complete is Mission complete's, which stands for the prototype's rounds 2 and 3 (placeholders there), so the card pays $5 in all. coins is the coin balance the player starts with. convert is the prototype's one conversion (17,500 coins for $0.65), the rate the Home's coins turn into cash at. The app fills in {cash} (an amount), {converted} (coins) and {left} (what is left to the goal). scenarios start the player at a point of the bar: at is the onboarding's scenario, balance the cash, notif the notifications (ask, off, on), paid the first cash out made.",
+  "goal": 10,
+  "coins": 0,
+  "title": "Get your $5!",
+  "missions": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "complete": 4,
+  "fly": 10,
+  "reward": {
+   "text": "Real cash, straight into your balance!"
+  },
+  "coach": "Reach **$10** to unlock your first **CASH OUT!**",
+  "next": "Tap to go NEXT >",
+  "bar": {
+   "title": "First cash out",
+   "ready": "Ready!",
+   "action": "Cash out"
+  },
+  "alerts": {
+   "amount": 0.5,
+   "card": "Turn on alerts",
+   "title": "Earn More With Notifications",
+   "note": "Users who enable notifications earn 20% more on average.",
+   "action": "Turn on & Get {cash}",
+   "close": "Close",
+   "system": {
+    "title": "Allow BestPlay to send you notifications?",
+    "allow": "Allow",
+    "deny": "Don’t allow"
+   },
+   "attention": {
+    "title": "Attention!",
+    "text": "Notifications are off for BestPlay. Turn them on in your phone’s settings to get your reward:",
+    "action": "Open Settings",
+    "wait": "Opening Settings…"
+   }
+  },
+  "unlocked": {
+   "title": "CONGRATS!",
+   "text": "Your first cash out is ready!",
+   "action": "Cash Out Now!",
+   "dismiss": "Tap to continue"
+  },
+  "convert": {
+   "coins": 17500,
+   "cash": 0.65,
+   "toast": "{converted} coins became +{cash}! Only {left} to your first cash out",
+   "ready": "{converted} coins became +{cash}!"
+  },
+  "scenarios": {
+   "start": {
+    "name": "None done: $0.00",
+    "at": "first",
+    "balance": 0,
+    "notif": "ask",
+    "coins": 0,
+    "paid": false
+   },
+   "few": {
+    "name": "A few done: $5.00",
+    "at": "boost",
+    "balance": 5,
+    "notif": "off",
+    "coins": 12450,
+    "paid": false
+   },
+   "almost": {
+    "name": "Nearly there: $9.50",
+    "at": "boost",
+    "balance": 9.5,
+    "notif": "off",
+    "coins": 17500,
+    "paid": false
+   },
+   "ready": {
+    "name": "Ready: $10.15",
+    "at": "boost",
+    "balance": 10.15,
+    "notif": "on",
+    "coins": 0,
+    "paid": false
+   },
+   "after": {
+    "name": "After the first cash out",
+    "at": "boost",
+    "balance": 0.15,
+    "notif": "on",
+    "coins": 0,
+    "paid": true
+   }
+  }
+ },
  "scenarios": {
   "first": {
    "name": "First launch",

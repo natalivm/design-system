@@ -1,0 +1,76 @@
+/* The first cash out (screens/first-cash-ui.js, logic in core/first-cash.js): the bar under the top strip, the Turn on alerts card, and the
+   popups over the Home (the ask for notifications, the phone's own ask, Attention!, CONGRATS!). It is in the Home's own system (home.css):
+   Figma pixels times --u, the type scale (Plus Jakarta Sans Medium and Bold, Baloo for the big words) and the colours of the shared palette
+   (palette.css, --p-...). The popups are the onboarding's .ob-pop (onboarding.css: the dim, the body that fits the screen, the pop in). */
+
+/* ---------- the bar, under the top strip (in the top bar: it stays in sight as the Home scrolls) ---------- */
+.fc-row { position: relative; height: calc(96 * var(--u)); margin-top: calc(4 * var(--u)); padding-bottom: calc(6 * var(--u)); }
+.fc-bar { position: absolute; left: calc(21 * var(--u)); top: 0; width: calc(1032 * var(--u)); height: calc(96 * var(--u)); border-radius: calc(48 * var(--u));
+  background: var(--p-purple-600); color: var(--p-white); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-40); }
+.fc-bar .t { font-weight: 700; }
+.fc-title.ok { color: var(--p-green-150); }
+/* First cash out/Progress bar: Part=Track and Part=Fill, each colour once, on its part; the fill grows as the cash lands */
+.fc-track { border-radius: calc(24 * var(--u)); background: var(--p-purple-800); }
+.fc-fill { border-radius: calc(24 * var(--u)); background: var(--p-green-200); transition: width .7s var(--push); }
+.fc-tip { pointer-events: none; }
+.fc-pct { display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: calc(6 * var(--u)) var(--p-purple-800); paint-order: stroke fill; }
+/* the $10: Baloo, gold, as the 2X of the 2x coins */
+.fc-goal { display: flex; align-items: center; justify-content: center; font: 800 calc(60 * var(--u)) / 1 "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
+  color: transparent; background: linear-gradient(180deg, var(--p-yellow-100), var(--p-amber-200)); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 calc(4 * var(--u)) 0 var(--p-alpha-amber-650-40)); }
+.fc-sparks svg { fill: var(--p-yellow-100); animation: fc-twinkle 1.8s ease-in-out infinite; }
+.fc-sparks svg + svg { animation-delay: .9s; }
+/* cash has landed: a glow round the bar, once each time */
+.fc-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: fc-glow .9s ease-out both; }
+/* Ready: the whole bar calls for the tap, every few seconds */
+.fc-bar.ready { animation: fc-call 2.6s ease-in-out 1s infinite; }
+
+/* ---------- the Turn on alerts card, under the onboarding's card ---------- */
+.fc-alerts { width: calc(1032 * var(--u)); height: calc(128 * var(--u)); border-radius: calc(36 * var(--u)); color: var(--p-white);
+  background: linear-gradient(180deg, var(--p-blue-550), var(--p-blue-650)); box-shadow: 0 calc(8 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-15); }
+.fc-alerts .t { font-weight: 700; }
+.fc-chip { border-radius: 999px; background: var(--p-yellow-200); }
+.fc-chip .t { font-weight: 700; color: var(--p-navy-350); }
+.fc-chip.big { box-shadow: 0 calc(6 * var(--u)) 0 var(--p-amber-400); }
+.fc-dot { border-radius: 50%; background: var(--p-red-500); box-shadow: 0 0 0 calc(6 * var(--u)) var(--p-white); animation: fc-ping 2s ease-out infinite; }
+.fc-bell { overflow: visible; filter: drop-shadow(0 calc(4 * var(--u)) 0 var(--p-alpha-black-25)); }
+.fc-bell .body { fill: var(--p-yellow-200); }
+.fc-bell .clap { fill: var(--p-amber-400); }
+.fc-alerts .fc-bell { transform-origin: 50% 10%; animation: fc-ring 3.2s ease-in-out 1s infinite; }
+
+/* ---------- the popups (on .ob-pop) ---------- */
+.fc-layer { z-index: 61; }
+.fc-pop .t { font-weight: 700; }
+.fc-card { border-radius: calc(70 * var(--u)); background: var(--p-white); }
+.fc-art { pointer-events: none; animation: ob-pop .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.fc-x svg { fill: var(--p-navy-350); }
+.fc-pop .fc-pop-title { white-space: normal; line-height: 1.26; color: var(--p-navy-350); }
+.fc-pop .fc-note, .fc-pop .fc-text { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
+.fc-pop .fc-note { color: var(--p-grey-500); }
+.fc-pop .fc-warn { font: 800 calc(100 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-red-500); }
+.fc-pop .fc-turn, .fc-pop .fc-settings { font-size: calc(52 * var(--u)); }
+/* the phone's own ask: its look, not ours (a light card, the bell in blue, two wide buttons) */
+.fc-sys { border-radius: calc(56 * var(--u)); background: var(--p-blue-50); }
+.fc-pop .fc-sys-title { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
+.fc-pop.sys .fc-bell .body, .fc-pop.sys .fc-bell .clap { fill: var(--p-blue-650); }
+.fc-pop.sys .fc-bell { filter: none; }
+.fc-sys-btn { padding: 0; border: 0; border-radius: 999px; background: var(--p-blue-150); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fc-pop .fc-sys-btn .t { color: var(--p-navy-350); }
+.fc-sys-btn:active { filter: brightness(.95); }
+/* CONGRATS!: the blue card, the title and the amount in gold (.ob-pop-amount), Cash Out Now!, Tap to continue */
+.fc-blue { border-radius: calc(70 * var(--u)); background: linear-gradient(180deg, var(--p-blue-550), var(--p-navy-200)); box-shadow: 0 0 0 calc(8 * var(--u)) var(--p-cyan-150); }
+.fc-pop .fc-ready { white-space: normal; }
+.fc-pop .fc-cashnow { font-size: calc(60 * var(--u)); }
+.fc-continue { padding: 0; border: 0; background: none; font-family: inherit; font-weight: 500 !important; cursor: pointer; }
+
+/* ---------- motion ---------- */
+@keyframes fc-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.6); } }
+@keyframes fc-glow { 0% { box-shadow: 0 0 0 0 var(--p-green-150); transform: scale(1.03); } 100% { box-shadow: 0 0 0 calc(22 * var(--u)) var(--p-alpha-white-0); transform: none; } }
+@keyframes fc-call { 0%, 70%, 100% { transform: none; } 78% { transform: scale(1.03); } 86% { transform: scale(.99); } 93% { transform: scale(1.01); } }
+@keyframes fc-ping { 0% { box-shadow: 0 0 0 calc(6 * var(--u)) var(--p-white), 0 0 0 calc(6 * var(--u)) var(--p-red-500); } 70%, 100% { box-shadow: 0 0 0 calc(6 * var(--u)) var(--p-white), 0 0 0 calc(30 * var(--u)) var(--p-alpha-white-0); } }
+@keyframes fc-ring { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(14deg); } 88% { transform: rotate(-12deg); } 92% { transform: rotate(8deg); } 96% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fc-fill { transition: none; }
+  .fc-sparks svg, .fc-glow, .fc-bar.ready, .fc-dot, .fc-alerts .fc-bell, .fc-art { animation: none !important; }
+}

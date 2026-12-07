@@ -16,6 +16,9 @@
  "historyPill": "History",
  "info": "Your stars turn into rewards in **{convert}.** The more stars, the higher the reward.",
  "limit": "You’ve reached the maximum balance. Cash out to keep earning.",
+ "first": {"about": "The first cash out's minimum, for the player of the cash onboarding (core/first-cash.js): under it the sheet says how far there is to go and Cash out is not there. {goal} is the minimum ($10), {left} what is left to it; the app fills them in. After the first cash out there is no minimum.",
+  "sheet": {"eyebrow": "Almost there!", "amount": "{amount}", "sub": "{amount} / {goal}", "history": false, "info": true, "primary": "Play games", "secondary": "Back to home"},
+  "left": "**{left}** more to unlock your first cash out"},
  "history": {
   "title": "History",
   "back": "Back",

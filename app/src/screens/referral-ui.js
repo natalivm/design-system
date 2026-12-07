@@ -35,7 +35,7 @@ function useRun(nav) {
   const s = useReferral();
   useEffect(() => {
     if (referral.on) return;
-    if (player.scenario === "first") nav.replace("/");
+    if (player.info && player.info.onboarding) nav.replace("/");   // a first-time player, of either version
     else referral.start("invite");
   }, []);
   return s;
