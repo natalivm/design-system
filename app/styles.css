@@ -27,6 +27,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin: 0; }
 #app { position: fixed; inset: 0; overflow: hidden; }
+#app.held { top: auto; }   /* installed full screen: its height is held (holdFullScreen() in core/platform.js), its bottom on the screen's */
 #layers, #overlay { position: absolute; inset: 0; }
 #overlay { pointer-events: none; }
 #overlay > * { pointer-events: auto; }

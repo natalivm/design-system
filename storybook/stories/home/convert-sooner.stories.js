@@ -7,7 +7,8 @@ export default {
   parameters: docs(
     "Under the top strip of a player of a week while a boost is left: how many boosts are left, and -1h with the video mark. Each one " +
       "plays a rewarded video, then takes an hour off Converts to cash in; with none left the strip goes (the Figma frames Home screen " +
-      "- Convert sooner, and Home screen without it). The button waits while a video plays.",
+      "- Convert sooner, and Home screen without it). The button waits while a video plays. When a boost lands, the count pops and " +
+      "-1h flies up to the time on Home/Top strip, which flashes as it runs the hour down; the last boost folds the strip away.",
     "Home/Convert sooner",
   ),
   argTypes: {

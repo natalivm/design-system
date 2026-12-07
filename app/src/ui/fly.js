@@ -4,7 +4,8 @@
    rect in the page.
 
      fly(from, n)                          to the Home's balance in the top bar (the element marked data-fly="balance")
-     flyTo(from, to, n, src)               to any element (or selector), with any small picture: the Referral's coins and its cash */
+     flyTo(from, to, n, src)               to any element (or selector), with any small picture: the Referral's coins and its cash
+     flyLabel(from, to, text, cls)         a word in a chip, from one element to another: Convert sooner's "-1h" to the time it takes off */
 import { tick, reducedMotion } from "../core/platform.js";
 
 const COIN = "assets/home/coin.webp";
@@ -40,6 +41,30 @@ export function flyTo(from, to, n = 12, src = COIN) {
   }
   tick(14);
   return new Promise((r) => setTimeout(r, 1000 + n * 45 + 450));
+}
+
+/** a word that lifts off one element (its text: the chip is that text's size, padded) and lands on another, shrinking into it; cls gives
+    the chip its colours. Drawn in #overlay; the promise is kept when it lands. With reduced motion nothing flies. */
+export function flyLabel(from, to, text, cls) {
+  const a = typeof from === "string" ? document.querySelector(from) : from, b = typeof to === "string" ? document.querySelector(to) : to;
+  const host = document.getElementById("overlay");
+  if (!a || !b || !host || reducedMotion()) return Promise.resolve();
+  const o = host.getBoundingClientRect(), s = a.getBoundingClientRect(), d = b.getBoundingClientRect(), cs = getComputedStyle(a);
+  const pad = s.height * .32, w = s.width + pad * 3, h = s.height + pad * 2;
+  const c = document.createElement("span");
+  c.className = cls; c.textContent = text;
+  c.style.cssText = `position:absolute;left:${s.left - o.left - pad * 1.5}px;top:${s.top - o.top - pad}px;width:${w}px;height:${h}px;` +
+    `font:${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily};z-index:640;pointer-events:none;will-change:transform`;
+  host.appendChild(c);
+  const dx = d.left + d.width / 2 - (s.left + s.width / 2), dy = d.top + d.height / 2 - (s.top + s.height / 2), k = d.height / h;
+  const anim = c.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1 },
+    { transform: `translate(${dx * .45}px,${dy * .08}px) scale(1.18)`, opacity: 1, offset: .3, easing: "cubic-bezier(.4,0,.7,.5)" },   // along first, under what is above it
+    { transform: `translate(${dx}px,${dy}px) scale(${k * 1.1})`, opacity: 1, offset: .88 },
+    { transform: `translate(${dx}px,${dy}px) scale(${k * 1.5})`, opacity: 0 },
+  ], { duration: 820, fill: "both" });
+  tick(10);
+  return new Promise((r) => { anim.onfinish = () => { c.remove(); r(); }; });
 }
 
 export function fly(from, n = 12) {

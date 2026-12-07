@@ -6,9 +6,10 @@ export default {
   title: "Trove/Prize",
   parameters: {
     ...docs(
-      "The Treasure Trove's prize: the pot of gold in the onboarding reward's sparks (they twinkle), and the prize under it on a solid " +
-        "plaque, dark green rimmed in gold, the amount in the event's big yellow numbers. The plaque grows with a longer prize (never under " +
-        "560 wide). On You won! and on the Claim, in the same place, so it stays put when Claim! is pressed and the money flies from the pot.",
+      "The Treasure Trove's prize: the sack of money tipped in its frame, the prize under it on a solid plaque, dark green rimmed in " +
+        "gold, the amount in the event's big yellow numbers, and the sparks over them (they twinkle). The plaque grows with a longer " +
+        "prize (never under 560 wide). On You won! and on the Claim, in the same place, so it stays put when Claim! is pressed and the " +
+        "money flies from the sack.",
       "Trove/Prize",
     ),
     screen: "tp",

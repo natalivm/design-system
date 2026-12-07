@@ -18,19 +18,23 @@ rendered by the exported function the screen itself draws it with, never a copy 
   changes every bar of that feature. Place a Track at full length and a Fill resized to the progress; never recolour an instance (an
   override stops it following).
 - The event's emerald bar (the emerald, the Trove bar and the count) is one component, `Trove/Emerald bar`, shared by the Home event
-  banner, the Events August card and the Trove header (`EmeraldBar` in `app/src/ui/emerald-bar.js`).
+  banner, the Events August card, the Trove header and the event's popups (`EmeraldBar` in `app/src/ui/emerald-bar.js`).
 - A part on more than one screen is one component, an instance everywhere, edited once: the event's title and timer are `Trove/Title`
-  on the same three (`TroveTitle` in `app/src/ui/trove-title.js`). A property of the shared part stays on it (the banner's `Time` is
-  on its `Trove/Title`), not copied onto the big component.
+  on the banner, the card and the header (`TroveTitle` in `app/src/ui/trove-title.js`); the share block is `Trove/Share block` on the
+  Trove page, Keep Going! and You won! (`ShareBlock` in `app/src/screens/trove.js`), moved to fit each, never redrawn. A property of
+  the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big component.
 
 ## Figma: screens and states
 
 - Screens are built only from instances of the components.
-- A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left
-  offset as left padding), the tab bar absolute at the bottom. Switching a variant or hiding a section then moves everything under it,
-  as the app's scroll does (the Home screen frames: hiding Convert sooner pulls the rest up).
-- A full-length frame reuses its screen: the page is one component and both frames are instances of it (`Trove/Page`: "Treasure Trove
-  screen" at the phone's height, "Treasure Trove - full length" hugging the page), so a position is edited once and both follow. Where
+- **Don't put auto layout on everything**, only where it is needed. The Home screen needs it: it is a vertical auto layout, each
+  section in a full-width row frame (its gap above as top padding, its left offset as left padding), the tab bar absolute at the
+  bottom, so hiding a section moves everything under it, as the app's scroll does (hiding Convert sooner pulls the rest up). Popups
+  don't use it, nor does anything whose parts stay where they are: place them where the design has them. Never add auto layout by
+  default, or wrap a layer in a frame just to give it one.
+- A full-length frame reuses its screen: the page is one component and both frames are instances of it ("Home screen - full length"
+  is the `Home/Page` that the Home screens show, hugging its height), so a position is edited once and both follow; every frame that
+  shows a page is an instance of it (the Treasure Trove flow's page frames are `Trove/Page`, its `Share` row on once qualified). Where
   a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in
   `Home/Screen`, `HomePage()` in `Home()`); every frame that shows that screen (the Home screens, the Referral's Home frames, the Home
   under the Cash Roulette) is an instance of it, never a copy of its parts.

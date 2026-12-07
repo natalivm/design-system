@@ -10,7 +10,7 @@ export default {
     ...docs(
       "A player in the week's ranking. Gold, Silver and Bronze are the top three, each with its crown (its place is on the picture, so " +
         "Rank is not drawn); Plain is everyone else, the rank on a star; You is your own row, a little bigger, green, the rank on the blue " +
-        "badge. On the screen your row is also pinned over the tabs while it is out of sight. Medal off: the Treasure Trove's winners, the " +
+        "badge, which grows with a long rank (30 each side of it). On the screen your row is also pinned over the tabs while it is out of sight. Medal off: the Treasure Trove's winners, the " +
         "prize as the Score.",
       "Leaderboard/Row",
     ),
@@ -33,4 +33,5 @@ export const Silver = { args: { kind: "Silver", rank: "2" } };
 export const Bronze = { args: { kind: "Bronze", rank: "3" } };
 export const Plain = {};
 export const You = { args: { kind: "You", rank: "20", name: "YOU" } };
+export const YouLongRank = { name: "You (a long rank)", args: { kind: "You", rank: "1890", name: "YOU", score: "$0.56", medal: false } };
 export const Winner = { name: "Winner (Medal off)", args: { kind: "Gold", rank: "1", score: "$100.00", medal: false } };

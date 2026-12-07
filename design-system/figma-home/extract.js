@@ -2,8 +2,8 @@
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components", "Events, Treasure Trove, Tasks and Money Safe components" and
-   "Treasure Trove flow components" (Trove/Share, Trove/Qualification, Trove/Popup card, Trove/Popup art, Trove/Popup, Trove/Claim,
-   Trove/Prize)
+   "Treasure Trove flow components" (Trove/Page, Trove/Info, Trove/Share block, Trove/Qualification, Trove/Popup card, Trove/Popup,
+   Trove/Bell, Trove/Prize, Trove/Claim)
    on the page PAGE, "Onboarding components" on the page "Home - Onboarding", "Roulette components" on the page "Home - Roulette" and
    "Referral components" on the page "Engage · Referral flow" (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
@@ -12,7 +12,7 @@
    Home's scrolling page, and Home/Screen, the top strip, that page and the tab bar) is read as its rows' instances only, each with its
    props and where it sits: what is inside them is read with their own components. The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '32128:5367', '31830:5441', '31950:617', '31445:911'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '32188:10306', '31830:5441', '31950:617', '31445:911'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);
