@@ -70,7 +70,7 @@ const Hills = () => html`<svg class="f tt-hills" style="--x:0;--y:0;--w:1080;--h
     banner's 1080 x 550, the event's title (Trove/Title: timer, the clock and the time left, off on Previous rewards; time, words or a
     countdown; ends, the time left in words, for a screen reader), the hills and their leaves, and "Emeralds Earned" with the event's
     emerald bar (count, and done, how much of the bar is full) */
-export function Header({ time = "04:15:25", ends = "", timer = true, count = "1000 /  2000", done }) {
+export function Header({ time = "04:15:25", ends = "", timer = true, count = "0 /  2000", done = 0 }) {
   return html`<div class="tt-head">
     <div class="f tt-art" style="--x:0;--y:0;--w:1080;--h:550">
       <img class="f" style="--x:-79;--y:-47;--w:1183;--h:606" src="assets/home/banner-bg.webp" alt="" />

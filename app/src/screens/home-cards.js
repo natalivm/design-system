@@ -2,12 +2,15 @@
    the Streak and Double your coins, Watch & Earn, the three tiles, the ad, Keep Playing, Browse New Games and the offer wall (the 2x coins
    card between them is Onboarding/Boost card, in screens/onboarding-ui.js). The numbers are Figma pixels, placed with --x --y --w --h and --fs (see
    home.css); the pictures are in assets/home/, exported from the design. Each part takes what it does when it is pressed. */
-import { html, useRef } from "../../vendor/htm-preact.js";
+import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
 import { press, useEntered, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { ClockIcon } from "../ui/screen-head.js";
-import { Countdown, useRemaining, words } from "../core/clock.js";
+import { Countdown, useRemaining, words, hms } from "../core/clock.js";
+import { HOUR } from "../core/home.js";
+import { flyLabel } from "../ui/fly.js";
+import { reducedMotion } from "../core/platform.js";
 import { trove, barOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
 import { Starburst, VideoIcon } from "../ui/onboarding-parts.js";
@@ -19,8 +22,9 @@ const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";"); 
 /* ---------- the top: coins, the time to the next conversion and Cash out (Figma "Home/Top strip") ----------
    `still` is a copy that only shows the numbers (the Referral's "cash lands" screen draws one over its dim): nothing to press and nothing for
    the onboarding to point at. `mark` names its cash tile for the coins that fly to it (data-rf). */
-// zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2)
-export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
+// zero: nothing to cash out, the button is grey (Figma "Home - Cash out", C2); boosted: the boosts that have landed (core/home.js), each
+// new one played on the time (ConvertTime)
+export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0 }) {
   const Cash = still ? "div" : "button";
   return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
     <div class="hm-strip">
@@ -30,7 +34,7 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
       </${Fragment}>`}
       <img class="f" data-fly=${still ? null : "balance"} style="--x:50;--y:43.7;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
       <p class="t" style="--x:118;--y:50;--fs:52">${coins}</p>
-      <p class="t hm-convert-line" style="--x:56;--y:122;--fs:36">Converts to cash in <span class="tick"><${Countdown} id="convert" /></span></p>
+      <p class="t hm-convert-line" style="--x:56;--y:122;--fs:36">Converts to cash in <${ConvertTime} boosted=${boosted} /></p>
       <${Cash} class=${"hm-btn hm-cash" + (zero ? " zero" : "")} data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
         <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
         <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
@@ -39,12 +43,47 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero }) {
   </header>`;
 }
 
+/* the time to the next conversion, in "Converts to cash in". A boost landing (boosted goes up) is played on it, so the change is seen:
+   "-1h" lifts off Convert sooner's button and lands on the time (flyLabel, ui/fly.js), which then flashes in Convert sooner's blues (.hit,
+   home.css) while it runs the hour down to the new time. Until the -1h lands the time still shows the hour (the clock has moved already).
+   With reduced motion: no flight and no running down, only the flash. */
+const RUN_MS = 900, HIT_MS = 1500;
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+function ConvertTime({ boosted = 0 }) {
+  const left = useRemaining("convert");
+  const seen = useRef(boosted), el = useRef(null);
+  const [hit, setHit] = useState(null);   // "fly" while the -1h is on its way, then the moment it landed, then null once the flash is over
+  const [, draw] = useState(0);
+  useEffect(() => {
+    if (boosted === seen.current) return;
+    seen.current = boosted;
+    let live = true, raf = 0, done = 0;
+    setHit("fly");
+    flyLabel(".layer.on .hm-sooner-btn > span", el.current, "-1h", "hm-fly-chip").then(() => {
+      if (!live) return;
+      const t0 = performance.now(), still = reducedMotion();
+      setHit(still ? t0 - RUN_MS : t0);
+      const step = () => { if (!live || performance.now() - t0 >= RUN_MS) return; draw((n) => n + 1); raf = requestAnimationFrame(step); };
+      if (!still) raf = requestAnimationFrame(step);
+      done = setTimeout(() => live && setHit(null), HIT_MS);
+    });
+    return () => { live = false; cancelAnimationFrame(raf); clearTimeout(done); };
+  }, [boosted]);
+  const flying = boosted !== seen.current || hit === "fly";
+  const p = typeof hit === "number" ? Math.min(1, (performance.now() - hit) / RUN_MS) : 1;
+  const shown = flying ? left + HOUR : left + Math.round(HOUR * (1 - easeOut(p)));
+  return html`<span class=${"tick hm-convert-time" + (typeof hit === "number" ? " hit" : "")} ref=${el}>${hms(shown)}</span>`;
+}
+
 /* ---------- Convert sooner (Figma "Home/Convert sooner") ----------
-   Over the event banner while boosts are left: -1h plays a rewarded video and takes an hour off "Converts to cash in" (core/home.js). */
-export function ConvertSooner({ boosts, busy, onBoost }) {
-  return html`<div class="hm-sec hm-sooner">
-    <p class="t hm-sooner-line" style="--x:35;--y:24;--fs:36">Convert sooner <b>${boosts} Boost</b> left</p>
-    <button class="hm-btn f hm-sooner-btn" style="--x:714;--y:13;--w:293;--h:69" disabled=${busy} aria-label="Convert an hour sooner: watch a video" onClick=${press(onBoost)}>
+   Over the event banner while boosts are left: -1h plays a rewarded video and takes an hour off "Converts to cash in" (core/home.js).
+   When one is spent the count pops (.pop); fold: the last one is spent, and the strip folds away once its hour has landed on the time (the
+   Home keeps it for that moment: HomePage in home.js). */
+export function ConvertSooner({ boosts, busy, onBoost, fold = false }) {
+  const first = useRef(boosts);
+  return html`<div class=${"hm-sec hm-sooner" + (fold ? " fold" : "")} aria-hidden=${fold ? "true" : null}>
+    <p class="t hm-sooner-line" style="--x:35;--y:24;--fs:36">Convert sooner <b key=${boosts} class=${boosts !== first.current ? "pop" : null}>${boosts} Boost</b> left</p>
+    <button class="hm-btn f hm-sooner-btn" style="--x:714;--y:13;--w:293;--h:69" disabled=${busy || fold} aria-label="Convert an hour sooner: watch a video" onClick=${press(onBoost)}>
       <span>-1h</span><${VideoIcon} x=${0} y=${0} w=${56.1} h=${36.6} />
     </button>
   </div>`;

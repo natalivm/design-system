@@ -19,7 +19,7 @@ export default {
     timer: { name: "Timer (Trove/Title)", control: "boolean" },
     count: { name: "Count (Emerald bar)", control: "text" },
   },
-  args: { timer: true, count: "1000 /  2000" },
+  args: { timer: true, count: "0 /  2000" },
   render: ({ timer, count }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(count.trim());
     return html`<${Header} timer=${timer} count=${count} done=${m ? m[1] / m[2] : 1} />`;

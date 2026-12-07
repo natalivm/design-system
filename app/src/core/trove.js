@@ -89,10 +89,9 @@ export const prizeOf = (s) => (s.mine >= GOAL ? Math.round(shareOf(s) * 100) / 1
 export function cents(v) { const t = Math.max(0, v).toFixed(8), i = t.indexOf("."); return ["$" + t.slice(0, i + 3), t.slice(i + 3)]; }
 /** the count on the emerald bar: "1250 /  2000" (Figma's two spaces), the emeralds alone once qualified */
 export const countOf = (mine) => (mine >= GOAL ? String(mine) : `${mine} /  ${GOAL}`);
-/** the emerald bar of the Home event banner and the Events August card: the player's emeralds while the event is live for them, the
-    design's 1000 / 2000 when it is not (a first-time player, the Storybook). said: the count in words, for a screen reader */
+/** the emerald bar of the Home event banner and the Events August card: the player's emeralds, from 0 / 2000 (as the event starts, and
+    where it is not live: a first-time player, the website's other flows, the Storybook). said: the count in words, for a screen reader */
 export function barOf(s = S) {
-  if (!s.on) return { count: "1000 /  2000", done: 220 / 420, said: "1000 of 2000" };
   return { count: countOf(s.mine), done: Math.min(1, s.mine / GOAL), said: s.mine >= GOAL ? `${s.mine}, qualified` : `${s.mine} of ${GOAL}` };
 }
 const resultOf = (s) => (s.mine >= GOAL ? "won" : s.notify ? "missed" : "notify");
