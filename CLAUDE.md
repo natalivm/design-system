@@ -26,9 +26,11 @@ rendered by the exported function the screen itself draws it with, never a copy 
 ## Figma: screens and states
 
 - Screens are built only from instances of the components.
-- A screen frame is a vertical **auto layout**: each section in a full-width row frame (its gap above as top padding, its left
-  offset as left padding), the tab bar absolute at the bottom. Switching a variant or hiding a section then moves everything under it,
-  as the app's scroll does (the Home screen frames: hiding Convert sooner pulls the rest up).
+- **Don't put auto layout on everything**, only where it is needed. The Home screen needs it: it is a vertical auto layout, each
+  section in a full-width row frame (its gap above as top padding, its left offset as left padding), the tab bar absolute at the
+  bottom, so hiding a section moves everything under it, as the app's scroll does (hiding Convert sooner pulls the rest up). Popups
+  don't use it, nor does anything whose parts stay where they are: place them where the design has them. Never add auto layout by
+  default, or wrap a layer in a frame just to give it one.
 - A full-length frame reuses its screen: the page is one component and both frames are instances of it (`Trove/Page`: "Treasure Trove
   screen" at the phone's height, "Treasure Trove - full length" hugging the page), so a position is edited once and both follow. Where
   a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in

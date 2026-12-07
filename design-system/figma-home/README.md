@@ -140,8 +140,10 @@ rules and the steps for a new component, and is the Storybook's Rules page):
   edited once: the event's title and timer are `Trove/Title` (the Home event banner, the Events August card with `Timer` off, the Trove
   header), as `TroveTitle()` is in the app. A property that belongs to the nested part stays on it (the banner's `Time` is on its
   `Trove/Title`), never copied onto the big component.
-- **Auto layout:** a screen frame is a vertical auto layout, each section in a full-width row frame (its gap above as top padding, its
-  left offset as left padding), the tab bar absolute at the bottom, so switching a variant or hiding a section moves everything under it.
+- **Auto layout only where it is needed, not on everything:** the Home screen needs it (a vertical auto layout, each section in a
+  full-width row frame, its gap above as top padding, its left offset as left padding, the tab bar absolute at the bottom, so hiding a
+  section such as Convert sooner moves everything under it). Popups don't use it, nor does anything whose parts stay where they are:
+  they are placed where the design has them. Auto layout is never added by default, and no layer is wrapped in a frame just to get one.
 - **A full length reuses the screen:** when a screen also has a full-length frame (the whole scroll), the page is one component
   and both frames are instances of it, the screen at the phone's height and the full length hugging the page, so a position is edited
   once and both follow (`Trove/Page`). Where a top strip and tabs stay put over the scroll, the page is what scrolls and a screen
