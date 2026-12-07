@@ -20,7 +20,7 @@ import { hms } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
-import { A, H, at, VideoIcon, Button, Dots, Coins, CashPile, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, TaskIcon } from "../ui/onboarding-parts.js";
+import { A, H, at, VideoIcon, Button, Dots, Coins, CashPile, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, NextLine, TaskIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
@@ -206,7 +206,7 @@ function BarCoach() {
     <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
     <${CoachLine} line=${FLOW.cash.coach} top=${g.y - 26} />
     <${Hand} x=${g.x + g.w * 0.42} y=${g.y + g.h - 18} />
-    <p class="t c ob-next" style=${at(0, g.H - 330, 1074, null, 42)}>${FLOW.cash.next}</p>
+    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
   </div>`;
 }
 

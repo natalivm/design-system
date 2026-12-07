@@ -1,8 +1,8 @@
 /* The onboarding's parts, drawn once and used wherever they appear (screens/onboarding-ui.js puts them together; the Storybook shows each).
    Each is a Figma component in the section "Onboarding components" (page "Home - Onboarding"), with the same properties:
-   Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount, Cash), CashPile, Pill (Show time, Time), Starburst (Kind,
+   Card, Dots (Task 1 to 3), Button (Tone, Size, Label, Video) with its VideoIcon, Coins (Amount, Icon: Coin or Cash), CashPile, Pill (Show time, Time), Starburst (Kind,
    Word), TwoX (2X COINS), NoWifi, Countdown (Seconds), CloseIcon (Figma icon_close), WaitLine (Line), and the coach's: CoachLine (Coach line:
-   Accent, Accent text, Line; and Intro line), Hand, Dim and TaskIcon (Task icon/Welcome, Domino, WaterSort). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
+   Accent, Accent text, Line; and Intro line), Hand, Dim, NextLine (Figma "First cash out/Next line": Line) and TaskIcon (Task icon/Welcome, Domino, WaterSort). They are in the Home's own system (home.css): Figma pixels times --u, placed with at() on .f and .t, the type scale,
    and the colours of the shared palette (--p-..., as in Figma). Their styles are in app/onboarding.css. */
 import { html } from "../../vendor/htm-preact.js";
 import { FLOW } from "../core/onboarding-flow.js";
@@ -41,6 +41,10 @@ export const Dots = ({ x, y, done, big }) => html`<span class=${"f ob-dots" + (b
 
 /** coins, one format everywhere (Figma Onboarding/Coins): the number, then the Home's coin, 24 apart. Cash (the cash version of the
     onboarding, core/first-cash.js): n is an amount ($0.30) and the bills are where the coin was */
+/** the line at the foot of the cash coach on the bar (Figma "First cash out/Next line": Line), white, Jakarta/Bold/42: Tap to go NEXT >.
+    y: where it sits on the Home (its top), in Figma pixels */
+export const NextLine = ({ y, line }) => html`<p class="t c ob-next" style=${at(0, y, 1074, null, 42)}>${line}</p>`;
+
 export const Coins = ({ x, y, n, flyId, cash = false }) => html`<span class=${"f ob-coins" + (cash ? " cash" : "")} style=${at(x, y)}>
   <span class="ob-num">${n}</span><img src=${H(cash ? "cash.webp" : "top-coin.png")} alt="" data-fly=${flyId} />
 </span>`;

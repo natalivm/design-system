@@ -44,11 +44,17 @@ export function useFirstCash() {
 
 /* ---------- the components, as Figma would name them ---------- */
 
-/** the bell (Figma "First cash out/Bell"): on the card, the ask and the phone's ask */
-export const Bell = ({ x, y, w = 84 }) => html`<svg class="f fc-bell" style=${at(x, y, w, w)} viewBox="0 0 24 24" aria-hidden="true">
+/** the bell (Figma "First cash out/Bell"): Look Gold on the card and the ask, Look Phone (look="phone") on the phone's ask */
+export const Bell = ({ x, y, w = 84, look = "gold" }) => html`<svg class=${"f fc-bell" + (look === "phone" ? " phone" : "")} style=${at(x, y, w, w)} viewBox="0 0 24 24" aria-hidden="true">
   <path class="body" d="M12 2.2a1.6 1.6 0 0 1 1.6 1.6v.5a6.4 6.4 0 0 1 4.9 6.2v3.7l1.8 2.7a.9.9 0 0 1-.75 1.4H4.45a.9.9 0 0 1-.75-1.4l1.8-2.7v-3.7a6.4 6.4 0 0 1 4.9-6.2v-.5A1.6 1.6 0 0 1 12 2.2z" />
   <path class="clap" d="M9.4 19.4h5.2a2.6 2.6 0 0 1-5.2 0z" />
 </svg>`;
+
+/** what a notifications ask pays (Figma "First cash out/Reward chip"): Size Card on the Turn on alerts card, Size Big (big) on Earn More
+    With Notifications and Attention!; amount: the words, "+$0.50" */
+export const RewardChip = ({ x, y, amount, big = false, fc }) => big
+  ? html`<span class="f fc-chip big" style=${at(x, y, 300, 110)} data-fc=${fc}><span class="t c" style=${at(0, 21, 300, null, 52)}>${amount}</span></span>`
+  : html`<span class="f fc-chip" style=${at(x, y, 214, 80)} data-fc=${fc}><span class="t c" style=${at(0, 15, 214, null, 42)}>${amount}</span></span>`;
 
 /** two sparkles by the $10 (they twinkle) */
 const Sparkles = () => html`<span class="fc-sparks" aria-hidden="true">
@@ -89,7 +95,7 @@ export function AlertsCard({ amount = "+$0.50", onOpen }) {
   return html`<button class="hm-btn hm-sec fc-alerts" data-fc="alerts" aria-label=${`${CASH.alerts.card}: ${amount}`} onClick=${press(onOpen)}>
     <${Bell} x=${34} y=${22} w=${84} />
     <span class="t fc-alerts-word" style=${at(142, 34, null, null, 48)}>${CASH.alerts.card}</span>
-    <span class="f fc-chip" style=${at(782, 24, 214, 80)}><span class="t c" style=${at(0, 15, 214, null, 42)}>${amount}</span></span>
+    <${RewardChip} x=${782} y=${24} amount=${amount} />
     <i class="f fc-dot" style=${at(1004, -12, 40, 40)}></i>
   </button>`;
 }
@@ -105,7 +111,7 @@ export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurn
       <button class="f ob-x fc-x" style=${at(925, 435, 62, 62)} aria-label=${W.close} disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>
       <h2 class="t c fc-pop-title" style=${at(157, 560, 760, null, 72)}>${W.title}</h2>
       <${Bell} x=${477} y=${775} w=${120} />
-      <span class="f fc-chip big" style=${at(387, 915, 300, 110)} data-fc="notify"><span class="t c" style=${at(0, 21, 300, null, 52)}>+${amount}</span></span>
+      <${RewardChip} big x=${387} y=${915} amount=${"+" + amount} fc="notify" />
       <p class="t c fc-note" style=${at(139, 1060, 796, null, 36)}>${W.note}</p>
       <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " hint")} style=${at(129, 1210, 817, 160)} disabled=${off} onClick=${press(onTurnOn)}>
         <span class="lbl">${fill(W.action, { cash: amount })}</span>
@@ -121,7 +127,7 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
   return html`<div class=${"ob-pop fc-pop sys" + (on && live ? " on" : "")} role="alertdialog" aria-modal="true" aria-label=${W.title}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:760`}>
       <span class="f fc-sys" style=${at(119, 0, 836, 760)} data-fc="system"></span>
-      <${Bell} x=${497} y=${56} w=${80} />
+      <${Bell} x=${497} y=${56} w=${80} look="phone" />
       <p class="t c fc-sys-title" style=${at(179, 170, 716, null, 48)}>${W.title}</p>
       <button class="f fc-sys-btn fc-allow" style=${at(179, 420, 716, 130)} disabled=${off} onClick=${press(onAllow)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.allow}</span></button>
       <button class="f fc-sys-btn" style=${at(179, 575, 716, 130)} disabled=${off} onClick=${press(onDeny)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.deny}</span></button>
@@ -139,7 +145,7 @@ export function Attention({ amount = "$0.50", live = true, off = false, onSettin
       <button class="f ob-x fc-x" style=${at(925, 35, 62, 62)} aria-label=${CASH.alerts.close} disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>
       <h2 class="t c fc-warn" style=${at(59, 70, 956, null, 100)}>${W.title}</h2>
       <p class="t c fc-text" style=${at(139, 260, 796, null, 42)}>${W.text}</p>
-      <span class="f fc-chip big" style=${at(387, 520, 300, 110)}><span class="t c" style=${at(0, 21, 300, null, 52)}>+${amount}</span></span>
+      <${RewardChip} big x=${387} y=${520} amount=${"+" + amount} />
       <button class=${"f ob-btn pop-btn go fc-settings" + (off ? "" : " hint")} style=${at(129, 740, 817, 160)} disabled=${off} onClick=${press(onSettings)}>
         <span class="lbl">${W.action}</span>
       </button>

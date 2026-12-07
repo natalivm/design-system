@@ -53,8 +53,8 @@
 /* the phone's own ask: its look, not ours (a light card, the bell in blue, two wide buttons) */
 .fc-sys { border-radius: calc(56 * var(--u)); background: var(--p-blue-50); }
 .fc-pop .fc-sys-title { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
-.fc-pop.sys .fc-bell .body, .fc-pop.sys .fc-bell .clap { fill: var(--p-blue-650); }
-.fc-pop.sys .fc-bell { filter: none; }
+.fc-bell.phone .body, .fc-bell.phone .clap { fill: var(--p-blue-650); }
+.fc-bell.phone { filter: none; }
 .fc-sys-btn { padding: 0; border: 0; border-radius: 999px; background: var(--p-blue-150); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fc-pop .fc-sys-btn .t { color: var(--p-navy-350); }
 .fc-sys-btn:active { filter: brightness(.95); }

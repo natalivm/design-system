@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette", the Profile and the Help on "Home - Help") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette", the Profile and the Help on "Home - Help", the first cash out on "Home - First cash out") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
