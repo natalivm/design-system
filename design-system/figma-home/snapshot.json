@@ -133,7 +133,7 @@
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [276, 275, 45, 45]},
         {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [281.6, 280.6, 33.8, 33.8]},
         {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [331, 275, 157, 45]},
-        {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [621, 330, 313, 32]},
+        {"k": "shape", "name": "Box shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [594, 330, 313, 32]},
         {"k": "instance", "name": "Emerald bar", "main": "Trove/Emerald bar", "props": {"Fill": false, "Count": "0 /  2000"}, "box": [487, 355, 486, 109]},
         {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [553, 379.8, 420, 59.5]},
         {"k": "text", "name": "Count", "chars": "0 /  2000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [640.4, 381, 271, 53]},

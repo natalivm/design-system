@@ -111,8 +111,8 @@ export function Banner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer 
     <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${A("banner-bg.webp")} alt="" />
     <${TroveTitle} x=${93} y=${69} timer=${timer ?? !over} time=${html`<${Countdown} id="banner" />`} />
     ${over && html`<${Qualification} status="ended" x=${78} y=${343} />`}
-    <span class="f hm-box-shadow" style="--x:621;--y:330;--w:313;--h:32"></span>
-    <span class="f box-hop" style="--x:640;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
+    <span class="f hm-box-shadow" style="--x:594;--y:330;--w:313;--h:32"></span>
+    <span class="f box-hop" style="--x:613;--y:104;--w:271;--h:246"><img src=${A("banner-box.webp")} alt="" /></span>
     ${(withBar ?? !over) && html`
       <${EmeraldBar} x=${487} y=${355} count=${bar.count} done=${bar.done} />
       <span class="t hm-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>`}
