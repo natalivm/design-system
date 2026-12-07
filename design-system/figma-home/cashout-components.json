@@ -18,7 +18,11 @@
     "CashoutSheet / State=Earned": { "id": "31324:2649", "size": [1080, 1320], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
     "CashoutSheet / State=Pending": { "id": "31324:2679", "size": [1080, 1135], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
     "CashoutSheet / State=Empty": { "id": "31324:2694", "size": [1080, 1210], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
+    "CashoutSheet / State=Locked": { "id": "32328:2054", "size": [1080, 1397], "props": { "Limit message": false }, "code": "CashoutSheet() with state locked (under the first cash out's minimum, the cash onboarding's player) in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.first; the lock message is InlineMessage Tone=Info, Icon = Icon/Lock; .co-sheet in app/cashout.css" },
     "CashoutSheet / State=Success": { "id": "31324:2710", "size": [1080, 826], "props": { "Limit message": false }, "code": "CashoutSheet() in a SheetFrame() in app/src/screens/cashout-ui.js, its words FLOW.sheets; .co-sheet in app/cashout.css" },
-    "HistorySheet": { "id": "31630:830", "size": [1080, 1077], "props": {}, "code": "HistorySheet() in a SheetFrame() in app/src/screens/cashout-ui.js; .co-sheet, .co-hh, .co-list in app/cashout.css" }
+    "HistorySheet": { "id": "31630:830", "size": [1080, 1077], "props": {}, "code": "HistorySheet() in a SheetFrame() in app/src/screens/cashout-ui.js; .co-sheet, .co-hh, .co-list in app/cashout.css" },
+    "InlineMessage / Tone=Danger": { "id": "31324:2516", "size": [992, 172], "props": { "Icon": "32328:2005" }, "code": "InlineMessage() in app/src/screens/cashout-ui.js (tone danger: the Limit message, its icon ALERT); .co-msg, .co-msg-danger in app/cashout.css" },
+    "InlineMessage / Tone=Info": { "id": "31324:2522", "size": [992, 121], "props": { "Icon": "32328:2000" }, "code": "InlineMessage() in app/src/screens/cashout-ui.js (tone info; icon lock on the Locked sheet: LOCK, Icon = Icon/Lock); .co-msg, .co-msg-info in app/cashout.css" },
+    "Icon/Lock": { "id": "32328:2010", "size": [55, 55], "props": {}, "code": "LOCK in app/src/screens/cashout-ui.js (InlineMessage's icon lock), stroked in the ink" }
   }
 }
