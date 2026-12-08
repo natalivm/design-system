@@ -7,8 +7,8 @@ import { HP, nav } from "./hp.js";
 export default {
   title: "Help/Answer",
   parameters: {
-    ...docs("An answer page, from instances: Help/Answer head, the lists (Help/Step), the notes (Help/Note), Help/Feedback, and the chat " +
-      "button over it. One page draws every answer: core/help.js has what each says.",
+    ...docs("An answer page, from instances: Help/Answer head, staying put, and under it, scrolling, the lists (Help/Step), the notes " +
+      "(Help/Note) and Help/Feedback, with the chat button over it. One page draws every answer: core/help.js has what each says.",
       ["Help/Answer head", "Help/Step", "Help/Note", "Help/Feedback"]),
     ...HP, frame: "screen", ratio: 2337 / 1080,
   },

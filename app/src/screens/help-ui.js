@@ -8,7 +8,10 @@
    not help; YES thanks the player. A search with no result offers to ask Besty, with the words typed already in the box. In the chat a
    question Besty finds is a card that opens its answer. Back always goes where the player came from (core/nav.js: a path is a stack).
 
-   The chat button (Figma "Help/Chat widget") is on All questions, on the answers, and on the Help home once Chat now has scrolled out of
+   Each screen's head stays put and only what is under it scrolls, as in the chat: the Profile's head, the Help home's hero, All
+   questions' back and search box, an answer's head.
+
+   The chat button (Figma "Help/Chat widget") is on All questions and on the answers; the Help home has Chat now in its hero, always in
    sight. The design has two options: Option 1 (fixed, bottom right) is what the app does; Option 2 (the player drags it, and it keeps to
    the nearer side) is in the debug menu ("Chat button"). */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
@@ -68,8 +71,8 @@ export const Day = ({ day = "TODAY" }) => html`<p class="hp-day"><span>${day}</s
 
 /** the green button (Figma "Help/Chat button", Size = Big (Chat now, in the hero) | Small (Ask Besty, Chat with Besty, See all
     questions)): Text, and the chat bubble after it (Icon) */
-export const ChatButton = ({ size = "Big", text = "Chat now", icon: withIcon = true, at, onOpen = noop }) => html`<button
-  class=${"hm-btn hp-go" + (size === "Small" ? " small" : "")} ref=${at} onClick=${press(onOpen)}>${text}${withIcon && html` ${icon("chat")}`}</button>`;
+export const ChatButton = ({ size = "Big", text = "Chat now", icon: withIcon = true, onOpen = noop }) => html`<button
+  class=${"hm-btn hp-go" + (size === "Small" ? " small" : "")} onClick=${press(onOpen)}>${text}${withIcon && html` ${icon("chat")}`}</button>`;
 
 /** a question Besty found, in its bubble (Figma "Help/Found card"): the question's picture (Icon), its words (Question), the chevron */
 export const FoundCard = ({ icon: ic = "coins", text = "Lots of coins, small payout?", onOpen = noop }) => html`<button class="hm-btn hp-link" onClick=${press(onOpen)}>
@@ -89,7 +92,7 @@ export const QuestionCard = ({ icon: ic = "coins", text = "Lots of coins, small 
 
 /** the round chat button over the lists (Figma "Help/Chat widget"): Option 1 stays at the bottom right; Option 2 (drag) is moved with a
     finger and settles on the nearer side, where it stays (core/help.js keeps the spot). A tap opens the chat. */
-export function ChatWidget({ mode = "fixed", spot = { side: "right", y: 1 }, show = true, onOpen = noop, onPlace = noop }) {
+export function ChatWidget({ mode = "fixed", spot = { side: "right", y: 1 }, onOpen = noop, onPlace = noop }) {
   const el = useRef(null), drag = useRef(null), dragged = useRef(false);
   const [live, setLive] = useState(null);   // where the finger has it, while it is moved: { x, y } in px within the screen
   const down = (e) => {
@@ -119,8 +122,8 @@ export function ChatWidget({ mode = "fixed", spot = { side: "right", y: 1 }, sho
   };
   const click = () => { if (dragged.current) { dragged.current = false; return; } onOpen(); };
   const style = live ? `left:${live.x}px;top:${live.y}px;right:auto;bottom:auto;transition:none` : `--wy:${spot.y}`;
-  return html`<button ref=${el} class=${"hm-btn hp-widget " + mode + (mode === "drag" ? " " + spot.side : "") + (show ? "" : " off")} style=${style}
-    aria-label="Chat with Besty" aria-hidden=${show ? null : "true"} tabindex=${show ? 0 : -1}
+  return html`<button ref=${el} class=${"hm-btn hp-widget " + mode + (mode === "drag" ? " " + spot.side : "")} style=${style}
+    aria-label="Chat with Besty"
     onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${() => { drag.current = null; setLive(null); }} onClick=${press(click)}>
     ${icon("chat")}
   </button>`;
@@ -161,7 +164,7 @@ export const ProfileRow = ({ title = "Language", sub = "Choose your preferred la
   <button class=${"hm-btn hp-row" + (divider ? " line" : "")} onClick=${press(onOpen)}><span><b>${title}</b><span>${sub}</span></span>${icon("chevron")}</button>
 </li>`;
 
-/** the bottom of the Profile (Figma "Help/Profile foot", Medium 28 grey/500): the User ID (Besty gives it to the support team) and the version */
+/** the bottom of the Profile (Figma "Help/Profile foot", Medium 36 grey/500): the User ID (Besty gives it to the support team) and the version */
 export const ProfileFoot = ({ id = USER_ID, version = APP_VERSION }) => html`<p class="hp-foot">User ID: ${id}<br />${version}</p>`;
 
 const SETTINGS = (nav) => [
@@ -178,11 +181,11 @@ const SETTINGS = (nav) => [
   ]],
 ];
 
-/** the Profile page (Figma "Help/Profile page"), the part that scrolls; invite: the Referral's banner, or nothing (the Profile passes
-    InviteBanner, there while a friend flow is on, as on the Home) */
-export function ProfilePage({ nav, amount = "$0.15", invite = null }) {
+/** the Profile page (Figma "Help/Profile page"), at its whole length; invite: the Referral's banner, or nothing (the Profile passes
+    InviteBanner, there while a friend flow is on, as on the Home); head: off for the part that scrolls, under the head that stays */
+export function ProfilePage({ nav, amount = "$0.15", invite = null, head = true }) {
   return html`
-    <${ProfileHead} />
+    ${head && html`<${ProfileHead} />`}
     <div class="hp-pbody">
       <${MoneyCard} amount=${amount} />
       ${invite}
@@ -194,24 +197,28 @@ export function ProfilePage({ nav, amount = "$0.15", invite = null }) {
     </div>`;
 }
 
-/** the Profile tab (Figma "Help/Profile screen"): the page scrolling under the tabs (Tab bar, Current=Profile) */
+/** the Profile tab (Figma "Help/Profile screen"): the head staying put, the rest of the page scrolling under it, over the tabs (Tab bar,
+    Current=Profile) */
 export function Profile({ nav }) {
   useStore(cashout);
   const co = cashout.state, scroller = useRef(null);
   // what the player has earned: what is in the wallet now and what was just cashed out (core/cashout.js)
   const earned = (co.balance || 0) + (co.paid || 0);
   return html`<section class="screen hp fig">
-    <div class="hp-scroll" ref=${scroller}><${ProfilePage} nav=${nav} amount=${fmt.cash(earned)} invite=${html`<${InviteBanner} nav=${nav} />`} /></div>
+    <${ProfileHead} />
+    <div class="hp-scroll" ref=${scroller}><${ProfilePage} head=${false} nav=${nav} amount=${fmt.cash(earned)} invite=${html`<${InviteBanner} nav=${nav} />`} /></div>
     <${TabBar} nav=${nav} on="profile" onTop=${() => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" })} />
   </section>`;
 }
 
 /* ---------- the Help home ---------- */
 
-/** the top of the Help home (Figma "Help/Hero"): the picture, the thinking fox and its question bubble, Ask Besty, the pill (Status:
+/** the top of the Help home (Figma "Help/Hero"): the picture with its shade (darker under the words, so they read on it), the thinking fox
+    and its question bubble, Ask Besty, the pill (Status:
     Available 24/7, or You're offline with its dot grey, Offline) and Chat now */
-export const HelpHero = ({ online = true, status = online ? "Available 24/7" : "You're offline", at, onBack = noop, onChat = noop }) => html`<header class="hp-hero">
+export const HelpHero = ({ online = true, status = online ? "Available 24/7" : "You're offline", onBack = noop, onChat = noop }) => html`<header class="hp-hero">
   <img class="f" style="--x:0;--y:0;--w:1080;--h:781" src=${A("hero-bg.webp")} alt="" />
+  <i class="f hp-shade" style="--x:0;--y:0;--w:1080;--h:781" aria-hidden="true"></i>
   <${HelpBack} glass onBack=${onBack} />
   <img class="f" style="--x:46;--y:110;--w:430;--h:471" src=${A("fox-think.webp")} alt="" />
   <span class="f hp-ask" style="--x:364;--y:125;--w:96;--h:96" aria-hidden="true">${icon("bubble")}<b>?</b></span>
@@ -219,29 +226,21 @@ export const HelpHero = ({ online = true, status = online ? "Available 24/7" : "
   <h1 class="t c hp-hero-t" style="--x:460;--y:196;--w:574;--fs:100">ASK <em>BESTY!</em></h1>
   <p class="t c hp-hero-s" style="--x:489;--y:344;--w:516;--fs:42">Get help with coins, cash outs, rewards and more</p>
   <span class=${"f hp-pill" + (online ? "" : " off")} style="--x:564;--y:497;--w:349;--h:65"><i></i>${status}</span>
-  <${ChatButton} at=${at} onOpen=${onChat} />
+  <${ChatButton} onOpen=${onChat} />
 </header>`;
 
-/** the Help home: the hero, the popular questions, See all questions; the chat button comes once Chat now is out of sight */
+/** the Help home: the hero, staying put with Chat now in it (so no chat button here), and under it the popular questions and See all
+    questions, which scroll */
 export function HelpHome({ nav }) {
-  const root = useRef(null), go = useRef(null);
-  const ready = useEntered(root), w = useWidget();
-  const [away, setAway] = useState(false);
-  useEffect(() => {
-    if (!go.current || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { threshold: 0 });
-    io.observe(go.current);
-    return () => io.disconnect();
-  }, []);
+  const root = useRef(null);
+  const ready = useEntered(root);
   return html`<section class=${"screen hp fig" + (ready ? " go" : "")} ref=${root}>
+    <${HelpHero} online=${help.online()} onBack=${() => nav.back()} onChat=${chatOf(nav)} />
     <div class="hp-scroll">
-      <${HelpHero} online=${help.online()} at=${go} onBack=${() => nav.back()} onChat=${chatOf(nav)} />
       <${Heading} text="Popular questions" />
       <ul class="hp-list">${POPULAR.map((x, i) => html`<${QuestionCard} key=${x.id} i=${i} icon=${x.icon} text=${x.popular} onOpen=${() => nav.go("/profile/help/q/" + x.id)} />`)}</ul>
       <${MoreLink} onOpen=${() => nav.go("/profile/help/all")} />
     </div>
-    <${WidgetRoom} />
-    <${ChatWidget} ...${w} show=${away} onOpen=${chatOf(nav)} />
   </section>`;
 }
 
@@ -270,8 +269,8 @@ export const NoResults = ({ title = "No questions match “withdraw bitcoin”",
 // the All questions on screen (the latest): only it empties the search when it goes, not one sliding away under a new one
 let searching = 0;
 
-/** All questions: the search (what is typed is kept in core/help.js, and emptied when the page is left), the list (what the search
-    keeps), the chat button */
+/** All questions: back and the search box, staying put (what is typed is kept in core/help.js, and emptied when the page is left);
+    under them the list (what the search keeps), which scrolls; the chat button */
 export function AllQuestions({ nav }) {
   const root = useRef(null);
   const ready = useEntered(root), w = useWidget();
@@ -280,9 +279,9 @@ export function AllQuestions({ nav }) {
   const list = search(q);
   const ask = () => { help.open({ draft: q.trim() }); chatOf(nav)(); };
   return html`<section class=${"screen hp fig" + (ready ? " go" : "")} ref=${root}>
+    <div class="hp-top"><${HelpBack} onBack=${() => nav.back()} /></div>
+    <${SearchBar} value=${q} onInput=${(v) => help.find(v)} onClear=${() => help.find("")} />
     <div class="hp-scroll">
-      <div class="hp-top"><${HelpBack} onBack=${() => nav.back()} /></div>
-      <${SearchBar} value=${q} onInput=${(v) => help.find(v)} onClear=${() => help.find("")} />
       <${Heading} text=${q.trim() ? (list.length === 1 ? "1 question" : list.length + " questions") : "All Questions"} />
       ${list.length
         ? html`<ul class="hp-list">${list.map((x, i) => html`<${QuestionCard} key=${x.id} i=${i} icon=${x.icon} text=${x.q} onOpen=${() => nav.go("/profile/help/all/q/" + x.id)} />`)}</ul>`
@@ -330,21 +329,22 @@ export const Blocks = ({ blocks }) => blocks.map((b, k) => (b.kind === "note"
   ? html`<${Note} key=${k} title=${b.title} text=${b.text} />`
   : html`<section key=${k} class="hp-sec"><${Heading} list text=${b.title} /><ol class="hp-steps">${b.items.map((t, i) => html`<${Step} key=${i} n=${i + 1} check=${b.kind === "checks"} text=${t} divider=${i < b.items.length - 1} />`)}</ol></section>`));
 
-/** an answer page: params.id is the question (core/help.js); one that does not exist (an old link) says so and offers the list */
+/** an answer page: params.id is the question (core/help.js); its head stays put and the answer under it scrolls. One that does not
+    exist (an old link) says so and offers the list */
 export function Answer({ nav, params = {} }) {
   const root = useRef(null);
   const ready = useEntered(root), w = useWidget();
   const x = BY_ID[params.id];
   const fb = help.state.feedback[params.id];
   const chat = () => chatOf(nav)();
-  if (!x) return html`<section class="screen hp fig go" ref=${root}><div class="hp-scroll">
+  if (!x) return html`<section class="screen hp fig go" ref=${root}>
     <div class="hp-top"><${HelpBack} onBack=${() => nav.back()} /></div>
-    <${NoResults} title="This question isn't here any more" sub="Have a look at all the questions, or ask Besty." action="See all questions" icon=${false}
+    <div class="hp-scroll"><${NoResults} title="This question isn't here any more" sub="Have a look at all the questions, or ask Besty." action="See all questions" icon=${false}
       onAsk=${() => nav.replace("/profile/help/all")} />
   </div></section>`;
   return html`<section class=${"screen hp fig" + (ready ? " go" : "")} ref=${root}>
+    <${AnswerHead} icon=${x.icon} title=${x.title} sub=${x.sub} onBack=${() => nav.back()} />
     <div class="hp-scroll">
-      <${AnswerHead} icon=${x.icon} title=${x.title} sub=${x.sub} onBack=${() => nav.back()} />
       <div class="hp-abody"><${Blocks} blocks=${x.blocks} />
         <${Feedback} state=${fb === "yes" ? "Yes" : fb === "no" ? "No" : "Ask"} onYes=${() => help.feedback(x.id, "yes")}
           onNo=${() => { help.feedback(x.id, "no"); chat(); }} onChat=${chat} onUndo=${() => help.feedback(x.id, null)} />
@@ -382,12 +382,14 @@ export function Bubble({ from = "besty", lines = [{ text: "Hey! I'm Besty 🦊" 
   </div>`;
 }
 
-/** where you type (Figma "Help/Composer"): the box (Text, or "Ask Besty anything…") and send, which does nothing while the box is empty */
-export function Composer({ value = "", onInput = noop, onSend = noop, at }) {
+/** where you type (Figma "Help/Composer"): the box (Text, or "Ask Besty anything…") and send, which does nothing while the box is empty;
+    under them the room the phone's home bar needs (Home bar: 75, as the tab bar keeps it, or the bar's own height where that is more), so
+    send is not where a swipe closes the app. Off while the keyboard is up: it covers the bar */
+export function Composer({ value = "", onInput = noop, onSend = noop, at, bar = true }) {
   const can = value.trim().length > 0;
   const grow = (el) => { if (!el) return; el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; };
   useEffect(() => { grow(at && at.current); }, [value]);
-  return html`<form class="hp-comp" onSubmit=${(e) => { e.preventDefault(); if (can) onSend(); }}>
+  return html`<form class=${"hp-comp" + (bar ? " bar" : "")} onSubmit=${(e) => { e.preventDefault(); if (can) onSend(); }}>
     <textarea ref=${at} rows="1" maxlength=${MAX} enterkeyhint="send" placeholder="Ask Besty anything…" aria-label="Message Besty" value=${value}
       onInput=${(e) => onInput(e.currentTarget.value)}
       onKeyDown=${(e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (can) onSend(); } }}></textarea>
@@ -413,6 +415,7 @@ export function Chat({ nav, params = {} }) {
   useStore(help);
   const s = help.state, list = useRef(null), box = useRef(null), root = useRef(null);
   const [online, setOnline] = useState(help.online());
+  const [keys, setKeys] = useState(false);   // the keyboard is up
   useEffect(() => { help.open({ about: params.id }); }, []);
   // online and offline, as the browser says (and the debug menu's switch)
   useEffect(() => {
@@ -428,6 +431,7 @@ export function Chat({ nav, params = {} }) {
     const f = () => {
       const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
       if (root.current) root.current.style.setProperty("--kb", kb + "px");
+      setKeys(kb > 0);
       if (kb && list.current) list.current.scrollTop = list.current.scrollHeight;
     };
     vv.addEventListener("resize", f); vv.addEventListener("scroll", f);
@@ -457,7 +461,7 @@ export function Chat({ nav, params = {} }) {
       ${turns(s.log).map((t, k) => html`<${Bubble} key=${k} from=${t.from} lines=${t.lines} onLink=${open} onRetry=${retry} />`)}
       ${s.typing && html`<${Typing} />`}
     </div>
-    <${Composer} at=${box} value=${s.draft} onInput=${(v) => help.type(v)} onSend=${() => { help.send(); box.current && box.current.focus(); }} />
+    <${Composer} at=${box} bar=${!keys} value=${s.draft} onInput=${(v) => help.type(v)} onSend=${() => { help.send(); box.current && box.current.focus(); }} />
   </section>`;
 }
 
@@ -511,7 +515,7 @@ export function helpFeature(nav) {
       { label: "New conversation", run: () => help.reset() },
       { label: "Besty is typing", pick: s.typing, run: () => help.showTyping() },
       { label: "Offline", pick: s.offline, run: () => help.setOffline(!s.offline) }] });
-    debug.set("help-widget", { title: "Chat button", scope: [...HELP_ROUTES.slice(1), ...ANSWER_ROUTES], items: [
+    debug.set("help-widget", { title: "Chat button", scope: [HELP_ROUTES[2], ...ANSWER_ROUTES], items: [
       { label: "Option 1: fixed", pick: s.widget === "fixed", run: () => help.setWidget("fixed") },
       { label: "Option 2: drag it", pick: s.widget === "drag", run: () => help.setWidget("drag") }] });
     const id = idOf(), fb = id ? s.feedback[id] : undefined;
@@ -531,8 +535,7 @@ export function helpFeature(nav) {
   const STATES = {
     profile: () => to("/profile"),
     home: () => to("/profile/help"),
-    // Help home - scrolled, the chat button: as far down as the page goes. Figma's frame moves the page up 788, past its end (2425 tall
-    // in a frame of 2337): a phone of that size has 88 to scroll, so Chat now stays in sight and the button does not come
+    // Help home - scrolled: the hero stays, the questions under it as far up as they go (88 in Figma's frame of 2337)
     "home-scrolled": () => to("/profile/help", scrollEnd),
     all: () => to("/profile/help/all"),
     "all-search": () => to("/profile/help/all", () => help.find("payout")),

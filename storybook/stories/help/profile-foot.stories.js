@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Profile foot",
   parameters: {
-    ...docs("The bottom of the Profile (Jakarta Medium 28, grey/500): the User ID, which Besty gives to the support team, and the app's " +
+    ...docs("The bottom of the Profile (Jakarta Medium 36, grey/500: 13 pt on a phone): the User ID, which Besty gives to the support team, and the app's " +
       "version (the design's; the app has none of its own yet). The ID can be selected to copy it.", "Help/Profile foot"),
     ...HP,
   },

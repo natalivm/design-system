@@ -8,7 +8,7 @@ export default {
   title: "Help/Answer head",
   parameters: {
     ...docs("The top of an answer: 585 tall, blue/150 at 15 % fading to blue/50 at 74 %, Back, the question's picture (302 x 292, its shadow) and, " +
-      "centred beside it, the title (Jakarta Bold 60) and what the answer says in a line (Medium 48, blue/450).", "Help/Answer head"),
+      "centred beside it, the title (Jakarta Bold 60) and what the answer says in a line (Medium 48, blue/650: 6:1 on the light blue).", "Help/Answer head"),
     ...HP,
   },
   argTypes: {
