@@ -3,7 +3,7 @@
      - "Suggested next", when a feature has one (the referral program's story)
      - the top screen's own groups (Home: the two players to Start from; Referral: a friend joins, a week passes...), shown only while that
        screen is on top
-     - the App section, always: which build is running
+     - the App section, always: which build is running, and whether it was opened full screen (and if not, why)
 
    A screen puts its own actions in, and takes them out when it goes:
 
@@ -20,6 +20,7 @@
 import { html, useEffect } from "../../vendor/htm-preact.js";
 import { build } from "../build-info.js";
 import { Fragment } from "../ui/kit.js";
+import { installed, isIOS } from "./platform.js";
 import { createStore, useStore } from "./store.js";
 
 const groups = new Map(), store = createStore(), emit = store.emit;
@@ -41,11 +42,25 @@ export const debug = {
 
 const icon = (cls, d) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path d=${d} /></svg>`;
 
-// which build is running (the app updates itself, see core/update.js: there is nothing to press)
+// how the app was opened: from the home screen full screen, or not quite (and why), or in a browser tab. The installed app asks for full
+// screen (manifest.webmanifest); a phone that shows it standalone has an install from before that, or opened it inside the website's app
+function opened() {
+  if (window.parent !== window) return null;   // in the website's frame: its page says what it is
+  if (matchMedia("(display-mode: fullscreen)").matches) return "Opened full screen.";
+  if (!installed) return "Opened in a browser tab. Installed from here, it opens full screen.";
+  if (isIOS) return "Opened from the home screen. An iPhone keeps its status bar (see-through, over the app): this is as full screen as it gets.";
+  return "Opened from the home screen, but not full screen: this install is from before the app went full screen, or the app opened " +
+    "inside the website's app (BestPlay Flows). Remove BestPlay from the home screen (and BestPlay Flows, if it is there), then install " +
+    "it again from natalivm.github.io/design-system/app/.";
+}
+
+// which build is running (the app updates itself, see core/update.js: there is nothing to press), and how it was opened
 function AppSection() {
+  const how = opened();
   return html`<section class="dbg-sec">
     <h2>App</h2>
     <p class="note">Build ${build.id}${build.date ? " · " + build.date : ""}</p>
+    ${how && html`<p class="note">${how}</p>`}
   </section>`;
 }
 

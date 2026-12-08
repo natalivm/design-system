@@ -1222,7 +1222,7 @@
     },
     "Trove/Page": {
       "id": "32107:3300", "size": [1080, 2400],
-      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All, Mine and Share from core/trove.js totalOf, mine, partOf), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7 and 8, section \"Treasure Trove flow\") is an instance of it",
+      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All, Mine and Share from core/trove.js totalOf, mine, partOf), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7, 8, 8a and 8b, section \"Treasure Trove flow\") is an instance of it",
       "props": {"Share": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
@@ -1240,7 +1240,7 @@
     },
     "Trove/Info / Show=Bar": {
       "id": "32188:10453", "size": [1080, 170],
-      "code": "TroveInfo({show, count, done, cents, more, part, prize}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified; Result, Your share, its percent and the prize, on Previous rewards",
+      "code": "TroveInfo({show, count, done, cents, more, part, prize, trend}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified, with Trend, Trove/Trend nested and exposed (TrendArrow, outline: trend, the page's while the share counts); Result, Your share, its percent and the prize, on Previous rewards",
       "props": {"Cents": "$0.02", "More": "76338", "Part": "0.014%", "Prize": "$0.56"},
       "layers": [
         {"k": "text", "name": "Label", "chars": "Qualifying Emeralds", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [106, 62, 351, 45]},
@@ -1251,17 +1251,18 @@
     },
     "Trove/Info / Show=Share": {
       "id": "32188:10460", "size": [1080, 170],
-      "code": "TroveInfo({show, count, done, cents, more, part, prize}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified; Result, Your share, its percent and the prize, on Previous rewards",
+      "code": "TroveInfo({show, count, done, cents, more, part, prize, trend}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified, with Trend, Trove/Trend nested and exposed (TrendArrow, outline: trend, the page's while the share counts); Result, Your share, its percent and the prize, on Previous rewards",
       "props": {"Cents": "$0.02", "More": "76338", "Part": "0.014%", "Prize": "$0.56"},
       "layers": [
         {"k": "text", "name": "Label", "chars": "Grow your share", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [106, 62, 286, 45]},
+        {"k": "instance", "name": "Trend", "main": "Trend=None", "props": {"Outline": true, "Trend": "None"}, "box": [462, 52, 54, 64.8]},
         {"k": "text", "name": "Cents", "chars": "$0.02", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [537, 10, 251, 157]},
         {"k": "text", "name": "More", "chars": "76338", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [788, 52, 159, 94]}
       ]
     },
     "Trove/Info / Show=Result": {
       "id": "32188:10465", "size": [1080, 170],
-      "code": "TroveInfo({show, count, done, cents, more, part, prize}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified; Result, Your share, its percent and the prize, on Previous rewards",
+      "code": "TroveInfo({show, count, done, cents, more, part, prize, trend}) in app/src/screens/trove.js, the foot of Trove/Header (exposed as its Foot): Bar, Qualifying Emeralds and Trove/Emerald bar (EmeraldBar) while qualifying; Share, Grow your share and the share's cents and more (Amount, .tt-amt) once qualified, with Trend, Trove/Trend nested and exposed (TrendArrow, outline: trend, the page's while the share counts); Result, Your share, its percent and the prize, on Previous rewards",
       "props": {"Cents": "$0.02", "More": "76338", "Part": "0.014%", "Prize": "$0.56"},
       "layers": [
         {"k": "text", "name": "Label", "chars": "Your share", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [106, 62, 182, 45]},
@@ -1271,19 +1272,74 @@
     },
     "Trove/Share block": {
       "id": "32228:9874", "size": [853, 331],
-      "code": "ShareBlock({all, mine, share, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: the stack of emeralds app/assets/trove/gem-stack.webp on its shadow (.tt-blk-shadow, var(--p-alpha-black-50), blurred), the small emerald app/assets/trove/emerald.webp (both sparkling: Sparkles, GLINTS.stack and GLINTS.emerald), the three boxes .tt-tile (var(--p-alpha-black-25)), the labels .tt-lab (var(--p-cyan-200)) and Mine .tt-mine (var(--p-yellow-100)) in app/trove.css; the emeralds fly to its small emerald once qualified",
-      "props": {"All": "22,000,000", "Mine": "3,080", "Share": "0.014%"},
+      "code": "ShareBlock({all, mine, share, trend, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: the stack of emeralds app/assets/trove/gem-stack.webp on its shadow (.tt-blk-shadow, var(--p-alpha-black-50), blurred), the small emerald app/assets/trove/emerald.webp (both sparkling: Sparkles, GLINTS.stack and GLINTS.emerald), the boxes .tt-tile (var(--p-alpha-black-25)), the labels .tt-lab (var(--p-cyan-200)) and Mine .tt-mine (var(--p-yellow-100)) in app/trove.css; Share box is Trove/Share box, nested and exposed (ShareBox: share, trend); the emeralds fly to its small emerald once qualified",
+      "props": {"All": "22,000,000", "Mine": "3,080"},
       "layers": [
         {"k": "shape", "name": "Shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [63, 196, 256, 63]},
         {"k": "shape", "name": "All box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [368, 74, 485, 72]},
         {"k": "shape", "name": "Mine box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [368, 240, 214, 72]},
-        {"k": "shape", "name": "Share box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [639, 240, 214, 72]},
+        {"k": "instance", "name": "Share box", "main": "Trend=None", "props": {"Share": "0.014%", "Trend": "None"}, "box": [639, 240, 214, 72]},
+        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [664, 249.5, 164, 53]},
         {"k": "text", "name": "All label", "chars": "All Emeralds collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [360, 14, 381, 45]},
         {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [368, 83.5, 485, 53]},
         {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [360, 190, 237, 45]},
         {"k": "text", "name": "Mine", "chars": "3,080", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:yellow/100 #ffed26", "box": [368, 249.5, 214, 53]},
-        {"k": "text", "name": "Share label", "chars": "Your share", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [655, 190, 178, 45]},
-        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [639, 249.5, 214, 53]}
+        {"k": "text", "name": "Share label", "chars": "Your share", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [655, 190, 178, 45]}
+      ]
+    },
+    "Trove/Trend / Trend=None": {
+      "id": "32346:10350", "size": [54, 64.8],
+      "code": "TrendArrow({trend, outline, inline, x, y, w}) in app/src/screens/trove.js: which way the share has gone while it counts on the page (Trove(): useTrend, trend \"up\", \"down\" or null for None), .tt-trend.up var(--p-green-100), .tt-trend.down var(--p-pink-500) in app/trove.css; Outline (outline) .tt-trend.outline, var(--p-navy-600); popping in and fading with the count (.tt.trend, --trend-ms). In Trove/Info (Show = Share, beside the share) and Trove/Share box (inline, before the number)",
+      "props": {"Outline": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 54, 64.8]}
+      ]
+    },
+    "Trove/Trend / Trend=Up": {
+      "id": "32346:10351", "size": [54, 64.8],
+      "code": "TrendArrow({trend, outline, inline, x, y, w}) in app/src/screens/trove.js: which way the share has gone while it counts on the page (Trove(): useTrend, trend \"up\", \"down\" or null for None), .tt-trend.up var(--p-green-100), .tt-trend.down var(--p-pink-500) in app/trove.css; Outline (outline) .tt-trend.outline, var(--p-navy-600); popping in and fading with the count (.tt.trend, --trend-ms). In Trove/Info (Show = Share, beside the share) and Trove/Share box (inline, before the number)",
+      "props": {"Outline": false},
+      "layers": [
+        {"k": "shape", "name": "Arrow", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 54, 64.8]}
+      ]
+    },
+    "Trove/Trend / Trend=Down": {
+      "id": "32346:10354", "size": [54, 64.8],
+      "code": "TrendArrow({trend, outline, inline, x, y, w}) in app/src/screens/trove.js: which way the share has gone while it counts on the page (Trove(): useTrend, trend \"up\", \"down\" or null for None), .tt-trend.up var(--p-green-100), .tt-trend.down var(--p-pink-500) in app/trove.css; Outline (outline) .tt-trend.outline, var(--p-navy-600); popping in and fading with the count (.tt.trend, --trend-ms). In Trove/Info (Show = Share, beside the share) and Trove/Share box (inline, before the number)",
+      "props": {"Outline": false},
+      "layers": [
+        {"k": "shape", "name": "Arrow", "fill": "var:pink/500 #e7128e", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 54, 64.8]}
+      ]
+    },
+    "Trove/Share box / Trend=None": {
+      "id": "32346:10358", "size": [214, 72],
+      "code": "ShareBox({share, trend, x, y}) in app/src/screens/trove.js, Your share in Trove/Share block (ShareBlock): the box .tt-tile (var(--p-alpha-black-25)), the share Bold 42 (.tt-sbox .t) and, with a trend, Trove/Trend before it in the line (TrendArrow inline, .tt-trend.in) and the ring .tt-ring (5 inside: .tt-ring.up var(--p-green-100), .tt-ring.down var(--p-pink-500)) in app/trove.css",
+      "props": {"Share": "0.014%"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [0, 0, 214, 72]},
+        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [25, 9.5, 164, 53]}
+      ]
+    },
+    "Trove/Share box / Trend=Up": {
+      "id": "32346:10360", "size": [214, 72],
+      "code": "ShareBox({share, trend, x, y}) in app/src/screens/trove.js, Your share in Trove/Share block (ShareBlock): the box .tt-tile (var(--p-alpha-black-25)), the share Bold 42 (.tt-sbox .t) and, with a trend, Trove/Trend before it in the line (TrendArrow inline, .tt-trend.in) and the ring .tt-ring (5 inside: .tt-ring.up var(--p-green-100), .tt-ring.down var(--p-pink-500)) in app/trove.css",
+      "props": {"Share": "0.014%"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "var:green/100 #8eff6f", "weight": 5, "radius": 21, "box": [0, 0, 214, 72]},
+        {"k": "instance", "name": "Trend", "main": "Trend=Up", "props": {"Outline": false, "Trend": "Up"}, "box": [9.5, 20.9, 25.2, 30.2]},
+        {"k": "shape", "name": "Arrow", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 0, "box": [9.5, 20.9, 25.2, 30.2]},
+        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [40.5, 9.5, 164, 53]}
+      ]
+    },
+    "Trove/Share box / Trend=Down": {
+      "id": "32346:10365", "size": [214, 72],
+      "code": "ShareBox({share, trend, x, y}) in app/src/screens/trove.js, Your share in Trove/Share block (ShareBlock): the box .tt-tile (var(--p-alpha-black-25)), the share Bold 42 (.tt-sbox .t) and, with a trend, Trove/Trend before it in the line (TrendArrow inline, .tt-trend.in) and the ring .tt-ring (5 inside: .tt-ring.up var(--p-green-100), .tt-ring.down var(--p-pink-500)) in app/trove.css",
+      "props": {"Share": "0.014%"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "var:pink/500 #e7128e", "weight": 5, "radius": 21, "box": [0, 0, 214, 72]},
+        {"k": "instance", "name": "Trend", "main": "Trend=Down", "props": {"Outline": false, "Trend": "Down"}, "box": [9.5, 20.9, 25.2, 30.2]},
+        {"k": "shape", "name": "Arrow", "fill": "var:pink/500 #e7128e", "stroke": "", "weight": 0, "radius": 0, "box": [9.5, 20.9, 25.2, 30.2]},
+        {"k": "text", "name": "Share", "chars": "0.014%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [40.5, 9.5, 164, 53]}
       ]
     },
     "Trove/Qualification / Status=Passed": {
@@ -1466,7 +1522,7 @@
         {"k": "text", "name": "Label", "chars": "Grow your share", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [103, 1214, 286, 45]},
         {"k": "text", "name": "Cents", "chars": "$0.02", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [534, 1162, 251, 157]},
         {"k": "text", "name": "More", "chars": "76338", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [785, 1204, 159, 94]},
-        {"k": "instance", "name": "Trove/Share block", "main": "Trove/Share block", "props": {"Mine": "3,080", "Share": "0.014%", "All": "22,000,000"}, "box": [111, 1380, 853, 331]},
+        {"k": "instance", "name": "Trove/Share block", "main": "Trove/Share block", "props": {"Mine": "3,080", "All": "22,000,000"}, "box": [111, 1380, 853, 331]},
         {"k": "shape", "name": "Shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [174, 1576, 256, 63]},
         {"k": "shape", "name": "All box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [479, 1454, 485, 72]},
         {"k": "shape", "name": "Mine box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [479, 1620, 214, 72]},
@@ -1527,7 +1583,7 @@
         {"k": "text", "name": "Title", "chars": "You won!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [129, 726, 816, 126]},
         {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Claim!", "Tone": "Claim", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
         {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [442.5, 1886, 190, 76]},
-        {"k": "instance", "name": "Trove/Share block", "main": "Trove/Share block", "props": {"Mine": "3,080", "Share": "0.014%", "All": "22,000,000"}, "box": [111, 1487, 853, 331]},
+        {"k": "instance", "name": "Trove/Share block", "main": "Trove/Share block", "props": {"Mine": "3,080", "All": "22,000,000"}, "box": [111, 1487, 853, 331]},
         {"k": "shape", "name": "Shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [174, 1683, 256, 63]},
         {"k": "shape", "name": "All box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [479, 1561, 485, 72]},
         {"k": "shape", "name": "Mine box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 21, "box": [479, 1727, 214, 72]},
