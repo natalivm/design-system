@@ -3035,20 +3035,12 @@
         {"k": "text", "name": "label", "chars": "Profile", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:blue/550 #1364ff", "box": [904, 103.6, 87, 35]}
       ]
     },
-    "Help/Icon/Chat / Tone=White": {
+    "Help/Icon/Chat": {
       "id": "32246:4", "size": [77.4, 74],
-      "code": "HelpIcon name=\"chat\" in app/src/screens/help-ui.js (white on the Ask profile card); .hp-ic (a mask of app/assets/help/chat.svg in currentColor) in app/help.css",
+      "code": "HelpIcon name=\"chat\" in app/src/screens/help-ui.js (Chat now, the chat button, the Ask profile card); .hp-ic (a mask of app/assets/help/chat.svg in currentColor) in app/help.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 77.4, 74]}
-      ]
-    },
-    "Help/Icon/Chat / Tone=Navy": {
-      "id": "32386:2200", "size": [77.4, 74],
-      "code": "HelpIcon name=\"chat\" in app/src/screens/help-ui.js (navy on the green buttons: ChatButton, ChatWidget); .hp-ic in currentColor, navy from .hp-go and .hp-widget in app/help.css",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 77.4, 74]}
       ]
     },
     "Help/Icon/Rocket": {
@@ -3243,8 +3235,8 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "var:white #ffffff", "weight": 5, "radius": 117.5, "box": [0, 0, 235, 235]},
-        {"k": "instance", "name": "Help/Icon/Chat", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [62.5, 65, 110, 105]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [62.5, 65, 110, 105]}
+        {"k": "instance", "name": "Help/Icon/Chat", "main": "Help/Icon/Chat", "props": {}, "box": [62.5, 65, 110, 105]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [62.5, 65, 110, 105]}
       ]
     },
     "Help/Chat button / Size=Big": {
@@ -3253,9 +3245,9 @@
       "props": {"Text": "Chat now", "Icon": true},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 781, 116]},
-        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [224.5, 25, 242, 66]},
-        {"k": "instance", "name": "icon", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [492.5, 27, 64, 62]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [492.5, 27, 64, 62]}
+        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [224.5, 25, 242, 66]},
+        {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [492.5, 27, 64, 62]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [492.5, 27, 64, 62]}
       ]
     },
     "Help/Chat button / Size=Small": {
@@ -3264,9 +3256,9 @@
       "props": {"Text": "Chat now", "Icon": true},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 434, 116]},
-        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [64, 28, 224, 60]},
-        {"k": "instance", "name": "icon", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [314, 31, 56, 54]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [314, 31, 56, 54]}
+        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [64, 28, 224, 60]},
+        {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [314, 31, 56, 54]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [314, 31, 56, 54]}
       ]
     },
     "Help/Icon/Chevron / Tone=Light": {
@@ -3344,9 +3336,9 @@
         {"k": "text", "name": "title", "chars": "No questions match “withdraw bitcoin”", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [0, 330, 960, 60]},
         {"k": "text", "name": "subtitle", "chars": "Besty can still help you with it.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [0, 404, 960, 53]},
         {"k": "instance", "name": "Chat button", "main": "Size=Small", "props": {"Icon": true, "Text": "Ask Besty", "Size": "Small"}, "box": [259.5, 497, 441, 116]},
-        {"k": "text", "name": "text", "chars": "Ask Besty", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [323.5, 525, 231, 60]},
-        {"k": "instance", "name": "icon", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [580.5, 528, 56, 54]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [580.5, 528, 56, 54]}
+        {"k": "text", "name": "text", "chars": "Ask Besty", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [323.5, 525, 231, 60]},
+        {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [580.5, 528, 56, 54]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [580.5, 528, 56, 54]}
       ]
     },
     "Help/Found card": {
@@ -3379,9 +3371,9 @@
         {"k": "shape", "name": "dot", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [585, 518, 23, 23]},
         {"k": "text", "name": "status", "chars": "Available 24/7", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [627, 507, 242, 45]},
         {"k": "instance", "name": "Chat button", "main": "Size=Big", "props": {"Icon": true, "Text": "Chat now", "Size": "Big"}, "box": [139, 618, 781, 116]},
-        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [363.5, 643, 242, 66]},
-        {"k": "instance", "name": "icon", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [631.5, 645, 64, 62]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [631.5, 645, 64, 62]}
+        {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [363.5, 643, 242, 66]},
+        {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [631.5, 645, 64, 62]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [631.5, 645, 64, 62]}
       ]
     },
     "Help/Profile head": {
@@ -3516,9 +3508,9 @@
         {"k": "text", "name": "title", "chars": "Sorry it didn't help", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [327, 284, 426, 60]},
         {"k": "text", "name": "subtitle", "chars": "Besty can look into it with you.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [240, 354, 600, 53]},
         {"k": "instance", "name": "Chat button", "main": "Size=Small", "props": {"Icon": true, "Text": "Chat with Besty", "Size": "Small"}, "box": [251, 447, 578, 116]},
-        {"k": "text", "name": "text", "chars": "Chat with Besty", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [315, 475, 368, 60]},
-        {"k": "instance", "name": "icon", "main": "Tone=Navy", "props": {"Tone": "Navy"}, "box": [709, 478, 56, 54]},
-        {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [709, 478, 56, 54]},
+        {"k": "text", "name": "text", "chars": "Chat with Besty", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [315, 475, 368, 60]},
+        {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [709, 478, 56, 54]},
+        {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [709, 478, 56, 54]},
         {"k": "text", "name": "label", "chars": "Change answer", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:blue/550 #1364ff", "box": [404.5, 607, 271, 45]}
       ]
     },

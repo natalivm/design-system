@@ -142,8 +142,8 @@ chat in `app/src/core/help.js`), styled in `app/help.css`.
 | `Help/No results` (`Title`, `Subtitle`; `Help/Chat button` Small inside) | `NoResults()` (`title`, `sub`, `action`, `icon`): nothing found, and an answer that is not there any more; `.hp-none` (`fox-hmm.webp`) |
 | `Help/Heading` (`Text`), `Help/More link` (`Text`) | `Heading()` (`list` for the answers' and All questions' smaller one), `MoreLink()`; `.hp-h`, `.hp-h3`, `.hp-more` |
 | `Help/Back` (set: `Background` = Page, Picture) | `HelpBack()` (`glass` over a picture); `.hp-back`, `.hp-back.glass` |
-| `Help/Chat button` (set: `Size` = Big, Small; `Text`, `Icon`) | `ChatButton()` (`size`, `text`, `icon`); `.hp-go`, `.hp-go.small` (its words and bubble `navy/350`, 5.7:1 on `green/300`, where white was 2.1:1) |
-| `Help/Chat widget` | `ChatWidget()` (`mode`: "fixed", Option 1, or "drag", Option 2; `spot`); `.hp-widget` (its bubble navy, `Help/Icon/Chat` Tone=Navy), `.hp-wroom` (the room it moves in) |
+| `Help/Chat button` (set: `Size` = Big, Small; `Text`, `Icon`) | `ChatButton()` (`size`, `text`, `icon`); `.hp-go`, `.hp-go.small` |
+| `Help/Chat widget` | `ChatWidget()` (`mode`: "fixed", Option 1, or "drag", Option 2; `spot`); `.hp-widget`, `.hp-wroom` (the room it moves in) |
 | `Help/Answer head` (`Icon`, `Title`, `Subtitle`; `Help/Back` Picture inside) | `AnswerHead()` (it stays put, the answer scrolls under it); `.hp-ahead` |
 | `Help/Step` (`Number`, `Check`, `Text`, `Divider`), `Help/Note` (`Title`, `Text`) | `Step()` (`n`, `check`: the tick in place of the number, `text` with `**bold**`, `divider`), `Note()`; drawn by `Blocks()` from a question's blocks; `.hp-step`, `.hp-dot` (`.ok` with the tick), `.hp-note` |
 | `Help/Feedback` (set: `State` = Ask, Yes, No) | `Feedback()` (`state`; Change answer asks again); `.hp-fb`, `.hp-yn` (`fox-yes.webp`, `fox-no.webp`) |
@@ -154,7 +154,7 @@ chat in `app/src/core/help.js`), styled in `app/help.css`.
 | `Help/Besty`, `Help/Typing` | `BestyFace()` (`big` in the chat's header), `Typing()`; `.hp-face`, `.hp-bub.typing` (the three dots) |
 | `Help/Composer` (set: `State` = Empty, Typed; `Text`; `Home bar`: the 75 under the box the phone's home bar needs, as the tab bar keeps it, off in **Chat - keyboard open**) | `Composer()` (`value`; send off while it is empty; `bar`: off while the keyboard is up, the room `max(--safe-b, 75)` otherwise); `.hp-comp`, `.hp-comp.bar`, `.hp-send` |
 | `Help/Keyboard` (a picture: the phone's keyboard, on **Chat - keyboard open**) | Not drawn by the app: the phone shows its own, and `Chat()` keeps the box above it (`--kb`, from the visual viewport). No story |
-| `Help/Icon/Chat` (set: `Tone` = White, Navy: Navy on the green buttons), `/Bubble`, `/Rocket`, `/Search`, `/Tick`, `/Send`; `Help/Icon/Chevron` (set: `Tone` = Light, Dark), `Help/Icon/Arrow` (set: `Tone` = Navy, White) | `HelpIcon()` (`name`): the first four masks of `app/assets/help/<name>.svg` in the colour of the text, the others drawn; `.hp-ic`, `.hp-chev` |
+| `Help/Icon/Chat`, `/Bubble`, `/Rocket`, `/Search`, `/Tick`, `/Send`; `Help/Icon/Chevron` (set: `Tone` = Light, Dark), `Help/Icon/Arrow` (set: `Tone` = Navy, White) | `HelpIcon()` (`name`): the first four masks of `app/assets/help/<name>.svg` in the colour of the text, the others drawn; `.hp-ic`, `.hp-chev` |
 
 The first cash out's components (page "Home - First cash out", section "First cash out components") are drawn the Home's way, on the 1080-wide screens, with **no auto layout** (placed, to be edited fast): each is a part in `app/src/screens/first-cash-ui.js` taking its properties (the Home puts them together from the run in `app/src/core/first-cash.js`), styled in `app/first-cash.css`.
 

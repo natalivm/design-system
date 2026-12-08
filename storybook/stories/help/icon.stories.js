@@ -8,7 +8,7 @@ const NAMES = ["Chat", "Rocket", "Search", "Bubble", "Arrow", "Chevron", "Tick",
 export default {
   title: "Help/Icon",
   parameters: {
-    ...docs("The Help's icons, one component each: Chat (Tone Navy on the green buttons, Chat now and the chat button; White on the Ask card), Rocket (the Learn card), Search, Bubble " +
+    ...docs("The Help's icons, one component each: Chat (the chat button, Chat now, the Ask card), Rocket (the Learn card), Search, Bubble " +
       "(the hero's question bubble), Arrow (Back; Tone Navy on the discs, White in the chat's head), Chevron (the cards and rows; Tone " +
       "Light, and Dark on the Profile's rows), Tick (a Check step) and Send. Each takes the colour of the place it is in, so a white " +
       "one shows on blue here.", NAMES.map((n) => "Help/Icon/" + n)),
