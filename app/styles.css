@@ -80,10 +80,11 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ---------- the round button: the way back (BackButton) and the debug "i" ---------- */
-.disc { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; }
-.disc::before { content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
-.disc:active::before { background: rgba(0, 0, 0, .62); }
-.disc:focus-visible { outline: 0; } .disc:focus-visible::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+.disc { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--p-white); }
+/* the disc of Figma "Back" (Disc: alpha/black 40%, its ring alpha/white 40%; Arrow: white) */
+.disc::before { content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--p-alpha-black-40); box-shadow: inset 0 0 0 1px var(--p-alpha-white-40); }
+.disc:active::before { background: var(--p-alpha-black-50); }
+.disc:focus-visible { outline: 0; } .disc:focus-visible::before { box-shadow: 0 0 0 2px var(--p-white), 0 0 0 4px var(--p-black); }
 .disc svg { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .scr-back { position: absolute; z-index: 4; top: calc(var(--safe-t) + 4px); left: calc(var(--safe-l) + 4px); }
 

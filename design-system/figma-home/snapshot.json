@@ -426,6 +426,15 @@
         {"k": "text", "name": "text", "chars": "Win real rewards", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [290, 16, 533, 81]}
       ]
     },
+    "Back": {
+      "id": "32369:10810", "size": [121, 121],
+      "code": "BackButton in app/src/ui/kit.js (Trove() and TroveRewards() in app/src/screens/trove.js, and Tasks and the Money Safe in app/src/screens/tasks.js); .disc, .scr-back in app/styles.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "var:alpha/black 40% #000000@40", "stroke": "var:alpha/white 40% #ffffff@40", "weight": 2.75, "radius": 0, "box": [19.3, 19.3, 82.5, 82.5]},
+        {"k": "shape", "name": "Arrow", "fill": "", "stroke": "var:white #ffffff", "weight": 4.949999809265137, "radius": 0, "box": [52.3, 46.1, 14.4, 28.8]}
+      ]
+    },
     "Leaderboard/Timer": {
       "id": "31669:3343", "size": [321, 87],
       "code": "Timer({time}) in app/src/screens/leaders.js, on the Band; ClockIcon from app/src/ui/screen-head.js; .ld-timer in app/leaders.css (var(--p-blue-550)); the time counts down from START.tournament in app/src/core/clock.js",
@@ -1235,7 +1244,8 @@
         {"k": "instance", "name": "Game card - Domino Legends 2", "main": "Speed=Slow", "props": {"Logo": false, "Speed": "Slow"}, "box": [33, 3877, 1006, 506]},
         {"k": "instance", "name": "Game card - Ball Sort Puzzle", "main": "Speed=Fast", "props": {"Logo": true, "Speed": "Fast"}, "box": [33, 4445, 1006, 506]},
         {"k": "instance", "name": "Game card - Yatzy 2", "main": "Speed=Fast", "props": {"Logo": false, "Speed": "Fast"}, "box": [33, 5013, 1006, 506]},
-        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 5621, 784, 194]}
+        {"k": "instance", "name": "Trove/See previous rewards", "main": "Trove/See previous rewards", "props": {}, "box": [141, 5621, 784, 194]},
+        {"k": "instance", "name": "Back", "main": "Back", "props": {}, "box": [11, 11, 121, 121]}
       ]
     },
     "Trove/Info / Show=Bar": {
