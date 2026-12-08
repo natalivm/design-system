@@ -7,7 +7,7 @@ import { HP, nav } from "./hp.js";
 export default {
   title: "Help/Profile page",
   parameters: {
-    ...docs("The Profile's page, the part that scrolls, at its whole length: the head, what was earned, the Referral's banner while a " +
+    ...docs("The Profile's page at its whole length: the head (on the screen it stays put and the rest scrolls under it), what was earned, the Referral's banner while a " +
       "friend flow is on, Ask Besty, Learn how to maximize your earnings, Application Settings and General Information, the User ID. " +
       "In Figma it is one component, an auto layout of rows: \"Profile - full length\" is an instance of it and Help/Profile screen " +
       "holds one under the tabs.", "Help/Profile page"),

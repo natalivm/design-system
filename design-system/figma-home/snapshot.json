@@ -3556,22 +3556,22 @@
       ]
     },
     "Help/Composer / State=Empty": {
-      "id": "32249:118", "size": [1080, 224],
-      "code": "Composer() in app/src/screens/help-ui.js (send off until there is text; MAX 500 in app/src/core/help.js); .hp-comp, .hp-send in app/help.css",
-      "props": {"Text": "My coins are missing"},
+      "id": "32249:118", "size": [1080, 299],
+      "code": "Composer() in app/src/screens/help-ui.js (send off until there is text; MAX 500 in app/src/core/help.js); .hp-comp, .hp-comp.bar (Home bar: the 75 under the box, max(--safe-b, 75); off with the keyboard up), .hp-send in app/help.css",
+      "props": {"Text": "My coins are missing", "Home bar": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 299]},
         {"k": "text", "name": "text", "chars": "Ask Besty anything…", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:grey/500 #6a6e72", "box": [87, 84.5, 735, 60]},
         {"k": "instance", "name": "Help/Icon/Send", "main": "Help/Icon/Send", "props": {}, "box": [945.5, 83.5, 64, 64]},
         {"k": "shape", "name": "icon", "fill": "", "stroke": "var:white #ffffff", "weight": 7, "radius": 0, "box": [956.2, 96.8, 40, 37.3]}
       ]
     },
     "Help/Composer / State=Typed": {
-      "id": "32249:124", "size": [1080, 224],
-      "code": "Composer value in app/src/screens/help-ui.js (Enter sends, Shift+Enter a new line, grows to 4 lines); .hp-comp, .hp-send in app/help.css",
-      "props": {"Text": "My coins are missing"},
+      "id": "32249:124", "size": [1080, 299],
+      "code": "Composer value in app/src/screens/help-ui.js (Enter sends, Shift+Enter a new line, grows to 4 lines); .hp-comp, .hp-comp.bar (Home bar: the 75 under the box, max(--safe-b, 75); off with the keyboard up), .hp-send in app/help.css",
+      "props": {"Text": "My coins are missing", "Home bar": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 224]},
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "var:grey/100 #d9d9d9", "radius": 0, "box": [0, 0, 1080, 299]},
         {"k": "text", "name": "text", "chars": "My coins are missing", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [87, 84.5, 735, 60]},
         {"k": "instance", "name": "Help/Icon/Send", "main": "Help/Icon/Send", "props": {}, "box": [945.5, 83.5, 64, 64]},
         {"k": "shape", "name": "icon", "fill": "", "stroke": "var:white #ffffff", "weight": 7, "radius": 0, "box": [956.2, 96.8, 40, 37.3]}

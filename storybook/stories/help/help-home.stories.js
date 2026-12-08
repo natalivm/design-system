@@ -6,9 +6,9 @@ import { HP, nav } from "./hp.js";
 export default {
   title: "Help/Home page",
   parameters: {
-    ...docs("The Help home: Help/Hero, Popular questions, the six (Help/Question card) and See all questions. It scrolls as one page " +
-      "(Help/Home page): \"Help home\" at the phone's height and \"Help home - full length\" are instances of it. The chat button comes " +
-      "once Chat now has scrolled out of sight (\"Help home - scrolled, the chat button\").", ["Help/Home page", "Help/Hero", "Help/Question card", "Help/More link"]),
+    ...docs("The Help home: Help/Hero, Popular questions, the six (Help/Question card) and See all questions (Help/Home page: \"Help " +
+      "home\" at the phone's height and \"Help home - full length\" are instances of it). The hero stays put and the rest scrolls under " +
+      "it (\"Help home - scrolled\"), so Chat now is always in sight and there is no chat button here.", ["Help/Home page", "Help/Hero", "Help/Question card", "Help/More link"]),
     ...HP, frame: "screen", ratio: 2337 / 1080,
   },
 };

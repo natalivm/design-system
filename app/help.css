@@ -8,6 +8,12 @@
 
 /* the Help's pages are white, not the grey of the other screens (CLAUDE.md): it is a service of its own, its look used for surveys too */
 .screen.hp { --u: calc(100cqw / 1080); background: var(--p-white); }
+/* each screen's head stays put (the Profile's, the Help home's hero, All questions' back and search box, an answer's); only .hp-scroll,
+   under it, scrolls, as the chat's log does under its head */
+.screen.hp > :is(.hp-phead, .hp-hero, .hp-top, .hp-search, .hp-ahead) { flex: none; }
+/* All questions: the design's 56 between the search box and the heading is under the box, so the list goes 56 under it, not against it */
+.screen.hp > .hp-search { margin-bottom: calc(56 * var(--u)); }
+.hp-search + .hp-scroll > .hp-h:first-child { margin-top: 0; }
 .hp-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(120 * var(--u)); }
 .hp-scroll::-webkit-scrollbar { display: none; }
 .hp b { font-weight: 700; }
@@ -80,8 +86,7 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
   box-shadow: 0 0 0 calc(5 * var(--u)) var(--p-white), 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--p-alpha-black-25); touch-action: none; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), opacity .2s, left .3s ease, right .3s ease, top .3s ease; }
 .hp-widget .hp-ic { width: calc(110 * var(--u)); height: calc(105 * var(--u)); }
 /* the lists keep their last row clear of it */
-.screen.hp:has(.hp-widget:not(.off)) .hp-scroll { padding-bottom: calc(max(var(--safe-b), 40 * var(--u)) + 330 * var(--u)); }
-.hp-widget.off { transform: scale(.4); opacity: 0; pointer-events: none; }
+.screen.hp:has(.hp-widget) .hp-scroll { padding-bottom: calc(max(var(--safe-b), 40 * var(--u)) + 330 * var(--u)); }
 /* Option 2: where the player left it, on the nearer side, as far down the room as it was (--wy, 0 to 1) */
 .hp-widget.drag { bottom: auto; top: calc(var(--safe-t) + 200 * var(--u) + (100% - var(--safe-t) - 200 * var(--u) - max(var(--safe-b), 40 * var(--u)) - 40 * var(--u) - 235 * var(--u)) * var(--wy)); cursor: grab; }
 .hp-widget.drag.left { right: auto; left: calc(22 * var(--u)); }
@@ -197,8 +202,11 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-bub.typing i:nth-child(2) { animation-delay: .15s; } .hp-bub.typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes hp-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(calc(-10 * var(--u))); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-msg { animation: none; } .hp-bub.typing i { animation: none; opacity: .8; } }
-/* Help/Composer: blue/50, a line on top, the box (a 3 px blue line, Medium 48, up to four lines), send 137 across (blue/550, the arrow white) */
-.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(max(var(--safe-b), 40 * var(--u)) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-grey-100); background: var(--p-blue-50); }
+/* Help/Composer: blue/50, a line on top, the box (a 3 px blue line, Medium 48, up to four lines), send 137 across (blue/550, the arrow white),
+   40 under them; and under that the Home bar, the room the phone's home bar needs (75, as the tab bar keeps it, or the bar's own height),
+   so send is not where a swipe up closes the app. With the keyboard up (--kb) there is no bar room: the box sits 40 over the keys */
+.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(40 * var(--u) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-grey-100); background: var(--p-blue-50); }
+.hp-comp.bar { padding-bottom: calc(40 * var(--u) + max(var(--safe-b), 75 * var(--u))); }
 .hp-comp textarea { flex: 1; min-width: 0; min-height: calc(139 * var(--u)); max-height: calc(4 * 60 * var(--u) + 76 * var(--u)); padding: calc(35 * var(--u)) calc(50 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-550); border-radius: calc(70 * var(--u)); outline: 0; background: var(--p-white); color: var(--p-navy-350); font: 500 calc(48 * var(--u)) / calc(60 * var(--u)) var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); resize: none; overflow-y: auto; scrollbar-width: none; }
 .hp-comp textarea::placeholder { color: var(--p-grey-500); }
 .hp-comp textarea:focus { box-shadow: 0 0 0 calc(6 * var(--u)) var(--p-alpha-navy-350-15); }
@@ -206,4 +214,4 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-send svg { width: calc(64 * var(--u)); height: calc(64 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .hp-send:disabled { opacity: .4; cursor: default; transform: none; filter: none; }
 /* while the chat is in front, the debug "i" (styles.css) sits above the box, not on it */
-#app:has(.layer.on:not(.under, .hide, .leave) .screen.hp-chat) { --dbg-y: calc(260 * var(--hu) + var(--safe-b)); }
+#app:has(.layer.on:not(.under, .hide, .leave) .screen.hp-chat) { --dbg-y: calc(300 * var(--hu) + max(var(--safe-b), 75 * var(--hu))); }
