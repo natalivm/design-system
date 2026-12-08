@@ -299,8 +299,8 @@ function useTween(from, to, key, go, ms, done) {
 
 /** The Treasure Trove page (Figma "Trove/Page"), drawn from the event's state (core/trove.js): the header with the emeralds counted in
     (the share, once qualified), the share block, the Emerald Box, the games (each plays its game: "Playing …" over the page, then its
-    emeralds fly to the bar) and See previous rewards. The frames of Figma's section "Treasure Trove flow" (Trove 2 to 5, 7, 8 and 8b:
-    the share going up and down, its arrows the trend) are where this gets to. */
+    emeralds fly to the bar) and See previous rewards. The frames of Figma's section "Treasure Trove flow" (Trove 2 to 5, 7, 8, and 8a
+    and 8b: the share going up and down, its arrows the trend) are where this gets to. */
 export function Trove({ nav }) {
   const root = useRef(null);
   const ready = useEntered(root);

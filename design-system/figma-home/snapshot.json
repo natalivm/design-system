@@ -1222,7 +1222,7 @@
     },
     "Trove/Page": {
       "id": "32107:3300", "size": [1080, 2400],
-      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All, Mine and Share from core/trove.js totalOf, mine, partOf), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7, 8 and 8b, section \"Treasure Trove flow\") is an instance of it",
+      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All, Mine and Share from core/trove.js totalOf, mine, partOf), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7, 8, 8a and 8b, section \"Treasure Trove flow\") is an instance of it",
       "props": {"Share": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
