@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Chat button",
   parameters: {
-    ...docs("The green button (green/300, 116 tall): Big is Chat now in the hero (781 wide, Bold 52); Small hugs its words (Bold 48): " +
+    ...docs("The green button (green/300, 116 tall, its words and bubble navy/350: 5.7:1 on the green, where white was 2.1:1): Big is Chat now in the hero (781 wide, Bold 52); Small hugs its words (Bold 48): " +
       "Ask Besty when a search finds nothing, Chat with Besty after NO, and See all questions (no icon) on an answer that is not there " +
       "any more. The chat bubble after the words is its Icon.", "Help/Chat button"),
     ...HP,

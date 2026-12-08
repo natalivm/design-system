@@ -47,7 +47,8 @@ const SEND = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M
 const DRAWN = { arrow: ARROW, chevron: CHEVRON, tick: TICK, send: SEND };
 
 /** an icon of the Help (Figma "Help/Icon/<Name>"): Chat, Rocket, Search and Bubble are pictures (assets/help/<name>.svg) in the colour
-    of the place they are in; Arrow, Chevron, Tick and Send are drawn here, in theirs (the Tone of Arrow and Chevron) */
+    of the place they are in (Chat's Tone: Navy on the green buttons, White on the Ask card); Arrow, Chevron, Tick and Send are drawn
+    here, in theirs (the Tone of Arrow and Chevron) */
 export const HelpIcon = ({ name = "chat" }) => DRAWN[name] || html`<i class="hp-ic" style=${`-webkit-mask-image:url(${A(name + ".svg")});mask-image:url(${A(name + ".svg")})`} aria-hidden="true"></i>`;
 const icon = (name) => HelpIcon({ name });
 
@@ -213,10 +214,12 @@ export function Profile({ nav }) {
 
 /* ---------- the Help home ---------- */
 
-/** the top of the Help home (Figma "Help/Hero"): the picture, the thinking fox and its question bubble, Ask Besty, the pill (Status:
+/** the top of the Help home (Figma "Help/Hero"): the picture with its shade (darker under the words, so they read on it), the thinking fox
+    and its question bubble, Ask Besty, the pill (Status:
     Available 24/7, or You're offline with its dot grey, Offline) and Chat now */
 export const HelpHero = ({ online = true, status = online ? "Available 24/7" : "You're offline", onBack = noop, onChat = noop }) => html`<header class="hp-hero">
   <img class="f" style="--x:0;--y:0;--w:1080;--h:781" src=${A("hero-bg.webp")} alt="" />
+  <i class="f hp-shade" style="--x:0;--y:0;--w:1080;--h:781" aria-hidden="true"></i>
   <${HelpBack} glass onBack=${onBack} />
   <img class="f" style="--x:46;--y:110;--w:430;--h:471" src=${A("fox-think.webp")} alt="" />
   <span class="f hp-ask" style="--x:364;--y:125;--w:96;--h:96" aria-hidden="true">${icon("bubble")}<b>?</b></span>

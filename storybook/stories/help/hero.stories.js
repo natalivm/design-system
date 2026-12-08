@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Hero",
   parameters: {
-    ...docs("The top of the Help home: the blue picture, the thinking fox with its question bubble, Got a question? ASK BESTY! (Baloo " +
+    ...docs("The top of the Help home: the blue picture, with a shade darker under the words (clear on the fox's side, navy/350 at 40 % under the words) so they read on it, the thinking fox with its question bubble, Got a question? ASK BESTY! (Baloo " +
       "48 and 100), what Besty helps with, the Available 24/7 pill and Chat now, which opens the chat. Offline the pill's dot is grey " +
       "and it says so.", "Help/Hero"),
     ...HP,
