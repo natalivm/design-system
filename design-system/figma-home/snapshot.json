@@ -3225,7 +3225,7 @@
       "props": {"Day": "TODAY"},
       "layers": [
         {"k": "shape", "name": "line", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 25.5, 390, 2]},
-        {"k": "text", "name": "day", "chars": "TODAY", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/200 #b9b9b9", "box": [420, 0, 140, 53]},
+        {"k": "text", "name": "day", "chars": "TODAY", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [420, 0, 140, 53]},
         {"k": "shape", "name": "line", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [590, 25.5, 390, 2]}
       ]
     },
@@ -3390,7 +3390,7 @@
       "props": {"Label": "Total money earned", "Amount": "$0.15"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 240]},
-        {"k": "text", "name": "label", "chars": "Total money earned", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/400 #3396ea", "box": [266, 27, 450, 60]},
+        {"k": "text", "name": "label", "chars": "Total money earned", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [266, 27, 450, 60]},
         {"k": "text", "name": "amount", "chars": "$0.15", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [355, 87, 272, 126]}
       ]
     },
@@ -3423,25 +3423,25 @@
       ]
     },
     "Help/Profile row": {
-      "id": "32248:65", "size": [982, 137],
+      "id": "32248:65", "size": [982, 142],
       "code": "ProfileRow() in app/src/screens/help-ui.js; .hp-rows, .hp-row in app/help.css",
       "props": {"Title": "Language", "Subtitle": "Choose your preferred language", "Divider": true},
       "layers": [
-        {"k": "text", "name": "title", "chars": "Language", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [0, 26.5, 174, 45]},
-        {"k": "text", "name": "subtitle", "chars": "Choose your preferred language", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:grey/500 #6a6e72", "box": [0, 75.5, 435, 35]},
-        {"k": "instance", "name": "Help/Icon/Chevron", "main": "Tone=Dark", "props": {"Tone": "Dark"}, "box": [965.6, 52.1, 16.4, 32.8]},
-        {"k": "shape", "name": "icon", "fill": "", "stroke": "var:grey/500 #6a6e72", "weight": 3, "radius": 0, "box": [966.7, 55.5, 13, 26.1]},
-        {"k": "shape", "name": "divider", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 135, 982, 2]}
+        {"k": "text", "name": "title", "chars": "Language", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [0, 20, 202, 53]},
+        {"k": "text", "name": "subtitle", "chars": "Choose your preferred language", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 77, 559, 45]},
+        {"k": "instance", "name": "Help/Icon/Chevron", "main": "Tone=Dark", "props": {"Tone": "Dark"}, "box": [965.6, 54.6, 16.4, 32.8]},
+        {"k": "shape", "name": "icon", "fill": "", "stroke": "var:grey/500 #6a6e72", "weight": 3, "radius": 0, "box": [966.7, 58, 13, 26.1]},
+        {"k": "shape", "name": "divider", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 0, "box": [0, 140, 982, 2]}
       ]
     },
     "Help/Profile foot": {
-      "id": "32248:72", "size": [1000, 70],
+      "id": "32248:72", "size": [1000, 90],
       "code": "ProfileFoot() in app/src/screens/help-ui.js (USER_ID in app/src/core/help.js, APP_VERSION); .hp-foot in app/help.css",
       "props": {"User ID": "277660b5-520e-42f4-a997-e973753175ce", "Version": "v1.7.2"},
       "layers": [
-        {"k": "text", "name": "label", "chars": "User ID:", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:grey/500 #6a6e72", "box": [146.5, 0, 103, 35]},
-        {"k": "text", "name": "id", "chars": "277660b5-520e-42f4-a997-e973753175ce", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:grey/500 #6a6e72", "box": [257.5, 0, 596, 35]},
-        {"k": "text", "name": "version", "chars": "v1.7.2", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:grey/500 #6a6e72", "box": [462.5, 35, 75, 35]}
+        {"k": "text", "name": "label", "chars": "User ID:", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [46.5, 0, 133, 45]},
+        {"k": "text", "name": "id", "chars": "277660b5-520e-42f4-a997-e973753175ce", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [187.5, 0, 766, 45]},
+        {"k": "text", "name": "version", "chars": "v1.7.2", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [452, 45, 96, 45]}
       ]
     },
     "Help/Answer head": {
@@ -3455,7 +3455,7 @@
         {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [70, 75, 62, 52]},
         {"k": "instance", "name": "icon", "main": "Help/Question icon/Coins", "props": {}, "box": [69, 185, 302, 292]},
         {"k": "text", "name": "title", "chars": "Lots of coins, small payout?", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [438, 188.5, 592, 152]},
-        {"k": "text", "name": "subtitle", "chars": "The more active you are, the bigger the earnings", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/450 #5487de", "box": [438, 366.5, 592, 120]}
+        {"k": "text", "name": "subtitle", "chars": "The more active you are, the bigger the earnings", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/650 #1154d0", "box": [438, 366.5, 592, 120]}
       ]
     },
     "Help/Step": {
@@ -3585,26 +3585,26 @@
       ]
     },
     "Help/Profile page": {
-      "id": "32251:40", "size": [1080, 3185.8],
+      "id": "32251:40", "size": [1080, 3240.8],
       "code": "ProfilePage() in app/src/screens/help-ui.js (Invite banner: Referral/Home banner, InviteBanner from the Referral feature, when the feature is on); .hp-pbody in app/help.css",
       "props": {"Invite banner": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3185.8]},
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 3240.8]},
         {"k": "instance", "name": "Help/Profile head", "main": "Help/Profile head", "props": {}, "box": [0, 0, 1080, 466]},
         {"k": "instance", "name": "Help/Money card", "main": "Help/Money card", "props": {"Amount": "$0.15", "Label": "Total money earned"}, "box": [49, 479, 982, 240]},
         {"k": "instance", "name": "Referral/Home banner", "main": "Kind=Invite", "props": {"Count": "1", "Caption": "Paid in cash as they play", "Per friend": "PER\nFRIEND", "Amount": "$20", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Eyebrow": "Invite a friend, get", "Kind": "Invite"}, "box": [16.5, 789, 1047, 329.8]},
         {"k": "instance", "name": "Help/Profile card", "main": "Kind=Ask", "props": {"Show subtitle": true, "Subtitle": "Instant answers, 24/7", "Title": "Need a hand? Ask Besty", "Kind": "Ask"}, "box": [49, 1188.8, 982, 189]},
         {"k": "instance", "name": "Help/Profile card", "main": "Kind=Learn", "props": {"Show subtitle": false, "Subtitle": "Instant answers, 24/7", "Title": "Learn how to maximize your earnings?", "Kind": "Learn"}, "box": [49, 1417.8, 982, 189]},
         {"k": "instance", "name": "Help/Group title", "main": "Help/Group title", "props": {"Text": "Application Settings"}, "box": [50, 1686.8, 477, 60]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Choose your preferred language", "Divider": true, "Title": "Language"}, "box": [50, 1756.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Tell friends to earn money", "Divider": true, "Title": "Tell a Friend"}, "box": [50, 1893.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Like the app? Tell us your thoughts", "Divider": false, "Title": "Rate Us"}, "box": [50, 2030.8, 982, 137]},
-        {"k": "instance", "name": "Help/Group title", "main": "Help/Group title", "props": {"Text": "General Information"}, "box": [50, 2247.8, 466, 60]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Quick fixes for the most common questions", "Divider": true, "Title": "Help Center"}, "box": [50, 2317.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Chat with Besty: instant answers", "Divider": true, "Title": "Contact Support"}, "box": [50, 2454.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Read our terms of use", "Divider": true, "Title": "Terms And Conditions"}, "box": [50, 2591.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "How we handle your data", "Divider": false, "Title": "Privacy Policy"}, "box": [50, 2728.8, 982, 137]},
-        {"k": "instance", "name": "Help/Profile foot", "main": "Help/Profile foot", "props": {"Version": "v1.7.2", "User ID": "277660b5-520e-42f4-a997-e973753175ce"}, "box": [40, 2955.8, 1000, 70]}
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Choose your preferred language", "Divider": true, "Title": "Language"}, "box": [50, 1756.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Tell friends to earn money", "Divider": true, "Title": "Tell a Friend"}, "box": [50, 1898.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Like the app? Tell us your thoughts", "Divider": false, "Title": "Rate Us"}, "box": [50, 2040.8, 982, 142]},
+        {"k": "instance", "name": "Help/Group title", "main": "Help/Group title", "props": {"Text": "General Information"}, "box": [50, 2262.8, 466, 60]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Quick fixes for the most common questions", "Divider": true, "Title": "Help Center"}, "box": [50, 2332.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Chat with Besty: instant answers", "Divider": true, "Title": "Contact Support"}, "box": [50, 2474.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "Read our terms of use", "Divider": true, "Title": "Terms And Conditions"}, "box": [50, 2616.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile row", "main": "Help/Profile row", "props": {"Subtitle": "How we handle your data", "Divider": false, "Title": "Privacy Policy"}, "box": [50, 2758.8, 982, 142]},
+        {"k": "instance", "name": "Help/Profile foot", "main": "Help/Profile foot", "props": {"Version": "v1.7.2", "User ID": "277660b5-520e-42f4-a997-e973753175ce"}, "box": [40, 2990.8, 1000, 90]}
       ]
     },
     "Help/Profile screen": {
@@ -3613,7 +3613,7 @@
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2337]},
-        {"k": "instance", "name": "Help/Profile page", "main": "Help/Profile page", "props": {"Invite banner": true}, "box": [0, 0, 1080, 3185.8]},
+        {"k": "instance", "name": "Help/Profile page", "main": "Help/Profile page", "props": {"Invite banner": true}, "box": [0, 0, 1080, 3240.8]},
         {"k": "instance", "name": "Tab bar", "main": "Current=Profile", "props": {"Tab 4 label": "Profile", "Tab 3 label": "Leaderboard", "Tab 2 label": "Events", "Tab 1 label": "Home", "Current": "Profile"}, "box": [0, 2108, 1080, 229]}
       ]
     },

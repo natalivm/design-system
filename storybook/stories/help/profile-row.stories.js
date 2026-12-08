@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Profile row",
   parameters: {
-    ...docs("A row of the Profile's settings: Title (Jakarta Bold 36), Subtitle (Medium 28, grey/500), the chevron, and a grey/100 line " +
+    ...docs("A row of the Profile's settings: Title (Jakarta Bold 42), Subtitle (Medium 36, grey/500: 15 and 13 pt on a phone), the chevron, and a grey/100 line " +
       "under every row but a group's last.", "Help/Profile row"),
     ...HP,
   },

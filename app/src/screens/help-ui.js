@@ -164,7 +164,7 @@ export const ProfileRow = ({ title = "Language", sub = "Choose your preferred la
   <button class=${"hm-btn hp-row" + (divider ? " line" : "")} onClick=${press(onOpen)}><span><b>${title}</b><span>${sub}</span></span>${icon("chevron")}</button>
 </li>`;
 
-/** the bottom of the Profile (Figma "Help/Profile foot", Medium 28 grey/500): the User ID (Besty gives it to the support team) and the version */
+/** the bottom of the Profile (Figma "Help/Profile foot", Medium 36 grey/500): the User ID (Besty gives it to the support team) and the version */
 export const ProfileFoot = ({ id = USER_ID, version = APP_VERSION }) => html`<p class="hp-foot">User ID: ${id}<br />${version}</p>`;
 
 const SETTINGS = (nav) => [

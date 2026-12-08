@@ -26,6 +26,10 @@
 .hp-back svg { width: calc(62 * var(--u)); height: calc(52 * var(--u)); fill: currentColor; }
 .hp-top { position: relative; height: calc(var(--safe-t) + 180 * var(--u)); }
 
+/* the small controls keep their look but are at least 44 px to a finger (Apple's and Google's minimum): clear the search, Change answer,
+   See all questions, the chat's back; the hit area grows round them, invisibly */
+:is(.hp-clear, .hp-undo, .hp-more, .hp-cback)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+
 /* the headings: Bold 52 for a page's, Bold 52 for an answer's lists too, Bold 48 for the Profile's groups */
 .hp-h { margin: calc(56 * var(--u)) 0 0 calc(48 * var(--u)); font: 700 calc(52 * var(--u)) / 1.25 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .hp-h3 { margin: 0 0 calc(10 * var(--u)) calc(48 * var(--u)); font: 700 calc(52 * var(--u)) / 1.25 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
@@ -101,9 +105,9 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-avatar i { border-radius: 50%; background: var(--p-blue-400); }
 .hp-avatar i + i { border-radius: calc(118 * var(--u)); }
 .hp-pbody { display: flex; flex-direction: column; align-items: center; padding-top: calc(13 * var(--u)); }
-/* Help/Money card: 982 x 240, blue/50, Medium 48 blue/400, Bold 100 */
+/* Help/Money card: 982 x 240, blue/50, Medium 48 blue/650 (blue/400 was 2.9:1 on blue/50; this is 6:1), Bold 100 */
 .hp-money { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(982 * var(--u)); height: calc(240 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-blue-50); }
-.hp-money span { color: var(--p-blue-400); font-size: calc(48 * var(--u)); font-weight: 500; }
+.hp-money span { color: var(--p-blue-650); font-size: calc(48 * var(--u)); font-weight: 500; }
 .hp-money b { font: 700 calc(100 * var(--u)) / 1.1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .screen.hp .hp-pbody > .hm-invite { margin: calc(70 * var(--u)) 0 0; }   /* the Referral's banner (referral.css), as on the Home */
 /* Help/Profile card: 982 x 188, 40 apart; the tile 136 x 137 (green/400 for Ask, yellow/200 for Learn) at 40, the words Medium 48 and 42 from 212 */
@@ -116,24 +120,24 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-pt b { font-size: calc(48 * var(--u)); font-weight: 500; line-height: 1.15; }
 .hp-pt span { color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-pbody .hp-h2 { align-self: stretch; }
-/* Help/Profile row: Bold 36 and Medium 28, a line under all but the last, the chevron at 976 */
+/* Help/Profile row: Bold 42 and Medium 36 (not 36 and 28: 10 pt on a phone is too small to read), a line under all but the last, the chevron at 976 */
 .hp-rows { align-self: stretch; margin: 0; padding: 0 calc(48 * var(--u)) 0 calc(50 * var(--u)); list-style: none; }
 .hp-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: calc(137 * var(--u)); padding: calc(20 * var(--u)) 0; text-align: left; }
 .hp-row.line { border-bottom: calc(2 * var(--u)) solid var(--p-grey-100); }
 .hp-row > span { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
-.hp-row b { font-size: calc(36 * var(--u)); font-weight: 700; }
-.hp-row span span { color: var(--p-grey-500); font-size: calc(28 * var(--u)); font-weight: 500; }
+.hp-row b { font-size: calc(42 * var(--u)); font-weight: 700; }
+.hp-row span span { color: var(--p-grey-500); font-size: calc(36 * var(--u)); font-weight: 500; }
 .hp-row .hp-chev { width: calc(16.4 * var(--u)); height: calc(32.8 * var(--u)); stroke: var(--p-grey-500); }
-.hp-foot { margin: calc(90 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)); color: var(--p-grey-500); font-size: calc(28 * var(--u)); font-weight: 500; line-height: 1.5; text-align: center; overflow-wrap: anywhere; user-select: text; }
+.hp-foot { margin: calc(90 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)); color: var(--p-grey-500); font-size: calc(36 * var(--u)); font-weight: 500; line-height: 1.5; text-align: center; overflow-wrap: anywhere; user-select: text; }
 
 /* ---------- an answer ---------- */
 /* Help/Answer head: 585 tall, light blue (blue/150 at 15 % to blue/50 at 74 %, Figma's angle), the picture 302 x 292 at 69, 185 with its
-   shadow, the words from 438: Bold 60 navy, Medium 48 blue/450, centred on the picture */
+   shadow, the words from 438: Bold 60 navy, Medium 48 blue/650 (blue/450 was 3.2:1 on the light blue; this is 6:1), centred on the picture */
 .hp-ahead { position: relative; min-height: calc(var(--safe-t) + 585 * var(--u)); background: linear-gradient(163.6deg, var(--p-blue-150) 15%, var(--p-blue-50) 74%); }
 .hp-ahead > .f { margin-top: var(--safe-t); filter: drop-shadow(0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-black-25)); object-fit: contain; }
 .hp-atx { position: relative; display: flex; flex-direction: column; justify-content: center; gap: calc(26 * var(--u)); min-height: calc(var(--safe-t) + 585 * var(--u)); margin-left: calc(438 * var(--u)); padding: calc(var(--safe-t) + 150 * var(--u)) calc(50 * var(--u)) calc(60 * var(--u)) 0; }
 .hp-atx h1 { margin: 0; font: 700 calc(60 * var(--u)) / 1.2 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
-.hp-atx p { margin: 0; color: var(--p-blue-450); font-size: calc(48 * var(--u)); font-weight: 500; line-height: 1.25; }
+.hp-atx p { margin: 0; color: var(--p-blue-650); font-size: calc(48 * var(--u)); font-weight: 500; line-height: 1.25; }
 .hp-abody { display: flex; flex-direction: column; padding-top: calc(70 * var(--u)); }
 .hp-sec + .hp-sec, .hp-note + .hp-sec { margin-top: calc(60 * var(--u)); }
 /* Help/Step: the circle 69 (blue/550 with its number, Bold 52; green/300 with a tick), the words Medium 42 from 156, a line under */
@@ -176,9 +180,9 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-who span { display: flex; align-items: center; gap: calc(11 * var(--u)); color: var(--p-blue-100); font-size: calc(42 * var(--u)); font-weight: 500; white-space: nowrap; }
 .hp-who i { flex: none; width: calc(25 * var(--u)); height: calc(25 * var(--u)); border-radius: 50%; background: var(--p-green-200); }
 .hp-who .off i { background: var(--p-grey-200); }
-/* the log: TODAY (Medium 42 grey/200 on a line), the turns 30 apart */
+/* the log: TODAY (Medium 42 grey/500 on a grey/100 line: grey/200 was 2:1 on white), the turns 30 apart */
 .hp-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); }
-.hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-200); font-size: calc(42 * var(--u)); font-weight: 500; }
+.hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-grey-100); }
 /* Help/Bubble: Besty's blue/50 with its picture 131 before it, yours blue/125 on the right; 40 round, Medium 42, at most 616 wide */
 .hp-msg { display: flex; align-items: flex-start; gap: calc(40 * var(--u)); animation: hp-in .3s ease-out both; }
@@ -193,9 +197,9 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-link .hp-tile img { width: calc(70 * var(--u)); height: calc(68 * var(--u)); }
 .hp-link > span:nth-child(2) { flex: 1; }
 .hp-alllink { align-self: flex-start; color: var(--p-blue-550); font-size: calc(42 * var(--u)); font-weight: 700; }
-/* yours, not sent: the words, and under them "Not sent · Tap to try again" in orange */
+/* yours, not sent: the words, and under them "Not sent · Tap to try again", Medium 36 red/700 (Medium 28 orange/450 was 10 pt at 2.7:1) */
 .hp-fail { display: flex; flex-direction: column; gap: calc(8 * var(--u)); text-align: left; white-space: pre-wrap; }
-.hp-fail small { color: var(--p-orange-450); font-size: calc(28 * var(--u)); font-weight: 500; }
+.hp-fail small { color: var(--p-red-700); font-size: calc(36 * var(--u)); font-weight: 500; }
 /* Help/Typing: three dots 19 across, blue/400, 34 apart */
 .hp-bub.typing { flex-direction: row; align-items: center; gap: calc(15 * var(--u)); height: calc(110 * var(--u)); padding: 0 calc(40 * var(--u)); }
 .hp-bub.typing i { width: calc(19 * var(--u)); height: calc(19 * var(--u)); border-radius: 50%; background: var(--p-blue-400); animation: hp-dot 1.2s ease-in-out infinite; }
