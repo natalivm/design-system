@@ -125,7 +125,7 @@ The page is private until shared from its Share menu.
 ## Figma
 
 - Source page: https://www.figma.com/design/xx3Wl01iiG5MWSoqtC0vz8/test?node-id=16671-42948
-- The variables and text styles are the file's. The components sit on the page of the screens that use them: the Home's on "Home · Components and screen", the onboarding's on "Home - Onboarding", the Cash Roulette's on "Home - Roulette", the cash-out's (with Button and InlineMessage) in **5 · Components** on "Home - Cash out", the referral's in **Referral components** on "Engage · Referral flow", the Profile's and the Help's in **Help components** on "Home - Help". The page "BestPlay Design System" keeps only the palette review board.
+- The variables and text styles are the file's. The components sit on the page of the screens that use them: the Home's on "Home · Components and screen", the onboarding's on "Home - Onboarding", the Cash Roulette's on "Home - Roulette", the cash-out's (with Button and InlineMessage) in **5 · Components** on "Home - Cash out", the referral's in **Referral components** on "Engage · Referral flow", the Profile's and the Help's in **Help components** on "Home - Help". The page "BestPlay Design System" keeps only the review boards: the palette ("Palette — review") and, to its left, the type ("Type — review": the three fonts and the 17 text styles, each sample in its own style, with its size on a 393-pt phone).
 
 ## Syncing from Figma
 
