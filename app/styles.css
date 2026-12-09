@@ -92,6 +92,15 @@ h1, h2, h3, p { margin: 0; }
 #edge { position: absolute; z-index: 800; top: 0; bottom: 0; left: 0; width: 18px; touch-action: pan-y; }
 #edge[hidden] { display: none; }
 
+/* a text too long for its box takes the next smaller size of its own scale (core/fit.js sets data-fit): never a size in between */
+[data-fit="28"] { --fs: 28 !important; font-size: calc(28 * var(--u)) !important; }
+[data-fit="36"] { --fs: 36 !important; font-size: calc(36 * var(--u)) !important; }
+[data-fit="42"] { --fs: 42 !important; font-size: calc(42 * var(--u)) !important; }
+[data-fit="48"] { --fs: 48 !important; font-size: calc(48 * var(--u)) !important; }
+[data-fit="52"] { --fs: 52 !important; font-size: calc(52 * var(--u)) !important; }
+[data-fit="60"] { --fs: 60 !important; font-size: calc(60 * var(--u)) !important; }
+[data-fit="72"] { --fs: 72 !important; font-size: calc(72 * var(--u)) !important; }
+
 /* ---------- the debug dashboard: the "i" at the bottom left, above the Home's tab bar and its Home icon, on every screen; its menu opens above it ----------
    --hu is one Figma pixel of the Home (home.css, which is 1074 wide and at most 560 px), --dbg-y the height of the Home's tab bar: 2 + 10 + 141.64
    of those and the home-bar room under it (at least 75). The "i" is out of the way while the "Who is playing?" sheet is up. */

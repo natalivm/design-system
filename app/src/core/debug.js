@@ -24,7 +24,7 @@ import { build } from "../build-info.js";
 import { Fragment } from "../ui/kit.js";
 import { installed, isIOS } from "./platform.js";
 import { createStore, useStore } from "./store.js";
-import { langPreview, PAIR_NAMES } from "./lang-preview.js";
+import { langPreview } from "./lang-preview.js";
 
 const groups = new Map(), store = createStore(), emit = store.emit;
 const shown = (g) => JSON.stringify([g.title, g.scope, g.items.map((it) => [it.label, !!it.pick])]);   // what the menu draws of a group
@@ -74,13 +74,11 @@ function LangSection({ run }) {
   const { lang, paired } = langPreview;
   const b = (label, on, fn) => html`<button class=${"dbg-b" + (on ? " pick" : "")} onClick=${run(fn)}>${label}</button>`;
   return html`<section class="dbg-sec">
-    <h2>Chinese and Japanese</h2>
-    <p class="note">Our fonts have no Chinese or Japanese letters. This turns every word into sample Chinese or Japanese, about as long as a translation (not a translation); numbers, prices and pictures stay.</p>
+    <h2>Language</h2>
     <div class="dbg-row">
-      ${b("English", !lang, () => langPreview.set(null))}${b("中文 Chinese", lang === "zh", () => langPreview.set("zh"))}${b("日本語 Japanese", lang === "ja", () => langPreview.set("ja"))}
+      ${b("English", !lang, () => langPreview.set(null))}${b("中文", lang === "zh", () => langPreview.set("zh"))}${b("日本語", lang === "ja", () => langPreview.set("ja"))}
+      ${lang && html`${b("Phone font", !paired, () => langPreview.pair(false))}${b("Paired fonts", paired, () => langPreview.pair(true))}`}
     </div>
-    ${lang && html`<p class="note">The letters our fonts lack come from ${paired ? PAIR_NAMES[lang] : "the phone's own font, as today"}.${langPreview.failed ? " The paired fonts could not be loaded (no connection?): the phone's own font shows." : ""}</p>
-    <div class="dbg-row">${b("Phone's own font", !paired, () => langPreview.pair(false))}${b("Paired fonts", paired, () => langPreview.pair(true))}</div>`}
   </section>`;
 }
 

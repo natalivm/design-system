@@ -33,7 +33,6 @@ const PAIRS = {
   zh: { query: "family=Noto+Sans+SC:wght@500;700;900", to: { "Noto Sans SC": { 500: ["Plus Jakarta Sans", 500], 700: ["Plus Jakarta Sans", 700], 900: ["Baloo 2", 800] } } },
   ja: { query: "family=Noto+Sans+JP:wght@500;700&family=M+PLUS+Rounded+1c:wght@800", to: { "Noto Sans JP": { 500: ["Plus Jakarta Sans", 500], 700: ["Plus Jakarta Sans", 700] }, "M PLUS Rounded 1c": { 800: ["Baloo 2", 800] } } },
 };
-export const PAIR_NAMES = { zh: "Noto Sans SC beside Jakarta, Noto Sans SC Black beside Baloo", ja: "Noto Sans JP beside Jakarta, M PLUS Rounded 1c beside Baloo" };
 const SKIP = ".dbg-menu, .dbg-btn, .dbg-scrim, #splash, #rotate, script, style, textarea";
 const KEY = "bp-lang-preview";
 
@@ -60,7 +59,7 @@ export function convert(text, l) {
 const store = createStore();
 const shown = new Map();   // a text node turned -> { from: the app's words, to: what is shown }
 const held = new Map();    // an element whose placeholder was turned -> the same
-let lang = null, paired = false, failed = false, observer = null, fontsCss = null;
+let lang = null, paired = false, observer = null, fontsCss = null;
 
 function turnText(node) {
   const rec = shown.get(node);
@@ -110,7 +109,6 @@ function stop() {
 // the paired fonts: Google Fonts' Chinese or Japanese slices, under our fonts' names; every slice of another script, and every range below
 // the CJK blocks (arrows, symbols, punctuation), is left out, so those stay our fonts'
 async function loadPairs(l) {
-  failed = false;
   try {
     const css = await (await fetch("https://fonts.googleapis.com/css2?" + PAIRS[l].query + "&display=swap")).text();
     const faces = [];
@@ -128,10 +126,7 @@ async function loadPairs(l) {
     if (lang !== l || !paired) return;   // changed while loading
     fontsCss = fontsCss || document.head.appendChild(Object.assign(document.createElement("style"), { id: "lang-preview-fonts" }));
     fontsCss.textContent = faces.join("\n");
-  } catch (e) {
-    failed = true;
-  }
-  store.emit();
+  } catch (e) {}   // no connection: the phone's own font shows
 }
 function setFonts() {
   if (fontsCss) fontsCss.textContent = "";
@@ -142,8 +137,6 @@ function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ lang, paire
 export const langPreview = {
   get lang() { return lang; },
   get paired() { return paired; },
-  /** the paired fonts could not be loaded (no connection): the phone's own font shows */
-  get failed() { return failed && paired; },
   /** "zh", "ja", or null for the app's own words */
   set(l) {
     if (l === lang) return;

@@ -6,6 +6,7 @@ import { createNav } from "./core/nav.js";
 import { DebugLayer } from "./core/debug.js";
 import { embed, startEmbed } from "./core/embed.js";
 import { startUpdates } from "./core/update.js";
+import { startFit } from "./core/fit.js";
 import { reducedMotion, holdFullScreen } from "./core/platform.js";
 import { Home, homeFeature } from "./screens/home.js";
 import { Events } from "./screens/events.js";
@@ -64,6 +65,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 const flows = [homeFeature, onboardingFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
 
 holdFullScreen(document.getElementById("app"));
+startFit(document.getElementById("app"));   // a text too long for its box takes a smaller size of its scale
 if (!embed) startUpdates();   // framed by the website, an update must not reload the frame
 
 // The launch animation (index.html, styles.css) plays for about 1.2 s from the first paint. Home is already there underneath; when the

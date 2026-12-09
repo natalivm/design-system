@@ -83,6 +83,10 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/48`, the size nearest its scaled 49), never a scaled text off the scale.
 - **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
   393-point screens (the cash out) the type tokens of `design-system/tokens.json`, each naming its style.
+- **A text too long for its box steps down its own scale** (a translation's words, above all): Baloo 100 > 72 > 60 > 52 > 48, Jakarta
+  Bold 100 > 72 > ... > 36, Jakarta Medium 48 > 42 > 36 > 28, to the first size that fits, never one in between, and it stops at the
+  smallest. One line fits by its width, a text that wraps ends above the next thing placed under it. The app does it on its own
+  (`app/src/core/fit.js`, the attribute `data-fit`); every English text of the design fits, so none of them changes.
 - Every time a feature is added or changed, unify its type, in Figma and in the app. `python3 tools/figma_home_sync.py check` fails on
   a size off its weight's scale.
 
