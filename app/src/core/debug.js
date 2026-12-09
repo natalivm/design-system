@@ -3,6 +3,8 @@
      - "Suggested next", when a feature has one (the referral program's story)
      - the top screen's own groups (Home: the two players to Start from; Referral: a friend joins, a week passes...), shown only while that
        screen is on top
+     - Chinese and Japanese, always: the app in sample Chinese or Japanese, with the letters our fonts lack from the phone's own font or
+       from paired fonts (core/lang-preview.js)
      - the App section, always: which build is running, and whether it was opened full screen (and if not, why)
 
    A screen puts its own actions in, and takes them out when it goes:
@@ -22,6 +24,7 @@ import { build } from "../build-info.js";
 import { Fragment } from "../ui/kit.js";
 import { installed, isIOS } from "./platform.js";
 import { createStore, useStore } from "./store.js";
+import { langPreview, PAIR_NAMES } from "./lang-preview.js";
 
 const groups = new Map(), store = createStore(), emit = store.emit;
 const shown = (g) => JSON.stringify([g.title, g.scope, g.items.map((it) => [it.label, !!it.pick])]);   // what the menu draws of a group
@@ -64,6 +67,23 @@ function AppSection() {
   </section>`;
 }
 
+// on every screen: the app in sample Chinese or Japanese, with the letters our fonts lack from the phone or from paired fonts
+// (core/lang-preview.js)
+function LangSection({ run }) {
+  useStore(langPreview);
+  const { lang, paired } = langPreview;
+  const b = (label, on, fn) => html`<button class=${"dbg-b" + (on ? " pick" : "")} onClick=${run(fn)}>${label}</button>`;
+  return html`<section class="dbg-sec">
+    <h2>Chinese and Japanese</h2>
+    <p class="note">Our fonts have no Chinese or Japanese letters. This turns every word into sample Chinese or Japanese, about as long as a translation (not a translation); numbers, prices and pictures stay.</p>
+    <div class="dbg-row">
+      ${b("English", !lang, () => langPreview.set(null))}${b("中文 Chinese", lang === "zh", () => langPreview.set("zh"))}${b("日本語 Japanese", lang === "ja", () => langPreview.set("ja"))}
+    </div>
+    ${lang && html`<p class="note">The letters our fonts lack come from ${paired ? PAIR_NAMES[lang] : "the phone's own font, as today"}.${langPreview.failed ? " The paired fonts could not be loaded (no connection?): the phone's own font shows." : ""}</p>
+    <div class="dbg-row">${b("Phone's own font", !paired, () => langPreview.pair(false))}${b("Paired fonts", paired, () => langPreview.pair(true))}</div>`}
+  </section>`;
+}
+
 export function DebugLayer({ nav }) {
   useStore(debug);
   useStore(nav);
@@ -82,6 +102,7 @@ export function DebugLayer({ nav }) {
     ${open && html`<div class="dbg-menu" tabindex="-1" role="dialog" aria-label="Debug menu" ref=${(el) => el && el.focus({ preventScroll: true })}>
       ${next && html`<div class="dbg-next"><small>Suggested next</small><p>${next.text}</p>${next.label && html`<button class="dbg-b pick" onClick=${run(next.run)}>${next.label}</button>`}</div>`}
       ${mine.map(section)}
+      <${LangSection} run=${run} />
       <${AppSection} />
     </div>`}
   </${Fragment}>`;
