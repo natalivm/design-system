@@ -3000,15 +3000,42 @@
         {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 4.58015251159668, "radius": 0, "box": [950.8, 1005.6, 27.5, 27.5]}
       ]
     },
-    "Referral/Push notification": {
-      "id": "32036:3706", "size": [1036, 217],
-      "code": "PushNotification() in app/src/screens/referral-ui.js, in Push(); .rf-push in app/referral.css",
-      "props": {"Message": "Your friend reached milestone 3. Claim $0.50 now."},
+    "Referral/Push notification / Layout=Collapsed": {
+      "id": "32463:11315", "size": [1036, 207],
+      "code": "PushNotification({ layout }) in app/src/screens/referral-ui.js, in Push() (Basic); .rf-push in app/referral.css",
+      "props": {"Title": "💸 You earned $2!", "Text": "Tap to claim your reward 🤑"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 65.9542007446289, "box": [0, 0, 1036, 217]},
-        {"k": "text", "name": "App", "chars": "BestPlay", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [175.9, 33, 155, 45]},
-        {"k": "text", "name": "When", "chars": "now", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [929.1, 33, 74, 45]},
-        {"k": "text", "name": "Message", "chars": "Your friend reached milestone 3. Claim $0.50 now.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [175.9, 78, 827.2, 106]}
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 102, "box": [0, 0, 1036, 207]},
+        {"k": "shape", "name": "Pill", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:blue/450 #5487de 100]", "stroke": "", "weight": 0, "radius": 57.5, "box": [204, 45, 708, 115]},
+        {"k": "text", "name": "Title", "chars": "💸 You earned $2!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [339, 72, 560, 45]},
+        {"k": "shape", "name": "Chevron", "fill": "", "stroke": "var:white #ffffff", "weight": 4.9, "radius": 0, "box": [938, 98, 30.8, 16.8]}
+      ]
+    },
+    "Referral/Push notification / Layout=Expanded": {
+      "id": "32463:11321", "size": [1036, 451],
+      "code": "PushNotification({ layout }) in app/src/screens/referral-ui.js, in Push() (Basic); .rf-push in app/referral.css",
+      "props": {"Title": "💸 You earned $2!", "Text": "Tap to claim your reward 🤑"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 98, "box": [0, 0, 1036, 451]},
+        {"k": "text", "name": "App", "chars": "BestPlay", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [204, 28, 119, 35]},
+        {"k": "text", "name": "When", "chars": "11:08 AM", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [361, 28, 116, 35]},
+        {"k": "shape", "name": "Chevron", "fill": "", "stroke": "var:white #ffffff", "weight": 4.9, "radius": 0, "box": [941, 33.2, 30.8, 16.8]},
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:blue/350 #70acfb 0, var:blue/450 #5487de 100]", "stroke": "", "weight": 0, "radius": 29.4, "box": [204, 81, 781, 336]},
+        {"k": "text", "name": "Title", "chars": "💸 You earned $2!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [462, 120, 500, 45]},
+        {"k": "text", "name": "Text", "chars": "Tap to claim your reward 🤑", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [462, 218, 500, 35]},
+        {"k": "shape", "name": "Claim", "fill": "var:grey/800 #3b3838", "stroke": "", "weight": 0, "radius": 28, "box": [244, 336, 703, 56]},
+        {"k": "text", "name": "CLAIM", "chars": "CLAIM", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:white #ffffff", "box": [244, 346, 703, 35]}
+      ]
+    },
+    "Referral/Push notification / Layout=Basic": {
+      "id": "32463:11332", "size": [1036, 207],
+      "code": "PushNotification({ layout }) in app/src/screens/referral-ui.js, in Push() (Basic); .rf-push in app/referral.css",
+      "props": {"Title": "💸 You earned $2!", "Text": "Tap to claim your reward 🤑"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 67, "box": [0, 0, 1036, 207]},
+        {"k": "text", "name": "Title", "chars": "💸 You earned $2!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [213, 39, 640, 45]},
+        {"k": "text", "name": "Text", "chars": "Tap to claim your reward 🤑", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [213, 106, 640, 35]},
+        {"k": "text", "name": "When", "chars": "Now", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [890, 53, 82, 45]}
       ]
     },
     "Referral/Cash landed": {

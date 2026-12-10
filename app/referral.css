@@ -310,18 +310,29 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rfx .cfhome .cfmsg b { font: 700 calc(72 * var(--u)) / 1.26 var(--font-sans); }
 .rfx .cfhome .cfmsg small { font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); }
 
-/* the push notification (Figma "Referral/Push notification"): grey/50, corners 66, 148 down and 22 in, the app's icon and the message */
-.rfx .rf-push { position: absolute; z-index: 96; left: calc((100% - 1080 * var(--u)) / 2 + 22 * var(--u)); top: max(calc(148 * var(--u)), calc(var(--safe-t) + 8px)); width: calc(1036 * var(--u)); display: flex; align-items: center; gap: calc(33 * var(--u)); padding: calc(33 * var(--u)); box-sizing: border-box;
-  border: 0; border-radius: calc(66 * var(--u)); background: var(--p-grey-50); color: var(--p-navy-350); text-align: left; cursor: pointer; box-shadow: 0 calc(27.5 * var(--u)) calc(82.4 * var(--u)) var(--p-alpha-black-25);
+/* the push notification (Figma "Referral/Push notification", Layout = Basic, Collapsed, Expanded): 1036 wide, 22 in and 148 down over the page,
+   its parts placed with Figma's numbers (.f, .t). Basic is the white heads-up the app slides in, with its shadow; Collapsed and Expanded
+   are the phone's shade (alpha/black 25%), the pill and the card in blue/350 to blue/450, CLAIM on grey/800. The app's icon is clipped round
+   here (corners 49.7), the foxes are the banner's. */
+.rfx .rf-push { position: absolute; z-index: 96; left: calc((100% - 1080 * var(--u)) / 2 + 22 * var(--u)); top: max(calc(148 * var(--u)), calc(var(--safe-t) + 8px)); width: calc(1036 * var(--u)); height: calc(207 * var(--u)); padding: 0;
+  border: 0; border-radius: calc(67 * var(--u)); background: var(--p-white); color: var(--p-navy-350); text-align: left; cursor: pointer; box-shadow: 0 calc(27.5 * var(--u)) calc(82.4 * var(--u)) var(--p-alpha-black-25);
   transform: translateY(-300%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .25s, visibility 0s .5s; }
 .rfx .rf-push.on { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .rfx .rf-push:focus-visible { outline: 2px solid var(--p-blue-550); }
-.rfx .push-icon { flex: none; width: calc(109.9 * var(--u)); height: calc(109.9 * var(--u)); border-radius: calc(27.5 * var(--u)); overflow: hidden; background: linear-gradient(180deg, var(--p-purple-500), var(--p-navy-200)); }
-.rfx .push-icon img { width: calc(143 * var(--u)); height: auto; margin: calc(-5.5 * var(--u)) 0 0 calc(-16.5 * var(--u)); }
-.rfx .push-main { flex: 1; min-width: 0; }
-.rfx .push-top { display: flex; justify-content: space-between; font: 700 calc(36 * var(--u)) / 1.26 var(--font-sans); }
-.rfx .push-top span { font-weight: 500; color: var(--p-grey-500); }
-.rfx .push-main p { font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); }
+.rfx .rf-push.collapsed, .rfx .rf-push.expanded { background: var(--p-alpha-black-25); box-shadow: none; color: var(--p-navy-350); }
+.rfx .rf-push.collapsed { border-radius: calc(102 * var(--u)); }
+.rfx .rf-push.expanded { height: calc(451 * var(--u)); border-radius: calc(98 * var(--u)); }
+.rfx .rf-push .t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.rfx .rf-push .t.m { font-weight: 500; }
+.rfx .rf-push .w { color: var(--p-white); }
+.rfx .rf-push .rf-now { color: var(--p-grey-500); }
+.rfx .rf-pi { overflow: hidden; border-radius: calc(49.7 * var(--u)); }
+.rfx .rf-pi img { position: absolute; left: calc(-14 * var(--u)); top: calc(-11.2 * var(--u)); width: calc(154 * var(--u)); height: calc(140 * var(--u)); }
+.rfx .rf-pf { overflow: hidden; background: var(--p-blue-350); }
+.rfx .rf-pg { background: linear-gradient(90deg, var(--p-blue-350), var(--p-blue-450)); border-radius: calc(29.4 * var(--u)); }
+.rfx .rf-push.collapsed .rf-pg { border-radius: calc(57.5 * var(--u)); }
+.rfx .rf-pclaim { background: var(--p-grey-800); border-radius: calc(28 * var(--u)); }
+.rfx .rf-pchev { overflow: visible; fill: none; stroke: var(--p-white); stroke-width: calc(4.9 * var(--u)); stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: reduce) {
   .screen.rf *, .rfx *, .rfx *::before, .rfx *::after, .hm-invite { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }

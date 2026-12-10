@@ -179,7 +179,7 @@ const somethingReady = (s) => readyCash(s) > 0 || !!(s.me && readyOf(s.me, ME).l
 function chapter(s) { while (s.ch < CH.length && CH[s.ch].done(s)) s.ch++; return s.ch; }
 
 function pushReady(s, f, i) {
-  s.push = { title: "Your friend reached milestone " + (i + 1), body: "Claim " + fmt.cash(FR[i].cash) + " now.", n: f.n };
+  s.push = { title: "💸 You earned " + fmt.cash(FR[i].cash) + "!", body: "Tap to claim your reward 🤑", n: f.n };
   emit();
   clearTimeout(pushT);
   pushT = setTimeout(() => { if (alive(s) && s.push) { s.push = null; emit(); } }, 6000);
