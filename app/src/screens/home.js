@@ -34,6 +34,7 @@ import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
 import { FirstCashRow, AlertsRow, FirstCashLayer } from "./first-cash-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
+import { CurrentHome } from "./home-current.js";
 import { roulette, left } from "../core/roulette.js";
 import { RouletteLayer, useRoulette } from "./roulette-ui.js";
 import { debug } from "../core/debug.js";
@@ -127,9 +128,16 @@ export function HomePage({ nav, sooner = 0, invite = null, alerts = null, boost 
     <${Offer} onOpen=${soon("Unique Deals")} />`;
 }
 
-/** the Home screen (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs; ask: put up the "who is playing" sheet
+/** the Home screen: ours (NewHome), or the app as it is today with the Referral's banner (CurrentHome in home-current.js), as the debug
+    menu's "Home design" says (home.state.ui) */
+export function Home(props) {
+  useStore(home);
+  return home.state.ui === "current" ? html`<${CurrentHome} nav=${props.nav} />` : html`<${NewHome} ...${props} />`;
+}
+
+/** our Home (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs; ask: put up the "who is playing" sheet
     when the app opened on Home (off in the Storybook) */
-export function Home({ nav, ask = true }) {
+function NewHome({ nav, ask = true }) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
   const [sheet, setSheet] = useState(() => { if (!ask || embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
   const scroller = useRef(null);

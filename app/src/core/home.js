@@ -9,8 +9,10 @@
                            flashes and runs the hour down: ConvertTime in screens/home-cards.js)
      home.boost()          Convert sooner's -1h
      home.watch()          Watch & Earn's Go!: a video, or with ten watched the giftbox
+     home.state.ui         which Home is drawn: "new" (our design) or "current" (the app as players have it today, with the Referral's
+                           banner in it: screens/home-current.js); the debug menu's "Home design" switches it (referralFeature)
 
-   The boosts and the videos are kept while the app is open. */
+   The boosts and the videos are kept while the app is open; the Home's design is kept on the device. */
 import { createStore } from "./store.js";
 import { shift } from "./clock.js";
 
@@ -18,7 +20,9 @@ export const BOOSTS = 2, VIDEOS = 10, HOUR = 3600;
 const VIDEO_MS = 1900;   // a rewarded video stands in for the ad: as long as the onboarding's (T.video in core/onboarding.js)
 
 const store = createStore(), emit = store.emit;
-const state = { boosts: BOOSTS, watched: 6, ad: null, boosted: 0 };
+const UI_KEY = "home.ui";
+const keptUi = () => { try { return localStorage.getItem(UI_KEY) === "current" ? "current" : "new"; } catch { return "new"; } };
+const state = { boosts: BOOSTS, watched: 6, ad: null, boosted: 0, ui: keptUi() };
 
 function video(kind, then) {
   if (state.ad) return false;
@@ -38,6 +42,7 @@ export const home = {
   // the debug dashboard
   setBoosts(n) { state.boosts = n; emit(); },
   setWatched(n) { state.watched = n; emit(); },
+  setUi(v) { state.ui = v; try { localStorage.setItem(UI_KEY, v); } catch {} emit(); },
   subscribe: store.subscribe,
   get version() { return store.version; },
 };
