@@ -248,7 +248,8 @@ export const referral = {
   },
   wonDone() {
     const s = S; if (!s || !s.won || !s.won.ready) return;
-    s.won = null; s.fresh = true; s.did.redeemed = true; emit();
+    // gift 2 (a first game) is in too: this player has played, so the rewards page shows it collected (2/7), and its 50K are paid with the code
+    s.won = null; s.coins += ME[1].coins; s.fresh = true; s.did.redeemed = true; emit();
     setTimeout(() => { if (alive(s)) { s.fresh = false; emit(); } }, 900);
   },
 
