@@ -117,7 +117,7 @@ program's state, `app/src/core/referral.js`), styled in `app/referral.css`.
 | `Referral/Progress bar` (set: `Part` = Track, Fill, Ready), `Referral/Segments` (seven parts) | `ProgressBar()` (the Pass card's: the Track at full length, the Fill to the progress; `.rf-bar`), `Segments()` (`.rf-seg i`, `.on` the Fill, `.rd` Ready) |
 | `Referral/Milestone row` (`Title`, `Progress`, `Streak`, `Show progress`, `Show streak`, `Ready`; `Referral/Badge` and `Referral/Reward` inside) | `MilestoneRow()`, the seven by `Milestones()`; `.rf-row` (`.ready`), `.chips2`. Their rows are 30 below the Section title, then 35 apart |
 | `Referral/Badge` (set: `State` = Done, Ready, Locked; `Number`), `Referral/Reward` (set: `Kind` = Cash, Coins; `Label`, `Value`; as wide as its words) | `Badge()`, `Reward()`; `.rf-no` (`.done`, `.ready`), `.rf-rw` |
-| `Referral/Section title` (`Title`), `Referral/Note` (`Text`) | `SectionTitle()`, `Note()`; `.rf-h2` (60 below what is above it), `.rf-foot` |
+| `Referral/Section title` (`Title`), `Referral/Note` (set: `Tone` = Default, Warn; `Text`) | `SectionTitle()`, `Note()` (`warn`: a streak reset, `StreakNote()`); `.rf-h2` (60 below what is above it), `.rf-foot` (`.warn`) |
 | `Referral/Home banner` (set: `Kind` = Invite, Friends, Claim, Welcome; `Eyebrow`, `Amount`, `Per friend`, `Caption`, `Title`, `Text`, `Count`) | `HomeBanner()`, from the state in `InviteBanner()`; `.hm-invite` (`.hero`, `.friends`, `.ready`, `.gift`), on the Home in its units |
 | `Referral/Claim popup` (`Show next reward`, `Title`, `Amount`, `Message`; the onboarding's `Onboarding/Coin pile` and `Onboarding/Button` inside) | `ClaimPopup()`, in `Won()` (the code accepted) and `Recap()` (a milestone claimed); `.rf-pop` over the dim (`Onboarding/Dim`, `alpha/black 90%`) |
 | `Referral/How it works`, `Referral/Share sheet`, `Referral/Push notification` (`Message`), `Referral/Cash landed` (`Added`, `Message`, `Hint`; the Home's `Home/Top strip` inside) | `HowItWorks()`, `ShareSheet()`, `PushNotification()`, `CashLanded()`; `.rf-how`, `.rf-sheet`, `.rf-push`, `.cfhome` |
@@ -201,8 +201,9 @@ rules and the steps for a new component, and is the Storybook's Rules page):
   and both frames are instances of it, the screen at the phone's height and the full length hugging the page, so a position is edited
   once and both follow ("Home screen - full length", the `Home/Page` the Home screens show); every frame that shows a page is an
   instance of it (the Treasure Trove flow's page frames are `Trove/Page`). Where a top strip and tabs stay put over the scroll, the page is what scrolls and a screen
-  component holds it under them (`Home/Page` in `Home/Screen`): every frame that shows that screen, on any page (the Referral's Home
-  frames, the Home under the Cash Roulette), is an instance of it, never a copy of its parts.
+  component holds it under them (`Home/Page` in `Home/Screen`): every frame that shows that screen, on any page (the Home under the
+  Cash Roulette), is an instance of it, never a copy of its parts. The Referral's Home frames show the Home as the app looks today:
+  `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed for its `Kind`.
 - **States:** screens with progress (Tasks, the Money Safe, the Cash Roulette's Super Spin) keep three: none done, a few done, all done. The app draws the steps between.
 - **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows), and it is a colour of the shared
   palette, used directly (no screen colour sets). Choose from the palette; a colour is added to it only when a new feature's new state

@@ -230,3 +230,19 @@
 .toast { position: absolute; z-index: 650; left: 50%; bottom: calc(var(--safe-b) + 104px); width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px; background: var(--p-navy-700); color: var(--p-white); font: 700 var(--text-subheadline-size)/var(--text-subheadline-line) var(--font-sans, system-ui); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s ease, transform .3s var(--push); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #overlay > .toast { pointer-events: none; }   /* "#overlay > *" turns taps on for the layer; a message, shown or not, must never catch one */
+
+/* ---------- the Home as the app looks today (screens/home-current.js, Figma "Current UI/Home screen"): pictures of it, with the
+   Referral's live banner between them, centred as in that frame (its home_scrollables centre their rows). A tap area (.hc-hit) lies on
+   Cash out and on each of the five tabs, a fifth of the bar each. The bar's picture keeps 75 of room under the tabs, as .hm-tabs does; a
+   taller home indicator adds the rest in white. ---------- */
+.screen.home.hc .hc-scroll { padding-bottom: 0; }
+.hc-status { flex: none; height: var(--safe-t); background: var(--p-blue-550); }
+.hc-top, .hc-tabs { position: relative; flex: none; }
+.hc-top img, .hc-rest, .hc-tabs img { width: 100%; height: auto; }
+.screen.home.hc .hm-invite { margin: 0 auto; }
+.hc-hit { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.hc-hit:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
+.hc-cash { left: calc(660 * var(--u)); top: calc(265 * var(--u)); width: calc(380 * var(--u)); height: calc(145 * var(--u)); border-radius: calc(40 * var(--u)); }
+.hc-cash:active { background: var(--p-alpha-white-40); }
+.hc-tabs { background: var(--p-white); padding-bottom: max(0px, var(--safe-b) - 75 * var(--u)); }
+.hc-tabs .hc-hit { top: 0; bottom: 0; left: calc(var(--i) * 20%); width: 20%; }

@@ -2868,12 +2868,20 @@
         {"k": "text", "name": "Title", "chars": "Your rewards", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [0, 0, 331, 66]}
       ]
     },
-    "Referral/Note": {
+    "Referral/Note / Tone=Default": {
       "id": "32040:338", "size": [992, 45],
-      "code": "Note() in app/src/screens/referral-ui.js; .rf-foot (.warn: a streak reset) in app/referral.css",
+      "code": "Note() in app/src/screens/referral-ui.js; .rf-foot in app/referral.css",
       "props": {"Text": "Cash rewards go straight to your Money Balance."},
       "layers": [
         {"k": "text", "name": "Cash rewards go straight to your Money Balance.", "chars": "Cash rewards go straight to your Money Balance.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 0, 992, 45]}
+      ]
+    },
+    "Referral/Note / Tone=Warn": {
+      "id": "32449:5529", "size": [992, 45],
+      "code": "Note() with warn (a streak reset, StreakNote()) in app/src/screens/referral-ui.js; .rf-foot.warn in app/referral.css",
+      "props": {"Text": "Cash rewards go straight to your Money Balance."},
+      "layers": [
+        {"k": "text", "name": "Cash rewards go straight to your Money Balance.", "chars": "Cash rewards go straight to your Money Balance.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:red/700 #b42318", "box": [0, 0, 992, 45]}
       ]
     },
     "Referral/Home banner / Kind=Invite": {
