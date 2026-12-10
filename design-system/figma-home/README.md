@@ -201,8 +201,9 @@ rules and the steps for a new component, and is the Storybook's Rules page):
   and both frames are instances of it, the screen at the phone's height and the full length hugging the page, so a position is edited
   once and both follow ("Home screen - full length", the `Home/Page` the Home screens show); every frame that shows a page is an
   instance of it (the Treasure Trove flow's page frames are `Trove/Page`). Where a top strip and tabs stay put over the scroll, the page is what scrolls and a screen
-  component holds it under them (`Home/Page` in `Home/Screen`): every frame that shows that screen, on any page (the Referral's Home
-  frames, the Home under the Cash Roulette), is an instance of it, never a copy of its parts.
+  component holds it under them (`Home/Page` in `Home/Screen`): every frame that shows that screen, on any page (the Home under the
+  Cash Roulette), is an instance of it, never a copy of its parts. The Referral's Home frames show the Home as the app looks today:
+  `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed for its `Kind`.
 - **States:** screens with progress (Tasks, the Money Safe, the Cash Roulette's Super Spin) keep three: none done, a few done, all done. The app draws the steps between.
 - **Colours:** every colour is a variable of the library (fills, strokes, text, gradient stops, shadows), and it is a colour of the shared
   palette, used directly (no screen colour sets). Choose from the palette; a colour is added to it only when a new feature's new state

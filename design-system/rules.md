@@ -46,7 +46,8 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   are `Trove/Page`, its `Share` row on once qualified). Where a top strip and tabs stay put over the scroll, the page is what
   scrolls and a screen component holds it under them (`Home/Page` in `Home/Screen`, `HomePage()` in `Home()`): "Home screen" and
   "Home screen - Convert sooner" are `Home/Screen` instances, "Home screen - full length" a `Home/Page` instance, and so is every
-  other frame that shows the Home (the Referral's Home frames, the Home under the Cash Roulette), never a copy of its parts.
+  other frame that shows the Home (the Home under the Cash Roulette), never a copy of its parts. The Referral's Home frames show the
+  Home as the app looks today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 

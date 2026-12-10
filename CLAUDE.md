@@ -36,8 +36,9 @@ rendered by the exported function the screen itself draws it with, never a copy 
   is the `Home/Page` that the Home screens show, hugging its height), so a position is edited once and both follow; every frame that
   shows a page is an instance of it (the Treasure Trove flow's page frames are `Trove/Page`, its `Share` row on once qualified). Where
   a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in
-  `Home/Screen`, `HomePage()` in `Home()`); every frame that shows that screen (the Home screens, the Referral's Home frames, the Home
-  under the Cash Roulette) is an instance of it, never a copy of its parts.
+  `Home/Screen`, `HomePage()` in `Home()`); every frame that shows that screen (the Home screens, the Home
+  under the Cash Roulette) is an instance of it, never a copy of its parts. The Referral's Home frames show the Home as the app looks
+  today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed for its `Kind`.
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 
