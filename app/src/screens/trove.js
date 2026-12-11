@@ -397,8 +397,11 @@ export function TroveRewards({ nav }) {
    open, the intro on the Home) whenever they become that player; on the website, in the Trove flow only (core/embed.js). The debug menu
    ("trove" and "trove-act", which the website's web-app page shows beside the phone) starts the event as one of the Figma states
    (SCENARIOS), and makes happen what nobody taps: a game played, -1h, the boxes back, others collecting, the event ending, notifications
-   off. The intro and the reminders (Get More, Keep Going) come up on the Home a moment after it is on top, when nothing else is over it
-   (not the onboarding's dim, its popups or its waits either). */
+   off. The intro and the reminders (Get More, Keep Going) would come up on the Home a moment after it is on top, when nothing else is
+   over it (not the onboarding's dim, its popups or its waits either); they are off (HOME_POPUPS), so the Home shows none of them, and
+   the event is reached from its banner. The website's state links (Trove 1, 6, 9) still show them, and the result (You won, Oh no) still
+   comes up when the event ends. */
+const HOME_POPUPS = false;
 const SCOPE = ["/", "/events", "/trove", "/events/trove", "/trove/rewards", "/events/trove/rewards"];
 const PAGE = ["/trove", "/events/trove"];
 
@@ -443,6 +446,7 @@ export function troveFeature(nav) {
   };
   const remind = () => {
     clearTimeout(later);
+    if (!HOME_POPUPS) return;
     const s = trove.state;
     if (!s.on || !s.remind || s.popup || s.phase !== "on" || pattern() !== "/") return;
     later = setTimeout(() => { if (pattern() === "/" && quiet()) trove.remind(); }, 900);
