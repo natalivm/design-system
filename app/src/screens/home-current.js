@@ -1,6 +1,6 @@
 /* The Home as the app looks today, with the Referral's banner in it (Figma "Current UI/Home screen", in "Referral components" on the page
    "Engage · Referral flow"): for testing the referral on the UI players have now. The debug menu's "Home design" switches to it (Home in
-   screens/home.js draws this when home.state.ui is "current").
+   screens/home.js draws this when home.state.ui is "current", for a player of a week and, on the website, in the Referral flow only).
 
    The current UI is not built from our library (its parts are another file's, its colours loose), so it is pictures here, exported from
    that frame (app/assets/home-current/, masters in tools/assets/home-current/): what is above the banner, what is under it and the tab bar.
