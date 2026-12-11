@@ -22,7 +22,8 @@
      - coming to the page from elsewhere (enter()), the share counts down from what the player last saw (seen) to what it is now: others
        collected meanwhile.
      - on the Home, a reminder (remind, set after every game, box and the run's start): the intro first, then Get More (popup "more")
-       before 2000, Keep Going ("going", with the share block) after. Keep Playing opens the Trove page.
+       before 2000, Keep Going ("going", with the share block) after. Keep Playing opens the Trove page. The app does not put these up
+       on the Home now (HOME_POPUPS in screens/trove.js); the website's state links still show them.
      - the event ends (end(): the debug menu, or the story): on the Home, You won ("won") with the prize and the share block; or, not
        qualified, Oh no ("missed", Okay; "notify" with notifications off: Notify me!, with the bell). Claim! (claim()) shows the prize
        over the Home and flies it to Cash out (the popups' layer calls claimed() when it has landed; the cash-out's wallet,
