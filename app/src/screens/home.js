@@ -129,10 +129,13 @@ export function HomePage({ nav, sooner = 0, invite = null, alerts = null, boost 
 }
 
 /** the Home screen: ours (NewHome), or the app as it is today with the Referral's banner (CurrentHome in home-current.js), as the debug
-    menu's "Home design" says (home.state.ui) */
+    menu's "Home design" says (home.state.ui). The current UI is the Referral's test, so only a player of a week has it, and on the
+    website only the Referral flow: the choice is kept on the device, and every other flow (the onboarding, the Treasure Trove, the Help)
+    plays on our Home, whatever was picked there. */
+const currentUi = () => home.state.ui === "current" && player.scenario === "week" && (!embed || embed.flow === "referral");
 export function Home(props) {
-  useStore(home);
-  return home.state.ui === "current" ? html`<${CurrentHome} nav=${props.nav} />` : html`<${NewHome} ...${props} />`;
+  useStore(home); useStore(player);
+  return currentUi() ? html`<${CurrentHome} nav=${props.nav} />` : html`<${NewHome} ...${props} />`;
 }
 
 /** our Home (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs; ask: put up the "who is playing" sheet
